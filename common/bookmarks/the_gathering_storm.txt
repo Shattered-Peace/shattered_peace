@@ -10,40 +10,30 @@ bookmarks = {
 		default_country = "PRE"
 		default = yes
 
-		# Only our two labels: with the seven continent buttons as well, the filter bar overflows and the buttons overlap.
-		filters = { label }
-		label_order = { sp_german_fragments sp_world_powers }
-		# The lower list shows only the minors (the six small German states and the foreign powers), in the order below,
-		# with a scrollbar instead of an overflow dropdown that hid most of them.
-		include_majors_in_minor_list = no
-		sort_unplayed_first = no
-		scrollable_country_list = yes
+		# Same filters as the vanilla bookmark. The label buttons (German States, World Powers) were tried and
+		# removed: with them the lower list showed only one small German state.
+		filters = { new_content continent }
 
 		##### The five large German states (top row) #####
 		"PRE" = {
 			history = "SP_PRE_BOOKMARK_DESC"
 			ideology = neutrality
-			label = { sp_german_fragments }
 		}
 		"BAY" = {
 			history = "SP_BAY_BOOKMARK_DESC"
 			ideology = neutrality
-			label = { sp_german_fragments }
 		}
 		"SAX" = {
 			history = "SP_SAX_BOOKMARK_DESC"
 			ideology = neutrality
-			label = { sp_german_fragments }
 		}
 		"HAN" = {
 			history = "SP_HAN_BOOKMARK_DESC"
 			ideology = neutrality
-			label = { sp_german_fragments }
 		}
 		"RHI" = {
 			history = "SP_RHI_BOOKMARK_DESC"
 			ideology = democratic
-			label = { sp_german_fragments }
 		}
 
 		"---" = {
@@ -55,37 +45,31 @@ bookmarks = {
 			minor = yes
 			history = "SP_WUR_BOOKMARK_DESC"
 			ideology = neutrality
-			label = { sp_german_fragments }
 		}
 		"HES" = {
 			minor = yes
 			history = "SP_HES_BOOKMARK_DESC"
 			ideology = neutrality
-			label = { sp_german_fragments }
 		}
 		"THU" = {
 			minor = yes
 			history = "SP_THU_BOOKMARK_DESC"
 			ideology = democratic
-			label = { sp_german_fragments }
 		}
 		"MEK" = {
 			minor = yes
 			history = "SP_MEK_BOOKMARK_DESC"
 			ideology = neutrality
-			label = { sp_german_fragments }
 		}
 		"SIL" = {
 			minor = yes
 			history = "SP_SIL_BOOKMARK_DESC"
 			ideology = democratic
-			label = { sp_german_fragments }
 		}
 		"SHL" = {
 			minor = yes
 			history = "SP_SHL_BOOKMARK_DESC"
 			ideology = democratic
-			label = { sp_german_fragments }
 		}
 
 		##### Foreign powers: vanilla spirits and focuses, new descriptions (RANCANGAN.md 18.3) #####
@@ -95,7 +79,6 @@ bookmarks = {
 			ideology = democratic
 			version = base_game
 			available = { NOT = { has_dlc = "La Resistance" } }
-			label = { sp_world_powers }
 			ideas = { FRA_victors_of_wwi FRA_disjointed_government FRA_protected_by_the_maginot_line }
 			focuses = { FRA_form_the_popular_front FRA_revive_the_national_bloc FRA_france_leads }
 		}
@@ -105,7 +88,6 @@ bookmarks = {
 			ideology = democratic
 			version = la_resistance
 			required_dlc = { "La Resistance" }
-			label = { sp_world_powers }
 			ideas = { FRA_victors_of_wwi FRA_disjointed_government FRA_protected_by_the_maginot_line }
 			focuses = { FRA_invite_communist_ministers FRA_utilize_the_leagues FRA_je_suis_la_deluge }
 		}
@@ -114,7 +96,6 @@ bookmarks = {
 			history = "SP_POL_BOOKMARK_DESC"
 			ideology = neutrality
 			version = base_game
-			label = { sp_world_powers }
 			ideas = { uncontrolled_exports POL_april_constitution_1 POL_looming_peasants_strike }
 			focuses = { POL_complete_april_constitution POL_clamp_down_on_danzig POL_the_between_the_seas_concept }
 		}
@@ -125,7 +106,6 @@ bookmarks = {
 			required_dlc = { "Peace For Our Time" }
 			assume_not_played_if_missing_data = yes
 			version = peace_for_our_time
-			label = { sp_world_powers }
 			ideas = { CZE_a_divided_nation_fake_ns CZE_sudeten_german_quandary CZE_industrialists_veto }
 			focuses = { CZE_the_second_fortification_program CZE_appeal_to_the_castle CZE_coalition_building }
 		}
@@ -135,7 +115,6 @@ bookmarks = {
 			ideology = democratic
 			available = { NOT = { has_dlc = "Peace For Our Time" } }
 			version = base_game
-			label = { sp_world_powers }
 			ideas = { CZE_skoda_works CZE_divided_nation }
 			focuses = { CZE_an_entente_of_our_own CZE_industrial_legacy CZE_czechoslovak_legion }
 		}
@@ -145,7 +124,6 @@ bookmarks = {
 			ideology = neutrality
 			required_dlc = { "Gotterdammerung" }
 			version = gotterdammerung
-			label = { sp_world_powers }
 			ideas = { AUS_treaty_of_saint_germain_en_laye AUS_austrofascism_fake_ns AUS_widespread_unemployment }
 			focuses = { AUS_legacy_of_the_empire AUS_repeal_the_may_constitution AUS_second_brothers_war }
 		}
@@ -154,7 +132,6 @@ bookmarks = {
 			history = "SP_DEN_BOOKMARK_DESC"
 			ideology = democratic
 			version = base_game
-			label = { sp_world_powers }
 			ideas = { DEN_fake_neglected_military_ns DEN_fake_economic_crisis_ns DEN_fake_industrial_capability_ns }
 			focuses = { DEN_declare_neutrality DEN_establish_the_danelaw DEN_pan_scandinavianism }
 		}
@@ -164,7 +141,6 @@ bookmarks = {
 			ideology = democratic
 			version = man_the_guns
 			required_dlc = { "Man the Guns" }
-			label = { sp_world_powers }
 			ideas = { stiff_upper_lip ENG_the_war_to_end_all_wars george_v }
 			focuses = { ENG_imperial_federation ENG_the_kings_party ENG_organize_the_blackshirts }
 		}
@@ -174,7 +150,6 @@ bookmarks = {
 			ideology = democratic
 			version = base_game
 			available = { NOT = { has_dlc = "Man the Guns" } }
-			label = { sp_world_powers }
 			ideas = { stiff_upper_lip ENG_the_war_to_end_all_wars george_v }
 			focuses = { tizard_mission_focus ENG_war_with_germany ENG_war_with_italy }
 		}
@@ -184,7 +159,6 @@ bookmarks = {
 			ideology = communism
 			version = no_step_back
 			required_dlc = { "No Step Back" }
-			label = { sp_world_powers }
 			ideas = { trotskyite_plot_nsb SOV_second_five_year_plan_fake_1936_ns SOV_politicized_military }
 			focuses = { SOV_behead_the_snake SOV_the_supreme_soviet SOV_reconvene_the_zemsky_sobor }
 		}
@@ -194,7 +168,6 @@ bookmarks = {
 			ideology = communism
 			version = base_game
 			available = { NOT = { has_dlc = "No Step Back" } }
-			label = { sp_world_powers }
 			ideas = { trotskyite_plot_nsb SOV_second_five_year_plan_fake_1936_ns SOV_politicized_military }
 			focuses = { SOV_behead_the_snake SOV_father_of_nations SOV_the_supreme_soviet }
 		}
@@ -204,7 +177,6 @@ bookmarks = {
 			ideology = fascism
 			version = by_blood_alone
 			required_dlc = { "By Blood Alone" }
-			label = { sp_world_powers }
 			ideas = { vittorio_emanuele ITA_iri_fake_ns ITA_re_fake_ns }
 			focuses = { ITA_comandante_diavolo ITA_il_sol_dell_avvenire ITA_a_colonial_empire }
 		}
@@ -214,7 +186,6 @@ bookmarks = {
 			ideology = fascism
 			version = base_game
 			available = { NOT = { has_dlc = "By Blood Alone" } }
-			label = { sp_world_powers }
 			ideas = { vittorio_emanuele ITA_iri_fake_ns ITA_re_fake_ns }
 			focuses = { ITA_comandante_diavolo ITA_to_live_as_a_lion ITA_a_colonial_empire }
 		}
@@ -223,7 +194,6 @@ bookmarks = {
 			history = "SP_USA_BOOKMARK_DESC"
 			ideology = democratic
 			version = base_game
-			label = { sp_world_powers }
 			ideas = { home_of_the_free great_depression undisturbed_isolation }
 			focuses = { USA_war_plan_black USA_limited_intervention USA_reestablish_the_gold_standard }
 		}
@@ -234,7 +204,6 @@ bookmarks = {
 			ideology = neutrality
 			version = base_game
 			override_leader_portrait = JAP_emperor_hirohito
-			label = { sp_world_powers }
 			ideas = { JAP_1936_fake_state_shintoism_idea JAP_1936_fake_industrial_idea JAP_militarism }
 			focuses = { JAP_sea_purge_the_kodoha_faction JAP_the_unthinkable_option JAP_support_the_kodoha_faction }
 		}
@@ -245,7 +214,6 @@ bookmarks = {
 			version = no_compromise_no_surrender
 			ideology = neutrality
 			override_leader_portrait = JAP_emperor_hirohito
-			label = { sp_world_powers }
 			ideas = { JAP_1936_fake_state_shintoism_idea JAP_1936_fake_industrial_idea JAP_militarism }
 			focuses = { JAP_sea_purge_the_kodoha_faction JAP_revere_the_emperor_destroy_the_traitors JAP_okadas_military_purge_speech }
 		}
