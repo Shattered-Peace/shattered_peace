@@ -84,6 +84,14 @@ set_popularities = {
 	neutrality = 10
 }
 
+# Starting spirits and conscription law (stage 2, part 1)
+add_ideas = {
+	sp_french_protectorate
+	sp_versailles_shadow
+	volunteer_only
+}
+sp_add_great_war_wounds = yes
+
 recruit_character = RHI_josef_friedrich_matthes
 
 # Starting opinions (RANCANGAN.md 19.4)

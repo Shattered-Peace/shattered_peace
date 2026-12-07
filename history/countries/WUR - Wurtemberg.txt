@@ -81,6 +81,14 @@ set_popularities = {
 	fascism = 10
 }
 
+# Starting spirits and conscription law (stage 2, part 1)
+add_ideas = {
+	sp_two_crowns
+	sp_versailles_shadow
+	volunteer_only
+}
+sp_add_great_war_wounds = yes
+
 recruit_character = WUR_philipp_albrecht
 
 # Starting opinions (RANCANGAN.md 19.4)

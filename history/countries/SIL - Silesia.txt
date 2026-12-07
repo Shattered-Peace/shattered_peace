@@ -81,6 +81,14 @@ set_popularities = {
 	fascism = 5
 }
 
+# Starting spirits and conscription law (stage 2, part 1)
+add_ideas = {
+	sp_land_between_three
+	sp_versailles_shadow
+	volunteer_only
+}
+sp_add_great_war_wounds = yes
+
 recruit_character = SIL_jozsef_kozdon
 
 # Starting opinions (RANCANGAN.md 19.4)

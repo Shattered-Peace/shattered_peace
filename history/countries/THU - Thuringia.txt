@@ -81,6 +81,14 @@ set_popularities = {
 	neutrality = 10
 }
 
+# Starting spirits and conscription law (stage 2, part 1)
+add_ideas = {
+	sp_weimar_legacy
+	sp_versailles_shadow
+	volunteer_only
+}
+sp_add_great_war_wounds = yes
+
 recruit_character = THU_erwin_baum
 
 # Starting opinions (RANCANGAN.md 19.4)

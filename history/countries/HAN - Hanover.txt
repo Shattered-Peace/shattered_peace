@@ -158,6 +158,14 @@ set_popularities = {
 	communism = 5
 }
 
+# Starting spirits and conscription law (stage 2, part 1)
+add_ideas = {
+	sp_restored_kingdom
+	sp_versailles_shadow
+	volunteer_only
+}
+sp_add_great_war_wounds = yes
+
 recruit_character = HAN_ernest_august
 
 # Starting opinions (RANCANGAN.md 19.4)

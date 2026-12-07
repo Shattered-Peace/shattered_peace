@@ -158,6 +158,18 @@ set_popularities = {
 	fascism = 5
 }
 
+# Starting spirits and conscription law (stage 2, part 1)
+add_ideas = {
+	sp_hohenzollern_regency
+	sp_three_class_franchise
+	sp_versailles_shackles
+	sp_reparation_debt
+	sp_fragmented_realm
+	sp_hated_by_germany
+	disarmed_nation
+}
+sp_add_great_war_wounds = yes
+
 recruit_character = PRE_eitel_friedrich
 
 # Starting opinions (RANCANGAN.md 19.4)

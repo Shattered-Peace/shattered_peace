@@ -1,0 +1,230 @@
+# Shattered Peace: starting national spirits of the German states (stage 2, part 1).
+# Design: RANCANGAN.md 7.5, 13.1 and the "Kondisi awal" table of every tree in 13.2 to 13.15.
+# Effects that depend on mechanics not built yet (legitimacy, the Particularism-Unity balance)
+# are added in later parts of stage 2.
+ideas = {
+	country = {
+
+		##### Versailles (RANCANGAN.md 7.5 and 13.1) #####
+
+		# Prussia, heir of the Reich. Conscription laws above "Disarmed Nation" are locked
+		# through common/ideas/_manpower.txt (written by tools/build_stage1.py).
+		sp_versailles_shackles = {
+			picture = disarmed_nation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				custom_modifier_tooltip = sp_versailles_shackles_tt
+			}
+			equipment_bonus = {
+				armor = { build_cost_ic = 0.5 instant = yes }
+				small_plane_airframe = { build_cost_ic = 0.5 instant = yes }
+				cv_small_plane_airframe = { build_cost_ic = 0.5 instant = yes }
+				medium_plane_airframe = { build_cost_ic = 0.5 instant = yes }
+				large_plane_airframe = { build_cost_ic = 0.5 instant = yes }
+			}
+		}
+
+		# Every other German state: the lighter version. Laws above "Volunteer Only" are locked.
+		sp_versailles_shadow = {
+			picture = disarmed_nation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				custom_modifier_tooltip = sp_versailles_shadow_tt
+			}
+			equipment_bonus = {
+				armor = { build_cost_ic = 0.25 instant = yes }
+				small_plane_airframe = { build_cost_ic = 0.25 instant = yes }
+				cv_small_plane_airframe = { build_cost_ic = 0.25 instant = yes }
+				medium_plane_airframe = { build_cost_ic = 0.25 instant = yes }
+				large_plane_airframe = { build_cost_ic = 0.25 instant = yes }
+			}
+		}
+
+		sp_reparation_debt = {
+			picture = gre_debt_to_the_ifc
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.10
+			}
+		}
+
+		##### Prussia (RANCANGAN.md 13.2) #####
+
+		sp_hohenzollern_regency = {
+			picture = AUS_habsburg_monarchy_restored
+			allowed = { always = no }
+			allowed_civil_war = { has_government = neutrality }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = 0.10
+			}
+		}
+
+		sp_three_class_franchise = {
+			picture = generic_political_support
+			allowed = { always = no }
+			allowed_civil_war = { has_government = neutrality }
+			removal_cost = -1
+			modifier = {
+				democratic_drift = -0.03
+				stability_factor = 0.03
+			}
+		}
+
+		# Two gaps: Westphalia cut off by Hanover, East Prussia beyond the Corridor (13.2, X1 to X10).
+		sp_fragmented_realm = {
+			picture = CZE_divided_nation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.05
+				custom_modifier_tooltip = sp_fragmented_realm_tt
+			}
+		}
+
+		# The -25 opinion of every German state is the opinion modifier sp_hated_prussia (history files).
+		sp_hated_by_germany = {
+			picture = RAJ_debt_relief
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				custom_modifier_tooltip = sp_hated_by_germany_tt
+			}
+		}
+
+		##### One spirit for each other state #####
+
+		sp_bavarian_pride = {
+			picture = YUG_federal_defense_council
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+			}
+		}
+
+		sp_fragile_throne = {
+			picture = gre_political_instability
+			allowed = { always = no }
+			allowed_civil_war = { has_government = neutrality }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.05
+				communism_drift = 0.02
+			}
+		}
+
+		sp_restored_kingdom = {
+			picture = por_monarchist_uprising
+			allowed = { always = no }
+			allowed_civil_war = { has_government = neutrality }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+			}
+		}
+
+		sp_french_protectorate = {
+			picture = FRA_undividable
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				custom_modifier_tooltip = sp_french_protectorate_tt
+			}
+		}
+
+		sp_two_crowns = {
+			picture = ROM_royal_shield_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.03
+				political_power_factor = -0.05
+			}
+		}
+
+		sp_fragile_union = {
+			picture = AFG_economic_regionalism
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.03
+			}
+		}
+
+		sp_weimar_legacy = {
+			picture = generic_constitutional_guarantees
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				democratic_drift = 0.01
+			}
+		}
+
+		sp_land_of_junkers = {
+			picture = LIT_invested_in_farms
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+				democratic_drift = -0.02
+				consumer_goods_factor = -0.02
+			}
+		}
+
+		sp_land_between_three = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+			}
+		}
+
+		sp_kiel_hamburg_union = {
+			picture = merchant_mariners_spirit
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.20
+				stability_factor = -0.03
+			}
+		}
+
+		##### Selection screen only #####
+
+		# "Wounds of the Great War" is a dynamic modifier (common/dynamic_modifiers/sp_dynamic_modifiers.txt),
+		# which the bookmark cannot list. This copy with the starting values is shown there instead.
+		sp_great_war_wounds_fake_ns = {
+			picture = great_depression
+			allowed = { always = no }
+			modifier = {
+				consumer_goods_factor = 0.10
+				stability_factor = -0.05
+				political_power_factor = -0.15
+				conscription_factor = -0.10
+				war_support_factor = -0.10
+				industrial_capacity_factory = -0.10
+				production_factory_max_efficiency_factor = -0.10
+			}
+		}
+	}
+}

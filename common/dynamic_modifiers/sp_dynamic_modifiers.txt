@@ -1,0 +1,19 @@
+# Shattered Peace: "Wounds of the Great War" (RANCANGAN.md 13.1).
+# One spirit with four wounds. Each wound is a set of variables, so a focus can heal one wound
+# (set its variables to 0) or halve it, and the spirit updates by itself.
+sp_great_war_wounds = {
+	enable = { always = yes }
+	icon = GFX_idea_great_depression
+
+	# Lingering Inflation, healed by 13.1 A2a or A2b
+	consumer_goods_factor = sp_wound_inflation_cg
+	stability_factor = sp_wound_inflation_stab
+	# War Debt, healed by A4a or A4b
+	political_power_factor = sp_wound_debt_pp
+	# The Lost Generation, halved by B3, healed by B6
+	conscription_factor = sp_wound_generation_manpower
+	war_support_factor = sp_wound_generation_ws
+	# Ruined Industry, halved by C2, healed by C7
+	industrial_capacity_factory = sp_wound_industry_output
+	production_factory_max_efficiency_factor = sp_wound_industry_eff
+}

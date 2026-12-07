@@ -1,0 +1,13 @@
+# Shattered Peace: effects for the starting spirits (stage 2, part 1).
+
+# The four wounds at full strength (RANCANGAN.md 13.1). Called from every German state's history file.
+sp_add_great_war_wounds = {
+	set_variable = { sp_wound_inflation_cg = 0.10 }
+	set_variable = { sp_wound_inflation_stab = -0.05 }
+	set_variable = { sp_wound_debt_pp = -0.15 }
+	set_variable = { sp_wound_generation_manpower = -0.10 }
+	set_variable = { sp_wound_generation_ws = -0.10 }
+	set_variable = { sp_wound_industry_output = -0.10 }
+	set_variable = { sp_wound_industry_eff = -0.10 }
+	add_dynamic_modifier = { modifier = sp_great_war_wounds }
+}

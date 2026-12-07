@@ -81,6 +81,14 @@ set_popularities = {
 	communism = 10
 }
 
+# Starting spirits and conscription law (stage 2, part 1)
+add_ideas = {
+	sp_bavarian_pride
+	sp_versailles_shadow
+	volunteer_only
+}
+sp_add_great_war_wounds = yes
+
 recruit_character = BAY_rupprecht_of_bavaria
 
 # Starting opinions (RANCANGAN.md 19.4)
