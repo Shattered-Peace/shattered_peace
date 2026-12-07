@@ -1,0 +1,14 @@
+# Shattered Peace: old Reichsmarine ships of PRE (RANCANGAN.md 19.2). Without Man the Guns.
+units = {
+	fleet = {
+		name = "Ostpreußische Flottille"
+		naval_base = 6332
+		task_force = {
+			name = "Ostpreußische Flottille"
+			location = 6332
+			ship = { name = "S 18" definition = destroyer start_experience_factor = 0.2 equipment = { destroyer_1 = { amount = 1 owner = PRE } } }
+			ship = { name = "S 19" definition = destroyer start_experience_factor = 0.2 equipment = { destroyer_1 = { amount = 1 owner = PRE } } }
+			ship = { name = "S 23" definition = destroyer start_experience_factor = 0.2 equipment = { destroyer_1 = { amount = 1 owner = PRE } } }
+		}
+	}
+}

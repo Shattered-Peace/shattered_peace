@@ -1,0 +1,21 @@
+# Shattered Peace: MEK land forces on 1 January 1936 (RANCANGAN.md 19.1).
+
+division_template = {
+	name = "Landespolizei Mecklenburg"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+	}
+}
+
+units = {
+	division = {
+		name = "Landespolizei Schwerin"
+		location = 11276
+		division_template = "Landespolizei Mecklenburg"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+	}
+}

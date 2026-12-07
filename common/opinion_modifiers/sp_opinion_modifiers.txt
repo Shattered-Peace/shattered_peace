@@ -1,0 +1,15 @@
+﻿# Shattered Peace: starting opinions between the German states (RANCANGAN.md 19.4).
+opinion_modifiers = {
+	sp_hated_prussia = {
+		value = -25
+	}
+	sp_grudge_1866 = {
+		value = -25
+	}
+	sp_grudge_1815 = {
+		value = -10
+	}
+	sp_prussia_bavaria_rivalry = {
+		value = -10
+	}
+}

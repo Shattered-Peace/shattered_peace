@@ -1,0 +1,90 @@
+# Shattered Peace: PRE land forces on 1 January 1936 (RANCANGAN.md 19.1).
+
+division_template = {
+	name = "Reichswehr-Infanterie-Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		artillery = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Reichswehr-Kavallerie-Division"
+	regiments = {
+		cavalry = { x = 0 y = 0 }
+		cavalry = { x = 0 y = 1 }
+		cavalry = { x = 0 y = 2 }
+		cavalry = { x = 1 y = 0 }
+		cavalry = { x = 1 y = 1 }
+		cavalry = { x = 1 y = 2 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+division_template = {
+	name = "Grenzschutz"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+	}
+}
+
+units = {
+	division = {
+		name = "1. Infanterie-Division"
+		location = 6332
+		division_template = "Reichswehr-Infanterie-Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "2. Infanterie-Division"
+		location = 6282
+		division_template = "Reichswehr-Infanterie-Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "3. Infanterie-Division"
+		location = 6521
+		division_template = "Reichswehr-Infanterie-Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "1. Kavallerie-Division"
+		location = 9496
+		division_template = "Reichswehr-Kavallerie-Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "Grenzschutz Ost I"
+		location = 444
+		division_template = "Grenzschutz"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "Grenzschutz Ost II"
+		location = 6375
+		division_template = "Grenzschutz"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+	}
+}

@@ -1,0 +1,19 @@
+# Shattered Peace: old Reichsmarine ships of SHL (RANCANGAN.md 19.2). Without Man the Guns.
+units = {
+	fleet = {
+		name = "Ostseestation Kiel"
+		naval_base = 6389
+		task_force = {
+			name = "Ostseestation Kiel"
+			location = 6389
+			ship = { name = "Hannover" definition = battleship start_experience_factor = 0.2 equipment = { battleship_1 = { amount = 1 owner = SHL } } }
+			ship = { name = "Hessen" definition = battleship start_experience_factor = 0.2 equipment = { battleship_1 = { amount = 1 owner = SHL } } }
+			ship = { name = "Amazone" definition = light_cruiser start_experience_factor = 0.2 equipment = { light_cruiser_1 = { amount = 1 owner = SHL } } }
+			ship = { name = "Medusa" definition = light_cruiser start_experience_factor = 0.2 equipment = { light_cruiser_1 = { amount = 1 owner = SHL } } }
+			ship = { name = "V 1" definition = destroyer start_experience_factor = 0.2 equipment = { destroyer_1 = { amount = 1 owner = SHL } } }
+			ship = { name = "V 2" definition = destroyer start_experience_factor = 0.2 equipment = { destroyer_1 = { amount = 1 owner = SHL } } }
+			ship = { name = "V 3" definition = destroyer start_experience_factor = 0.2 equipment = { destroyer_1 = { amount = 1 owner = SHL } } }
+			ship = { name = "V 5" definition = destroyer start_experience_factor = 0.2 equipment = { destroyer_1 = { amount = 1 owner = SHL } } }
+		}
+	}
+}

@@ -1,0 +1,20 @@
+# Shattered Peace: the German Reich was dissolved in 1924 (RANCANGAN.md 2.1).
+# GER owns no state, has no units, and is never revived: the unifier keeps its own tag (RANCANGAN.md 13.9).
+# This file replaces the vanilla one so that the vanilla 1936 army, fleet and air force are not created.
+capital = 64
+
+set_research_slots = 3
+set_stability = 0.5
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 25
+	democratic = 25
+	fascism = 25
+	communism = 25
+}

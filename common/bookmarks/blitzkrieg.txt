@@ -1,0 +1,4 @@
+﻿# Shattered Peace: the vanilla 1939 start is hidden (RANCANGAN.md 18.5).
+# It shows a Nazi Germany that never exists in this world. A 1939 start of our own can be added later.
+bookmarks = {
+}

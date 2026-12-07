@@ -1,0 +1,19 @@
+# Shattered Peace: old Reichsmarine ships of HAN (RANCANGAN.md 19.2). Man the Guns.
+units = {
+	fleet = {
+		name = "Nordseestation Wilhelmshaven"
+		naval_base = 241
+		task_force = {
+			name = "Nordseestation Wilhelmshaven"
+			location = 241
+			ship = { name = "Schleswig-Holstein" definition = battleship start_experience_factor = 0.2 equipment = { ship_hull_pre_dreadnought = { amount = 1 owner = HAN version_name = "Deutschland (1904)" } } }
+			ship = { name = "Schlesien" definition = battleship start_experience_factor = 0.2 equipment = { ship_hull_pre_dreadnought = { amount = 1 owner = HAN version_name = "Deutschland (1904)" } } }
+			ship = { name = "Arcona" definition = light_cruiser start_experience_factor = 0.2 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = HAN version_name = "Gazelle (1900)" } } }
+			ship = { name = "Thetis" definition = light_cruiser start_experience_factor = 0.2 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = HAN version_name = "Gazelle (1900)" } } }
+			ship = { name = "G 7" definition = destroyer start_experience_factor = 0.2 equipment = { ship_hull_light_1 = { amount = 1 owner = HAN version_name = "Torpedoboot (1911)" } } }
+			ship = { name = "G 8" definition = destroyer start_experience_factor = 0.2 equipment = { ship_hull_light_1 = { amount = 1 owner = HAN version_name = "Torpedoboot (1911)" } } }
+			ship = { name = "G 10" definition = destroyer start_experience_factor = 0.2 equipment = { ship_hull_light_1 = { amount = 1 owner = HAN version_name = "Torpedoboot (1911)" } } }
+			ship = { name = "G 11" definition = destroyer start_experience_factor = 0.2 equipment = { ship_hull_light_1 = { amount = 1 owner = HAN version_name = "Torpedoboot (1911)" } } }
+		}
+	}
+}

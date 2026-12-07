@@ -1,0 +1,19 @@
+# Shattered Peace: old Reichsmarine ships of SHL (RANCANGAN.md 19.2). Man the Guns.
+units = {
+	fleet = {
+		name = "Ostseestation Kiel"
+		naval_base = 6389
+		task_force = {
+			name = "Ostseestation Kiel"
+			location = 6389
+			ship = { name = "Hannover" definition = battleship start_experience_factor = 0.2 equipment = { ship_hull_pre_dreadnought = { amount = 1 owner = SHL version_name = "Deutschland (1904)" } } }
+			ship = { name = "Hessen" definition = battleship start_experience_factor = 0.2 equipment = { ship_hull_pre_dreadnought = { amount = 1 owner = SHL version_name = "Deutschland (1904)" } } }
+			ship = { name = "Amazone" definition = light_cruiser start_experience_factor = 0.2 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = SHL version_name = "Gazelle (1900)" } } }
+			ship = { name = "Medusa" definition = light_cruiser start_experience_factor = 0.2 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = SHL version_name = "Gazelle (1900)" } } }
+			ship = { name = "V 1" definition = destroyer start_experience_factor = 0.2 equipment = { ship_hull_light_1 = { amount = 1 owner = SHL version_name = "Torpedoboot (1911)" } } }
+			ship = { name = "V 2" definition = destroyer start_experience_factor = 0.2 equipment = { ship_hull_light_1 = { amount = 1 owner = SHL version_name = "Torpedoboot (1911)" } } }
+			ship = { name = "V 3" definition = destroyer start_experience_factor = 0.2 equipment = { ship_hull_light_1 = { amount = 1 owner = SHL version_name = "Torpedoboot (1911)" } } }
+			ship = { name = "V 5" definition = destroyer start_experience_factor = 0.2 equipment = { ship_hull_light_1 = { amount = 1 owner = SHL version_name = "Torpedoboot (1911)" } } }
+		}
+	}
+}
