@@ -10,8 +10,14 @@ bookmarks = {
 		default_country = "PRE"
 		default = yes
 
-		filters = { label continent }
+		# Only our two labels: with the seven continent buttons as well, the filter bar overflows and the buttons overlap.
+		filters = { label }
 		label_order = { sp_german_fragments sp_world_powers }
+		# The lower list shows only the minors (the six small German states and the foreign powers), in the order below,
+		# with a scrollbar instead of an overflow dropdown that hid most of them.
+		include_majors_in_minor_list = no
+		sort_unplayed_first = no
+		scrollable_country_list = yes
 
 		##### The five large German states (top row) #####
 		"PRE" = {
