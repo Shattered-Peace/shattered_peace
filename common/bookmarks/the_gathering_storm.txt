@@ -1,4 +1,4 @@
-﻿# Shattered Peace: the 1936 start (RANCANGAN.md 18.2 and 18.3).
+# Shattered Peace: the 1936 start (RANCANGAN.md 18.2 and 18.3).
 # Replaces the vanilla bookmark, which selects GER, a tag that owns nothing in this mod.
 # The German fragments list no ideas or focuses yet: their spirits arrive in stage 2 and their trees in stages 3 to 6.
 bookmarks = {

@@ -1,3 +1,4 @@
+﻿
 # Shattered Peace: BAY land forces on 1 January 1936 (RANCANGAN.md 19.1).
 
 division_template = {
