@@ -1,0 +1,8 @@
+﻿l_english:
+ # The German Question and legitimacy (RANCANGAN.md 7.1, 14.5 A)
+ sp_german_question: "The German Question"
+ sp_german_question_desc: "Eleven German states, and none willing to follow another. §YLegitimacy§! measures how far the others accept you as the rightful heir of the Reich. Every road to unification needs it, and no state will join a rival it does not respect.\n\nYour legitimacy: §Y[?ROOT.sp_legitimacy|0]§! of 100\nExtra standing with democratic states: §Y+[?ROOT.sp_legitimacy_democratic|0]§!\n\n§YLegitimacy standings§!\n[SP_LEGIT_ROW_1]\n[SP_LEGIT_ROW_2]\n[SP_LEGIT_ROW_3]\n[SP_LEGIT_ROW_4]\n[SP_LEGIT_ROW_5]\n[SP_LEGIT_ROW_6]\n[SP_LEGIT_ROW_7]\n[SP_LEGIT_ROW_8]\n[SP_LEGIT_ROW_9]\n[SP_LEGIT_ROW_10]\n[SP_LEGIT_ROW_11]"
+ sp_legitimacy_standings: "How Legitimacy Is Won and Lost"
+ sp_legitimacy_standings_desc: "§GRises§! when you hold the symbolic cities of Berlin, Frankfurt, Weimar, Nuremberg and Aachen, win back German land from Poland, France or Denmark, rebuild the economy, and stand up to Versailles.\n\n§RFalls§! when you attack another German state, lean on foreign protection, suffer a civil war, or refuse to be the heir of the Reich.\n\nThis entry only explains the standings above; it cannot be taken."
+ sp_legitimacy_change_tt: "Legitimacy: [?sp_legit_change|+0]"
+ sp_legitimacy_democratic_change_tt: "Legitimacy in the eyes of democratic states: [?sp_legit_change|+0]"

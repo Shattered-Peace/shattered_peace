@@ -166,6 +166,10 @@ add_ideas = {
 }
 sp_add_great_war_wounds = yes
 
+# Legitimacy (stage 2, part 3: RANCANGAN.md 7.1 and 14.6). The standings are ranked on startup.
+set_variable = { sp_legitimacy = 30 }
+set_variable = { sp_state_order = 8 }
+
 recruit_character = SHL_hermann_ludemann
 
 # Starting opinions (RANCANGAN.md 19.4)

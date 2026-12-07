@@ -1,0 +1,83 @@
+# Shattered Peace: legitimacy (stage 2, part 3: RANCANGAN.md 7.1, 14.5 A and 14.6).
+#
+# Every country variable lives in the scope of a German state:
+#   sp_legitimacy              0 to 100, how far other German states accept you as the rightful heir
+#   sp_legitimacy_democratic   extra standing that only democratic states count ("in the eyes of
+#                              democratic states", for example 13.2 D6 and 13.12 THD1)
+#   sp_state_order             fixed 1 to 11, breaks ties in the standings (set in history)
+#   sp_legitimacy_rank         place in the standings, 1 is highest (kept up to date below)
+#
+# How to change legitimacy, from the scope of a German state:
+#   set_temp_variable = { sp_legit_change = 5 }   # negative to lose legitimacy
+#   sp_add_legitimacy = yes
+
+sp_add_legitimacy = {
+	# Spirits that slow legitimacy growth (gains only, losses are never softened)
+	if = {
+		limit = {
+			check_variable = { sp_legit_change > 0 }
+			has_idea = sp_french_protectorate
+		}
+		multiply_temp_variable = { sp_legit_change = 0.5 }	# 13.8: growth -50%
+	}
+	if = {
+		limit = {
+			check_variable = { sp_legit_change > 0 }
+			has_idea = sp_land_between_three
+		}
+		multiply_temp_variable = { sp_legit_change = 0.75 }	# 13.14: slower growth (-25%, my number)
+	}
+	custom_effect_tooltip = sp_legitimacy_change_tt
+	hidden_effect = {
+		add_to_variable = { sp_legitimacy = sp_legit_change }
+		clamp_variable = {
+			var = sp_legitimacy
+			min = 0
+			max = 100
+		}
+		sp_update_legitimacy_standings = yes
+	}
+}
+
+# Standing in the eyes of democratic states only:
+#   set_temp_variable = { sp_legit_change = 5 }
+#   sp_add_democratic_legitimacy = yes
+sp_add_democratic_legitimacy = {
+	if = {
+		limit = {
+			check_variable = { sp_legit_change > 0 }
+			has_idea = sp_weimar_legacy
+		}
+		multiply_temp_variable = { sp_legit_change = 1.5 }	# 13.12: faster among democracies (+50%, my number)
+	}
+	custom_effect_tooltip = sp_legitimacy_democratic_change_tt
+	hidden_effect = {
+		add_to_variable = { sp_legitimacy_democratic = sp_legit_change }
+		clamp_variable = {
+			var = sp_legitimacy_democratic
+			min = 0
+			max = 100
+		}
+	}
+}
+
+# Ranks the German states that still exist. Ties go to the lower sp_state_order.
+sp_update_legitimacy_standings = {
+	every_country = {
+		limit = { sp_is_german_fragment = yes }
+		set_variable = { sp_legitimacy_rank = 1 }
+		every_other_country = {
+			limit = {
+				sp_is_german_fragment = yes
+				OR = {
+					check_variable = { sp_legitimacy > PREV.sp_legitimacy }
+					AND = {
+						NOT = { check_variable = { sp_legitimacy < PREV.sp_legitimacy } }
+						check_variable = { sp_state_order < PREV.sp_state_order }
+					}
+				}
+			}
+			PREV = { add_to_variable = { sp_legitimacy_rank = 1 } }
+		}
+	}
+}

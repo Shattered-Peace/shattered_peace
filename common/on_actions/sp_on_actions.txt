@@ -1,0 +1,8 @@
+# Shattered Peace: on_actions (stage 2).
+on_actions = {
+	on_startup = {
+		effect = {
+			sp_update_legitimacy_standings = yes	# legitimacy standings (RANCANGAN.md 14.5 A)
+		}
+	}
+}

@@ -1,0 +1,20 @@
+# Shattered Peace: "German Question" decisions (RANCANGAN.md 14.5 A).
+# Stage 2 adds only the legitimacy panel; the other decisions come in stage 3.
+
+sp_german_question = {
+
+	# Information only: explains how legitimacy is won and lost. It can never be taken, so the
+	# category always has something to show.
+	sp_legitimacy_standings = {
+		icon = generic_political_discourse
+		visible = {
+			always = yes
+		}
+		available = {
+			hidden_trigger = { always = no }
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

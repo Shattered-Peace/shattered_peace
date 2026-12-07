@@ -1,0 +1,10 @@
+# Shattered Peace: decision categories (stage 2).
+
+# RANCANGAN.md 14.5 A. The description shows the legitimacy standings of the German states.
+sp_german_question = {
+	icon = generic_political_discourse
+	picture = GFX_decision_cat_picture_unite_germany
+	visible = {
+		sp_is_german_fragment = yes
+	}
+}

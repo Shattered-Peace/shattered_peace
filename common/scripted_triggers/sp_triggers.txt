@@ -1,0 +1,19 @@
+# Shattered Peace: scripted triggers (stage 2).
+
+# The eleven German states of 1936 (RANCANGAN.md 3). Used by the legitimacy standings and the
+# "German Question" decisions.
+sp_is_german_fragment = {
+	OR = {
+		tag = PRE
+		tag = BAY
+		tag = SAX
+		tag = HAN
+		tag = RHI
+		tag = WUR
+		tag = HES
+		tag = THU
+		tag = MEK
+		tag = SIL
+		tag = SHL
+	}
+}
