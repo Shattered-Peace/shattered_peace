@@ -174,3 +174,15 @@
  sp_jb.15.desc: "[FROM.GetNameDefCap] invites us to give up our own government and become a full part of the Empire. Our crown would remain an honour, but no longer a state. The court remembers that Bavaria, Saxony and Württemberg kept their kings until 1918. The ministers count what the Empire could do for us."
  sp_jb.15.a: "We join the Empire fully."
  sp_jb.15.b: "We keep our own government."
+
+ # Part 3: C. National Economy and National Military
+ SP_jb_hafraba_head_start_tt: "The HaFraBa motorway is already built: §YThe National Motorway§! takes 18 days less."
+ SP_jb_motorway_tt: "Infrastructure §G+1§! along the main routes: Hamburg, Hanover, Frankfurt, Baden, Berlin, Saxony, Westphalia and Bavaria, where we own them."
+ SP_jb_mittelland_tt: "§G+1§! Civilian Factory (with a building slot) in Westphalia, Hanover and Brandenburg, where we own them."
+ SP_jb_exports_tt: "§YPostwar Reforms§!: Trade Opinion §G+10%§!"
+ SP_jb_economic_giant_tt: "§YPostwar Reforms§!: Maximum Factory Efficiency §G+10%§!"
+ SP_jb_all_companies_tt: "Every land, aircraft and naval company of the old German states can work for us, wherever its home town lies in our land."
+ SP_jb_west_wall_tt: "Level 2 forts on the border provinces of our states that face France (not in a demilitarised zone)."
+ SP_jb_east_wall_tt: "Level 2 forts on the border provinces of our states that face Poland."
+ SP_jb_mobilisation_tt: "§YArmy Reforms§!: Conscription law cost §G-25%§!"
+ sp_add_synthetic_refinery_tt: "§G+1§! Synthetic Refinery (with a building slot) in one of our states."
