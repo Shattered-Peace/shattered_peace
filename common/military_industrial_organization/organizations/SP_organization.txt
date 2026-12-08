@@ -7,6 +7,7 @@
 @aircraft_hamburger_Y = 0
 
 SP_porsche_organization = {
+	include = generic_heavy_tank_organization
 	# Shattered Peace: any German state that owns 50 and has opened its land companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -17,7 +18,6 @@ SP_porsche_organization = {
 			owns_state = 50
 		}
 	}
-	include = generic_heavy_tank_organization
 	icon = GFX_idea_porsche
 	
 
@@ -222,6 +222,7 @@ SP_porsche_organization = {
 }
 
 SP_henschel_organization = {
+	include = generic_infantry_tank_organization
 	# Shattered Peace: any German state that owns 55 and has opened its land companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -232,7 +233,6 @@ SP_henschel_organization = {
 			owns_state = 55
 		}
 	}
-	include = generic_infantry_tank_organization
 	icon = GFX_idea_henschel
 	
 	
@@ -406,6 +406,7 @@ SP_henschel_organization = {
 }
 
 SP_man_organization = {
+	include = generic_medium_tank_organization
 	# Shattered Peace: any German state that owns 52 and has opened its land companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -416,7 +417,6 @@ SP_man_organization = {
 			owns_state = 52
 		}
 	}
-	include = generic_medium_tank_organization
 	icon = GFX_idea_GER_MAN
 	
 	
@@ -553,6 +553,7 @@ SP_man_organization = {
 }
 
 SP_alkett_organization = {
+	include = generic_assault_guns_organization
 	# Shattered Peace: any German state that owns 64 and has opened its land companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -563,7 +564,6 @@ SP_alkett_organization = {
 			owns_state = 64
 		}
 	}
-	include = generic_assault_guns_organization
 	icon = GFX_idea_GER_alkett
 	
 
@@ -728,6 +728,7 @@ SP_alkett_organization = {
 }
 
 SP_daimler_benz_organization = {
+	include = generic_tank_organization
 	# Shattered Peace: any German state that owns 50 and has opened its land companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -738,7 +739,6 @@ SP_daimler_benz_organization = {
 			owns_state = 50
 		}
 	}
-	include = generic_tank_organization
 	icon = GFX_idea_GER_daimler_benz
 	
 
@@ -926,6 +926,7 @@ SP_daimler_benz_organization = {
 }
 
 SP_deschimag_organization = {
+	include = generic_escort_ship_organization
 	# Shattered Peace: any German state that owns 59 and has opened its naval companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -936,7 +937,6 @@ SP_deschimag_organization = {
 			owns_state = 59
 		}
 	}
-	include = generic_escort_ship_organization
 	icon = GFX_idea_GER_deschimag
 
 	override_trait = {
@@ -1034,6 +1034,7 @@ SP_deschimag_organization = {
 }
 
 SP_germaniawerft_organization = {
+	include = generic_battle_line_ship_organization
 	# Shattered Peace: any German state that owns 58 and has opened its naval companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -1044,7 +1045,6 @@ SP_germaniawerft_organization = {
 			owns_state = 58
 		}
 	}
-	include = generic_battle_line_ship_organization
 	icon = GFX_idea_germaniawerft
 
 	override_trait = {
@@ -1154,6 +1154,7 @@ SP_germaniawerft_organization = {
 }
 
 SP_blohm_und_voss_organization = {
+	include = generic_raider_ship_organization
 	# Shattered Peace: any German state that owns 58 and has opened its naval companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -1164,7 +1165,6 @@ SP_blohm_und_voss_organization = {
 			owns_state = 58
 		}
 	}
-	include = generic_raider_ship_organization
 	icon = GFX_idea_blohm_und_voss
 
 	override_trait = {
@@ -1295,6 +1295,7 @@ SP_blohm_und_voss_organization = {
 }
 
 SP_hdw_organization = {
+	include = generic_submarine_organization
 	# Shattered Peace: any German state that owns 58 and has opened its naval companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -1305,7 +1306,6 @@ SP_hdw_organization = {
 			owns_state = 58
 		}
 	}
-	include = generic_submarine_organization
 	icon = GFX_idea_GER_hdw 
 	
 
@@ -1438,6 +1438,7 @@ SP_hdw_organization = {
 }
 
 SP_deutsche_werke_organization = {
+	include = generic_task_force_ship_organization
 	# Shattered Peace: any German state that owns 58 and has opened its naval companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -1448,7 +1449,6 @@ SP_deutsche_werke_organization = {
 			owns_state = 58
 		}
 	}
-	include = generic_task_force_ship_organization
 	icon = GFX_idea_GER_deutsche_werke
 
 	override_trait = {
@@ -1591,6 +1591,7 @@ SP_deutsche_werke_organization = {
 }
 
 SP_kriegsmarinewerft_wilhelmshaven_organization = {
+	include = generic_refurbishment_repair_organization
 	# Shattered Peace: any German state that owns 56 and has opened its naval companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -1601,7 +1602,6 @@ SP_kriegsmarinewerft_wilhelmshaven_organization = {
 			owns_state = 56
 		}
 	}
-	include = generic_refurbishment_repair_organization
 	icon = GFX_idea_GER_kriegsmarinewerft_wilhelmshaven
 	
 
@@ -1687,6 +1687,7 @@ SP_kriegsmarinewerft_wilhelmshaven_organization = {
 }
 
 SP_messerschmitt_organization = {
+	include = generic_light_aircraft_organization
 	# Shattered Peace: any German state that owns 52 and has opened its air companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -1697,7 +1698,6 @@ SP_messerschmitt_organization = {
 			owns_state = 52
 		}
 	}
-	include = generic_light_aircraft_organization
 	icon = GFX_idea_messerschmitt
 	
 
@@ -1846,6 +1846,7 @@ SP_messerschmitt_organization = {
 }
 
 SP_junkers_organization = {
+	include = generic_cas_aircraft_organization
 	# Shattered Peace: any German state that owns 64 and has opened its air companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -1856,7 +1857,6 @@ SP_junkers_organization = {
 			owns_state = 64
 		}
 	}
-	include = generic_cas_aircraft_organization
 	icon = GFX_idea_junkers
 	
 	
@@ -1999,6 +1999,7 @@ SP_junkers_organization = {
 }
 
 SP_focke_wulf_organization = {
+	include = generic_range_focused_aircraft_organization
 	# Shattered Peace: any German state that owns 59 and has opened its air companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -2009,7 +2010,6 @@ SP_focke_wulf_organization = {
 			owns_state = 59
 		}
 	}
-	include = generic_range_focused_aircraft_organization
 	icon = GFX_idea_focke_wulf
 	
 
@@ -2199,6 +2199,7 @@ SP_focke_wulf_organization = {
 }
 
 SP_heinkel_organization = {
+	include = generic_heavy_aircraft_organization
 	# Shattered Peace: any German state that owns 61 and has opened its air companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -2209,7 +2210,6 @@ SP_heinkel_organization = {
 			owns_state = 61
 		}
 	}
-	include = generic_heavy_aircraft_organization
 	icon = GFX_idea_heinkel
 	
 
@@ -2394,6 +2394,7 @@ SP_heinkel_organization = {
 }
 
 SP_dornier_organization = {
+	include = generic_medium_aircraft_organization
 	# Shattered Peace: any German state that owns 50 and has opened its air companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -2404,7 +2405,6 @@ SP_dornier_organization = {
 			owns_state = 50
 		}
 	}
-	include = generic_medium_aircraft_organization
 	icon = GFX_idea_dornier
 	
 
@@ -2519,6 +2519,7 @@ SP_dornier_organization = {
 }
 
 SP_arado_flugzeugwerke_organization = {
+	include = generic_multi_role_aircraft_organization
 	# Shattered Peace: any German state that owns 61 and has opened its air companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -2529,7 +2530,6 @@ SP_arado_flugzeugwerke_organization = {
 			owns_state = 61
 		}
 	}
-	include = generic_multi_role_aircraft_organization
 	icon = GFX_idea_GER_arado_flugzeugwerke
 	
 
@@ -2631,6 +2631,7 @@ SP_arado_flugzeugwerke_organization = {
 }
 
 SP_fieseler_organization = {
+	include = generic_naval_aircraft_organization
 	# Shattered Peace: any German state that owns 55 and has opened its air companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -2641,7 +2642,6 @@ SP_fieseler_organization = {
 			owns_state = 55
 		}
 	}
-	include = generic_naval_aircraft_organization
 	icon = GFX_idea_GER_fieseler
 	
 
@@ -2722,6 +2722,7 @@ SP_fieseler_organization = {
 }
 
 SP_focke_achgelis_organization = {
+	include = generic_helicopter_organization
 	# Shattered Peace: any German state that owns 56 and has opened its air companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -2732,7 +2733,6 @@ SP_focke_achgelis_organization = {
 			owns_state = 56
 		}
 	}
-	include = generic_helicopter_organization
 	icon = GFX_idea_GER_focke_achgelis
 	
 
@@ -2812,6 +2812,7 @@ SP_focke_achgelis_organization = {
 }
 
 SP_rheinmetall_organization = {
+	include = generic_artillery_organization
 	# Shattered Peace: any German state that owns 51 and has opened its land companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -2822,7 +2823,6 @@ SP_rheinmetall_organization = {
 			owns_state = 51
 		}
 	}
-	include = generic_artillery_organization
 	icon = GFX_idea_rheinmetall
 	
 
@@ -2929,6 +2929,7 @@ SP_rheinmetall_organization = {
 }
 
 SP_mauser_organization = {
+	include = generic_infantry_equipment_organization
 	# Shattered Peace: any German state that owns 50 and has opened its land companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -2939,7 +2940,6 @@ SP_mauser_organization = {
 			owns_state = 50
 		}
 	}
-	include = generic_infantry_equipment_organization
 	icon = GFX_idea_mauser
 
 	override_trait = {
@@ -3079,6 +3079,7 @@ SP_mauser_organization = {
 }
 
 SP_opel_organization = {
+	include = generic_motorized_mechanized_organization
 	# Shattered Peace: any German state that owns 55 and has opened its land companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -3089,7 +3090,6 @@ SP_opel_organization = {
 			owns_state = 55
 		}
 	}
-	include = generic_motorized_mechanized_organization
 	icon = GFX_idea_opel
 	
 	
@@ -3201,6 +3201,7 @@ SP_opel_organization = {
 }
 
 SP_carl_walther_organization = {
+	include = generic_support_equipment_organization
 	# Shattered Peace: any German state that owns 60 and has opened its land companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -3211,7 +3212,6 @@ SP_carl_walther_organization = {
 			owns_state = 60
 		}
 	}
-	include = generic_support_equipment_organization
 	icon = GFX_idea_GER_carl_walther
 	
 
@@ -3265,6 +3265,7 @@ SP_carl_walther_organization = {
 }
 
 SP_auto_union_organization = {
+	include = generic_armored_car_organization
 	# Shattered Peace: any German state that owns 65 and has opened its land companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -3275,7 +3276,6 @@ SP_auto_union_organization = {
 			owns_state = 65
 		}
 	}
-	include = generic_armored_car_organization
 	icon = GFX_idea_GER_auto_union
 	
 
@@ -3349,6 +3349,7 @@ SP_auto_union_organization = {
 }
 
 SP_henschel_kassel_organization = {
+	include = generic_train_organization
 	# Shattered Peace: any German state that owns 55 and has opened its land companies
 	allowed = {
 		sp_is_german_fragment = yes
@@ -3359,7 +3360,6 @@ SP_henschel_kassel_organization = {
 			owns_state = 55
 		}
 	}
-	include = generic_train_organization
 	icon = GFX_idea_GER_henschel_civilian
 
 	# available = {

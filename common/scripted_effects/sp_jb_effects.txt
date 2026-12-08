@@ -729,6 +729,7 @@ sp_add_synthetic_refinery = {
 	hidden_effect = {
 		random_owned_controlled_state = {
 			limit = {
+				synthetic_refinery < 3
 				free_building_slots = {
 					building = synthetic_refinery
 					size > 0
