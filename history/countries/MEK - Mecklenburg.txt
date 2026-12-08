@@ -93,6 +93,16 @@ sp_add_great_war_wounds = yes
 set_variable = { sp_legitimacy = 25 }
 set_variable = { sp_state_order = 9 }
 
+# Particularism and Unity (stage 2, part 4: RANCANGAN.md 7.2). The variable mirrors the balance.
+set_power_balance = {
+	id = sp_unity_balance
+	left_side = sp_particularism_side
+	right_side = sp_unity_side
+	set_value = 0
+}
+set_variable = { sp_unity = 0 }
+sp_start_unity_balance = yes
+
 recruit_character = MEK_christian_louis
 
 # Starting opinions (RANCANGAN.md 19.4)

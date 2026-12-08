@@ -1,0 +1,128 @@
+# Shattered Peace: Particularism and Unity (stage 2, part 4: RANCANGAN.md 7.2).
+#
+# Country variable sp_unity, -1 (full Particularism) to 1 (full Unity), always equals the value of
+# the balance sp_unity_balance. Change both only through these effects, from a German state's scope:
+#   sp_lean_unity                  "condong ke Persatuan"            +0.1
+#   sp_lean_unity_strong           "condong kuat ke Persatuan"       +0.2
+#   sp_lean_particularism          "condong ke Partikularisme"       -0.1
+#   sp_lean_particularism_strong   "condong kuat ke Partikularisme"  -0.2
+#   sp_lean_particularism_full     "condong penuh ke Partikularisme" all the way to -1
+# Bavarian Pride halves every shift towards Unity (RANCANGAN.md 13.5).
+
+sp_lean_unity = {
+	if = {
+		limit = { has_idea = sp_bavarian_pride }
+		custom_effect_tooltip = sp_lean_unity_halved_tt
+		hidden_effect = {
+			add_power_balance_value = { id = sp_unity_balance value = 0.05 }
+			add_to_variable = { sp_unity = 0.05 }
+		}
+	}
+	else = {
+		custom_effect_tooltip = sp_lean_unity_tt
+		hidden_effect = {
+			add_power_balance_value = { id = sp_unity_balance value = 0.1 }
+			add_to_variable = { sp_unity = 0.1 }
+		}
+	}
+	hidden_effect = { sp_after_unity_change = yes }
+}
+
+sp_lean_unity_strong = {
+	if = {
+		limit = { has_idea = sp_bavarian_pride }
+		custom_effect_tooltip = sp_lean_unity_strong_halved_tt
+		hidden_effect = {
+			add_power_balance_value = { id = sp_unity_balance value = 0.1 }
+			add_to_variable = { sp_unity = 0.1 }
+		}
+	}
+	else = {
+		custom_effect_tooltip = sp_lean_unity_strong_tt
+		hidden_effect = {
+			add_power_balance_value = { id = sp_unity_balance value = 0.2 }
+			add_to_variable = { sp_unity = 0.2 }
+		}
+	}
+	hidden_effect = { sp_after_unity_change = yes }
+}
+
+sp_lean_particularism = {
+	custom_effect_tooltip = sp_lean_particularism_tt
+	hidden_effect = {
+		add_power_balance_value = { id = sp_unity_balance value = -0.1 }
+		add_to_variable = { sp_unity = -0.1 }
+		sp_after_unity_change = yes
+	}
+}
+
+sp_lean_particularism_strong = {
+	custom_effect_tooltip = sp_lean_particularism_strong_tt
+	hidden_effect = {
+		add_power_balance_value = { id = sp_unity_balance value = -0.2 }
+		add_to_variable = { sp_unity = -0.2 }
+		sp_after_unity_change = yes
+	}
+}
+
+sp_lean_particularism_full = {
+	custom_effect_tooltip = sp_lean_particularism_full_tt
+	hidden_effect = {
+		add_power_balance_value = { id = sp_unity_balance value = -2 }
+		set_variable = { sp_unity = -1 }
+		sp_after_unity_change = yes
+	}
+}
+
+# Internal: keeps the variable within -1 to 1 (the balance clamps itself) and updates the stand-in.
+sp_after_unity_change = {
+	clamp_variable = {
+		var = sp_unity
+		min = -1
+		max = 1
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = sp_unity_fallback } }
+		sp_update_unity_fallback = yes
+	}
+}
+
+# Internal: the stand-in's stability, same ranges as common/bop/sp_unity_balance.txt.
+sp_update_unity_fallback = {
+	set_variable = { sp_unity_fallback_stability = 0 }
+	if = {
+		limit = { check_variable = { sp_unity < -0.7 } }
+		set_variable = { sp_unity_fallback_stability = 0.1 }
+	}
+	else_if = {
+		limit = { check_variable = { sp_unity < -0.4 } }
+		set_variable = { sp_unity_fallback_stability = 0.06 }
+	}
+	else_if = {
+		limit = { check_variable = { sp_unity < -0.1 } }
+		set_variable = { sp_unity_fallback_stability = 0.03 }
+	}
+	else_if = {
+		limit = { check_variable = { sp_unity > 0.7 } }
+		set_variable = { sp_unity_fallback_stability = -0.06 }
+	}
+	else_if = {
+		limit = { check_variable = { sp_unity > 0.4 } }
+		set_variable = { sp_unity_fallback_stability = -0.04 }
+	}
+	else_if = {
+		limit = { check_variable = { sp_unity > 0.1 } }
+		set_variable = { sp_unity_fallback_stability = -0.02 }
+	}
+}
+
+# Called once from every German state's history file, after sp_unity has been set.
+sp_start_unity_balance = {
+	if = {
+		limit = {
+			NOT = { has_power_balance = { id = sp_unity_balance } }
+		}
+		sp_update_unity_fallback = yes
+		add_dynamic_modifier = { modifier = sp_unity_fallback }
+	}
+}

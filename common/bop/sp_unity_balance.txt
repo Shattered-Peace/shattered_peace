@@ -1,0 +1,82 @@
+# Shattered Peace: Particularism and Unity (stage 2, part 4: RANCANGAN.md 7.2).
+# Left (negative) is Particularism: the state is calm, but unification is held back.
+# Right (positive) is Unity: unification focuses open, but the local elites grow restless.
+#
+# Never change this balance directly: use the effects in common/scripted_effects/sp_unity_effects.txt,
+# which keep the variable sp_unity in step with it. The variable is what focuses and decisions check,
+# and what the "German Question" panel shows, so the mechanic also works where this balance is missing.
+# If you change a range here, change sp_update_unity_fallback to match.
+
+sp_unity_balance = {
+	initial_value = 0
+	left_side = sp_particularism_side
+	right_side = sp_unity_side
+	decision_category = sp_german_question
+
+	range = {
+		id = sp_unity_balanced_range
+		min = -0.1
+		max = 0.1
+		modifier = {
+			stability_factor = 0
+		}
+	}
+
+	side = {
+		id = sp_particularism_side
+		icon = GFX_bop_ETH_decentralisation_side
+		range = {
+			id = sp_particularism_low_range
+			min = -0.4
+			max = -0.1
+			modifier = {
+				stability_factor = 0.03
+			}
+		}
+		range = {
+			id = sp_particularism_medium_range
+			min = -0.7
+			max = -0.4
+			modifier = {
+				stability_factor = 0.06
+			}
+		}
+		range = {
+			id = sp_particularism_high_range
+			min = -1
+			max = -0.7
+			modifier = {
+				stability_factor = 0.1
+			}
+		}
+	}
+
+	side = {
+		id = sp_unity_side
+		icon = GFX_bop_ETH_centralisation_side
+		range = {
+			id = sp_unity_low_range
+			min = 0.1
+			max = 0.4
+			modifier = {
+				stability_factor = -0.02
+			}
+		}
+		range = {
+			id = sp_unity_medium_range
+			min = 0.4
+			max = 0.7
+			modifier = {
+				stability_factor = -0.04
+			}
+		}
+		range = {
+			id = sp_unity_high_range
+			min = 0.7
+			max = 1
+			modifier = {
+				stability_factor = -0.06
+			}
+		}
+	}
+}

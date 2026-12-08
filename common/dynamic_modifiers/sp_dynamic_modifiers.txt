@@ -17,3 +17,13 @@ sp_great_war_wounds = {
 	industrial_capacity_factory = sp_wound_industry_output
 	production_factory_max_efficiency_factor = sp_wound_industry_eff
 }
+
+# Shattered Peace: stand-in for the Particularism and Unity balance (RANCANGAN.md 7.2), only given
+# to a state whose balance could not be set (for example when the balance-of-power feature is missing).
+# Its value follows the same ranges as common/bop/sp_unity_balance.txt.
+sp_unity_fallback = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_local_self_management
+
+	stability_factor = sp_unity_fallback_stability
+}

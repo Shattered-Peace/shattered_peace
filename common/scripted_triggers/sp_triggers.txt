@@ -17,3 +17,15 @@ sp_is_german_fragment = {
 		tag = SHL
 	}
 }
+
+# Particularism and Unity (RANCANGAN.md 7.2), read from the variable sp_unity so they also work where
+# the balance of power is missing. "Leaning" means outside the balanced middle (-0.1 to 0.1).
+sp_leans_unity = {
+	check_variable = { var = sp_unity value = 0.1 compare = greater_than_or_equals }
+}
+sp_leans_particularism = {
+	check_variable = { var = sp_unity value = -0.1 compare = less_than_or_equals }
+}
+sp_strongly_particularist = {
+	check_variable = { var = sp_unity value = -0.4 compare = less_than_or_equals }
+}

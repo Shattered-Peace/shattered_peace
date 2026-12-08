@@ -110,6 +110,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.05
+				custom_modifier_tooltip = sp_bavarian_pride_tt
 			}
 		}
 
@@ -142,6 +143,7 @@ ideas = {
 			modifier = {
 				stability_factor = 0.05
 				custom_modifier_tooltip = sp_french_protectorate_tt
+				custom_modifier_tooltip = sp_french_protectorate_legit_tt
 			}
 		}
 
@@ -173,6 +175,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				democratic_drift = 0.01
+				custom_modifier_tooltip = sp_weimar_legacy_tt
 			}
 		}
 
@@ -195,6 +198,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.03
+				custom_modifier_tooltip = sp_land_between_three_tt
 			}
 		}
 

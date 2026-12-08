@@ -1,0 +1,16 @@
+# Shattered Peace: where the state stands between Particularism and Unity, for the "German Question"
+# panel (RANCANGAN.md 7.2). Thresholds match common/scripted_triggers/sp_triggers.txt.
+defined_text = {
+	name = SP_UNITY_LEAN
+	text = {
+		trigger = { sp_leans_unity = yes }
+		localization_key = sp_unity_lean_unity
+	}
+	text = {
+		trigger = { sp_leans_particularism = yes }
+		localization_key = sp_unity_lean_particularism
+	}
+	text = {
+		localization_key = sp_unity_lean_balanced
+	}
+}
