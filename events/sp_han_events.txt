@@ -445,6 +445,10 @@ country_event = {
 		ai_chance = {
 			factor = 50
 			modifier = {
+				add = 30
+				has_country_flag = sp_mek_hansa_ready
+			}
+			modifier = {
 				add = 15
 				original_tag = SHL
 			}

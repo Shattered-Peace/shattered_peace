@@ -865,6 +865,10 @@ country_event = {
 		ai_chance = {
 			factor = 50
 			modifier = {
+				factor = 2
+				has_country_flag = sp_mek_olympic_committee
+			}
+			modifier = {
 				factor = 0.4
 				has_opinion = { target = FROM value < -10 }
 			}

@@ -1,0 +1,32 @@
+# Shattered Peace: Mecklenburg effects (RANCANGAN.md 13.13, stage 6).
+
+##### Startup (13.13 "Kecenderungan AI") #####
+
+sp_mek_on_startup = {
+	if = {
+		limit = { is_ai = yes }
+		random_list = {
+			55 = {
+				set_country_flag = sp_ai_path_monarchy
+			}
+			25 = {
+				modifier = {
+					factor = 2
+					has_game_rule = { rule = sp_german_ai_behavior option = AGGRESSIVE }
+				}
+				modifier = {
+					factor = 0.25
+					has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+				}
+				set_country_flag = sp_ai_path_fascism
+			}
+			20 = {
+				modifier = {
+					factor = 1.5
+					has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+				}
+				set_country_flag = sp_ai_path_democracy
+			}
+		}
+	}
+}

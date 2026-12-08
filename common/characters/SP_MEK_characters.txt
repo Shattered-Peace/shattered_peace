@@ -1,0 +1,61 @@
+# Shattered Peace: Mecklenburg figures (RANCANGAN.md 13.13, stage 6). Grand Duke Christian Ludwig is the
+# vanilla MEK_christian_louis; his later roles are added with add_country_leader_role. Stelling has no
+# portrait yet (stage 9) and shows a generic face.
+characters = {
+
+	# MKP4: a general on every path; MKF2: head of the Militarism junta. East Africa 1914-1918.
+	SP_MEK_lettow_vorbeck = {
+		name = SP_MEK_lettow_vorbeck
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ger_von_lettow_vorbeck
+			}
+			army = {
+				large = GFX_portrait_ger_von_lettow_vorbeck
+				small = GFX_idea_GER_von_lettow_vorbeck
+			}
+		}
+		country_leader = {
+			ideology = sp_militarism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		corps_commander = {
+			traits = { trickster war_hero jungle_rat militias_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 5
+		}
+	}
+
+	# MKM3 (sp_mek.1): regent or adviser. Explorer of Central Africa, Governor of Togo 1912-1914.
+	SP_MEK_adolf_friedrich = {
+		name = SP_MEK_adolf_friedrich
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_duke_adolf_friedrich_of_mecklenburg
+				small = GFX_portrait_GER_duke_adolf_friedrich_of_mecklenburg_civilian_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_MEK_adolf_friedrich
+			allowed = { original_tag = MEK }
+			traits = { popular_figurehead }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# Democratic path MKD2: Prime Minister of Mecklenburg-Schwerin 1921-1924 (Social Democrat).
+	SP_MEK_johannes_stelling = {
+		name = SP_MEK_johannes_stelling
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

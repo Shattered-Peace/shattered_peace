@@ -1,0 +1,153 @@
+# Shattered Peace: Mecklenburg events (namespace sp_mek). Texts: RANCANGAN-EVENT.md wave 7.
+# sp_mek.4 carries the choice the design gives to MKL5 without an event of its own.
+
+add_namespace = sp_mek
+
+##### sp_mek.1  A Regent from Africa (MKM3) #####
+country_event = {
+	id = sp_mek.1
+	title = sp_mek.1.t
+	desc = sp_mek.1.desc
+	picture = GFX_report_event_carol_meeting
+	is_triggered_only = yes
+
+	option = {
+		name = sp_mek.1.a
+		ai_chance = { factor = 55 }
+		if = { limit = { NOT = { has_character = SP_MEK_adolf_friedrich } } recruit_character = SP_MEK_adolf_friedrich }
+		set_country_flag = sp_mek_af_regent
+		set_temp_variable = { sp_legit_change = 5 }
+		sp_add_legitimacy = yes
+		custom_effect_tooltip = sp_mek.1.a_tt
+	}
+	option = {
+		name = sp_mek.1.b
+		ai_chance = { factor = 45 }
+		if = { limit = { NOT = { has_character = SP_MEK_adolf_friedrich } } recruit_character = SP_MEK_adolf_friedrich }
+		custom_effect_tooltip = SP_MEK_adviser_tt
+		hidden_effect = {
+			add_to_variable = { sp_ref_pp = 0.10 }
+			sp_ensure_postwar_reforms = yes
+		}
+	}
+}
+
+##### sp_mek.2  The Free City of Lubeck (MKX3) #####
+country_event = {
+	id = sp_mek.2
+	title = sp_mek.2.t
+	desc = sp_mek.2.desc
+	picture = GFX_report_event_merchant_ship_01
+	is_triggered_only = yes
+
+	option = {
+		name = sp_mek.2.a
+		ai_chance = { factor = 65 }
+		add_stability = 0.03
+		custom_effect_tooltip = SP_MEK_lubeck_trade_tt
+		hidden_effect = {
+			add_to_variable = { sp_ref_trade = 0.05 }
+			sp_ensure_postwar_reforms = yes
+		}
+	}
+	option = {
+		name = sp_mek.2.b
+		ai_chance = { factor = 35 }
+		add_political_power = 50
+		add_stability = -0.03
+		custom_effect_tooltip = SP_MEK_lubeck_trade_small_tt
+		hidden_effect = {
+			add_to_variable = { sp_ref_trade = 0.02 }
+			sp_ensure_postwar_reforms = yes
+		}
+	}
+}
+
+##### sp_mek.3  Schwerin, March 1920 Again (MKF2; a coup with 20-40% support) #####
+country_event = {
+	id = sp_mek.3
+	title = sp_mek.3.t
+	desc = {
+		text = sp_mek.3.desc
+		trigger = { NOT = { has_country_flag = sp_mek_fascist_coup } }
+	}
+	desc = {
+		text = sp_mek.3.desc_coup
+		trigger = { has_country_flag = sp_mek_fascist_coup }
+	}
+	picture = GFX_report_event_HUN_charles_von_habsburg_marching
+	is_triggered_only = yes
+
+	option = {
+		name = sp_mek.3.a
+		if = {
+			limit = { has_country_flag = sp_mek_fascist_coup }
+			sp_remember_old_regime = yes
+		}
+		if = { limit = { NOT = { has_character = SP_MEK_lettow_vorbeck } } recruit_character = SP_MEK_lettow_vorbeck }
+		sp_take_power_fascism = yes
+		promote_character = SP_MEK_lettow_vorbeck
+		set_country_flag = sp_regime_changed
+		add_war_support = 0.10
+		army_experience = 25
+		if = {
+			limit = { has_country_flag = sp_mek_fascist_coup }
+			clr_country_flag = sp_mek_fascist_coup
+			if = {
+				limit = { check_variable = { num_owned_states < 2 } }
+				if = { limit = { has_character = MEK_christian_louis } retire_character = MEK_christian_louis }
+			}
+			custom_effect_tooltip = sp_ger.29.a_tt
+			hidden_effect = {
+				country_event = { id = sp_ger.29 days = 1 }
+			}
+		}
+		else = {
+			custom_effect_tooltip = sp_mek.3.a_tt
+		}
+	}
+}
+
+##### sp_mek.4  Surrounded by Prussia (MKL5) #####
+country_event = {
+	id = sp_mek.4
+	title = sp_mek.4.t
+	desc = sp_mek.4.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = sp_mek.4.a
+		trigger = {
+			country_exists = PRE
+			NOT = { has_completed_focus = SP_dq_remain_independent }
+		}
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 0.3
+				has_opinion = { target = PRE value < -20 }
+			}
+		}
+		set_country_flag = sp_promised_to_prussia
+		PRE = { add_opinion_modifier = { target = ROOT modifier = sp_prussian_protection } }
+		custom_effect_tooltip = sp_mek.4.a_tt
+	}
+	option = {
+		name = sp_mek.4.b
+		ai_chance = { factor = 50 }
+		set_country_flag = sp_mek_hansa_ready
+		every_country = {
+			limit = {
+				OR = {
+					original_tag = HAN
+					original_tag = SHL
+				}
+				exists = yes
+			}
+			add_opinion_modifier = { target = ROOT modifier = sp_northern_bloc }
+			ROOT = { add_opinion_modifier = { target = PREV modifier = sp_northern_bloc } }
+		}
+		custom_effect_tooltip = sp_mek.4.b_tt
+	}
+}

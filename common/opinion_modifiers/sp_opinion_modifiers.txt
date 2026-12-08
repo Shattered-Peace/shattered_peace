@@ -593,4 +593,25 @@ opinion_modifiers = {
 	sp_leuna_fuel = {
 		value = 10
 	}
+
+	# Mecklenburg (13.13, stage 6)
+	sp_kapp_shadow = {
+		value = 15
+	}
+	sp_gedser_ferry = {
+		trade = yes
+		value = 15
+	}
+	sp_wismar_swedish_past = {
+		value = 15
+	}
+	sp_northern_bloc = {
+		value = 15
+	}
+	sp_olympic_committee = {
+		value = 10
+	}
+	sp_prussian_protection = {
+		value = 15
+	}
 }

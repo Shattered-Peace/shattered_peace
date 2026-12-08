@@ -667,6 +667,7 @@ shared_focus = {
 			OR = {
 				has_country_flag = sp_promised_to_saxony
 				has_country_flag = sp_promised_to_bavaria
+				has_country_flag = sp_promised_to_prussia
 				has_country_flag = sp_thu_seeks_protector
 			}
 		}

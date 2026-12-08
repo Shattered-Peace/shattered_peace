@@ -291,6 +291,10 @@ country_event = {
 		ai_chance = {
 			factor = 70
 			modifier = {
+				factor = 2
+				has_country_flag = sp_mek_congress_bound
+			}
+			modifier = {
 				factor = 0.3
 				check_variable = { sp_legitimacy > FROM.sp_legitimacy }
 			}
