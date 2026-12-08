@@ -1345,8 +1345,16 @@ focus_tree = {
 		}
 		completion_reward = {
 			if = {
-				limit = { NOT = { owns_state = 28 } }
+				limit = {
+					NOT = { owns_state = 28 }
+					28 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
 				add_state_claim = 28
+			}
+			if = {
+				limit = { has_global_flag = sp_seed_reichsland }
+				custom_effect_tooltip = SP_jb_reichsland_seed_tt
+				add_war_support = 0.03
 			}
 		}
 	}
@@ -1402,15 +1410,24 @@ focus_tree = {
 		}
 		completion_reward = {
 			if = {
-				limit = { NOT = { owns_state = 85 } }
+				limit = {
+					NOT = { owns_state = 85 }
+					85 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
 				add_state_claim = 85
 			}
 			if = {
-				limit = { NOT = { owns_state = 807 } }
+				limit = {
+					NOT = { owns_state = 807 }
+					807 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
 				add_state_claim = 807
 			}
 			if = {
-				limit = { NOT = { owns_state = 86 } }
+				limit = {
+					NOT = { owns_state = 86 }
+					86 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
 				add_state_claim = 86
 			}
 		}
@@ -1429,7 +1446,10 @@ focus_tree = {
 		}
 		completion_reward = {
 			if = {
-				limit = { NOT = { owns_state = 188 } }
+				limit = {
+					NOT = { owns_state = 188 }
+					188 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
 				add_state_claim = 188
 			}
 		}
@@ -1448,7 +1468,10 @@ focus_tree = {
 		}
 		completion_reward = {
 			if = {
-				limit = { NOT = { owns_state = 762 } }
+				limit = {
+					NOT = { owns_state = 762 }
+					762 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
 				add_state_claim = 762
 			}
 		}

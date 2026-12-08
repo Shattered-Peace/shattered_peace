@@ -235,3 +235,4 @@
  sp_jb.18.a: "Let the Sudeten Germans choose."
  sp_jb.18.a_tt: "North Sudetenland becomes part of [FROM.GetNameDef]."
  sp_jb.18.b: "The borders of 1919 stand."
+ SP_jb_reichsland_seed_tt: "Württemberg kept its claim across the Rhine alive (seed)."

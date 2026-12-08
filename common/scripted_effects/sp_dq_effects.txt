@@ -324,7 +324,7 @@ sp_proclaim_united_germany = {
 	save_global_event_target_as = sp_unifier
 	custom_effect_tooltip = sp_proclaim_united_germany_tt
 	# 13.9 and 15.3: the name and flag of the road, and the tree of United Germany. keep_completed carries
-	# over the finished focuses of the shared branches; seeds are country flags, so they carry over too.
+	# over the finished focuses of the shared branches; seeds are global flags, so they carry over too.
 	custom_effect_tooltip = sp_united_germany_tree_tt
 	hidden_effect = {
 		# The state's own replacement for The State Army is not in the new tree: remember it, so that the

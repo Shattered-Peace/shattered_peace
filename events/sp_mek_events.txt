@@ -16,12 +16,13 @@ country_event = {
 		ai_chance = { factor = 55 }
 		if = { limit = { NOT = { has_character = SP_MEK_adolf_friedrich } } recruit_character = SP_MEK_adolf_friedrich }
 		set_country_flag = sp_mek_af_regent
+		# Only Mecklenburg's own seeds grow stronger with the Duke (MKL1, MKL2), not Prussia's Baltic seed (L10).
 		if = {
-			limit = { has_global_flag = sp_seed_united_baltic_duchy }
+			limit = { has_completed_focus = SP_MEK_baltic_duchy_1918 }
 			set_global_flag = sp_seed_united_baltic_duchy_strong
 		}
 		if = {
-			limit = { has_global_flag = sp_seed_togo }
+			limit = { has_completed_focus = SP_MEK_togo_and_africa }
 			set_global_flag = sp_seed_togo_strong
 		}
 		set_temp_variable = { sp_legit_change = 5 }
