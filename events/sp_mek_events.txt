@@ -16,6 +16,14 @@ country_event = {
 		ai_chance = { factor = 55 }
 		if = { limit = { NOT = { has_character = SP_MEK_adolf_friedrich } } recruit_character = SP_MEK_adolf_friedrich }
 		set_country_flag = sp_mek_af_regent
+		if = {
+			limit = { has_country_flag = sp_seed_united_baltic_duchy }
+			set_country_flag = sp_seed_united_baltic_duchy_strong
+		}
+		if = {
+			limit = { has_country_flag = sp_seed_togo }
+			set_country_flag = sp_seed_togo_strong
+		}
 		set_temp_variable = { sp_legit_change = 5 }
 		sp_add_legitimacy = yes
 		custom_effect_tooltip = sp_mek.1.a_tt
@@ -131,6 +139,7 @@ country_event = {
 		}
 		set_country_flag = sp_promised_to_prussia
 		PRE = { add_opinion_modifier = { target = ROOT modifier = sp_prussian_protection } }
+		add_opinion_modifier = { target = PRE modifier = sp_prussian_protection }
 		custom_effect_tooltip = sp_mek.4.a_tt
 	}
 	option = {

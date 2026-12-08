@@ -21,7 +21,7 @@ characters = {
 			id = -1
 		}
 		corps_commander = {
-			traits = { trickster war_hero jungle_rat militias_officer }
+			traits = { trickster war_hero jungle_rat media_personality }
 			skill = 4
 			attack_skill = 3
 			defense_skill = 3

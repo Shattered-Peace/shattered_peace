@@ -112,7 +112,10 @@ sp_call_congress_of_princes = {
 		every_other_country = {
 			limit = {
 				sp_is_german_fragment = yes
-				has_government = neutrality
+				OR = {
+					has_government = neutrality
+					has_country_flag = sp_constitutional_monarchy
+				}
 				is_subject = no
 			}
 			country_event = { id = sp_ger.14 days = 1 }

@@ -638,12 +638,18 @@ focus_tree = {
 		y = 1
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_fields_on_the_baltic }
+		available = {
+			owns_state = 61
+		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
 		ai_will_do = {
 			factor = 3
 		}
 		completion_reward = {
-			sp_add_dockyard = yes
+			61 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -711,16 +717,17 @@ focus_tree = {
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_MEK_free_city_of_lubeck }
-		available = {
-			country_exists = DEN
-		}
 		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
 		ai_will_do = {
 			factor = 2
 		}
 		completion_reward = {
-			DEN = { add_opinion_modifier = { target = ROOT modifier = sp_gedser_ferry } }
-			add_opinion_modifier = { target = DEN modifier = sp_gedser_ferry }
+			if = {
+				limit = { country_exists = DEN }
+				DEN = { add_opinion_modifier = { target = ROOT modifier = sp_gedser_ferry } }
+				add_opinion_modifier = { target = DEN modifier = sp_gedser_ferry }
+			}
+			add_political_power = 25
 		}
 	}
 
@@ -785,7 +792,13 @@ focus_tree = {
 		}
 		completion_reward = {
 			navy_experience = 25
-			sp_add_dockyard = yes
+			if = {
+				limit = { owns_state = 61 }
+				61 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+			}
 		}
 	}
 
@@ -801,10 +814,10 @@ focus_tree = {
 			factor = 2
 		}
 		completion_reward = {
-			set_country_flag = sp_seed_baltic_duchy
+			set_country_flag = sp_seed_united_baltic_duchy
 			if = {
 				limit = { has_country_flag = sp_mek_af_regent }
-				set_country_flag = sp_seed_baltic_duchy_strong
+				set_country_flag = sp_seed_united_baltic_duchy_strong
 			}
 			custom_effect_tooltip = SP_MEK_baltic_seed_tt
 		}
@@ -896,6 +909,13 @@ focus_tree = {
 		y = 1
 		cost = @sp_quick
 		prerequisite = { focus = SP_MEK_window_on_the_baltic }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SP_MEK_before_the_games_tt
+				date < 1936.8.16
+			}
+			NOT = { has_country_flag = sp_joined_olympic_team }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 3

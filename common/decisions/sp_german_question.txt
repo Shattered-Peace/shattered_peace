@@ -331,6 +331,9 @@ sp_german_question = {
 			modifier = {
 				factor = 0.2
 				has_opinion = { target = FROM value < 0 }
+				NOT = { has_country_flag = sp_promised_to_saxony }
+				NOT = { has_country_flag = sp_promised_to_bavaria }
+				NOT = { has_country_flag = sp_promised_to_prussia }
 			}
 			modifier = {
 				factor = 10

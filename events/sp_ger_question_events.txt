@@ -613,13 +613,19 @@ country_event = {
 		every_other_country = {
 			limit = {
 				sp_is_german_fragment = yes
-				has_government = neutrality
+				OR = {
+					has_government = neutrality
+					has_country_flag = sp_constitutional_monarchy
+				}
 				is_subject = no
 				NOT = {
 					any_other_country = {
 						NOT = { has_country_flag = sp_congress_host }
 						sp_is_german_fragment = yes
-						has_government = neutrality
+						OR = {
+							has_government = neutrality
+							has_country_flag = sp_constitutional_monarchy
+						}
 						is_subject = no
 						check_variable = { sp_legitimacy_rank < PREV.sp_legitimacy_rank }
 					}
