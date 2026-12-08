@@ -16,11 +16,18 @@ sp_thuringia = {
 		}
 		available = {
 			owns_state = 60
+			has_fuel > 2000
+			custom_trigger_tooltip = {
+				tooltip = sp_thu_fuel_cooldown_tt
+				NOT = { has_country_flag = sp_thu_fuel_sold }
+			}
 		}
 		cost = 25
 		days_re_enable = 180
 		complete_effect = {
 			custom_effect_tooltip = sp_thu_sell_fuel_tt
+			add_fuel = -2000
+			set_country_flag = { flag = sp_thu_fuel_sold days = 90 }
 			FROM = {
 				add_fuel = 2000
 				add_opinion_modifier = { target = ROOT modifier = sp_leuna_fuel }

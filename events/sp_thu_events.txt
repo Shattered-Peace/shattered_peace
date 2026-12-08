@@ -157,6 +157,10 @@ country_event = {
 		set_country_flag = sp_regime_changed
 		clr_country_flag = sp_thu_baum_line
 		clr_country_flag = sp_thu_frolich_line
+		if = {
+			limit = { has_idea = sp_weimar_legacy }
+			remove_ideas = sp_weimar_legacy
+		}
 		custom_effect_tooltip = sp_ger.29.a_tt
 		hidden_effect = {
 			country_event = { id = sp_ger.29 days = 1 }
@@ -174,6 +178,7 @@ country_event = {
 
 	option = {
 		name = sp_thu.7.a
+		trigger = { NOT = { has_completed_focus = SP_dq_remain_independent } }
 		ai_chance = { factor = 50 }
 		set_country_flag = sp_thu_seeks_protector
 		if = {

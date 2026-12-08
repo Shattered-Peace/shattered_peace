@@ -662,6 +662,14 @@ shared_focus = {
 			factor = 3
 			check_variable = { num_owned_states < 3 }
 		}
+		modifier = {
+			factor = 5
+			OR = {
+				has_country_flag = sp_promised_to_saxony
+				has_country_flag = sp_promised_to_bavaria
+				has_country_flag = sp_thu_seeks_protector
+			}
+		}
 	}
 	completion_reward = {
 		custom_effect_tooltip = sp_dq_join_voluntarily_tt
@@ -689,6 +697,10 @@ shared_focus = {
 				original_tag = RHI
 				original_tag = SIL
 			}
+		}
+		modifier = {
+			factor = 2
+			has_idea = sp_thuringian_neutrality
 		}
 	}
 	completion_reward = {

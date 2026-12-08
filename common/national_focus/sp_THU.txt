@@ -226,7 +226,10 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_popularity = { ideology = communism popularity = -0.10 }
-			country_event = { id = sp_thu.2 }
+			if = {
+				limit = { NOT = { has_completed_focus = SP_THU_bauhaus_comes_home } }
+				country_event = { id = sp_thu.2 }
+			}
 		}
 	}
 
@@ -400,6 +403,10 @@ focus_tree = {
 			set_country_flag = sp_regime_changed
 			clr_country_flag = sp_thu_baum_line
 			clr_country_flag = sp_thu_frolich_line
+			if = {
+				limit = { has_idea = sp_weimar_legacy }
+				remove_ideas = sp_weimar_legacy
+			}
 		}
 	}
 
@@ -583,8 +590,32 @@ focus_tree = {
 		}
 		completion_reward = {
 			60 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+				if = {
+					limit = {
+						free_building_slots = {
+							building = synthetic_refinery
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+				}
+				else_if = {
+					limit = {
+						free_building_slots = {
+							building = synthetic_refinery
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+					ROOT = { add_fuel = 5000 }
+				}
+				else = {
+					ROOT = { add_fuel = 10000 }
+				}
 			}
 		}
 	}

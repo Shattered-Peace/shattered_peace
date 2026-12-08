@@ -19,9 +19,10 @@
  SP_THU_bauhaus_school_tt: "§YPostwar Reforms§!: Research Speed §G+2%§!"
  SP_THU_green_heart_tt: "§YPostwar Reforms§!: Maximum Factory Efficiency §G+10%§!"
  SP_THU_optics_tt: "§YPostwar Reforms§!: Trade Opinion §G+5%§! (lenses from Jena)"
- SP_THU_fuel_decision_tt: "Unlocks the decision §YSell Leuna Fuel§!: §Y2,000§! fuel to a German neighbour, for its goodwill and legitimacy §G+1§!."
+ SP_THU_fuel_decision_tt: "Unlocks the decision §YSell Leuna Fuel§!: §Y2,000§! of our fuel to a German neighbour, at most once every 90 days, for its goodwill and legitimacy §G+1§!."
  SP_THU_saxony_tt: "Thuringia will answer Saxony's invitation to a Central German bloc more readily."
  SP_THU_coburg_trade_tt: "§YPostwar Reforms§!: Trade Opinion §G+2%§! (an open border at Coburg)"
+ sp_thu_fuel_cooldown_tt: "Thuringia has not sold fuel in the last 90 days"
  sp_thu_sell_fuel_tt: "[From.GetNameDefCap] receives §Y2,000§! fuel from Leuna."
 
  # Decisions
