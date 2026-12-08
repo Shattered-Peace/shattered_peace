@@ -22,6 +22,7 @@ shared_focus = {
 		NOT = { original_tag = HES }
 		NOT = { original_tag = THU }
 		NOT = { original_tag = MEK }
+		NOT = { original_tag = SIL }
 	}
 	bypass = {
 		OR = {
@@ -60,6 +61,10 @@ shared_focus = {
 			AND = {
 				original_tag = MEK
 				has_completed_focus = SP_MEK_schwerin_garrison
+			}
+			AND = {
+				original_tag = SIL
+				has_completed_focus = SP_SIL_silesian_guard
 			}
 		}
 	}

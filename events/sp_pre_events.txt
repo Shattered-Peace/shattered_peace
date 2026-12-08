@@ -671,6 +671,10 @@ country_event = {
 		if = {
 			limit = { country_exists = SIL }
 			SIL = { add_opinion_modifier = { target = ROOT modifier = sp_katowice_claimed } }
+			if = {
+				limit = { SIL = { has_country_flag = sp_sil_presses_katowice } }
+				SIL = { country_event = { id = sp_sil.3 days = 3 } }
+			}
 		}
 	}
 }

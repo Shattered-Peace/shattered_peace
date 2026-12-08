@@ -16,6 +16,8 @@
  sp_democratic_support_40_tt: "Democratic support is at least §Y40%§!"
  sp_democratic_support_20_40_tt: "Democratic support is between §Y20%§! and §Y40%§!"
  sp_fascism_support_20_tt: "Fascist support is at least §Y20%§!"
+ sp_fascism_support_25_tt: "Fascist support is at least §Y25%§!"
+ sp_neutrality_support_20_tt: "Non-aligned support is at least §Y20%§!"
  sp_communism_support_10_tt: "Communist support is at least §Y10%§!"
  sp_communism_support_25_tt: "Communist support is at least §Y25%§!"
  sp_communism_support_40_tt: "Communist support is at least §Y40%§!"

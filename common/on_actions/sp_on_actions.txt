@@ -19,6 +19,10 @@ on_actions = {
 				limit = { country_exists = BAY }
 				BAY = { sp_bay_on_startup = yes }
 			}
+			if = {									# Silesia: AI path (13.14)
+				limit = { country_exists = SIL }
+				SIL = { sp_sil_on_startup = yes }
+			}
 			if = {									# Mecklenburg: AI path (13.13)
 				limit = { country_exists = MEK }
 				MEK = { sp_mek_on_startup = yes }

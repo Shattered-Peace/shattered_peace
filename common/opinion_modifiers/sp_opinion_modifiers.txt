@@ -614,4 +614,54 @@ opinion_modifiers = {
 	sp_prussian_protection = {
 		value = 15
 	}
+
+	# Silesia (13.14, stage 6)
+	sp_bilingual_silesia = {
+		value = 10
+	}
+	sp_katowice_rivalry = {
+		value = -20
+	}
+	sp_katowice_rivalry_mild = {
+		value = -10
+	}
+	sp_katowice_waived = {
+		value = 15
+	}
+	sp_prague_backing = {
+		value = 15
+	}
+	sp_annaberg = {
+		value = -10
+	}
+	sp_korfanty_cooperation = {
+		value = -15
+	}
+	sp_korfanty_refused = {
+		value = 5
+	}
+	sp_sil_cieszyn_friend = {
+		value = 15
+	}
+	sp_sil_cieszyn_claim = {
+		value = -10
+	}
+	sp_sil_sudeten_friend = {
+		value = 15
+	}
+	sp_sil_sudeten_claim = {
+		value = -10
+	}
+	sp_prague_alliance = {
+		value = 20
+	}
+	sp_warsaw_alliance = {
+		value = 20
+	}
+	sp_pless_poland = {
+		value = 25
+	}
+	sp_german_silesia = {
+		value = -15
+	}
 }
