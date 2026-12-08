@@ -31,7 +31,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_first_day
 		icon = GFX_focus_generic_public_meetings
-		x = -12
+		x = -31
 		y = 0
 		cost = @sp_quick
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
@@ -47,7 +47,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_completing_the_union
 		icon = GFX_focus_generic_annex_country
-		x = -16
+		x = -50
 		y = 1
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_first_day }
@@ -75,7 +75,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_one_currency
 		icon = GFX_focus_generic_currency_reforms
-		x = -14
+		x = -41
 		y = 1
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_first_day }
@@ -96,10 +96,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_one_railway
 		icon = GFX_focus_generic_railroad
-		x = -12
-		y = 1
+		x = -45
+		y = 2
 		cost = @sp_normal
-		prerequisite = { focus = SP_jb_first_day }
+		prerequisite = { focus = SP_jb_one_currency }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
 			factor = 5
@@ -116,10 +116,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_one_law
 		icon = GFX_focus_generic_court
-		x = -10
-		y = 1
+		x = -45
+		y = 3
 		cost = @sp_normal
-		prerequisite = { focus = SP_jb_first_day }
+		prerequisite = { focus = SP_jb_one_railway }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		ai_will_do = {
 			factor = 5
@@ -137,10 +137,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_one_army
 		icon = GFX_goal_generic_allies_build_infantry
-		x = -8
-		y = 1
+		x = -45
+		y = 4
 		cost = @sp_normal
-		prerequisite = { focus = SP_jb_first_day }
+		prerequisite = { focus = SP_jb_one_law }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			factor = 5
@@ -159,7 +159,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_industry_united
 		icon = GFX_focus_generic_mass_production
-		x = -14
+		x = -37
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_one_currency }
@@ -181,7 +181,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_wounds_heal
 		icon = GFX_focus_generic_population_growth
-		x = -14
+		x = -34
 		y = 3
 		cost = @sp_major
 		prerequisite = { focus = SP_jb_industry_united }
@@ -201,10 +201,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_flag_and_anthem
 		icon = GFX_focus_generic_happy_cheer
-		x = -18
-		y = 1
+		x = -50
+		y = 2
 		cost = @sp_quick
-		prerequisite = { focus = SP_jb_first_day }
+		prerequisite = { focus = SP_jb_completing_the_union }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		ai_will_do = {
 			factor = 4
@@ -228,10 +228,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_overcoming_particularism
 		icon = GFX_goal_generic_national_unity
-		x = -16
-		y = 2
+		x = -50
+		y = 3
 		cost = @sp_normal
-		prerequisite = { focus = SP_jb_completing_the_union }
+		prerequisite = { focus = SP_jb_flag_and_anthem }
 		search_filters = { FOCUS_FILTER_BALANCE_OF_POWER FOCUS_FILTER_ANNEXATION }
 		ai_will_do = {
 			factor = 5
@@ -245,7 +245,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_versailles_final_act
 		icon = GFX_goal_generic_forceful_treaty
-		x = -6
+		x = -18
 		y = 1
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_first_day }
@@ -274,7 +274,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_international_recognition
 		icon = GFX_goal_generic_improve_relations
-		x = -6
+		x = -18
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_versailles_final_act }
@@ -307,10 +307,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_austrian_question
 		icon = GFX_focus_generic_befriend_austria
-		x = -6
-		y = 3
+		x = -24
+		y = 5
 		cost = @sp_normal
-		prerequisite = { focus = SP_jb_international_recognition }
+		prerequisite = { focus = SP_jb_heart_of_europe }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 		ai_will_do = {
 			factor = 5
@@ -323,11 +323,11 @@ focus_tree = {
 	focus = {
 		id = SP_jb_heart_of_europe
 		icon = GFX_goal_generic_military_sphere
-		x = -10
+		x = -18
 		y = 4
 		cost = @sp_major
-		prerequisite = { focus = SP_jb_wounds_heal }
 		prerequisite = { focus = SP_jb_international_recognition }
+		prerequisite = { focus = SP_jb_wounds_heal }
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
 			factor = 6
@@ -342,7 +342,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_federal_constitution
 		icon = GFX_focus_generic_universal_suffrage
-		x = -24
+		x = -55
 		y = 1
 		cost = @sp_major
 		prerequisite = { focus = SP_jb_first_day }
@@ -361,7 +361,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_council_of_states
 		icon = GFX_focus_generic_vote
-		x = -26
+		x = -56
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_federal_constitution }
@@ -381,7 +381,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_national_parties
 		icon = GFX_focus_generic_election
-		x = -22
+		x = -54
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_federal_constitution }
@@ -400,7 +400,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_first_chancellor
 		icon = GFX_goal_support_democracy
-		x = -22
+		x = -54
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_national_parties }
@@ -420,7 +420,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_freiburg_school
 		icon = GFX_focus_generic_economic_recovery
-		x = -22
+		x = -54
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_first_chancellor }
@@ -446,11 +446,11 @@ focus_tree = {
 	focus = {
 		id = SP_jb_steadfast_republic
 		icon = GFX_focus_generic_democratic_europe
-		x = -24
+		x = -54
 		y = 5
 		cost = @sp_major
-		prerequisite = { focus = SP_jb_council_of_states }
 		prerequisite = { focus = SP_jb_freiburg_school }
+		prerequisite = { focus = SP_jb_council_of_states }
 		allow_branch = {
 			has_country_flag = sp_unified_by_zollverein
 		}
@@ -468,7 +468,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_coronation
 		icon = GFX_focus_ger_revive_kaiserreich
-		x = -24
+		x = -55
 		y = 1
 		cost = @sp_major
 		prerequisite = { focus = SP_jb_first_day }
@@ -488,7 +488,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_new_reichstag
 		icon = GFX_focus_generic_monarchist_sentiment
-		x = -26
+		x = -56
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_coronation }
@@ -507,7 +507,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_privileges_of_the_kings
 		icon = GFX_focus_generic_court
-		x = -22
+		x = -54
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_coronation }
@@ -536,7 +536,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_emperors_chancellor
 		icon = GFX_focus_generic_advisors
-		x = -26
+		x = -56
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_new_reichstag }
@@ -555,7 +555,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_imperial_guard
 		icon = GFX_goal_generic_special_forces
-		x = -22
+		x = -54
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_privileges_of_the_kings }
@@ -592,7 +592,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_steadfast_empire
 		icon = GFX_focus_generic_monarchy_2
-		x = -24
+		x = -56
 		y = 4
 		cost = @sp_major
 		prerequisite = { focus = SP_jb_emperors_chancellor }
@@ -613,7 +613,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_council_system
 		icon = GFX_focus_generic_worker_administration
-		x = -24
+		x = -55
 		y = 1
 		cost = @sp_major
 		prerequisite = { focus = SP_jb_first_day }
@@ -643,7 +643,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_nationalise_heavy_industry
 		icon = GFX_focus_generic_central_planning
-		x = -26
+		x = -56
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_council_system }
@@ -664,7 +664,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_german_red_army
 		icon = GFX_focus_generic_communist
-		x = -22
+		x = -52
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_council_system }
@@ -687,7 +687,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_moscow_or_berlin_answer
 		icon = GFX_focus_generic_soviet_politics
-		x = -26
+		x = -56
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_nationalise_heavy_industry }
@@ -726,7 +726,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_land_reform_in_the_east
 		icon = GFX_focus_generic_land_redistribution
-		x = -22
+		x = -52
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_german_red_army }
@@ -747,7 +747,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_steadfast_council_republic
 		icon = GFX_focus_generic_self_management
-		x = -24
+		x = -56
 		y = 4
 		cost = @sp_major
 		prerequisite = { focus = SP_jb_moscow_or_berlin_answer }
@@ -769,7 +769,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_great_general_staff
 		icon = GFX_focus_generic_military_academy
-		x = -24
+		x = -55
 		y = 1
 		cost = @sp_major
 		prerequisite = { focus = SP_jb_first_day }
@@ -793,7 +793,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_military_state
 		icon = GFX_focus_generic_military_dictatorship
-		x = -26
+		x = -56
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_great_general_staff }
@@ -812,7 +812,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_veterans_as_backbone
 		icon = GFX_focus_generic_soldier_salute
-		x = -22
+		x = -54
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_great_general_staff }
@@ -836,7 +836,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_war_industry
 		icon = GFX_goal_generic_construct_mil_factory
-		x = -26
+		x = -56
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_military_state }
@@ -856,7 +856,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_national_discipline
 		icon = GFX_focus_generic_national_security
-		x = -22
+		x = -54
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_veterans_as_backbone }
@@ -876,7 +876,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_steadfast_reich
 		icon = GFX_focus_generic_full_social_mobilization
-		x = -24
+		x = -56
 		y = 4
 		cost = @sp_major
 		prerequisite = { focus = SP_jb_war_industry }
@@ -897,9 +897,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_national_economic_council
 		icon = GFX_focus_generic_industry_investment
-		x = -39
-		y = 0
+		x = -38
+		y = 3
 		cost = @sp_normal
+		prerequisite = { focus = SP_jb_industry_united }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 6
@@ -921,8 +922,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_ruhr_united
 		icon = GFX_focus_generic_steel_mill
-		x = -41
-		y = 1
+		x = -40
+		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_national_economic_council }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -947,8 +948,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_synthetic_fuel_and_rubber
 		icon = GFX_goal_generic_oil_refinery
-		x = -39
-		y = 1
+		x = -38
+		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_national_economic_council }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -964,8 +965,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_national_motorway
 		icon = GFX_focus_generic_road_investment
-		x = -37
-		y = 1
+		x = -36
+		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_national_economic_council }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -996,8 +997,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_mittelland_canal_completed
 		icon = GFX_focus_generic_supply_line
-		x = -41
-		y = 2
+		x = -40
+		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_ruhr_united }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -1023,8 +1024,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_national_electrification
 		icon = GFX_focus_generic_electrification
-		x = -39
-		y = 2
+		x = -38
+		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_synthetic_fuel_and_rubber }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -1043,8 +1044,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_german_exports
 		icon = GFX_goal_generic_trade
-		x = -37
-		y = 2
+		x = -36
+		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_national_motorway }
 		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
@@ -1063,11 +1064,11 @@ focus_tree = {
 	focus = {
 		id = SP_jb_economic_giant
 		icon = GFX_focus_generic_industry_3
-		x = -39
-		y = 3
+		x = -38
+		y = 6
 		cost = @sp_major
-		prerequisite = { focus = SP_jb_mittelland_canal_completed }
 		prerequisite = { focus = SP_jb_national_electrification }
+		prerequisite = { focus = SP_jb_mittelland_canal_completed }
 		prerequisite = { focus = SP_jb_german_exports }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
@@ -1085,9 +1086,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_war_academy
 		icon = GFX_focus_generic_military_academy
-		x = -32
-		y = 0
+		x = -45
+		y = 5
 		cost = @sp_normal
+		prerequisite = { focus = SP_jb_one_army }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			factor = 6
@@ -1100,8 +1102,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_combined_doctrine
 		icon = GFX_goal_generic_army_doctrines
-		x = -35
-		y = 1
+		x = -48
+		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_war_academy }
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -1133,10 +1135,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_new_high_seas_fleet
 		icon = GFX_focus_generic_large_navy
-		x = -31
-		y = 1
+		x = -46
+		y = 7
 		cost = @sp_major
-		prerequisite = { focus = SP_jb_war_academy }
+		prerequisite = { focus = SP_jb_national_air_force }
 		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
 			factor = 4
@@ -1152,8 +1154,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_national_air_force
 		icon = GFX_goal_generic_build_airforce
-		x = -33
-		y = 1
+		x = -46
+		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_war_academy }
 		search_filters = { FOCUS_FILTER_AIR_XP }
@@ -1168,8 +1170,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_united_tank_industry
 		icon = GFX_focus_generic_tank_production
-		x = -35
-		y = 2
+		x = -48
+		y = 7
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_combined_doctrine }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
@@ -1205,8 +1207,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_west_wall
 		icon = GFX_goal_generic_fortify_city
-		x = -30
-		y = 2
+		x = -44
+		y = 7
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_national_mobilisation }
 		available = {
@@ -1245,8 +1247,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_east_wall
 		icon = GFX_goal_generic_defence
-		x = -28
-		y = 2
+		x = -42
+		y = 7
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_national_mobilisation }
 		available = {
@@ -1285,8 +1287,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_national_mobilisation
 		icon = GFX_focus_generic_manpower
-		x = -29
-		y = 1
+		x = -43
+		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_war_academy }
 		search_filters = { FOCUS_FILTER_MANPOWER }
@@ -1337,7 +1339,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_reichsland
 		icon = GFX_goal_generic_demand_territory
-		x = -18
+		x = -19
 		y = 7
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_league_or_arms }
@@ -1364,10 +1366,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_eupen_malmedy
 		icon = GFX_focus_generic_influence_benelux
-		x = -16
-		y = 7
+		x = -20
+		y = 8
 		cost = @sp_quick
-		prerequisite = { focus = SP_jb_league_or_arms }
+		prerequisite = { focus = SP_jb_reichsland }
 		available = {
 			country_exists = BEL
 		}
@@ -1383,10 +1385,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_north_schleswig
 		icon = GFX_focus_generic_befriend_denmark
-		x = -14
-		y = 7
+		x = -18
+		y = 8
 		cost = @sp_normal
-		prerequisite = { focus = SP_jb_league_or_arms }
+		prerequisite = { focus = SP_jb_reichsland }
 		available = {
 			912 = { is_owned_by = DEN }
 		}
@@ -1402,7 +1404,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_corridor_and_danzig
 		icon = GFX_focus_GER_danzig_or_war
-		x = -12
+		x = -10
 		y = 7
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_league_or_arms }
@@ -1438,10 +1440,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_memel
 		icon = GFX_goal_generic_political_pressure
-		x = -10
-		y = 7
+		x = -4
+		y = 8
 		cost = @sp_quick
-		prerequisite = { focus = SP_jb_league_or_arms }
+		prerequisite = { focus = SP_jb_corridor_and_danzig }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		ai_will_do = {
 			factor = 4
@@ -1460,10 +1462,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_upper_silesia
 		icon = GFX_goal_generic_more_territorial_claims
-		x = -8
-		y = 7
+		x = -4
+		y = 9
 		cost = @sp_quick
-		prerequisite = { focus = SP_jb_league_or_arms }
+		prerequisite = { focus = SP_jb_memel }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		ai_will_do = {
 			factor = 4
@@ -1482,10 +1484,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_sudeten_germans
 		icon = GFX_focus_generic_befriend_bohemia
-		x = -6
-		y = 7
+		x = -4
+		y = 10
 		cost = @sp_normal
-		prerequisite = { focus = SP_jb_league_or_arms }
+		prerequisite = { focus = SP_jb_upper_silesia }
 		available = {
 			69 = { is_owned_by = CZE }
 		}
@@ -1501,11 +1503,11 @@ focus_tree = {
 	focus = {
 		id = SP_jb_revision_complete
 		icon = GFX_goal_generic_territory_or_war
-		x = -15
+		x = -11
 		y = 8
 		cost = @sp_major
-		prerequisite = { focus = SP_jb_reichsland }
 		prerequisite = { focus = SP_jb_corridor_and_danzig }
+		prerequisite = { focus = SP_jb_reichsland }
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ANNEXATION }
 		ai_will_do = {
 			factor = 5
@@ -1520,7 +1522,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_september_programme
 		icon = GFX_goal_generic_occupy_start_war
-		x = -15
+		x = -14
 		y = 9
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_revision_complete }
@@ -1541,7 +1543,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_luxembourg
 		icon = GFX_focus_generic_influence_benelux
-		x = -19
+		x = -16
 		y = 10
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_september_programme }
@@ -1572,7 +1574,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_belgian_question
 		icon = GFX_focus_generic_influence_benelux
-		x = -17
+		x = -14
 		y = 10
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_september_programme }
@@ -1591,7 +1593,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_longwy_briey
 		icon = GFX_focus_generic_mining_industry
-		x = -15
+		x = -12
 		y = 10
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_september_programme }
@@ -1613,7 +1615,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_revanche
 		icon = GFX_goal_generic_major_war
-		x = -15
+		x = -12
 		y = 11
 		cost = @sp_major
 		prerequisite = { focus = SP_jb_longwy_briey }
@@ -1654,11 +1656,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_peace_in_the_west
 		icon = GFX_focus_generic_the_council_of_europe
-		x = -15
+		x = -12
 		y = 11
 		cost = @sp_normal
-		prerequisite = { focus = SP_jb_september_programme }
-		prerequisite = { focus = SP_jb_steadfast_republic }
+		prerequisite = { focus = SP_jb_longwy_briey }
 		allow_branch = {
 			OR = {
 				has_country_flag = sp_unified_by_zollverein
@@ -1721,7 +1722,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_united_baltic_duchy
 		icon = GFX_focus_generic_baltic_sea_empire
-		x = -12
+		x = -10
 		y = 10
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_brest_litovsk_order }
@@ -1749,9 +1750,9 @@ focus_tree = {
 		id = SP_jb_kingdom_of_lithuania
 		icon = GFX_focus_generic_baltic_entente
 		x = -10
-		y = 10
+		y = 11
 		cost = @sp_normal
-		prerequisite = { focus = SP_jb_brest_litovsk_order }
+		prerequisite = { focus = SP_jb_united_baltic_duchy }
 		available = {
 			country_exists = LIT
 			LIT = { is_subject = no NOT = { has_war_with = ROOT } }
@@ -1830,10 +1831,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_georgia_and_the_caucasus
 		icon = GFX_focus_generic_befriend_monarchist_georgia
-		x = -4
-		y = 10
+		x = -6
+		y = 11
 		cost = @sp_normal
-		prerequisite = { focus = SP_jb_brest_litovsk_order }
+		prerequisite = { focus = SP_jb_hetmanate_of_ukraine }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		ai_will_do = {
 			factor = 2
@@ -1865,11 +1866,11 @@ focus_tree = {
 	focus = {
 		id = SP_jb_shield_of_eastern_europe
 		icon = GFX_goal_generic_fortify_city
-		x = -8
-		y = 11
+		x = -6
+		y = 12
 		cost = @sp_major
+		prerequisite = { focus = SP_jb_georgia_and_the_caucasus focus = SP_jb_hetmanate_of_ukraine }
 		prerequisite = { focus = SP_jb_united_baltic_duchy focus = SP_jb_kingdom_of_lithuania }
-		prerequisite = { focus = SP_jb_hetmanate_of_ukraine focus = SP_jb_georgia_and_the_caucasus }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			factor = 4
@@ -1905,10 +1906,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_mitteleuropa
 		icon = GFX_focus_GER_mitteleuropa
-		x = -28
-		y = 7
+		x = -24
+		y = 6
 		cost = @sp_normal
-		prerequisite = { focus = SP_jb_heart_of_europe }
+		prerequisite = { focus = SP_jb_austrian_question }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNATIONAL_TRADE }
 		ai_will_do = {
 			factor = 4
@@ -1927,8 +1928,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_danubian_union
 		icon = GFX_focus_HABSBURG_part_of_something_bigger
-		x = -30
-		y = 8
+		x = -26
+		y = 7
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_mitteleuropa }
 		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
@@ -1969,8 +1970,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_berlin_baghdad_railway
 		icon = GFX_focus_generic_befriend_turkey
-		x = -28
-		y = 8
+		x = -22
+		y = 7
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_mitteleuropa }
 		available = {
@@ -1994,8 +1995,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_the_balkans
 		icon = GFX_focus_generic_befriend_bulgaria
-		x = -26
-		y = 8
+		x = -24
+		y = 7
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_mitteleuropa }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -2029,11 +2030,11 @@ focus_tree = {
 	focus = {
 		id = SP_jb_central_european_market
 		icon = GFX_goal_generic_positive_trade_relations
-		x = -28
-		y = 9
+		x = -24
+		y = 8
 		cost = @sp_major
+		prerequisite = { focus = SP_jb_the_balkans focus = SP_jb_berlin_baghdad_railway }
 		prerequisite = { focus = SP_jb_danubian_union }
-		prerequisite = { focus = SP_jb_berlin_baghdad_railway focus = SP_jb_the_balkans }
 		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
 		ai_will_do = {
 			factor = 4
@@ -2060,7 +2061,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_place_in_the_sun
 		icon = GFX_goal_generic_more_territorial_claims
-		x = -32
+		x = -30
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_heart_of_europe }
@@ -2076,7 +2077,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_mittelafrika
 		icon = GFX_focus_generic_africa_liberation
-		x = -34
+		x = -32
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_place_in_the_sun }
@@ -2134,9 +2135,9 @@ focus_tree = {
 		id = SP_jb_pacific_colonies
 		icon = GFX_focus_generic_western_pacific
 		x = -32
-		y = 6
+		y = 7
 		cost = @sp_normal
-		prerequisite = { focus = SP_jb_place_in_the_sun }
+		prerequisite = { focus = SP_jb_mittelafrika }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		ai_will_do = {
 			factor = 2
@@ -2204,11 +2205,11 @@ focus_tree = {
 	focus = {
 		id = SP_jb_negotiation_or_force
 		icon = GFX_focus_generic_treaty
-		x = -33
-		y = 7
+		x = -32
+		y = 8
 		cost = @sp_normal
-		prerequisite = { focus = SP_jb_mittelafrika }
 		prerequisite = { focus = SP_jb_pacific_colonies }
+		prerequisite = { focus = SP_jb_mittelafrika }
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 3
@@ -2625,7 +2626,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_colonial_fleet
 		icon = GFX_focus_generic_africa_naval
-		x = -30
+		x = -29
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_place_in_the_sun }
@@ -2643,10 +2644,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_scapa_flow_revenge
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		x = -40
-		y = 5
+		x = -30
+		y = 7
 		cost = @sp_normal
-		prerequisite = { focus = SP_jb_heart_of_europe }
+		prerequisite = { focus = SP_jb_colonial_fleet }
 		mutually_exclusive = { focus = SP_jb_anglo_german_friendship }
 		search_filters = { FOCUS_FILTER_NAVY_XP }
 		ai_will_do = {
@@ -2665,10 +2666,10 @@ focus_tree = {
 	focus = {
 		id = SP_jb_anglo_german_friendship
 		icon = GFX_focus_generic_british_trade
-		x = -38
-		y = 5
+		x = -28
+		y = 7
 		cost = @sp_normal
-		prerequisite = { focus = SP_jb_heart_of_europe }
+		prerequisite = { focus = SP_jb_colonial_fleet }
 		mutually_exclusive = { focus = SP_jb_scapa_flow_revenge }
 		available = {
 			custom_trigger_tooltip = {
@@ -2690,8 +2691,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_new_tirpitz_plan
 		icon = GFX_focus_generic_large_navy
-		x = -39
-		y = 6
+		x = -30
+		y = 8
 		cost = @sp_major
 		prerequisite = { focus = SP_jb_scapa_flow_revenge focus = SP_jb_anglo_german_friendship }
 		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
@@ -2716,8 +2717,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_freedom_of_the_seas
 		icon = GFX_focus_generic_merchant_fleet
-		x = -39
-		y = 7
+		x = -30
+		y = 9
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_new_tirpitz_plan }
 		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE FOCUS_FILTER_NAVY_XP }
@@ -2737,8 +2738,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_export_revolution_west
 		icon = GFX_focus_generic_spur_communist_revolutions
-		x = -25
-		y = 10
+		x = -58
+		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_steadfast_council_republic }
 		allow_branch = {
@@ -2756,8 +2757,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_export_revolution_east
 		icon = GFX_focus_generic_infiltration
-		x = -23
-		y = 10
+		x = -56
+		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_steadfast_council_republic }
 		allow_branch = {
@@ -2775,8 +2776,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_comintern_in_berlin
 		icon = GFX_focus_generic_join_comintern
-		x = -21
-		y = 10
+		x = -54
+		y = 5
 		cost = @sp_major
 		prerequisite = { focus = SP_jb_steadfast_council_republic }
 		allow_branch = {
@@ -2814,8 +2815,8 @@ focus_tree = {
 	focus = {
 		id = SP_jb_european_council_republic
 		icon = GFX_focus_generic_communist
-		x = -23
-		y = 11
+		x = -58
+		y = 6
 		cost = @sp_major
 		prerequisite = { focus = SP_jb_export_revolution_west }
 		prerequisite = { focus = SP_jb_export_revolution_east }
