@@ -753,6 +753,10 @@ shared_focus = {
 	}
 	available = {
 		any_owned_state = { is_demilitarized_zone = yes }
+		custom_trigger_tooltip = {
+			tooltip = sp_rhine_zone_kept_tt
+			NOT = { has_country_flag = sp_rhi_keeps_dmz }
+		}
 	}
 	search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 	ai_will_do = {

@@ -59,3 +59,12 @@ sp_hanover = {
 		has_completed_focus = SP_HAN_british_support
 	}
 }
+
+# RANCANGAN.md 14.5 D: Rhineland's own decisions (stage 5).
+sp_rhineland = {
+	icon = generic_industry
+	visible = {
+		original_tag = RHI
+		has_completed_focus = SP_RHI_international_steel_cartel
+	}
+}

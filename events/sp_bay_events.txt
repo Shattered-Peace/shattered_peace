@@ -583,6 +583,10 @@ country_event = {
 				factor = 2
 				has_government = fascism
 			}
+			modifier = {
+				factor = 0.25
+				has_country_flag = sp_rhine_offers_steel
+			}
 		}
 		add_state_claim = 42
 		if = {
@@ -616,7 +620,13 @@ country_event = {
 
 	option = {
 		name = sp_bay.19.a
-		ai_chance = { factor = 55 }
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 3
+				has_country_flag = sp_rhi_welcomes_steel_trade
+			}
+		}
 		FROM = {
 			capital_scope = { add_resource = { type = steel amount = 8 } }
 			add_opinion_modifier = { target = ROOT modifier = sp_steel_for_grain }

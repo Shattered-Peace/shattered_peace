@@ -1,0 +1,18 @@
+# Shattered Peace: Rhineland's decisions (RANCANGAN.md 14.5 D, stage 5).
+
+sp_rhineland = {
+
+	# 14.5 D: the Steel Cartel's export quota to France and Belgium (after RDM3), 180 days at a time.
+	sp_steel_export_quota = {
+		icon = generic_industry
+		available = {
+			has_war = no
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			add_timed_idea = { idea = sp_steel_export_quota_idea days = 180 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+}

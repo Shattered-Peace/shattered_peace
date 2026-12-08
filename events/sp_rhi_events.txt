@@ -1,0 +1,458 @@
+# Shattered Peace: Rhenish events (namespace sp_rhi). Texts: RANCANGAN-EVENT.md wave 6.
+# Remilitarisation is the shared sp_ger.38; Bavaria's offer about the Palatinate is sp_bay.18 and .19.
+# sp_rhi.12 (the Rhenish choice in RL7) is not in the design's list; it carries RL7's two options.
+
+add_namespace = sp_rhi
+
+##### sp_rhi.1  Matthes or Adenauer (RD2) #####
+country_event = {
+	id = sp_rhi.1
+	title = sp_rhi.1.t
+	desc = sp_rhi.1.desc
+	picture = GFX_report_event_hol_cabinet_de_geer
+	is_triggered_only = yes
+
+	option = {
+		name = sp_rhi.1.a
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 0
+				has_country_flag = sp_ai_path_adenauer
+			}
+		}
+		set_country_flag = sp_rhi_matthes_line
+		custom_effect_tooltip = sp_rhi.1.a_tt
+	}
+	option = {
+		name = sp_rhi.1.b
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 0
+				has_country_flag = sp_ai_path_matthes
+			}
+		}
+		set_country_flag = sp_rhi_adenauer_line
+		custom_effect_tooltip = sp_rhi.1.b_tt
+	}
+}
+
+##### sp_rhi.2  The Free Rhenish Republic (news, after RDM4) #####
+news_event = {
+	id = sp_rhi.2
+	title = sp_rhi.2.t
+	desc = sp_rhi.2.desc
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = sp_rhi.2.a
+	}
+}
+
+##### sp_rhi.3  The Rhineland Asks to Go (France, after RDA3; FROM is Rhineland) #####
+country_event = {
+	id = sp_rhi.3
+	title = sp_rhi.3.t
+	desc = sp_rhi.3.desc
+	picture = GFX_report_event_gre_allied_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = sp_rhi.3.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 1.5
+				has_global_flag = sp_france_distracted
+			}
+		}
+		diplomatic_relation = {
+			country = FROM
+			relation = guarantee
+			active = no
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_protection_ended }
+		FROM = {
+			if = {
+				limit = { has_idea = sp_french_protectorate }
+				remove_ideas = sp_french_protectorate
+			}
+			set_temp_variable = { sp_legit_change = 10 }
+			sp_add_legitimacy = yes
+		}
+	}
+	option = {
+		name = sp_rhi.3.b
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0.25
+				has_global_flag = sp_france_distracted
+			}
+		}
+		diplomatic_relation = {
+			country = FROM
+			relation = guarantee
+			active = no
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_protection_bought_out }
+		FROM = {
+			if = {
+				limit = { has_idea = sp_french_protectorate }
+				remove_ideas = sp_french_protectorate
+			}
+			add_political_power = -100
+			set_temp_variable = { sp_legit_change = 10 }
+			sp_add_legitimacy = yes
+		}
+	}
+}
+
+##### sp_rhi.4  The Easter Saturday Massacre (RK3) #####
+country_event = {
+	id = sp_rhi.4
+	title = sp_rhi.4.t
+	desc = sp_rhi.4.desc
+	picture = GFX_report_event_europe_funeral
+	is_triggered_only = yes
+
+	option = {
+		name = sp_rhi.4.a
+		ai_chance = { factor = 60 }
+		add_popularity = { ideology = communism popularity = 0.05 }
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { add_opinion_modifier = { target = ROOT modifier = sp_easter_saturday_remembered } }
+		}
+	}
+	option = {
+		name = sp_rhi.4.b
+		ai_chance = { factor = 40 }
+		add_popularity = { ideology = communism popularity = 0.03 }
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { add_opinion_modifier = { target = ROOT modifier = sp_easter_saturday_mourned } }
+		}
+	}
+}
+
+##### sp_rhi.5  The Red Ruhr (RK4a peaceful, RK4b an uprising and civil war) #####
+country_event = {
+	id = sp_rhi.5
+	title = sp_rhi.5.t
+	desc = {
+		text = sp_rhi.5.desc
+		trigger = { has_country_flag = sp_rhi_red_peaceful }
+	}
+	desc = {
+		text = sp_rhi.5.desc_rising
+		trigger = { NOT = { has_country_flag = sp_rhi_red_peaceful } }
+	}
+	picture = GFX_report_event_spr_anarchist_uprising2
+	is_triggered_only = yes
+
+	# RK4a: a peaceful change
+	option = {
+		name = sp_rhi.5.a
+		trigger = { has_country_flag = sp_rhi_red_peaceful }
+		clr_country_flag = sp_rhi_red_peaceful
+		if = { limit = { NOT = { has_character = SP_RHI_wilhelm_zaisser } } recruit_character = SP_RHI_wilhelm_zaisser }
+		sp_take_power_communism = yes
+		promote_character = SP_RHI_wilhelm_zaisser
+		set_country_flag = sp_regime_changed
+	}
+	# RK4b: the Ruhr Red Army rises
+	option = {
+		name = sp_rhi.5.a
+		trigger = { NOT = { has_country_flag = sp_rhi_red_peaceful } }
+		sp_remember_old_regime = yes
+		if = { limit = { NOT = { has_character = SP_RHI_wilhelm_zaisser } } recruit_character = SP_RHI_wilhelm_zaisser }
+		sp_take_power_communism = yes
+		promote_character = SP_RHI_wilhelm_zaisser
+		set_country_flag = sp_regime_changed
+		if = {
+			limit = {
+				country_exists = SOV
+				SOV = { has_government = communism }
+			}
+			custom_effect_tooltip = sp_rhi.5.a_tt
+			hidden_effect = {
+				SOV = { send_equipment = { equipment = infantry_equipment amount = 1500 target = ROOT } }
+			}
+		}
+		custom_effect_tooltip = sp_ger.29.a_tt
+		hidden_effect = {
+			country_event = { id = sp_ger.29 days = 1 }
+		}
+	}
+}
+
+##### sp_rhi.6  A Red Flag on the Rhine (France, after RK6; FROM is Rhineland) #####
+country_event = {
+	id = sp_rhi.6
+	title = sp_rhi.6.t
+	desc = sp_rhi.6.desc
+	picture = GFX_report_event_gre_cabinet_meeting
+	is_triggered_only = yes
+
+	option = {
+		name = sp_rhi.6.a
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0.25
+				has_global_flag = sp_france_distracted
+			}
+		}
+		declare_war_on = {
+			target = FROM
+			type = topple_government
+		}
+	}
+	option = {
+		name = sp_rhi.6.b
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 1.5
+				has_global_flag = sp_france_distracted
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_red_rhine_watched }
+		custom_effect_tooltip = sp_rhi.6.b_tt
+		hidden_effect = {
+			every_owned_state = {
+				limit = {
+					any_neighbor_state = { is_owned_by = FROM }
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = {
+						all_provinces = yes
+						limit_to_border = yes
+					}
+				}
+			}
+		}
+	}
+}
+
+##### sp_rhi.7  The Shadow of the Rhine Line (RL2) #####
+country_event = {
+	id = sp_rhi.7
+	title = sp_rhi.7.t
+	desc = sp_rhi.7.desc
+	picture = GFX_report_event_soldiers_in_france
+	is_triggered_only = yes
+
+	option = {
+		name = sp_rhi.7.a
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				has_country_flag = sp_rhi_matthes_line
+			}
+		}
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { add_opinion_modifier = { target = ROOT modifier = sp_rhine_garrisons_accepted } }
+		}
+		set_temp_variable = { sp_legit_change = -5 }
+		sp_add_legitimacy = yes
+	}
+	option = {
+		name = sp_rhi.7.b
+		ai_chance = { factor = 60 }
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { add_opinion_modifier = { target = ROOT modifier = sp_rhine_garrisons_refused } }
+		}
+		set_temp_variable = { sp_legit_change = 3 }
+		sp_add_legitimacy = yes
+	}
+}
+
+##### sp_rhi.8  Eupen-Malmedy (Belgium, after RL3; FROM is Rhineland) #####
+country_event = {
+	id = sp_rhi.8
+	title = sp_rhi.8.t
+	desc = sp_rhi.8.desc
+	picture = GFX_report_event_BEL_leopold
+	is_triggered_only = yes
+
+	option = {
+		name = sp_rhi.8.a
+		ai_chance = { factor = 65 }
+		add_opinion_modifier = { target = FROM modifier = sp_eupen_good_neighbours }
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = sp_eupen_good_neighbours }
+			custom_effect_tooltip = SP_RHI_eupen_trade_tt
+			hidden_effect = {
+				add_to_variable = { sp_ref_trade = 0.02 }
+				sp_ensure_postwar_reforms = yes
+			}
+		}
+	}
+	option = {
+		name = sp_rhi.8.b
+		ai_chance = { factor = 35 }
+		add_opinion_modifier = { target = FROM modifier = sp_eupen_refused }
+	}
+}
+
+##### sp_rhi.9  A Zollverein Brother (Luxembourg, after RL4; FROM is Rhineland) #####
+country_event = {
+	id = sp_rhi.9
+	title = sp_rhi.9.t
+	desc = {
+		text = sp_rhi.9.desc
+		trigger = { FROM = { has_country_flag = sp_rhi_adenauer_line } }
+	}
+	desc = {
+		text = sp_rhi.9.desc_cartel
+		trigger = { FROM = { NOT = { has_country_flag = sp_rhi_adenauer_line } } }
+	}
+	picture = GFX_report_event_SWE_riksdag
+	is_triggered_only = yes
+
+	option = {
+		name = sp_rhi.9.a
+		ai_chance = { factor = 45 }
+		add_opinion_modifier = { target = FROM modifier = sp_old_door_open }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_old_door_open } }
+		if = {
+			limit = {
+				FROM = { has_country_flag = sp_rhi_adenauer_line }
+				has_global_flag = sp_zollverein_exists
+				NOT = { has_country_flag = sp_zollverein_member }
+			}
+			sp_join_zollverein = yes
+		}
+		else = {
+			set_country_flag = sp_steel_cartel_member
+			add_opinion_modifier = { target = FROM modifier = sp_steel_cartel }
+			FROM = { add_opinion_modifier = { target = ROOT modifier = sp_steel_cartel } }
+			custom_effect_tooltip = sp_rhi.9.a_tt
+		}
+	}
+	option = {
+		name = sp_rhi.9.b
+		ai_chance = { factor = 55 }
+		add_opinion_modifier = { target = FROM modifier = sp_luxembourg_courtesy }
+	}
+}
+
+##### sp_rhi.10  An Answer for Munich (RL6, when Bavaria claims the Palatinate) #####
+country_event = {
+	id = sp_rhi.10
+	title = sp_rhi.10.t
+	desc = sp_rhi.10.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = sp_rhi.10.a
+		ai_chance = { factor = 60 }
+		custom_effect_tooltip = sp_rhi.10.a_tt
+		hidden_effect = {
+			BAY = {
+				set_country_flag = sp_rhine_offers_steel
+				country_event = { id = sp_bay.18 days = 3 }
+			}
+		}
+	}
+	option = {
+		name = sp_rhi.10.b
+		ai_chance = { factor = 40 }
+		if = {
+			limit = { owns_state = 42 }
+			42 = {
+				add_building_construction = {
+					type = bunker
+					level = 1
+					instant_build = yes
+					province = {
+						all_provinces = yes
+						limit_to_border = yes
+					}
+				}
+			}
+		}
+		BAY = { add_opinion_modifier = { target = ROOT modifier = sp_palatinate_kept } }
+	}
+}
+
+##### sp_rhi.11  The Divided Ruhr (Prussia, after RL7; FROM is Rhineland) #####
+country_event = {
+	id = sp_rhi.11
+	title = sp_rhi.11.t
+	desc = sp_rhi.11.desc
+	picture = GFX_report_event_FIN_petsamo_mine
+	is_triggered_only = yes
+
+	option = {
+		name = sp_rhi.11.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 0.5
+				has_government = fascism
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_ruhr_syndicate }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_ruhr_syndicate } }
+		sp_lean_unity = yes
+		custom_effect_tooltip = SP_RHI_ruhr_syndicate_tt
+		hidden_effect = {
+			add_to_variable = { sp_ref_output = 0.03 }
+			sp_ensure_postwar_reforms = yes
+		}
+		FROM = {
+			sp_lean_unity = yes
+			custom_effect_tooltip = SP_RHI_ruhr_syndicate_tt
+			hidden_effect = {
+				add_to_variable = { sp_ref_output = 0.03 }
+				sp_ensure_postwar_reforms = yes
+			}
+		}
+	}
+	option = {
+		name = sp_rhi.11.b
+		ai_chance = { factor = 40 }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_ruhr_refused } }
+	}
+}
+
+##### sp_rhi.12  The Divided Ruhr: our proposal (RL7) #####
+country_event = {
+	id = sp_rhi.12
+	title = sp_rhi.12.t
+	desc = sp_rhi.12.desc
+	picture = GFX_report_event_FIN_petsamo_mine
+	is_triggered_only = yes
+
+	# After RDA4 "The State Council": the syndicate, by agreement with Prussia
+	option = {
+		name = sp_rhi.12.a
+		trigger = {
+			has_completed_focus = SP_RHI_state_council
+			NOT = { has_government = communism }
+		}
+		custom_effect_tooltip = sp_rhi.12.a_tt
+		hidden_effect = {
+			PRE = { country_event = { id = sp_rhi.11 days = 3 } }
+		}
+	}
+	# The communist path only: Westphalia's half of the Ruhr belongs to the council republic
+	option = {
+		name = sp_rhi.12.b
+		trigger = { has_government = communism }
+		add_state_claim = 57
+		PRE = { add_opinion_modifier = { target = ROOT modifier = sp_ruhr_claimed } }
+	}
+}

@@ -1,0 +1,49 @@
+# Shattered Peace: Rhenish figures (RANCANGAN.md 13.8, stage 5). Josef Matthes, the starting leader, is
+# the vanilla RHI_josef_friedrich_matthes. Zaisser has no portrait yet (stage 9) and shows a generic face.
+characters = {
+
+	# Democratic path, Adenauer line (RDA1): Mayor of Cologne since 1917 (Centre Party).
+	SP_RHI_konrad_adenauer = {
+		name = SP_RHI_konrad_adenauer
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_konrad_adenauer
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# Communist path (RK4a or RK4b): military leader of the Ruhr Red Army in 1920, later trained by the
+	# Comintern. He leads from the takeover; RK5 "Zaisser Leads" settles the council republic.
+	SP_RHI_wilhelm_zaisser = {
+		name = SP_RHI_wilhelm_zaisser
+		country_leader = {
+			ideology = leninism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# RK4b: a young miner in the Ruhr Red Army of 1920, later a writer. Commander of the uprising.
+	SP_RHI_hans_marchwitza = {
+		name = SP_RHI_hans_marchwitza
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_hans_marchwitza
+				small = GFX_portrait_GER_hans_marchwitza_small
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 2
+		}
+	}
+}

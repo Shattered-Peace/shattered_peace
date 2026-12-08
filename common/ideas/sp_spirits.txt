@@ -512,5 +512,16 @@ ideas = {
 				political_power_factor = -0.15
 			}
 		}
+
+		# Rhineland's decision "Steel Export Quota" (14.5 D), timed, 180 days: steel sold to the cartel.
+		sp_steel_export_quota_idea = {
+			picture = export_focus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				min_export = 0.15
+				consumer_goods_factor = -0.03
+			}
+		}
 	}
 }

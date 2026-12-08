@@ -19,6 +19,10 @@ on_actions = {
 				limit = { country_exists = BAY }
 				BAY = { sp_bay_on_startup = yes }
 			}
+			if = {									# Rhineland: AI path (13.8)
+				limit = { country_exists = RHI }
+				RHI = { sp_rhi_on_startup = yes }
+			}
 			if = {									# Hanover: AI path, Langensalza 1936 (13.7)
 				limit = { country_exists = HAN }
 				HAN = { sp_han_on_startup = yes }

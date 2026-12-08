@@ -1,0 +1,23 @@
+# Shattered Peace: Rhenish effects (RANCANGAN.md 13.8, stage 5).
+
+##### Startup (13.8 "Kecenderungan AI Rhineland") #####
+# Both democratic lines also set sp_ai_path_democracy, which RD1 and RD2 follow.
+
+sp_rhi_on_startup = {
+	if = {
+		limit = { is_ai = yes }
+		random_list = {
+			45 = {
+				set_country_flag = sp_ai_path_democracy
+				set_country_flag = sp_ai_path_adenauer
+			}
+			35 = {
+				set_country_flag = sp_ai_path_democracy
+				set_country_flag = sp_ai_path_matthes
+			}
+			20 = {
+				set_country_flag = sp_ai_path_communism
+			}
+		}
+	}
+}

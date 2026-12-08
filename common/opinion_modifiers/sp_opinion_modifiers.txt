@@ -411,4 +411,85 @@ opinion_modifiers = {
 	sp_hansa_refused = {
 		value = -5
 	}
+
+	# Rhineland (13.8, stage 5)
+	sp_rhine_defence_pact = {
+		value = 25
+	}
+	sp_steel_cartel = {
+		trade = yes
+		value = 15
+	}
+	sp_coal_steel_community = {
+		trade = yes
+		value = 10
+	}
+	sp_state_council = {
+		value = 15
+	}
+	sp_rhine_comrades = {
+		value = 20
+	}
+	sp_ford_cologne = {
+		value = 10
+	}
+	sp_paris_deepened = {
+		value = 15
+	}
+	sp_paris_renegotiated = {
+		value = 5
+	}
+	sp_british_counterweight = {
+		value = 15
+	}
+	sp_rotterdam_gateway = {
+		trade = yes
+		value = 10
+	}
+	sp_protection_ended = {
+		value = -10
+	}
+	sp_protection_bought_out = {
+		value = -20
+	}
+	sp_easter_saturday_remembered = {
+		value = -15
+	}
+	sp_easter_saturday_mourned = {
+		value = -5
+	}
+	sp_red_rhine_watched = {
+		value = -30
+	}
+	sp_rhine_garrisons_accepted = {
+		value = 15
+	}
+	sp_rhine_garrisons_refused = {
+		value = -10
+	}
+	sp_eupen_good_neighbours = {
+		trade = yes
+		value = 20
+	}
+	sp_eupen_refused = {
+		value = -5
+	}
+	sp_old_door_open = {
+		value = 20
+	}
+	sp_luxembourg_courtesy = {
+		value = 5
+	}
+	sp_palatinate_kept = {
+		value = -10
+	}
+	sp_ruhr_syndicate = {
+		value = 20
+	}
+	sp_ruhr_refused = {
+		value = -10
+	}
+	sp_ruhr_claimed = {
+		value = -15
+	}
 }
