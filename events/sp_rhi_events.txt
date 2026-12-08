@@ -162,6 +162,8 @@ country_event = {
 		sp_take_power_communism = yes
 		promote_character = SP_RHI_wilhelm_zaisser
 		set_country_flag = sp_regime_changed
+		clr_country_flag = sp_rhi_matthes_line
+		clr_country_flag = sp_rhi_adenauer_line
 	}
 	# RK4b: the Ruhr Red Army rises
 	option = {
@@ -172,6 +174,8 @@ country_event = {
 		sp_take_power_communism = yes
 		promote_character = SP_RHI_wilhelm_zaisser
 		set_country_flag = sp_regime_changed
+		clr_country_flag = sp_rhi_matthes_line
+		clr_country_flag = sp_rhi_adenauer_line
 		if = {
 			limit = {
 				country_exists = SOV
@@ -359,8 +363,10 @@ country_event = {
 		name = sp_rhi.10.a
 		ai_chance = { factor = 60 }
 		custom_effect_tooltip = sp_rhi.10.a_tt
+		set_country_flag = sp_rhi_welcomes_steel_trade
 		hidden_effect = {
 			BAY = {
+				clr_country_flag = sp_bay_trade_refused
 				set_country_flag = sp_rhine_offers_steel
 				country_event = { id = sp_bay.18 days = 3 }
 			}
@@ -370,7 +376,10 @@ country_event = {
 		name = sp_rhi.10.b
 		ai_chance = { factor = 40 }
 		if = {
-			limit = { owns_state = 42 }
+			limit = {
+				owns_state = 42
+				42 = { is_demilitarized_zone = no }
+			}
 			42 = {
 				add_building_construction = {
 					type = bunker
@@ -382,6 +391,9 @@ country_event = {
 					}
 				}
 			}
+		}
+		else = {
+			add_war_support = 0.03
 		}
 		BAY = { add_opinion_modifier = { target = ROOT modifier = sp_palatinate_kept } }
 	}

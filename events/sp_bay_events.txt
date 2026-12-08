@@ -588,6 +588,7 @@ country_event = {
 				has_country_flag = sp_rhine_offers_steel
 			}
 		}
+		clr_country_flag = sp_rhine_offers_steel
 		add_state_claim = 42
 		if = {
 			limit = { country_exists = RHI }
@@ -602,6 +603,7 @@ country_event = {
 			NOT = { has_country_flag = sp_bay_trade_refused }
 		}
 		ai_chance = { factor = 60 }
+		clr_country_flag = sp_rhine_offers_steel
 		sp_lean_unity = yes
 		custom_effect_tooltip = sp_bay.18.b_tt
 		hidden_effect = {

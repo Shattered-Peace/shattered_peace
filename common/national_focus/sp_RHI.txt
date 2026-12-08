@@ -249,6 +249,9 @@ focus_tree = {
 			country_exists = FRA
 			FRA = { NOT = { has_war_with = ROOT } }
 		}
+		bypass = {
+			NOT = { country_exists = FRA }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 4
@@ -267,8 +270,11 @@ focus_tree = {
 			}
 			FRA = { add_opinion_modifier = { target = ROOT modifier = sp_rhine_defence_pact } }
 			add_opinion_modifier = { target = FRA modifier = sp_rhine_defence_pact }
-			set_country_flag = sp_rhi_keeps_dmz
-			custom_effect_tooltip = SP_RHI_keeps_dmz_tt
+			if = {
+				limit = { any_owned_state = { is_demilitarized_zone = yes } }
+				set_country_flag = sp_rhi_keeps_dmz
+				custom_effect_tooltip = SP_RHI_keeps_dmz_tt
+			}
 		}
 	}
 
@@ -443,7 +449,10 @@ focus_tree = {
 		}
 		completion_reward = {
 			if = {
-				limit = { country_exists = FRA }
+				limit = {
+					country_exists = FRA
+					has_idea = sp_french_protectorate
+				}
 				FRA = { country_event = { id = sp_rhi.3 days = 3 } }
 				custom_effect_tooltip = SP_RHI_ask_france_tt
 			}
@@ -552,7 +561,7 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
-			add_popularity = { ideology = communism popularity = 0.10 }
+			add_popularity = { ideology = communism popularity = 0.05 }
 		}
 	}
 
@@ -754,9 +763,17 @@ focus_tree = {
 			factor = 4
 		}
 		completion_reward = {
-			51 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			# Arms factories cannot stand in the demilitarised zone (disabled_in_dmz): until 51 is
+			# remilitarised, Krupp works for us from outside it (an offsite factory, as vanilla does).
+			if = {
+				limit = { 51 = { is_demilitarized_zone = no } }
+				51 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				add_offsite_building = { type = arms_factory level = 1 }
 			}
 			add_tech_bonus = {
 				name = SP_RHI_krupp_in_essen
@@ -990,6 +1007,9 @@ focus_tree = {
 		prerequisite = { focus = SP_RHI_between_paris_and_berlin }
 		available = {
 			country_exists = FRA
+		}
+		bypass = {
+			NOT = { country_exists = FRA }
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
