@@ -148,7 +148,7 @@ country_event = {
 			}
 			reduce_focus_completion_cost = {
 				focus = SP_wpb_defy_versailles
-				cost = 5
+				cost = 35	# days: half of 70
 			}
 		}
 		add_war_support = 0.05
@@ -895,7 +895,7 @@ country_event = {
 		name = sp_ger.33.a
 		clr_country_flag = sp_kaiser_wilhelm_ii
 		set_country_flag = sp_king_crown_prince
-		recruit_character = SP_PRE_crown_prince_wilhelm
+		if = { limit = { NOT = { has_character = SP_PRE_crown_prince_wilhelm } } recruit_character = SP_PRE_crown_prince_wilhelm }
 		if = {
 			limit = { has_government = democratic }
 			promote_character = {
@@ -924,7 +924,7 @@ country_event = {
 	option = {
 		name = sp_ger.34.a
 		ai_chance = { factor = 60 }
-		recruit_character = SP_PRE_crown_prince_wilhelm
+		if = { limit = { NOT = { has_character = SP_PRE_crown_prince_wilhelm } } recruit_character = SP_PRE_crown_prince_wilhelm }
 		promote_character = {
 			character = SP_PRE_crown_prince_wilhelm
 			ideology = sp_monarchism
@@ -933,6 +933,18 @@ country_event = {
 		set_country_flag = sp_king_crown_prince
 		remove_ideas = sp_hohenzollern_regency
 		retire_character = PRE_eitel_friedrich
+		# The monarchy path goes on from here: absolute or constitutional (13.2 M3a, M3b).
+		if = {
+			limit = { NOT = { has_completed_focus = SP_PRE_call_from_doorn } }
+			unlock_national_focus = SP_PRE_call_from_doorn
+		}
+		if = {
+			limit = {
+				NOT = { has_completed_focus = SP_PRE_crown_prince_takes_throne }
+				NOT = { has_completed_focus = SP_PRE_return_of_wilhelm_ii }
+			}
+			unlock_national_focus = SP_PRE_crown_prince_takes_throne
+		}
 	}
 	option = {
 		name = sp_ger.34.b

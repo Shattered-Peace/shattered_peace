@@ -91,7 +91,7 @@ country_event = {
 	option = {
 		name = sp_pre.3.a
 		ai_chance = { factor = 50 }
-		reduce_focus_completion_cost = { focus = SP_PRE_return_of_wilhelm_ii cost = 3 }
+		reduce_focus_completion_cost = { focus = SP_PRE_return_of_wilhelm_ii cost = 18 }
 		if = {
 			limit = { country_exists = HOL }
 			HOL = { add_opinion_modifier = { target = ROOT modifier = sp_doorn_letter } }
@@ -100,7 +100,7 @@ country_event = {
 	option = {
 		name = sp_pre.3.b
 		ai_chance = { factor = 50 }
-		reduce_focus_completion_cost = { focus = SP_PRE_crown_prince_takes_throne cost = 3 }
+		reduce_focus_completion_cost = { focus = SP_PRE_crown_prince_takes_throne cost = 18 }
 	}
 }
 
@@ -147,7 +147,7 @@ news_event = {
 	option = {
 		name = sp_pre.5.a
 		trigger = { original_tag = PRE }
-		recruit_character = SP_PRE_wilhelm_ii
+		if = { limit = { NOT = { has_character = SP_PRE_wilhelm_ii } } recruit_character = SP_PRE_wilhelm_ii }
 		promote_character = {
 			character = SP_PRE_wilhelm_ii
 			ideology = sp_monarchism
@@ -279,7 +279,7 @@ country_event = {
 	option = {
 		name = sp_pre.10.a
 		sp_remember_old_regime = yes
-		recruit_character = SP_PRE_otto_braun
+		if = { limit = { NOT = { has_character = SP_PRE_otto_braun } } recruit_character = SP_PRE_otto_braun }
 		sp_take_power_democratic = yes
 		promote_character = SP_PRE_otto_braun
 		set_country_flag = sp_regime_changed
@@ -419,11 +419,7 @@ country_event = {
 			}
 		}
 		FROM = { set_country_flag = sp_hanover_transit }
-		diplomatic_relation = {
-			country = FROM
-			relation = military_access
-			active = yes
-		}
+		give_military_access = FROM
 		add_ideas = sp_transit_fees
 		add_opinion_modifier = { target = FROM modifier = sp_transit_granted }
 		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_transit_granted } }
@@ -738,6 +734,9 @@ country_event = {
 
 	immediate = {
 		if = {
+			limit = { date > 1941.6.3 }	# Wilhelm II died on 4 June 1941: no more asking
+		}
+		else_if = {
 			limit = { country_exists = HOL }
 			HOL = { country_event = { id = sp_pre.4 days = 1 } }
 		}
@@ -809,7 +808,10 @@ country_event = {
 			country_event = { id = sp_ger.34 days = 1 }
 		}
 		else = {
-			retire_character = PRE_eitel_friedrich
+			every_country = {	# after a coup he may be on the old regime's side
+				limit = { has_character = PRE_eitel_friedrich }
+				retire_character = PRE_eitel_friedrich
+			}
 		}
 	}
 }

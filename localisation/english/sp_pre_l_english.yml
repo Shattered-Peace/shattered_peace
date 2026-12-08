@@ -232,3 +232,7 @@
  sp_ger.34.b: "The Regency Council will govern together."
  sp_ger.34.c: "It is time for the people to decide."
  sp_ger.34.c_tt: "The Constitution of 1920 can be restored without the usual §Y40%§! democratic support."
+
+ # Review fixes (stage 4)
+ SP_PRE_no_king_yet_tt: "No Hohenzollern king is on the throne yet"
+ SP_PRE_kaiser_alive_tt: "Wilhelm II is still alive (before 4 June 1941)"

@@ -92,6 +92,7 @@ focus_tree = {
 				date < 1936.6.27
 			}
 		}
+		continue_if_invalid = yes
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_BALANCE_OF_POWER }
 		ai_will_do = {
 			factor = 10
@@ -181,6 +182,14 @@ focus_tree = {
 				tooltip = sp_no_regime_change_yet_tt
 				NOT = { has_country_flag = sp_regime_changed }
 			}
+			custom_trigger_tooltip = {
+				tooltip = SP_PRE_no_king_yet_tt
+				NOT = { has_country_flag = sp_prussian_king_returned }
+			}
+			custom_trigger_tooltip = {
+				tooltip = SP_PRE_kaiser_alive_tt
+				date < 1941.6.4
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
@@ -221,6 +230,10 @@ focus_tree = {
 				tooltip = sp_no_regime_change_yet_tt
 				NOT = { has_country_flag = sp_regime_changed }
 			}
+			custom_trigger_tooltip = {
+				tooltip = SP_PRE_no_king_yet_tt
+				NOT = { has_country_flag = sp_prussian_king_returned }
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
@@ -235,7 +248,7 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
-			recruit_character = SP_PRE_crown_prince_wilhelm
+			if = { limit = { NOT = { has_character = SP_PRE_crown_prince_wilhelm } } recruit_character = SP_PRE_crown_prince_wilhelm }
 			promote_character = {
 				character = SP_PRE_crown_prince_wilhelm
 				ideology = sp_monarchism
@@ -465,7 +478,7 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
-			recruit_character = SP_PRE_otto_braun
+			if = { limit = { NOT = { has_character = SP_PRE_otto_braun } } recruit_character = SP_PRE_otto_braun }
 			country_event = { id = sp_pre.9 }
 		}
 	}
@@ -504,7 +517,7 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
-			recruit_character = SP_PRE_otto_braun
+			if = { limit = { NOT = { has_character = SP_PRE_otto_braun } } recruit_character = SP_PRE_otto_braun }
 			sp_take_power_democratic = yes
 			promote_character = SP_PRE_otto_braun
 			set_country_flag = sp_regime_changed
@@ -539,6 +552,7 @@ focus_tree = {
 				democratic < 0.40
 			}
 		}
+		continue_if_invalid = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 1
@@ -680,7 +694,7 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
-			recruit_character = SP_PRE_august_von_mackensen
+			if = { limit = { NOT = { has_character = SP_PRE_august_von_mackensen } } recruit_character = SP_PRE_august_von_mackensen }
 			set_country_flag = sp_pre_junta_mackensen
 			add_war_support = 0.10
 			army_experience = 25
@@ -736,7 +750,7 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
-			recruit_character = SP_PRE_hermann_ehrhardt
+			if = { limit = { NOT = { has_character = SP_PRE_hermann_ehrhardt } } recruit_character = SP_PRE_hermann_ehrhardt }
 			set_country_flag = sp_pre_regime_ehrhardt
 			add_manpower = 10000
 			add_war_support = 0.15
@@ -972,7 +986,7 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
-			recruit_character = SP_PRE_ernst_thalmann
+			if = { limit = { NOT = { has_character = SP_PRE_ernst_thalmann } } recruit_character = SP_PRE_ernst_thalmann }
 			country_event = { id = sp_pre.14 }
 		}
 	}
@@ -993,7 +1007,7 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			recruit_character = SP_PRE_wilhelm_pieck
+			if = { limit = { NOT = { has_character = SP_PRE_wilhelm_pieck } } recruit_character = SP_PRE_wilhelm_pieck }
 			add_stability = 0.10
 		}
 	}
@@ -1254,8 +1268,8 @@ focus_tree = {
 				add_to_variable = { sp_ref_research = 0.05 }
 				sp_ensure_postwar_reforms = yes
 			}
-			recruit_character = SP_PRE_konstantin_von_neurath
-			recruit_character = SP_PRE_wilhelm_von_gayl
+			if = { limit = { NOT = { has_character = SP_PRE_konstantin_von_neurath } } recruit_character = SP_PRE_konstantin_von_neurath }
+			if = { limit = { NOT = { has_character = SP_PRE_wilhelm_von_gayl } } recruit_character = SP_PRE_wilhelm_von_gayl }
 		}
 	}
 
@@ -1504,11 +1518,11 @@ focus_tree = {
 			}
 			if = {
 				limit = { NOT = { has_completed_focus = SP_PRE_call_from_doorn } }
-				reduce_focus_completion_cost = { focus = SP_PRE_call_from_doorn cost = 2 }
+				reduce_focus_completion_cost = { focus = SP_PRE_call_from_doorn cost = 14 }
 			}
 			if = {
 				limit = { NOT = { has_completed_focus = SP_PRE_return_of_wilhelm_ii } }
-				reduce_focus_completion_cost = { focus = SP_PRE_return_of_wilhelm_ii cost = 3 }
+				reduce_focus_completion_cost = { focus = SP_PRE_return_of_wilhelm_ii cost = 21 }
 			}
 		}
 	}
