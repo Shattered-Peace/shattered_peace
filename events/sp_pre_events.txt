@@ -714,7 +714,10 @@ country_event = {
 		add_opinion_modifier = { target = HAN modifier = sp_hanover_friendship }
 		HAN = { add_opinion_modifier = { target = ROOT modifier = sp_hanover_friendship } }
 		if = {
-			limit = { has_country_flag = sp_prussian_king_returned }
+			limit = {
+				has_country_flag = sp_prussian_king_returned
+				HAN = { has_character = HAN_ernest_august }
+			}
 			custom_effect_tooltip = sp_pre.24.a_tt
 			hidden_effect = {
 				HAN = { country_event = { id = sp_pre.8 days = 5 } }

@@ -220,7 +220,10 @@ country_event = {
 		sp_take_power_fascism = yes
 		promote_character = SP_HAN_alfred_hugenberg
 		set_country_flag = sp_regime_changed
-		custom_effect_tooltip = sp_han.7.a_tt
+		if = {
+			limit = { NOT = { has_country_flag = sp_han_fascist_coup } }
+			custom_effect_tooltip = sp_han.7.a_tt
+		}
 		if = {
 			limit = { has_country_flag = sp_han_fascist_coup }
 			clr_country_flag = sp_han_fascist_coup
@@ -338,7 +341,6 @@ country_event = {
 		}
 		add_opinion_modifier = { target = FROM modifier = sp_titles_restored }
 		FROM = {
-			set_country_flag = sp_han_titles_restored
 			if = {
 				limit = { NOT = { has_completed_focus = SP_HAN_british_support } }
 				reduce_focus_completion_cost = { focus = SP_HAN_british_support cost = 18 }

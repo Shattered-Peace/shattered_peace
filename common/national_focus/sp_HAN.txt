@@ -254,6 +254,12 @@ focus_tree = {
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_HAN_king_ernst_august }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SP_HAN_king_present_tt
+				has_character = HAN_ernest_august
+			}
+		}
 		search_filters = { FOCUS_FILTER_STABILITY }
 		ai_will_do = {
 			factor = 2
@@ -819,7 +825,7 @@ focus_tree = {
 		available = {
 			owns_state = 56
 		}
-		search_filters = { FOCUS_FILTER_NAVAL }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
 		ai_will_do = {
 			factor = 3
 		}
@@ -860,7 +866,7 @@ focus_tree = {
 		prerequisite = { focus = SP_HAN_norddeutscher_lloyd }
 		prerequisite = { focus = SP_HAN_ilsede_steel }
 		prerequisite = { focus = SP_HAN_wilhelmshaven_base }
-		search_filters = { FOCUS_FILTER_NAVAL FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
 			factor = 4
 		}
@@ -939,6 +945,10 @@ focus_tree = {
 		prerequisite = { focus = SP_HAN_old_friends_in_london }
 		available = {
 			country_exists = ENG
+			custom_trigger_tooltip = {
+				tooltip = SP_HAN_king_present_tt
+				has_character = HAN_ernest_august
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
@@ -979,6 +989,10 @@ focus_tree = {
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_british_support }
+		available = {
+			country_exists = ENG
+			ENG = { NOT = { has_war_with = ROOT } }
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 1
@@ -1060,6 +1074,10 @@ focus_tree = {
 			}
 			country_exists = PRE
 			PRE = { sp_may_take_crown_road = yes }
+			custom_trigger_tooltip = {
+				tooltip = SP_HAN_king_present_tt
+				has_character = HAN_ernest_august
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
@@ -1107,7 +1125,7 @@ focus_tree = {
 			factor = 2
 		}
 		completion_reward = {
-			set_global_flag = sp_seed_anglo_german_friendship
+			set_country_flag = sp_seed_anglo_german_friendship
 			custom_effect_tooltip = SP_HAN_anglo_german_seed_tt
 			if = {
 				limit = { country_exists = ENG }
