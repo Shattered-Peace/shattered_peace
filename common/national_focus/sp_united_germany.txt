@@ -1299,4 +1299,196 @@ focus_tree = {
 			}
 		}
 	}
+
+	focus = {
+		id = SP_jb_the_lost_lands
+		icon = GFX_goal_generic_more_territorial_claims
+		x = -9
+		y = 5
+		cost = @sp_quick
+		prerequisite = { focus = SP_jb_heart_of_europe }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			custom_effect_tooltip = SP_jb_lost_lands_tt
+		}
+	}
+
+	focus = {
+		id = SP_jb_league_or_arms
+		icon = GFX_focus_generic_league_of_nations
+		x = -9
+		y = 6
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_the_lost_lands }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			country_event = { id = sp_jb.19 }
+		}
+	}
+
+	focus = {
+		id = SP_jb_reichsland
+		icon = GFX_goal_generic_demand_territory
+		x = -15
+		y = 7
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_league_or_arms }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			if = {
+				limit = { NOT = { owns_state = 28 } }
+				add_state_claim = 28
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_eupen_malmedy
+		icon = GFX_focus_generic_influence_benelux
+		x = -13
+		y = 7
+		cost = @sp_quick
+		prerequisite = { focus = SP_jb_league_or_arms }
+		available = {
+			country_exists = BEL
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			BEL = { country_event = { id = sp_jb.7 days = 3 } }
+		}
+	}
+
+	focus = {
+		id = SP_jb_north_schleswig
+		icon = GFX_focus_generic_befriend_denmark
+		x = -11
+		y = 7
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_league_or_arms }
+		available = {
+			912 = { is_owned_by = DEN }
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			country_event = { id = sp_jb.16 }
+		}
+	}
+
+	focus = {
+		id = SP_jb_corridor_and_danzig
+		icon = GFX_focus_GER_danzig_or_war
+		x = -9
+		y = 7
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_league_or_arms }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			if = {
+				limit = { NOT = { owns_state = 85 } }
+				add_state_claim = 85
+			}
+			if = {
+				limit = { NOT = { owns_state = 807 } }
+				add_state_claim = 807
+			}
+			if = {
+				limit = { NOT = { owns_state = 86 } }
+				add_state_claim = 86
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_memel
+		icon = GFX_goal_generic_political_pressure
+		x = -7
+		y = 7
+		cost = @sp_quick
+		prerequisite = { focus = SP_jb_league_or_arms }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			if = {
+				limit = { NOT = { owns_state = 188 } }
+				add_state_claim = 188
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_upper_silesia
+		icon = GFX_goal_generic_more_territorial_claims
+		x = -5
+		y = 7
+		cost = @sp_quick
+		prerequisite = { focus = SP_jb_league_or_arms }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			if = {
+				limit = { NOT = { owns_state = 762 } }
+				add_state_claim = 762
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_sudeten_germans
+		icon = GFX_focus_generic_befriend_bohemia
+		x = -3
+		y = 7
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_league_or_arms }
+		available = {
+			69 = { is_owned_by = CZE }
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			country_event = { id = sp_jb.17 }
+		}
+	}
+
+	focus = {
+		id = SP_jb_revision_complete
+		icon = GFX_goal_generic_territory_or_war
+		x = -12
+		y = 8
+		cost = @sp_major
+		prerequisite = { focus = SP_jb_reichsland }
+		prerequisite = { focus = SP_jb_corridor_and_danzig }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			add_war_support = 0.10
+			set_country_flag = sp_jb_revision_done
+			custom_effect_tooltip = SP_jb_revision_done_tt
+		}
+	}
 }

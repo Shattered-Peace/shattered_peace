@@ -21,5 +21,15 @@ ideas = {
 				resistance_target = -0.10
 			}
 		}
+
+		# JV9 by arms (sp_jb.19): claims are pressed with the army, as Bismarck pressed his.
+		sp_jb_revision_by_arms = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				justify_war_goal_time = -0.5
+			}
+		}
 	}
 }

@@ -757,4 +757,28 @@ opinion_modifiers = {
 	sp_jb_berlin_line = {				# JR4
 		value = -15
 	}
+	sp_jb_league_path = {				# sp_jb.19 option 1
+		value = 10
+	}
+	sp_jb_eupen_plebiscite = {			# sp_jb.7
+		value = 20
+	}
+	sp_jb_eupen_refused = {				# sp_jb.7
+		value = -20
+	}
+	sp_jb_schleswig_plebiscite = {		# sp_jb.8
+		value = 15
+	}
+	sp_jb_schleswig_refused = {			# sp_jb.8
+		value = -15
+	}
+	sp_jb_sudeten_plebiscite = {		# sp_jb.18
+		value = 20
+	}
+	sp_jb_sudeten_refused = {			# sp_jb.18
+		value = -20
+	}
+	sp_jb_sudeten_pressure = {			# sp_jb.17 option 2
+		value = -30
+	}
 }

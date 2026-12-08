@@ -1,6 +1,7 @@
 # Shattered Peace: events of United Germany (namespace sp_jb). Texts: RANCANGAN-EVENT.md wave 8.
-# Stage 7, part 1 (A. Consolidation): sp_jb.1-4. sp_jb.11-13 carry the choices of JA11, JA13 and JA6,
-# which the design names without an event. sp_jb.5-10 come with the later parts of the tree.
+# Design events: sp_jb.1-4 (A. Consolidation), sp_jb.5-6 (B. Politics), sp_jb.7-8 (D. Revision); sp_jb.9-10
+# come with E. The war aims. Added events carry choices the design names without text: sp_jb.11-13 (JA11,
+# JA13, JA6), sp_jb.14-15 (JK2, JK3), sp_jb.16-19 (JV4, JV8 and Czechoslovakia's answer, JV9).
 
 add_namespace = sp_jb
 
@@ -737,5 +738,262 @@ country_event = {
 		name = sp_jb.15.b
 		ai_chance = { factor = 70 }
 		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_jb_crown_kept } }
+	}
+}
+
+##### sp_jb.19  The League or Arms? (JV9; the design names the choice, no text) #####
+country_event = {
+	id = sp_jb.19
+	title = sp_jb.19.t
+	desc = sp_jb.19.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	# The League: plebiscites need a stable, respected Germany (13.9 JV9).
+	option = {
+		name = sp_jb.19.a
+		trigger = { stability > 0.49 }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 3
+				has_country_flag = sp_unified_by_zollverein
+			}
+		}
+		set_country_flag = sp_jb_league_revision
+		add_stability = 0.03
+		custom_effect_tooltip = sp_jb.19.a_tt
+		every_country = {
+			limit = {
+				OR = {
+					tag = ENG
+					tag = FRA
+				}
+			}
+			add_opinion_modifier = { target = ROOT modifier = sp_jb_league_path }
+		}
+	}
+	option = {
+		name = sp_jb.19.b
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 3
+				OR = {
+					has_country_flag = sp_unified_by_crown
+					has_country_flag = sp_unified_by_reich
+				}
+			}
+		}
+		set_country_flag = sp_jb_revision_by_arms
+		add_ideas = sp_jb_revision_by_arms
+		add_war_support = 0.05
+	}
+}
+
+##### sp_jb.7  Eupen-Malmedy Once More (Belgium; FROM is United Germany, JV3) #####
+country_event = {
+	id = sp_jb.7
+	title = sp_jb.7.t
+	desc = sp_jb.7.desc
+	picture = GFX_report_event_BEL_leopold
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.7.a
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 1.5
+				FROM = { has_country_flag = sp_unified_by_zollverein }
+			}
+			modifier = {
+				factor = 2
+				FROM = { has_country_flag = sp_jb_league_revision }
+			}
+		}
+		custom_effect_tooltip = sp_jb.7.a_tt
+		add_opinion_modifier = { target = FROM modifier = sp_jb_eupen_plebiscite }
+		FROM = {
+			set_country_flag = sp_jb_eupen_returned
+			add_stability = 0.02
+		}
+	}
+	# No state of its own: a war goal would take all of Wallonia (34). The refusal is remembered for the
+	# Belgian Question of the war aims (13.9 JW3, part 5) instead.
+	option = {
+		name = sp_jb.7.b
+		ai_chance = { factor = 70 }
+		add_opinion_modifier = { target = FROM modifier = sp_jb_eupen_refused }
+		FROM = { set_country_flag = sp_jb_eupen_refused }
+		custom_effect_tooltip = sp_jb.7.b_tt
+	}
+}
+
+##### sp_jb.16  North Schleswig (JV4; the design names the choice, no text) #####
+country_event = {
+	id = sp_jb.16
+	title = sp_jb.16.t
+	desc = sp_jb.16.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.16.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				has_country_flag = sp_jb_league_revision
+			}
+		}
+		custom_effect_tooltip = sp_jb.16.a_tt
+		DEN = { country_event = { id = sp_jb.8 days = 3 } }
+	}
+	option = {
+		name = sp_jb.16.b
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				has_global_flag = sp_seed_north_schleswig
+			}
+			modifier = {
+				factor = 2
+				has_country_flag = sp_jb_revision_by_arms
+			}
+		}
+		add_state_claim = 912
+		DEN = { add_opinion_modifier = { target = ROOT modifier = sp_schleswig_claim } }
+	}
+}
+
+##### sp_jb.8  North Schleswig (Denmark; FROM is United Germany, sp_jb.16 option 1) #####
+country_event = {
+	id = sp_jb.8
+	title = sp_jb.8.t
+	desc = sp_jb.8.desc
+	picture = GFX_report_event_DEN_christian_x
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.8.a
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.5
+				FROM = { has_country_flag = sp_jb_league_revision }
+			}
+		}
+		custom_effect_tooltip = sp_jb.8.a_tt
+		set_global_flag = sp_north_schleswig_settled
+		add_opinion_modifier = { target = FROM modifier = sp_jb_schleswig_plebiscite }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_jb_schleswig_plebiscite } }
+		912 = { remove_claim_by = FROM }
+	}
+	option = {
+		name = sp_jb.8.b
+		ai_chance = { factor = 60 }
+		add_opinion_modifier = { target = FROM modifier = sp_jb_schleswig_refused }
+		if = {
+			limit = {
+				FROM = {
+					OR = {
+						has_country_flag = sp_unified_by_crown
+						has_country_flag = sp_unified_by_reich
+					}
+				}
+			}
+			FROM = {
+				create_wargoal = {
+					type = take_state_focus
+					target = ROOT
+					generator = { 912 }
+				}
+			}
+		}
+	}
+}
+
+##### sp_jb.17  The Sudeten Germans (JV8; the design names the choice, no text) #####
+country_event = {
+	id = sp_jb.17
+	title = sp_jb.17.t
+	desc = sp_jb.17.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.17.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				has_country_flag = sp_jb_league_revision
+			}
+		}
+		custom_effect_tooltip = sp_jb.17.a_tt
+		CZE = { country_event = { id = sp_jb.18 days = 3 } }
+	}
+	option = {
+		name = sp_jb.17.b
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				has_country_flag = sp_jb_revision_by_arms
+			}
+		}
+		add_state_claim = 69
+		add_named_threat = { threat = 2 name = sp_threat_sudeten_pressure }
+		CZE = { add_opinion_modifier = { target = ROOT modifier = sp_jb_sudeten_pressure } }
+	}
+}
+
+##### sp_jb.18  A Plebiscite in the Sudetenland? (Czechoslovakia; FROM is United Germany, sp_jb.17 option 1) #####
+country_event = {
+	id = sp_jb.18
+	title = sp_jb.18.t
+	desc = sp_jb.18.desc
+	picture = GFX_report_event_crowd_in_prague
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.18.a
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 2
+				FROM = { has_country_flag = sp_jb_league_revision }
+			}
+		}
+		custom_effect_tooltip = sp_jb.18.a_tt
+		add_opinion_modifier = { target = FROM modifier = sp_jb_sudeten_plebiscite }
+		if = {
+			limit = { owns_state = 69 }
+			FROM = { transfer_state = 69 }
+		}
+	}
+	option = {
+		name = sp_jb.18.b
+		ai_chance = { factor = 85 }
+		add_opinion_modifier = { target = FROM modifier = sp_jb_sudeten_refused }
+		if = {
+			limit = {
+				FROM = {
+					OR = {
+						has_country_flag = sp_unified_by_crown
+						has_country_flag = sp_unified_by_reich
+					}
+				}
+			}
+			FROM = {
+				create_wargoal = {
+					type = take_state_focus
+					target = ROOT
+					generator = { 69 }
+				}
+			}
+		}
 	}
 }
