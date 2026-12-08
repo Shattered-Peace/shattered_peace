@@ -55,16 +55,12 @@ characters = {
 		}
 	}
 
-	# Communist path BK4 and BK5: council communism, or anarchism after sp_bay.10.
+	# Communist path BK4 and BK5: council communism. After sp_bay.10's anarchist choice, sp_bay.11 swaps
+	# this role for anarchist_communism (two roles in one ideology group do not coexist).
 	SP_BAY_ernst_toller = {
 		name = SP_BAY_ernst_toller
 		country_leader = {
 			ideology = marxism
-			expire = "1965.1.1.1"
-			id = -1
-		}
-		country_leader = {
-			ideology = anarchist_communism
 			expire = "1965.1.1.1"
 			id = -1
 		}

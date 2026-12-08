@@ -504,6 +504,7 @@ focus_tree = {
 				has_country_flag = sp_regency_opened_democracy
 			}
 		}
+		continue_if_invalid = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 1
@@ -681,6 +682,7 @@ focus_tree = {
 				fascism > 0.19
 			}
 		}
+		continue_if_invalid = yes
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
 			factor = 1
@@ -737,6 +739,7 @@ focus_tree = {
 				fascism > 0.19
 			}
 		}
+		continue_if_invalid = yes
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
 		ai_will_do = {
 			factor = 1
@@ -973,6 +976,7 @@ focus_tree = {
 				communism > 0.24
 			}
 		}
+		continue_if_invalid = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 1

@@ -187,6 +187,10 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
+			remove_country_leader_role = {
+				character = BAY_rupprecht_of_bavaria
+				ideology = despotism
+			}
 			add_country_leader_role = {
 				character = BAY_rupprecht_of_bavaria
 				promote_leader = yes
@@ -377,6 +381,7 @@ focus_tree = {
 				democratic > 0.39
 			}
 		}
+		continue_if_invalid = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 1
@@ -538,6 +543,7 @@ focus_tree = {
 				fascism > 0.19
 			}
 		}
+		continue_if_invalid = yes
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			factor = 1
@@ -579,6 +585,7 @@ focus_tree = {
 				fascism > 0.19
 			}
 		}
+		continue_if_invalid = yes
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
 		ai_will_do = {
 			factor = 1
@@ -677,7 +684,7 @@ focus_tree = {
 				}
 				ROOT = {
 					create_wargoal = {
-						type = puppet
+						type = puppet_wargoal_focus
 						target = PREV
 					}
 				}
@@ -790,6 +797,7 @@ focus_tree = {
 				communism > 0.24
 			}
 		}
+		continue_if_invalid = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 1
@@ -991,7 +999,10 @@ focus_tree = {
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_bavaria_for_bavarians }
 		available = {
-			NOT = { has_global_flag = sp_south_league_exists }
+			OR = {
+				NOT = { has_global_flag = sp_south_league_exists }
+				has_country_flag = sp_south_league_leader
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
