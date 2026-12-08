@@ -545,5 +545,25 @@ ideas = {
 				stability_factor = 0.02
 			}
 		}
+
+		# Hesse sp_hes.4: the Ostend crash (timed, 90 days).
+		sp_ostend_mourning = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.03
+			}
+		}
+
+		# Hesse sp_hes.5: mourning Friedrich Karl (timed, 30 days).
+		sp_mourning_friedrich_karl = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.02
+			}
+		}
 	}
 }

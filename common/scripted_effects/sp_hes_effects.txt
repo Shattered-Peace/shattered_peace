@@ -1,0 +1,46 @@
+# Shattered Peace: Hessian effects (RANCANGAN.md 13.11, stage 6).
+
+##### Startup (13.11 "Kecenderungan AI" and the dated events) #####
+# HOI4 years have 365 days: 646 days is 9 October 1937, 684 days is 16 November 1937, 1607 days is
+# 28 May 1940.
+
+sp_hes_on_startup = {
+	if = {
+		limit = { is_ai = yes }
+		random_list = {
+			60 = {
+				set_country_flag = sp_ai_path_monarchy
+			}
+			40 = {
+				modifier = {
+					factor = 1.5
+					has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+				}
+				set_country_flag = sp_ai_path_democracy
+			}
+		}
+	}
+	country_event = { id = sp_hes.3 days = 646 }		# 9 October 1937: Ernst Ludwig dies
+	country_event = { id = sp_hes.101 days = 684 }		# 16 November 1937: the Ostend crash
+	country_event = { id = sp_hes.5 days = 1607 }		# 28 May 1940: Friedrich Karl dies
+}
+
+##### Frankfurt's consent (13.11 HSX1, sp_hes.1) #####
+# Run by the state that calls a Congress of Princes or the Constitutional Assembly (ROOT is that state).
+
+sp_ask_frankfurt = {
+	if = {
+		limit = {
+			NOT = { original_tag = HES }
+			country_exists = HES
+			HES = {
+				has_completed_focus = SP_HES_city_of_the_confederation
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		custom_effect_tooltip = sp_ask_frankfurt_tt
+		hidden_effect = {
+			HES = { country_event = { id = sp_hes.1 days = 1 } }
+		}
+	}
+}

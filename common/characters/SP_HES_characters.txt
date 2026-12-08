@@ -1,0 +1,16 @@
+# Shattered Peace: Hessian figures (RANCANGAN.md 13.11, stage 6). King Philipp is the vanilla
+# HES_philipp_of_hesse; his later roles are added with add_country_leader_role. Leuschner has no portrait
+# yet (stage 9) and shows a generic face. Mafalda, Ernst Ludwig, Georg Donatus, Friedrich Karl and
+# Wolfgang appear in events only.
+characters = {
+
+	# Democratic path HSD2: Hesse's interior minister from 1928, trade union leader (Social Democrat).
+	SP_HES_wilhelm_leuschner = {
+		name = SP_HES_wilhelm_leuschner
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

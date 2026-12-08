@@ -68,3 +68,12 @@ sp_rhineland = {
 		has_completed_focus = SP_RHI_international_steel_cartel
 	}
 }
+
+# RANCANGAN.md 13.11 HSL5: Hesse's own decisions (stage 6).
+sp_hesse = {
+	icon = generic_political_discourse
+	visible = {
+		original_tag = HES
+		has_completed_focus = SP_HES_city_that_unites
+	}
+}

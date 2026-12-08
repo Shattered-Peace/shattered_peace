@@ -1,0 +1,384 @@
+# Shattered Peace: Hessian events (namespace sp_hes). Texts: RANCANGAN-EVENT.md wave 7.
+# sp_hes.6-7 carry the mediation decision of HSL5; sp_hes.8-9 carry the choices of HSM3 and HSL2.
+# .101 is technical.
+
+add_namespace = sp_hes
+
+##### sp_hes.1  The Price of Frankfurt (another state calls a Congress of Princes or the Constitutional Assembly, after HSX1; FROM is that state) #####
+country_event = {
+	id = sp_hes.1
+	title = sp_hes.1.t
+	desc = {
+		text = sp_hes.1.desc_congress
+		trigger = { has_global_flag = sp_congress_in_session }
+	}
+	desc = {
+		text = sp_hes.1.desc_assembly
+		trigger = { NOT = { has_global_flag = sp_congress_in_session } }
+	}
+	picture = GFX_report_event_SWI_assembly_hall
+	is_triggered_only = yes
+
+	option = {
+		name = sp_hes.1.a
+		ai_chance = { factor = 50 }
+		set_temp_variable = { sp_legit_change = 3 }
+		sp_add_legitimacy = yes
+		add_opinion_modifier = { target = FROM modifier = sp_frankfurt_welcome }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_frankfurt_welcome } }
+		if = {
+			limit = {
+				has_completed_focus = SP_HES_host_of_the_paulskirche
+				NOT = { has_global_flag = sp_congress_in_session }
+			}
+			set_temp_variable = { sp_legit_change = 5 }
+			sp_add_legitimacy = yes
+			FROM = { add_political_power = 25 }
+		}
+	}
+	option = {
+		name = sp_hes.1.b
+		ai_chance = { factor = 35 }
+		FROM = { add_political_power = -50 }
+		add_political_power = 50
+		set_temp_variable = { sp_legit_change = 5 }
+		sp_add_legitimacy = yes
+		if = {
+			limit = {
+				has_completed_focus = SP_HES_host_of_the_paulskirche
+				NOT = { has_global_flag = sp_congress_in_session }
+			}
+			set_temp_variable = { sp_legit_change = 5 }
+			sp_add_legitimacy = yes
+			FROM = { add_political_power = 25 }
+		}
+	}
+	option = {
+		name = sp_hes.1.c
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 2
+				FROM = { original_tag = PRE }
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_frankfurt_refused }
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = sp_frankfurt_refused }
+			add_political_power = -50
+			set_temp_variable = { sp_legit_change = -3 }
+			sp_add_legitimacy = yes
+		}
+	}
+}
+
+##### sp_hes.2  A Harbour for Airships (Wurttemberg, after HSX4 if it took WX2; FROM is Hesse) #####
+country_event = {
+	id = sp_hes.2
+	title = sp_hes.2.t
+	desc = {
+		text = sp_hes.2.desc_hindenburg
+		trigger = { has_global_flag = sp_airship_hindenburg }
+	}
+	desc = {
+		text = sp_hes.2.desc_schwaben
+		trigger = { has_global_flag = sp_airship_schwaben }
+	}
+	desc = {
+		text = sp_hes.2.desc_deutschland
+		trigger = {
+			NOT = { has_global_flag = sp_airship_hindenburg }
+			NOT = { has_global_flag = sp_airship_schwaben }
+		}
+	}
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = sp_hes.2.a
+		ai_chance = { factor = 60 }
+		add_opinion_modifier = { target = FROM modifier = sp_airship_port }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_airship_port } }
+		sp_lean_unity = yes
+		custom_effect_tooltip = SP_HES_airship_trade_tt
+		hidden_effect = {
+			add_to_variable = { sp_ref_trade = 0.05 }
+			sp_ensure_postwar_reforms = yes
+		}
+		FROM = {
+			sp_lean_unity = yes
+			custom_effect_tooltip = SP_HES_airship_trade_tt
+			hidden_effect = {
+				add_to_variable = { sp_ref_trade = 0.05 }
+				sp_ensure_postwar_reforms = yes
+			}
+		}
+	}
+	option = {
+		name = sp_hes.2.b
+		ai_chance = { factor = 40 }
+		add_stability = 0.02
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_airship_port_refused } }
+	}
+}
+
+##### sp_hes.3  The Death of Ernst Ludwig (9 October 1937) #####
+country_event = {
+	id = sp_hes.3
+	title = sp_hes.3.t
+	desc = sp_hes.3.desc
+	picture = GFX_report_event_europe_funeral
+	is_triggered_only = yes
+
+	option = {
+		name = sp_hes.3.a
+		if = {
+			limit = { has_country_flag = sp_hes_darmstadt_embraced }
+			add_stability = 0.02
+		}
+		else = {
+			add_stability = -0.02
+		}
+	}
+}
+
+##### sp_hes.4  The Ostend Tragedy (16 November 1937, only if HSM3 embraced Darmstadt) #####
+country_event = {
+	id = sp_hes.4
+	title = sp_hes.4.t
+	desc = sp_hes.4.desc
+	picture = GFX_report_event_airplane_crash
+	is_triggered_only = yes
+
+	option = {
+		name = sp_hes.4.a
+		add_timed_idea = { idea = sp_ostend_mourning days = 90 }
+		every_country = {
+			limit = {
+				OR = {
+					tag = ENG
+					tag = GRE
+				}
+				exists = yes
+			}
+			add_opinion_modifier = { target = ROOT modifier = sp_ostend_condolences }
+		}
+	}
+}
+
+##### sp_hes.5  The Death of Friedrich Karl (28 May 1940) #####
+country_event = {
+	id = sp_hes.5
+	title = sp_hes.5.t
+	desc = {
+		text = sp_hes.5.desc
+		trigger = { has_country_leader = { character = HES_philipp_of_hesse ruling_only = yes } }
+	}
+	desc = {
+		text = sp_hes.5.desc_republic
+		trigger = { NOT = { has_country_leader = { character = HES_philipp_of_hesse ruling_only = yes } } }
+	}
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+
+	option = {
+		name = sp_hes.5.a
+		add_timed_idea = { idea = sp_mourning_friedrich_karl days = 30 }
+		set_country_flag = sp_seed_finnish_crown_wolfgang
+		custom_effect_tooltip = sp_hes.5.a_tt
+		if = {
+			limit = {
+				has_completed_focus = SP_HES_contact_with_helsinki
+				country_exists = FIN
+			}
+			FIN = { add_opinion_modifier = { target = ROOT modifier = sp_finnish_memory } }
+		}
+	}
+}
+
+##### sp_hes.6  Hesse Offers to Mediate (the decision of HSL5; ROOT is the state asked, FROM is Hesse) #####
+country_event = {
+	id = sp_hes.6
+	title = sp_hes.6.t
+	desc = {
+		text = sp_hes.6.desc
+		trigger = { has_event_target = sp_mediation_rival }
+	}
+	desc = {
+		text = sp_hes.6.desc_none
+		trigger = { NOT = { has_event_target = sp_mediation_rival } }
+	}
+	picture = GFX_report_event_SWI_assembly_hall
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			random_other_country = {
+				limit = {
+					sp_is_german_fragment = yes
+					NOT = { tag = FROM }
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+					ROOT = { has_opinion = { target = PREV value < -10 } }
+				}
+				save_event_target_as = sp_mediation_rival
+			}
+		}
+	}
+
+	option = {
+		name = sp_hes.6.a
+		trigger = { has_event_target = sp_mediation_rival }
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 1.5
+				has_opinion = { target = FROM value > 0 }
+			}
+		}
+		custom_effect_tooltip = sp_hes.6.a_tt
+		hidden_effect = {
+			event_target:sp_mediation_rival = { country_event = { id = sp_hes.7 days = 3 } }
+		}
+	}
+	option = {
+		name = sp_hes.6.b
+		trigger = { has_event_target = sp_mediation_rival }
+		ai_chance = { factor = 50 }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_mediation_declined } }
+	}
+	option = {
+		name = sp_hes.6.c
+		trigger = { NOT = { has_event_target = sp_mediation_rival } }
+	}
+}
+
+##### sp_hes.7  Peace at Frankfurt (the rival; FROM is the state that accepted Hesse's mediation) #####
+country_event = {
+	id = sp_hes.7
+	title = sp_hes.7.t
+	desc = sp_hes.7.desc
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = sp_hes.7.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 0.5
+				has_opinion = { target = FROM value < -40 }
+			}
+		}
+		diplomatic_relation = {
+			country = FROM
+			relation = non_aggression_pact
+			active = yes
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_frankfurt_peace }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_frankfurt_peace } }
+		if = {
+			limit = { country_exists = HES }
+			custom_effect_tooltip = sp_hes.7.a_tt
+			HES = {
+				set_temp_variable = { sp_legit_change = 3 }
+				sp_add_legitimacy = yes
+			}
+		}
+	}
+	option = {
+		name = sp_hes.7.b
+		ai_chance = { factor = 50 }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_mediation_rejected } }
+	}
+}
+
+##### sp_hes.8  Kassel or Darmstadt (HSM3) #####
+country_event = {
+	id = sp_hes.8
+	title = sp_hes.8.t
+	desc = sp_hes.8.desc
+	picture = GFX_report_event_royal_palace
+	is_triggered_only = yes
+
+	option = {
+		name = sp_hes.8.a
+		ai_chance = { factor = 60 }
+		if = {
+			limit = { has_idea = sp_fragile_union }
+			remove_ideas = sp_fragile_union
+		}
+		add_stability = 0.03
+		set_temp_variable = { sp_legit_change = 2 }
+		sp_add_legitimacy = yes
+		set_country_flag = sp_hes_darmstadt_embraced
+	}
+	option = {
+		name = sp_hes.8.b
+		ai_chance = { factor = 40 }
+		custom_effect_tooltip = SP_HES_kassel_tt
+		hidden_effect = {
+			add_to_variable = { sp_ref_pp = 0.10 }
+			sp_ensure_postwar_reforms = yes
+		}
+	}
+}
+
+##### sp_hes.9  On the Line of the Main (HSL2) #####
+country_event = {
+	id = sp_hes.9
+	title = sp_hes.9.t
+	desc = sp_hes.9.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = sp_hes.9.a
+		ai_chance = { factor = 50 }
+		if = {
+			limit = { has_global_flag = sp_south_league_exists }
+			set_country_flag = sp_south_league_member
+			clr_country_flag = sp_refused_south_league
+			random_other_country = {
+				limit = { has_country_flag = sp_south_league_leader }
+				if = {
+					limit = {
+						is_faction_leader = yes
+						ROOT = { is_in_faction = no }
+					}
+					add_to_faction = ROOT
+				}
+				add_opinion_modifier = { target = ROOT modifier = sp_south_league_ally }
+				ROOT = { add_opinion_modifier = { target = PREV modifier = sp_south_league_ally } }
+			}
+			custom_effect_tooltip = SP_HES_joins_league_tt
+		}
+		else = {
+			set_country_flag = sp_hes_awaits_league
+			custom_effect_tooltip = SP_HES_awaits_league_tt
+		}
+	}
+	option = {
+		name = sp_hes.9.b
+		ai_chance = { factor = 50 }
+		add_stability = 0.03
+		set_country_flag = sp_hes_neutral_on_main
+		custom_effect_tooltip = SP_HES_neutral_tt
+	}
+}
+
+##### Technical #####
+
+# 16 November 1937: the Ostend crash, only if the crown embraced the Darmstadt line (HSM3).
+country_event = {
+	id = sp_hes.101
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_country_flag = sp_hes_darmstadt_embraced }
+			country_event = { id = sp_hes.4 }
+		}
+	}
+}

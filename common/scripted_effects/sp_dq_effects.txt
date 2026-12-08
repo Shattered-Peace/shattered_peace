@@ -70,6 +70,12 @@ sp_zollverein_common_tariff = {
 sp_convene_constitutional_assembly = {
 	set_global_flag = sp_assembly_sitting
 	custom_effect_tooltip = sp_assembly_convenes_tt
+	sp_ask_frankfurt = yes
+	if = {						# 13.11 HSD5: Hesse calls the Assembly into its own Paulskirche
+		limit = { has_completed_focus = SP_HES_host_of_the_paulskirche }
+		set_temp_variable = { sp_legit_change = 5 }
+		sp_add_legitimacy = yes
+	}
 	hidden_effect = {
 		every_country = {
 			limit = { is_ai = no }
@@ -100,6 +106,7 @@ sp_call_congress_of_princes = {
 	set_country_flag = sp_congress_host
 	set_global_flag = sp_congress_in_session
 	custom_effect_tooltip = sp_congress_called_tt
+	sp_ask_frankfurt = yes
 	hidden_effect = {
 		every_other_country = {
 			limit = {

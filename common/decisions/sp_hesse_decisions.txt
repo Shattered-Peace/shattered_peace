@@ -1,0 +1,40 @@
+# Shattered Peace: Hesse's decisions (RANCANGAN.md 13.11, stage 6).
+
+sp_hesse = {
+
+	# HSL5: Hesse offers a neutral table to a German state that has a quarrel with another (sp_hes.6, .7).
+	# A successful mediation ends in a non-aggression pact and legitimacy +3 for Hesse.
+	sp_hes_mediate = {
+		icon = generic_political_discourse
+		targets = { PRE BAY SAX HAN RHI WUR THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				is_subject = no
+				has_war = no
+				any_other_country = {
+					sp_is_german_fragment = yes
+					NOT = { tag = ROOT }
+					is_subject = no
+					PREV = { has_opinion = { target = PREV value < -10 } }
+				}
+			}
+		}
+		available = {
+			has_war = no
+		}
+		cost = 50
+		days_re_enable = 180
+		complete_effect = {
+			custom_effect_tooltip = sp_hes_mediate_tt
+			hidden_effect = {
+				FROM = { country_event = { id = sp_hes.6 days = 2 } }
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+	}
+}

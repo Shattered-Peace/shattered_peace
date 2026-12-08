@@ -526,4 +526,53 @@ opinion_modifiers = {
 	sp_helium_request = {
 		value = 10
 	}
+
+	# Hesse (13.11, stage 6)
+	sp_mafalda_of_savoy = {
+		value = 25
+	}
+	sp_opel_gm = {
+		value = 10
+	}
+	sp_heart_of_germany_trade = {
+		trade = yes
+		value = 10
+	}
+	sp_mainz_reconciled = {
+		value = 15
+	}
+	sp_rhine_main_trade = {
+		trade = yes
+		value = 15
+	}
+	sp_helsinki_contact = {
+		value = 15
+	}
+	sp_frankfurt_welcome = {
+		value = 15
+	}
+	sp_frankfurt_refused = {
+		value = -20
+	}
+	sp_airship_port = {
+		value = 15
+	}
+	sp_airship_port_refused = {
+		value = -5
+	}
+	sp_ostend_condolences = {
+		value = 10
+	}
+	sp_finnish_memory = {
+		value = 10
+	}
+	sp_mediation_declined = {
+		value = -5
+	}
+	sp_frankfurt_peace = {
+		value = 10
+	}
+	sp_mediation_rejected = {
+		value = -10
+	}
 }

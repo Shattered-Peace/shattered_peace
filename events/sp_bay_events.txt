@@ -396,6 +396,14 @@ country_event = {
 				has_country_flag = sp_wur_awaits_league
 			}
 			modifier = {
+				add = 40
+				has_country_flag = sp_hes_awaits_league
+			}
+			modifier = {
+				factor = 0.1
+				has_country_flag = sp_hes_neutral_on_main
+			}
+			modifier = {
 				add = -5
 				original_tag = AUS
 			}

@@ -316,6 +316,10 @@ country_event = {
 				factor = 2
 				FROM = { has_country_flag = sp_welf_court }
 			}
+			modifier = {
+				factor = 2
+				FROM = { has_country_flag = sp_frankfurt_congress_hall }
+			}
 		}
 		set_country_flag = sp_congress_attends
 		custom_effect_tooltip = sp_ger.14.a_tt
