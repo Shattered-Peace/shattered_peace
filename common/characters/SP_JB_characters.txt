@@ -1,5 +1,6 @@
-# Shattered Peace: figures of United Germany (RANCANGAN.md 13.9, stage 7). Bruning and Luther have no
-# portrait yet (stage 9) and show a generic face; Erhard uses the game's own small portrait.
+# Shattered Peace: figures of United Germany (RANCANGAN.md 13.9, stage 7). Bruning has no portrait yet
+# (stage 9) and shows a generic face; Erhard uses the game's own small portrait. Hans Luther (sp_jb.6) is
+# the shared adviser SP_hans_luther (SP_shared_advisors.txt).
 characters = {
 
 	# JF5 The Freiburg School (Federation): economist from Furth, follower of the Freiburg ordoliberals.
@@ -29,10 +30,5 @@ characters = {
 	# monarchy (some historians doubt it).
 	SP_JB_heinrich_bruning = {
 		name = SP_JB_heinrich_bruning
-	}
-
-	# sp_jb.6 (Empire): finance minister who helped stabilise the mark at the end of 1923.
-	SP_JB_hans_luther = {
-		name = SP_JB_hans_luther
 	}
 }

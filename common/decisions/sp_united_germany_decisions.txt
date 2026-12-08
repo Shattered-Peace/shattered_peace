@@ -54,6 +54,10 @@ sp_united_germany = {
 				exists = yes
 				NOT = { tag = ROOT }
 				is_subject_of = ROOT
+				OR = {
+					has_government = neutrality
+					has_country_flag = sp_constitutional_monarchy
+				}
 			}
 		}
 		visible = {

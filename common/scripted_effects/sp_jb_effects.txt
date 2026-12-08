@@ -20,19 +20,111 @@ sp_jb_count_recognition = {
 }
 
 ##### JF4 The First Chancellor (sp_jb.5) #####
-# Up to four candidates from states that are part of the union, in the order of the design: Adenauer, Braun,
-# Goerdeler and Heuss first, then the others. The unifier's own candidate always qualifies, so there is
-# always at least one.
+# Up to four candidates. The unifier's own candidate comes first, so it is always there; then, in the
+# order of the design (Adenauer, Braun, Goerdeler, Heuss, then the others), candidates from states that
+# are part of the union: a state we annexed (we own its old capital) or a subject that he does not lead.
 
 sp_jb_pick_chancellor_candidates = {
 	set_temp_variable = { sp_jb_candidates = 0 }
 	if = {
 		limit = {
+			original_tag = RHI
+		}
+		set_country_flag = sp_jb_candidate_adenauer
+		add_to_temp_variable = { sp_jb_candidates = 1 }
+	}
+	if = {
+		limit = {
+			original_tag = PRE
+		}
+		set_country_flag = sp_jb_candidate_braun
+		add_to_temp_variable = { sp_jb_candidates = 1 }
+	}
+	if = {
+		limit = {
+			original_tag = SAX
+		}
+		set_country_flag = sp_jb_candidate_goerdeler
+		add_to_temp_variable = { sp_jb_candidates = 1 }
+	}
+	if = {
+		limit = {
+			original_tag = WUR
+		}
+		set_country_flag = sp_jb_candidate_heuss
+		add_to_temp_variable = { sp_jb_candidates = 1 }
+	}
+	if = {
+		limit = {
+			original_tag = BAY
+			date < 1938.8.4
+		}
+		set_country_flag = sp_jb_candidate_held
+		add_to_temp_variable = { sp_jb_candidates = 1 }
+	}
+	if = {
+		limit = {
+			original_tag = BAY
+			date > 1938.8.3
+		}
+		set_country_flag = sp_jb_candidate_schaffer
+		add_to_temp_variable = { sp_jb_candidates = 1 }
+	}
+	if = {
+		limit = {
+			original_tag = HAN
+		}
+		set_country_flag = sp_jb_candidate_noske
+		add_to_temp_variable = { sp_jb_candidates = 1 }
+	}
+	if = {
+		limit = {
+			original_tag = HES
+		}
+		set_country_flag = sp_jb_candidate_leuschner
+		add_to_temp_variable = { sp_jb_candidates = 1 }
+	}
+	if = {
+		limit = {
+			original_tag = THU
+		}
+		set_country_flag = sp_jb_candidate_frolich
+		add_to_temp_variable = { sp_jb_candidates = 1 }
+	}
+	if = {
+		limit = {
+			original_tag = SHL
+		}
+		set_country_flag = sp_jb_candidate_petersen
+		add_to_temp_variable = { sp_jb_candidates = 1 }
+	}
+	if = {
+		limit = {
+			original_tag = SIL
+		}
+		set_country_flag = sp_jb_candidate_ulitzka
+		add_to_temp_variable = { sp_jb_candidates = 1 }
+	}
+	if = {
+		limit = {
+			original_tag = MEK
+		}
+		set_country_flag = sp_jb_candidate_stelling
+		add_to_temp_variable = { sp_jb_candidates = 1 }
+	}
+	if = {
+		limit = {
 			check_variable = { sp_jb_candidates < 4 }
+			NOT = { has_country_flag = sp_jb_candidate_adenauer }
 			OR = {
-				original_tag = RHI
-				NOT = { country_exists = RHI }
-				RHI = { is_subject_of = ROOT }
+				AND = {
+					NOT = { country_exists = RHI }
+					owns_state = 51
+				}
+				RHI = {
+					is_subject_of = ROOT
+					NOT = { has_country_leader = { character = SP_RHI_konrad_adenauer ruling_only = yes } }
+				}
 			}
 		}
 		set_country_flag = sp_jb_candidate_adenauer
@@ -41,10 +133,16 @@ sp_jb_pick_chancellor_candidates = {
 	if = {
 		limit = {
 			check_variable = { sp_jb_candidates < 4 }
+			NOT = { has_country_flag = sp_jb_candidate_braun }
 			OR = {
-				original_tag = PRE
-				NOT = { country_exists = PRE }
-				PRE = { is_subject_of = ROOT }
+				AND = {
+					NOT = { country_exists = PRE }
+					owns_state = 64
+				}
+				PRE = {
+					is_subject_of = ROOT
+					NOT = { has_country_leader = { character = SP_PRE_otto_braun ruling_only = yes } }
+				}
 			}
 		}
 		set_country_flag = sp_jb_candidate_braun
@@ -53,10 +151,16 @@ sp_jb_pick_chancellor_candidates = {
 	if = {
 		limit = {
 			check_variable = { sp_jb_candidates < 4 }
+			NOT = { has_country_flag = sp_jb_candidate_goerdeler }
 			OR = {
-				original_tag = SAX
-				NOT = { country_exists = SAX }
-				SAX = { is_subject_of = ROOT }
+				AND = {
+					NOT = { country_exists = SAX }
+					owns_state = 65
+				}
+				SAX = {
+					is_subject_of = ROOT
+					NOT = { has_country_leader = { character = SP_SAX_carl_goerdeler ruling_only = yes } }
+				}
 			}
 		}
 		set_country_flag = sp_jb_candidate_goerdeler
@@ -65,10 +169,16 @@ sp_jb_pick_chancellor_candidates = {
 	if = {
 		limit = {
 			check_variable = { sp_jb_candidates < 4 }
+			NOT = { has_country_flag = sp_jb_candidate_heuss }
 			OR = {
-				original_tag = WUR
-				NOT = { country_exists = WUR }
-				WUR = { is_subject_of = ROOT }
+				AND = {
+					NOT = { country_exists = WUR }
+					owns_state = 50
+				}
+				WUR = {
+					is_subject_of = ROOT
+					NOT = { has_country_leader = { character = SP_WUR_theodor_heuss ruling_only = yes } }
+				}
 			}
 		}
 		set_country_flag = sp_jb_candidate_heuss
@@ -77,11 +187,17 @@ sp_jb_pick_chancellor_candidates = {
 	if = {
 		limit = {
 			check_variable = { sp_jb_candidates < 4 }
+			NOT = { has_country_flag = sp_jb_candidate_held }
 			date < 1938.8.4
 			OR = {
-				original_tag = BAY
-				NOT = { country_exists = BAY }
-				BAY = { is_subject_of = ROOT }
+				AND = {
+					NOT = { country_exists = BAY }
+					owns_state = 52
+				}
+				BAY = {
+					is_subject_of = ROOT
+					NOT = { has_country_leader = { character = SP_BAY_heinrich_held ruling_only = yes } }
+				}
 			}
 		}
 		set_country_flag = sp_jb_candidate_held
@@ -90,11 +206,17 @@ sp_jb_pick_chancellor_candidates = {
 	if = {
 		limit = {
 			check_variable = { sp_jb_candidates < 4 }
+			NOT = { has_country_flag = sp_jb_candidate_schaffer }
 			date > 1938.8.3
 			OR = {
-				original_tag = BAY
-				NOT = { country_exists = BAY }
-				BAY = { is_subject_of = ROOT }
+				AND = {
+					NOT = { country_exists = BAY }
+					owns_state = 52
+				}
+				BAY = {
+					is_subject_of = ROOT
+					NOT = { has_country_leader = { character = SP_BAY_fritz_schaffer ruling_only = yes } }
+				}
 			}
 		}
 		set_country_flag = sp_jb_candidate_schaffer
@@ -103,10 +225,16 @@ sp_jb_pick_chancellor_candidates = {
 	if = {
 		limit = {
 			check_variable = { sp_jb_candidates < 4 }
+			NOT = { has_country_flag = sp_jb_candidate_noske }
 			OR = {
-				original_tag = HAN
-				NOT = { country_exists = HAN }
-				HAN = { is_subject_of = ROOT }
+				AND = {
+					NOT = { country_exists = HAN }
+					owns_state = 59
+				}
+				HAN = {
+					is_subject_of = ROOT
+					NOT = { has_country_leader = { character = SP_HAN_gustav_noske ruling_only = yes } }
+				}
 			}
 		}
 		set_country_flag = sp_jb_candidate_noske
@@ -115,10 +243,16 @@ sp_jb_pick_chancellor_candidates = {
 	if = {
 		limit = {
 			check_variable = { sp_jb_candidates < 4 }
+			NOT = { has_country_flag = sp_jb_candidate_leuschner }
 			OR = {
-				original_tag = HES
-				NOT = { country_exists = HES }
-				HES = { is_subject_of = ROOT }
+				AND = {
+					NOT = { country_exists = HES }
+					owns_state = 55
+				}
+				HES = {
+					is_subject_of = ROOT
+					NOT = { has_country_leader = { character = SP_HES_wilhelm_leuschner ruling_only = yes } }
+				}
 			}
 		}
 		set_country_flag = sp_jb_candidate_leuschner
@@ -127,10 +261,16 @@ sp_jb_pick_chancellor_candidates = {
 	if = {
 		limit = {
 			check_variable = { sp_jb_candidates < 4 }
+			NOT = { has_country_flag = sp_jb_candidate_frolich }
 			OR = {
-				original_tag = THU
-				NOT = { country_exists = THU }
-				THU = { is_subject_of = ROOT }
+				AND = {
+					NOT = { country_exists = THU }
+					owns_state = 60
+				}
+				THU = {
+					is_subject_of = ROOT
+					NOT = { has_country_leader = { character = SP_THU_august_frolich ruling_only = yes } }
+				}
 			}
 		}
 		set_country_flag = sp_jb_candidate_frolich
@@ -139,10 +279,16 @@ sp_jb_pick_chancellor_candidates = {
 	if = {
 		limit = {
 			check_variable = { sp_jb_candidates < 4 }
+			NOT = { has_country_flag = sp_jb_candidate_petersen }
 			OR = {
-				original_tag = SHL
-				NOT = { country_exists = SHL }
-				SHL = { is_subject_of = ROOT }
+				AND = {
+					NOT = { country_exists = SHL }
+					owns_state = 58
+				}
+				SHL = {
+					is_subject_of = ROOT
+					NOT = { has_country_leader = { character = SP_SHL_carl_petersen ruling_only = yes } }
+				}
 			}
 		}
 		set_country_flag = sp_jb_candidate_petersen
@@ -151,10 +297,16 @@ sp_jb_pick_chancellor_candidates = {
 	if = {
 		limit = {
 			check_variable = { sp_jb_candidates < 4 }
+			NOT = { has_country_flag = sp_jb_candidate_ulitzka }
 			OR = {
-				original_tag = SIL
-				NOT = { country_exists = SIL }
-				SIL = { is_subject_of = ROOT }
+				AND = {
+					NOT = { country_exists = SIL }
+					owns_state = 66
+				}
+				SIL = {
+					is_subject_of = ROOT
+					NOT = { has_country_leader = { character = SP_SIL_carl_ulitzka ruling_only = yes } }
+				}
 			}
 		}
 		set_country_flag = sp_jb_candidate_ulitzka
@@ -163,10 +315,16 @@ sp_jb_pick_chancellor_candidates = {
 	if = {
 		limit = {
 			check_variable = { sp_jb_candidates < 4 }
+			NOT = { has_country_flag = sp_jb_candidate_stelling }
 			OR = {
-				original_tag = MEK
-				NOT = { country_exists = MEK }
-				MEK = { is_subject_of = ROOT }
+				AND = {
+					NOT = { country_exists = MEK }
+					owns_state = 61
+				}
+				MEK = {
+					is_subject_of = ROOT
+					NOT = { has_country_leader = { character = SP_MEK_johannes_stelling ruling_only = yes } }
+				}
 			}
 		}
 		set_country_flag = sp_jb_candidate_stelling
@@ -175,221 +333,366 @@ sp_jb_pick_chancellor_candidates = {
 }
 
 # The chosen chancellor heads the government. Under a constitutional monarchy the monarch stays head of
-# state, and the chancellor serves as a political adviser instead.
+# state, and the chancellor serves as a political adviser instead. A man who already leads us stays as he is.
+# He is taken over from the state he served if it still holds him (set_nationality), or else recruited.
 sp_jb_appoint_chancellor_adenauer = {
-	if = { limit = { NOT = { has_character = SP_RHI_konrad_adenauer } } recruit_character = SP_RHI_konrad_adenauer }
 	if = {
-		limit = { has_country_flag = sp_constitutional_monarchy }
-		add_advisor_role = {
-			character = SP_RHI_konrad_adenauer
-			advisor = {
-				slot = political_advisor
-				idea_token = SP_RHI_konrad_adenauer_chancellor
-				cost = 0
+		limit = { NOT = { has_country_leader = { character = SP_RHI_konrad_adenauer ruling_only = yes } } }
+		if = {
+			limit = { NOT = { has_character = SP_RHI_konrad_adenauer } }
+			if = {
+				limit = { RHI = { has_character = SP_RHI_konrad_adenauer } }
+				RHI = { SP_RHI_konrad_adenauer = { set_nationality = ROOT } }
 			}
-			activate = yes
+			else = {
+				recruit_character = SP_RHI_konrad_adenauer
+			}
 		}
-	}
-	else = {
-		promote_character = SP_RHI_konrad_adenauer
+		if = {
+			limit = { has_country_flag = sp_constitutional_monarchy }
+			add_advisor_role = {
+				character = SP_RHI_konrad_adenauer
+				advisor = {
+					slot = political_advisor
+					idea_token = SP_RHI_konrad_adenauer_chancellor
+					cost = 0
+				}
+				activate = yes
+			}
+		}
+		else = {
+			promote_character = SP_RHI_konrad_adenauer
+		}
 	}
 }
 sp_jb_appoint_chancellor_braun = {
-	if = { limit = { NOT = { has_character = SP_PRE_otto_braun } } recruit_character = SP_PRE_otto_braun }
 	if = {
-		limit = { has_country_flag = sp_constitutional_monarchy }
-		add_advisor_role = {
-			character = SP_PRE_otto_braun
-			advisor = {
-				slot = political_advisor
-				idea_token = SP_PRE_otto_braun_chancellor
-				cost = 0
+		limit = { NOT = { has_country_leader = { character = SP_PRE_otto_braun ruling_only = yes } } }
+		if = {
+			limit = { NOT = { has_character = SP_PRE_otto_braun } }
+			if = {
+				limit = { PRE = { has_character = SP_PRE_otto_braun } }
+				PRE = { SP_PRE_otto_braun = { set_nationality = ROOT } }
 			}
-			activate = yes
+			else = {
+				recruit_character = SP_PRE_otto_braun
+			}
 		}
-	}
-	else = {
-		promote_character = SP_PRE_otto_braun
+		if = {
+			limit = { has_country_flag = sp_constitutional_monarchy }
+			add_advisor_role = {
+				character = SP_PRE_otto_braun
+				advisor = {
+					slot = political_advisor
+					idea_token = SP_PRE_otto_braun_chancellor
+					cost = 0
+				}
+				activate = yes
+			}
+		}
+		else = {
+			promote_character = SP_PRE_otto_braun
+		}
 	}
 }
 sp_jb_appoint_chancellor_goerdeler = {
-	if = { limit = { NOT = { has_character = SP_SAX_carl_goerdeler } } recruit_character = SP_SAX_carl_goerdeler }
 	if = {
-		limit = { has_country_flag = sp_constitutional_monarchy }
-		add_advisor_role = {
-			character = SP_SAX_carl_goerdeler
-			advisor = {
-				slot = political_advisor
-				idea_token = SP_SAX_carl_goerdeler_chancellor
-				cost = 0
+		limit = { NOT = { has_country_leader = { character = SP_SAX_carl_goerdeler ruling_only = yes } } }
+		if = {
+			limit = { NOT = { has_character = SP_SAX_carl_goerdeler } }
+			if = {
+				limit = { SAX = { has_character = SP_SAX_carl_goerdeler } }
+				SAX = { SP_SAX_carl_goerdeler = { set_nationality = ROOT } }
 			}
-			activate = yes
+			else = {
+				recruit_character = SP_SAX_carl_goerdeler
+			}
 		}
-	}
-	else = {
-		promote_character = SP_SAX_carl_goerdeler
+		if = {
+			limit = { has_country_flag = sp_constitutional_monarchy }
+			add_advisor_role = {
+				character = SP_SAX_carl_goerdeler
+				advisor = {
+					slot = political_advisor
+					idea_token = SP_SAX_carl_goerdeler_chancellor
+					cost = 0
+				}
+				activate = yes
+			}
+		}
+		else = {
+			promote_character = SP_SAX_carl_goerdeler
+		}
 	}
 }
 sp_jb_appoint_chancellor_heuss = {
-	if = { limit = { NOT = { has_character = SP_WUR_theodor_heuss } } recruit_character = SP_WUR_theodor_heuss }
 	if = {
-		limit = { has_country_flag = sp_constitutional_monarchy }
-		add_advisor_role = {
-			character = SP_WUR_theodor_heuss
-			advisor = {
-				slot = political_advisor
-				idea_token = SP_WUR_theodor_heuss_chancellor
-				cost = 0
+		limit = { NOT = { has_country_leader = { character = SP_WUR_theodor_heuss ruling_only = yes } } }
+		if = {
+			limit = { NOT = { has_character = SP_WUR_theodor_heuss } }
+			if = {
+				limit = { WUR = { has_character = SP_WUR_theodor_heuss } }
+				WUR = { SP_WUR_theodor_heuss = { set_nationality = ROOT } }
 			}
-			activate = yes
+			else = {
+				recruit_character = SP_WUR_theodor_heuss
+			}
 		}
-	}
-	else = {
-		promote_character = SP_WUR_theodor_heuss
+		if = {
+			limit = { has_country_flag = sp_constitutional_monarchy }
+			add_advisor_role = {
+				character = SP_WUR_theodor_heuss
+				advisor = {
+					slot = political_advisor
+					idea_token = SP_WUR_theodor_heuss_chancellor
+					cost = 0
+				}
+				activate = yes
+			}
+		}
+		else = {
+			promote_character = SP_WUR_theodor_heuss
+		}
 	}
 }
 sp_jb_appoint_chancellor_held = {
-	if = { limit = { NOT = { has_character = SP_BAY_heinrich_held } } recruit_character = SP_BAY_heinrich_held }
 	if = {
-		limit = { has_country_flag = sp_constitutional_monarchy }
-		add_advisor_role = {
-			character = SP_BAY_heinrich_held
-			advisor = {
-				slot = political_advisor
-				idea_token = SP_BAY_heinrich_held_chancellor
-				cost = 0
+		limit = { NOT = { has_country_leader = { character = SP_BAY_heinrich_held ruling_only = yes } } }
+		if = {
+			limit = { NOT = { has_character = SP_BAY_heinrich_held } }
+			if = {
+				limit = { BAY = { has_character = SP_BAY_heinrich_held } }
+				BAY = { SP_BAY_heinrich_held = { set_nationality = ROOT } }
 			}
-			activate = yes
+			else = {
+				recruit_character = SP_BAY_heinrich_held
+			}
 		}
-	}
-	else = {
-		promote_character = SP_BAY_heinrich_held
+		if = {
+			limit = { has_country_flag = sp_constitutional_monarchy }
+			add_advisor_role = {
+				character = SP_BAY_heinrich_held
+				advisor = {
+					slot = political_advisor
+					idea_token = SP_BAY_heinrich_held_chancellor
+					cost = 0
+				}
+				activate = yes
+			}
+		}
+		else = {
+			promote_character = SP_BAY_heinrich_held
+		}
 	}
 }
 sp_jb_appoint_chancellor_schaffer = {
-	if = { limit = { NOT = { has_character = SP_BAY_fritz_schaffer } } recruit_character = SP_BAY_fritz_schaffer }
 	if = {
-		limit = { has_country_flag = sp_constitutional_monarchy }
-		add_advisor_role = {
-			character = SP_BAY_fritz_schaffer
-			advisor = {
-				slot = political_advisor
-				idea_token = SP_BAY_fritz_schaffer_chancellor
-				cost = 0
+		limit = { NOT = { has_country_leader = { character = SP_BAY_fritz_schaffer ruling_only = yes } } }
+		if = {
+			limit = { NOT = { has_character = SP_BAY_fritz_schaffer } }
+			if = {
+				limit = { BAY = { has_character = SP_BAY_fritz_schaffer } }
+				BAY = { SP_BAY_fritz_schaffer = { set_nationality = ROOT } }
 			}
-			activate = yes
+			else = {
+				recruit_character = SP_BAY_fritz_schaffer
+			}
 		}
-	}
-	else = {
-		promote_character = SP_BAY_fritz_schaffer
+		if = {
+			limit = { has_country_flag = sp_constitutional_monarchy }
+			add_advisor_role = {
+				character = SP_BAY_fritz_schaffer
+				advisor = {
+					slot = political_advisor
+					idea_token = SP_BAY_fritz_schaffer_chancellor
+					cost = 0
+				}
+				activate = yes
+			}
+		}
+		else = {
+			promote_character = SP_BAY_fritz_schaffer
+		}
 	}
 }
 sp_jb_appoint_chancellor_noske = {
-	if = { limit = { NOT = { has_character = SP_HAN_gustav_noske } } recruit_character = SP_HAN_gustav_noske }
 	if = {
-		limit = { has_country_flag = sp_constitutional_monarchy }
-		add_advisor_role = {
-			character = SP_HAN_gustav_noske
-			advisor = {
-				slot = political_advisor
-				idea_token = SP_HAN_gustav_noske_chancellor
-				cost = 0
+		limit = { NOT = { has_country_leader = { character = SP_HAN_gustav_noske ruling_only = yes } } }
+		if = {
+			limit = { NOT = { has_character = SP_HAN_gustav_noske } }
+			if = {
+				limit = { HAN = { has_character = SP_HAN_gustav_noske } }
+				HAN = { SP_HAN_gustav_noske = { set_nationality = ROOT } }
 			}
-			activate = yes
+			else = {
+				recruit_character = SP_HAN_gustav_noske
+			}
 		}
-	}
-	else = {
-		promote_character = SP_HAN_gustav_noske
+		if = {
+			limit = { has_country_flag = sp_constitutional_monarchy }
+			add_advisor_role = {
+				character = SP_HAN_gustav_noske
+				advisor = {
+					slot = political_advisor
+					idea_token = SP_HAN_gustav_noske_chancellor
+					cost = 0
+				}
+				activate = yes
+			}
+		}
+		else = {
+			promote_character = SP_HAN_gustav_noske
+		}
 	}
 }
 sp_jb_appoint_chancellor_leuschner = {
-	if = { limit = { NOT = { has_character = SP_HES_wilhelm_leuschner } } recruit_character = SP_HES_wilhelm_leuschner }
 	if = {
-		limit = { has_country_flag = sp_constitutional_monarchy }
-		add_advisor_role = {
-			character = SP_HES_wilhelm_leuschner
-			advisor = {
-				slot = political_advisor
-				idea_token = SP_HES_wilhelm_leuschner_chancellor
-				cost = 0
+		limit = { NOT = { has_country_leader = { character = SP_HES_wilhelm_leuschner ruling_only = yes } } }
+		if = {
+			limit = { NOT = { has_character = SP_HES_wilhelm_leuschner } }
+			if = {
+				limit = { HES = { has_character = SP_HES_wilhelm_leuschner } }
+				HES = { SP_HES_wilhelm_leuschner = { set_nationality = ROOT } }
 			}
-			activate = yes
+			else = {
+				recruit_character = SP_HES_wilhelm_leuschner
+			}
 		}
-	}
-	else = {
-		promote_character = SP_HES_wilhelm_leuschner
+		if = {
+			limit = { has_country_flag = sp_constitutional_monarchy }
+			add_advisor_role = {
+				character = SP_HES_wilhelm_leuschner
+				advisor = {
+					slot = political_advisor
+					idea_token = SP_HES_wilhelm_leuschner_chancellor
+					cost = 0
+				}
+				activate = yes
+			}
+		}
+		else = {
+			promote_character = SP_HES_wilhelm_leuschner
+		}
 	}
 }
 sp_jb_appoint_chancellor_frolich = {
-	if = { limit = { NOT = { has_character = SP_THU_august_frolich } } recruit_character = SP_THU_august_frolich }
 	if = {
-		limit = { has_country_flag = sp_constitutional_monarchy }
-		add_advisor_role = {
-			character = SP_THU_august_frolich
-			advisor = {
-				slot = political_advisor
-				idea_token = SP_THU_august_frolich_chancellor
-				cost = 0
+		limit = { NOT = { has_country_leader = { character = SP_THU_august_frolich ruling_only = yes } } }
+		if = {
+			limit = { NOT = { has_character = SP_THU_august_frolich } }
+			if = {
+				limit = { THU = { has_character = SP_THU_august_frolich } }
+				THU = { SP_THU_august_frolich = { set_nationality = ROOT } }
 			}
-			activate = yes
+			else = {
+				recruit_character = SP_THU_august_frolich
+			}
 		}
-	}
-	else = {
-		promote_character = SP_THU_august_frolich
+		if = {
+			limit = { has_country_flag = sp_constitutional_monarchy }
+			add_advisor_role = {
+				character = SP_THU_august_frolich
+				advisor = {
+					slot = political_advisor
+					idea_token = SP_THU_august_frolich_chancellor
+					cost = 0
+				}
+				activate = yes
+			}
+		}
+		else = {
+			promote_character = SP_THU_august_frolich
+		}
 	}
 }
 sp_jb_appoint_chancellor_petersen = {
-	if = { limit = { NOT = { has_character = SP_SHL_carl_petersen } } recruit_character = SP_SHL_carl_petersen }
 	if = {
-		limit = { has_country_flag = sp_constitutional_monarchy }
-		add_advisor_role = {
-			character = SP_SHL_carl_petersen
-			advisor = {
-				slot = political_advisor
-				idea_token = SP_SHL_carl_petersen_chancellor
-				cost = 0
+		limit = { NOT = { has_country_leader = { character = SP_SHL_carl_petersen ruling_only = yes } } }
+		if = {
+			limit = { NOT = { has_character = SP_SHL_carl_petersen } }
+			if = {
+				limit = { SHL = { has_character = SP_SHL_carl_petersen } }
+				SHL = { SP_SHL_carl_petersen = { set_nationality = ROOT } }
 			}
-			activate = yes
+			else = {
+				recruit_character = SP_SHL_carl_petersen
+			}
 		}
-	}
-	else = {
-		promote_character = SP_SHL_carl_petersen
+		if = {
+			limit = { has_country_flag = sp_constitutional_monarchy }
+			add_advisor_role = {
+				character = SP_SHL_carl_petersen
+				advisor = {
+					slot = political_advisor
+					idea_token = SP_SHL_carl_petersen_chancellor
+					cost = 0
+				}
+				activate = yes
+			}
+		}
+		else = {
+			promote_character = SP_SHL_carl_petersen
+		}
 	}
 }
 sp_jb_appoint_chancellor_ulitzka = {
-	if = { limit = { NOT = { has_character = SP_SIL_carl_ulitzka } } recruit_character = SP_SIL_carl_ulitzka }
 	if = {
-		limit = { has_country_flag = sp_constitutional_monarchy }
-		add_advisor_role = {
-			character = SP_SIL_carl_ulitzka
-			advisor = {
-				slot = political_advisor
-				idea_token = SP_SIL_carl_ulitzka_chancellor
-				cost = 0
+		limit = { NOT = { has_country_leader = { character = SP_SIL_carl_ulitzka ruling_only = yes } } }
+		if = {
+			limit = { NOT = { has_character = SP_SIL_carl_ulitzka } }
+			if = {
+				limit = { SIL = { has_character = SP_SIL_carl_ulitzka } }
+				SIL = { SP_SIL_carl_ulitzka = { set_nationality = ROOT } }
 			}
-			activate = yes
+			else = {
+				recruit_character = SP_SIL_carl_ulitzka
+			}
 		}
-	}
-	else = {
-		promote_character = SP_SIL_carl_ulitzka
+		if = {
+			limit = { has_country_flag = sp_constitutional_monarchy }
+			add_advisor_role = {
+				character = SP_SIL_carl_ulitzka
+				advisor = {
+					slot = political_advisor
+					idea_token = SP_SIL_carl_ulitzka_chancellor
+					cost = 0
+				}
+				activate = yes
+			}
+		}
+		else = {
+			promote_character = SP_SIL_carl_ulitzka
+		}
 	}
 }
 sp_jb_appoint_chancellor_stelling = {
-	if = { limit = { NOT = { has_character = SP_MEK_johannes_stelling } } recruit_character = SP_MEK_johannes_stelling }
 	if = {
-		limit = { has_country_flag = sp_constitutional_monarchy }
-		add_advisor_role = {
-			character = SP_MEK_johannes_stelling
-			advisor = {
-				slot = political_advisor
-				idea_token = SP_MEK_johannes_stelling_chancellor
-				cost = 0
+		limit = { NOT = { has_country_leader = { character = SP_MEK_johannes_stelling ruling_only = yes } } }
+		if = {
+			limit = { NOT = { has_character = SP_MEK_johannes_stelling } }
+			if = {
+				limit = { MEK = { has_character = SP_MEK_johannes_stelling } }
+				MEK = { SP_MEK_johannes_stelling = { set_nationality = ROOT } }
 			}
-			activate = yes
+			else = {
+				recruit_character = SP_MEK_johannes_stelling
+			}
 		}
-	}
-	else = {
-		promote_character = SP_MEK_johannes_stelling
+		if = {
+			limit = { has_country_flag = sp_constitutional_monarchy }
+			add_advisor_role = {
+				character = SP_MEK_johannes_stelling
+				advisor = {
+					slot = political_advisor
+					idea_token = SP_MEK_johannes_stelling_chancellor
+					cost = 0
+				}
+				activate = yes
+			}
+		}
+		else = {
+			promote_character = SP_MEK_johannes_stelling
+		}
 	}
 }
 

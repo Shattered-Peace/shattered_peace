@@ -628,7 +628,7 @@ focus_tree = {
 			hidden_effect = {
 				every_country = {
 					limit = {
-						sp_is_german_fragment = yes
+						has_country_flag = sp_council_member
 						is_subject_of = ROOT
 					}
 					add_opinion_modifier = { target = ROOT modifier = sp_jb_council_bond }

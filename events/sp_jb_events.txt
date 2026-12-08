@@ -628,6 +628,13 @@ country_event = {
 	}
 	option = {
 		name = sp_jb.6.b
+		# Not while another living state holds him (in Prussia he can lead the junta, 13.2 F2a).
+		trigger = {
+			OR = {
+				has_character = SP_PRE_august_von_mackensen
+				NOT = { PRE = { has_character = SP_PRE_august_von_mackensen } }
+			}
+		}
 		ai_chance = {
 			factor = 30
 			modifier = {
@@ -649,19 +656,24 @@ country_event = {
 		army_experience = 25
 		add_stability = -0.02
 	}
+	# Luther is the shared adviser of 13.1 A3 (SP_hans_luther): only one state can have him.
 	option = {
 		name = sp_jb.6.c
-		ai_chance = { factor = 30 }
-		if = { limit = { NOT = { has_character = SP_JB_hans_luther } } recruit_character = SP_JB_hans_luther }
-		add_advisor_role = {
-			character = SP_JB_hans_luther
-			advisor = {
-				slot = political_advisor
-				idea_token = SP_JB_hans_luther_chancellor
-				cost = 0
-				traits = { economist }
+		trigger = {
+			OR = {
+				has_character = SP_hans_luther
+				NOT = { has_global_flag = sp_luther_claimed }
 			}
-			activate = yes
+		}
+		ai_chance = { factor = 30 }
+		if = {
+			limit = { NOT = { has_character = SP_hans_luther } }
+			recruit_character = SP_hans_luther
+			set_global_flag = sp_luther_claimed
+		}
+		if = {
+			limit = { SP_hans_luther = { is_hired_as_advisor = no } }
+			activate_advisor = SP_hans_luther
 		}
 		add_political_power = 50
 	}
