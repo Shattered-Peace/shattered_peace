@@ -8,3 +8,12 @@ sp_german_question = {
 		sp_is_german_fragment = yes
 	}
 }
+
+# Temporary testing aid (game rule sp_test_tools). Remove before release (stage 10).
+sp_test_tools = {
+	icon = generic_research
+	visible = {
+		has_game_rule = { rule = sp_test_tools option = ON }
+		sp_is_german_fragment = yes
+	}
+}

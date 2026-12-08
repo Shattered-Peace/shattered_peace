@@ -1,0 +1,54 @@
+# Shattered Peace: temporary test tools (game rule sp_test_tools). Remove before release (stage 10).
+# They call the same effects that focuses and events will use, so their tooltips and results are
+# what players will see.
+
+sp_test_tools = {
+
+	sp_test_gain_legitimacy = {
+		icon = generic_political_discourse
+		visible = { always = yes }
+		complete_effect = {
+			set_temp_variable = { sp_legit_change = 10 }
+			sp_add_legitimacy = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	sp_test_lose_legitimacy = {
+		icon = generic_political_discourse
+		visible = { always = yes }
+		complete_effect = {
+			set_temp_variable = { sp_legit_change = -10 }
+			sp_add_legitimacy = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	sp_test_gain_democratic_legitimacy = {
+		icon = generic_political_discourse
+		visible = { always = yes }
+		complete_effect = {
+			set_temp_variable = { sp_legit_change = 5 }
+			sp_add_democratic_legitimacy = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	sp_test_lean_unity = {
+		icon = generic_research
+		visible = { always = yes }
+		complete_effect = {
+			sp_lean_unity = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	sp_test_lean_particularism = {
+		icon = generic_research
+		visible = { always = yes }
+		complete_effect = {
+			sp_lean_particularism = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

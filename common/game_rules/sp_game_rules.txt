@@ -43,3 +43,21 @@ sp_unification_speed = {
 		desc = "SP_RULE_UNIFICATION_FAST_DESC"
 	}
 }
+
+# Temporary testing aid while the mod is being built (stage 2 onwards). Off by default. Turning it on
+# shows the "Shattered Peace Test Tools" decision category. Remove before release (stage 10).
+sp_test_tools = {
+	name = "SP_RULE_TEST_TOOLS"
+	desc = "SP_RULE_TEST_TOOLS_DESC"
+	group = "SP_RULE_GROUP_SHATTERED_PEACE"
+	default = {
+		name = OFF
+		text = "SP_RULE_OPTION_OFF"
+		desc = "SP_RULE_TEST_TOOLS_OFF_DESC"
+	}
+	option = {
+		name = ON
+		text = "SP_RULE_OPTION_ON"
+		desc = "SP_RULE_TEST_TOOLS_ON_DESC"
+	}
+}

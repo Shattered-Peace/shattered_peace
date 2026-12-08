@@ -1,0 +1,9 @@
+﻿l_english:
+ # Temporary test tools (game rule sp_test_tools). Remove before release (stage 10).
+ sp_test_tools: "Shattered Peace Test Tools"
+ sp_test_tools_desc: "For testing only. These decisions call the same effects that focuses and events will use.\n\n§YWho each country sees as Germany§!\nTop of the standings: [?global.sp_germany.GetName]\nPoland: [?POL.sp_germany.GetName]\nLithuania: [?LIT.sp_germany.GetName]\nCzechoslovakia: [?CZE.sp_germany.GetName]\nNetherlands: [?HOL.sp_germany.GetName]\nBelgium: [?BEL.sp_germany.GetName]\nDenmark: [?DEN.sp_germany.GetName]\nAustria: [?AUS.sp_germany.GetName]\nSwitzerland: [?SWI.sp_germany.GetName]\nFrance: [?FRA.sp_germany.GetName]"
+ sp_test_gain_legitimacy: "Test: Gain 10 Legitimacy"
+ sp_test_lose_legitimacy: "Test: Lose 10 Legitimacy"
+ sp_test_gain_democratic_legitimacy: "Test: Gain 5 Standing with Democracies"
+ sp_test_lean_unity: "Test: Lean towards Unity"
+ sp_test_lean_particularism: "Test: Lean towards Particularism"
