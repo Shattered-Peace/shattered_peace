@@ -1108,6 +1108,7 @@ focus_tree = {
 			factor = 3
 		}
 		completion_reward = {
+			set_country_flag = sp_bay_vienna_mission_sent
 			AUS = { country_event = { id = sp_bay.14 days = 3 } }
 		}
 	}
@@ -1143,6 +1144,7 @@ focus_tree = {
 			factor = 2
 		}
 		completion_reward = {
+			set_country_flag = sp_bay_rome_mission_sent
 			ITA = { country_event = { id = sp_bay.16 days = 3 } }
 		}
 	}

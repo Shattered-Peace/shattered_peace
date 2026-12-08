@@ -33,7 +33,7 @@ sp_bavaria = {
 		icon = generic_political_address
 		visible = {
 			country_exists = AUS
-			NOT = { has_completed_focus = SP_BAY_brothers_in_vienna }
+			NOT = { has_country_flag = sp_bay_vienna_mission_sent }	# BL2; a flag, so it lasts into United Germany
 		}
 		cost = 50
 		fire_only_once = yes
@@ -47,7 +47,7 @@ sp_bavaria = {
 		icon = generic_political_address
 		visible = {
 			country_exists = ITA
-			NOT = { has_completed_focus = SP_BAY_friend_in_rome }
+			NOT = { has_country_flag = sp_bay_rome_mission_sent }	# BL4; a flag, so it lasts into United Germany
 		}
 		cost = 50
 		fire_only_once = yes
@@ -78,6 +78,7 @@ sp_german_question = {
 		}
 		visible = {
 			has_country_flag = sp_south_league_leader
+			sp_germany_still_divided = yes
 		}
 		cost = 25
 		days_re_enable = 180

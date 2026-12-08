@@ -749,6 +749,7 @@ shared_focus = {
 		OR = {
 			original_tag = RHI
 			original_tag = WUR
+			has_country_flag = sp_united_germany
 		}
 	}
 	available = {

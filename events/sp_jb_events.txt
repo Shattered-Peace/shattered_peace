@@ -8,19 +8,24 @@ add_namespace = sp_jb
 country_event = {
 	id = sp_jb.1
 	title = sp_jb.1.t
+	# Two cities only when the winner's capital is already Berlin or Frankfurt (Prussia, Hesse).
 	desc = {
-		text = sp_jb.1.desc_berlin
+		text = sp_jb.1.desc_two_cities
 		trigger = {
-			original_tag = PRE
-			owns_state = 64
+			capital_scope = {
+				OR = {
+					state = 64
+					state = 55
+				}
+			}
 		}
 	}
 	desc = {
 		text = sp_jb.1.desc
 		trigger = {
-			OR = {
-				NOT = { original_tag = PRE }
-				NOT = { owns_state = 64 }
+			capital_scope = {
+				NOT = { state = 64 }
+				NOT = { state = 55 }
 			}
 		}
 	}
@@ -56,13 +61,13 @@ country_event = {
 		add_political_power = -50
 		sp_lean_unity_strong = yes
 	}
-	# The capital of the winner (not for Prussia, whose capital is Berlin already, unless it lost Berlin).
+	# The capital of the winner, when it is neither Berlin nor Frankfurt.
 	option = {
 		name = sp_jb.1.c
 		trigger = {
-			OR = {
-				NOT = { original_tag = PRE }
-				NOT = { owns_state = 64 }
+			capital_scope = {
+				NOT = { state = 64 }
+				NOT = { state = 55 }
 			}
 		}
 		ai_chance = { factor = 25 }
@@ -93,7 +98,7 @@ country_event = {
 			every_other_country = {
 				limit = {
 					sp_is_german_fragment = yes
-					NOT = { is_subject_of = ROOT }
+					is_subject = no
 					NOT = { has_war_with = ROOT }
 				}
 				country_event = { id = sp_ger.24 days = 3 }
@@ -118,8 +123,9 @@ country_event = {
 		every_other_country = {
 			limit = {
 				sp_is_german_fragment = yes
-				NOT = { is_subject_of = ROOT }
+				is_subject = no
 				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = ROOT }
 			}
 			ROOT = {
 				create_wargoal = {

@@ -563,6 +563,7 @@ shared_focus = {
 		factor = 3
 	}
 	completion_reward = {
+		set_country_flag = sp_short_war_doctrine
 		custom_effect_tooltip = sp_dq_short_war_tt
 	}
 }

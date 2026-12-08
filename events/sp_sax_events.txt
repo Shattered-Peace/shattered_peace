@@ -737,6 +737,7 @@ country_event = {
 			limit = {
 				has_government = neutrality
 				NOT = { has_country_flag = sp_regime_changed }
+				NOT = { has_country_flag = sp_united_germany }	# 13.9: these focuses are not in its tree
 			}
 			set_country_flag = sp_sax_crown_settled
 			if = {

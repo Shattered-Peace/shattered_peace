@@ -171,7 +171,7 @@
  sp_ger.18.b: "We are loyal to the League."
 
  sp_ger.20.t: "The German Federation Is Born"
- sp_ger.20.desc: "Under the black, red and gold, the people's representatives have passed the constitution of the German Federation, led by [sp_unifier.GetNameDef]. For the first time since 1924 Germany is one country again, and this time not by war, but by agreement."
+ sp_ger.20.desc: "Under the black, red and gold, the people's representatives have passed the constitution of the German Federation, founded by the states that gathered around [sp_unifier.Capital.GetCapitalVictoryPointName]. For the first time since 1924 Germany is one country again, and this time not by war, but by agreement."
  sp_ger.20.a: "Unity through freedom."
 
  sp_ger.21.t: "The German Empire Proclaimed"
@@ -179,11 +179,11 @@
  sp_ger.21.a: "One Emperor for all Germany."
 
  sp_ger.22.t: "The German Council Republic"
- sp_ger.22.desc: "Almost twenty years after the first revolution was crushed, the red flag flies over [sp_unifier.GetNameDef]. The Congress of Councils of all Germany has proclaimed the German Council Republic. “The revolution that was postponed,” they say, “is finished at last.”"
+ sp_ger.22.desc: "Almost twenty years after the first revolution was crushed, the red flag flies over [sp_unifier.Capital.GetCapitalVictoryPointName]. The Congress of Councils of all Germany has proclaimed the German Council Republic. “The revolution that was postponed,” they say, “is finished at last.”"
  sp_ger.22.a: "All power to the councils!"
 
  sp_ger.23.t: "The German Reich Rises"
- sp_ger.23.desc: "Not by speeches and votes, but by blood and iron. With the other German states in its power, [sp_unifier.GetNameDef] under [sp_unifier.GetLeader] has proclaimed the German Reich restored. Europe watches with unease."
+ sp_ger.23.desc: "Not by speeches and votes, but by blood and iron. With the other German states in its power, [sp_unifier.GetLeader] has proclaimed the German Reich restored in [sp_unifier.Capital.GetCapitalVictoryPointName]. Europe watches with unease."
  sp_ger.23.a: "This nation was forged in fire."
 
  sp_ger.24.t: "A Choice for Those Left Outside"

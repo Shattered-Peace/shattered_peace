@@ -327,6 +327,26 @@ sp_proclaim_united_germany = {
 	# over the finished focuses of the shared branches; seeds are country flags, so they carry over too.
 	custom_effect_tooltip = sp_united_germany_tree_tt
 	hidden_effect = {
+		# The state's own replacement for The State Army is not in the new tree: remember it, so that the
+		# Military root stays bypassed there (13.3 E1) and its reward is not paid twice.
+		if = {
+			limit = {
+				OR = {
+					has_completed_focus = SP_PRE_count_the_reichswehr
+					has_completed_focus = SP_BAY_royal_bavarian_army
+					has_completed_focus = SP_SAX_saxon_army
+					has_completed_focus = SP_HAN_hanoverian_legion
+					has_completed_focus = SP_RHI_rhine_guard
+					has_completed_focus = SP_WUR_wurttemberg_army
+					has_completed_focus = SP_HES_hessian_army
+					has_completed_focus = SP_THU_state_police
+					has_completed_focus = SP_MEK_schwerin_garrison
+					has_completed_focus = SP_SIL_silesian_guard
+					has_completed_focus = SP_SHL_kiel_sailors
+				}
+			}
+			set_country_flag = sp_state_army_done
+		}
 		if = {
 			limit = { has_country_flag = sp_unified_by_zollverein }
 			set_cosmetic_tag = SP_german_federation
@@ -396,7 +416,7 @@ sp_on_german_war = {
 		set_temp_variable = { sp_legit_change = -10 }
 		sp_add_legitimacy = yes
 		if = {
-			limit = { has_completed_focus = SP_dq_short_war }
+			limit = { has_country_flag = sp_short_war_doctrine }	# DB2; a flag, so it lasts into United Germany
 			add_timed_idea = { idea = sp_short_war days = 90 }
 		}
 		set_global_flag = sp_german_war_fought

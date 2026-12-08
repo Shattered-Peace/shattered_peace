@@ -13,13 +13,17 @@ shared_focus = {
 	y = 0
 	cost = @sp_quick
 	available = {
-		OR = {
-			has_country_flag = sp_united_germany
-			NOT = { sp_is_german_fragment = yes }
+		custom_trigger_tooltip = {
+			tooltip = sp_state_army_open_tt
+			OR = {
+				has_country_flag = sp_united_germany
+				NOT = { sp_is_german_fragment = yes }
+			}
 		}
 	}
 	bypass = {
 		OR = {
+			has_country_flag = sp_state_army_done
 			AND = {
 				original_tag = PRE
 				has_completed_focus = SP_PRE_count_the_reichswehr
@@ -399,6 +403,7 @@ shared_focus = {
 			original_tag = BAY
 			original_tag = WUR
 			original_tag = SIL
+			has_country_flag = sp_united_germany
 		}
 	}
 	search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
@@ -625,6 +630,7 @@ shared_focus = {
 			original_tag = HAN
 			original_tag = SHL
 			original_tag = MEK
+			has_country_flag = sp_united_germany
 		}
 	}
 	search_filters = { FOCUS_FILTER_NAVY_XP }

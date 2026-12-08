@@ -6,6 +6,7 @@ sp_german_question = {
 	picture = GFX_decision_cat_picture_unite_germany
 	visible = {
 		sp_is_german_fragment = yes
+		NOT = { has_country_flag = sp_united_germany }	# 13.9 JA14: legitimacy is not used after the union
 	}
 }
 

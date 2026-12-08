@@ -58,7 +58,7 @@ focus_tree = {
 				limit = {
 					any_other_country = {
 						sp_is_german_fragment = yes
-						NOT = { is_subject_of = ROOT }
+						is_subject = no
 					}
 				}
 				country_event = { id = sp_jb.2 }

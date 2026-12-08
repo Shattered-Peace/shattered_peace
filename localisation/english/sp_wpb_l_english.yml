@@ -67,6 +67,7 @@
 
  # Shared Military branch (RANCANGAN.md 13.3)
  sp_mio_land_tt: "Opens the §Yland arms companies§! whose home towns lie in our states."
+ sp_state_army_open_tt: "Not a divided German state (each has its own focus in place of this one), or Germany is united"
  sp_mio_air_tt: "Opens the §Yaircraft companies§! whose home towns lie in our states."
  sp_mio_naval_tt: "Opens the §Yshipyards§! whose home towns lie in our states."
  SP_mil_local_land_industry: "Local Arms Industry"
