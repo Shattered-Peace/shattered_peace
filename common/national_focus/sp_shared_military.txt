@@ -13,6 +13,7 @@ shared_focus = {
 	y = 0
 	cost = @sp_quick
 	available = {
+		NOT = { original_tag = SHL }
 		NOT = { original_tag = PRE }
 		NOT = { original_tag = BAY }
 		NOT = { original_tag = SAX }

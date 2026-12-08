@@ -632,7 +632,7 @@ focus_tree = {
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = SP_SHL_before_the_regatta_tt
-				date < 1936.8.4
+				date < 1936.7.14
 			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }

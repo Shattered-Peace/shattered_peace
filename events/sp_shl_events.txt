@@ -172,7 +172,6 @@ country_event = {
 	option = {
 		name = sp_shl.5.a
 		ai_chance = { factor = 40 }
-		set_country_flag = sp_shl_follows_berlin
 		if = {
 			limit = { PRE = { exists = yes has_government = communism } }
 			PRE = { add_opinion_modifier = { target = ROOT modifier = sp_one_revolution } }
@@ -244,7 +243,6 @@ country_event = {
 				has_completed_focus = SP_wpb_defy_versailles
 			}
 		}
-		set_country_flag = sp_shl_canal_closed
 		set_temp_variable = { sp_legit_change = 5 }
 		sp_add_legitimacy = yes
 		custom_effect_tooltip = sp_shl.6.b_tt
@@ -321,6 +319,7 @@ country_event = {
 }
 
 # 4 August 1936: the Olympic regatta opens at Kiel (sp_shl.4) if Prussia hosts the Games (P4) and SHX6 is done.
+# If Prussia's focus is late, look again every two days while the regatta lasts (4 to 12 August 1936).
 country_event = {
 	id = sp_shl.102
 	hidden = yes
@@ -335,6 +334,13 @@ country_event = {
 				PRE = { has_country_flag = sp_olympics_hosted }
 			}
 			country_event = { id = sp_shl.4 }
+		}
+		else_if = {
+			limit = {
+				has_country_flag = sp_shl_kiel_regatta
+				date < 1936.8.11
+			}
+			country_event = { id = sp_shl.102 days = 2 }
 		}
 	}
 }
