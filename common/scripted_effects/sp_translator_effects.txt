@@ -17,19 +17,28 @@
 #   Denmark                 Holstein 58 (Schleswig-Holstein)
 #   Austria                 Upper Bavaria 52
 #   Switzerland             Wurttemberg 50
-# After unification (stage 7) these will point to the united German state.
+# After a proclamation (13.4) global.sp_germany is the united state; neighbours follow the owners.
 #
 # Kept up to date by sp_update_legitimacy_standings (on startup and on every legitimacy change)
 # and on every annexation (common/on_actions/sp_on_actions.txt).
 
 sp_update_german_translator = {
-	# 1. Everyone starts with the leader of the legitimacy standings
-	every_country = {
-		limit = {
-			sp_is_german_fragment = yes
-			check_variable = { var = sp_legitimacy_rank value = 1 compare = equals }
+	# 1. Everyone starts with the leader of the legitimacy standings, or the united state once there is one
+	if = {
+		limit = { any_country = { has_country_flag = sp_united_germany } }
+		random_country = {
+			limit = { has_country_flag = sp_united_germany }
+			set_variable = { global.sp_germany = THIS }
 		}
-		set_variable = { global.sp_germany = THIS }
+	}
+	else = {
+		every_country = {
+			limit = {
+				sp_is_german_fragment = yes
+				check_variable = { var = sp_legitimacy_rank value = 1 compare = equals }
+			}
+			set_variable = { global.sp_germany = THIS }
+		}
 	}
 	every_country = {
 		limit = {

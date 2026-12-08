@@ -1,5 +1,5 @@
-# Shattered Peace: "German Question" decisions (RANCANGAN.md 14.5 A).
-# Stage 2 adds only the legitimacy panel; the other decisions come in stage 3.
+# Shattered Peace: "The German Question" decisions (RANCANGAN.md 14.5 A).
+# The South German League decisions come with the Bavarian tree in stage 5.
 
 sp_german_question = {
 
@@ -15,6 +15,318 @@ sp_german_question = {
 		}
 		ai_will_do = {
 			factor = 0
+		}
+	}
+
+	##### Ceremonies in the symbolic cities (13.4 J3): once a year per city, legitimacy +3 #####
+
+	sp_ceremony_berlin = {
+		icon = generic_political_rally
+		visible = { has_completed_focus = SP_dq_symbolic_cities }
+		available = { 64 = { is_controlled_by = ROOT } }
+		cost = 50
+		days_re_enable = 365
+		complete_effect = {
+			set_temp_variable = { sp_legit_change = 3 }
+			sp_add_legitimacy = yes
+		}
+		ai_will_do = { factor = 5 }
+	}
+	sp_ceremony_frankfurt = {
+		icon = generic_political_rally
+		visible = { has_completed_focus = SP_dq_symbolic_cities }
+		available = { 55 = { is_controlled_by = ROOT } }
+		cost = 50
+		days_re_enable = 365
+		complete_effect = {
+			set_temp_variable = { sp_legit_change = 3 }
+			sp_add_legitimacy = yes
+		}
+		ai_will_do = { factor = 5 }
+	}
+	sp_ceremony_weimar = {
+		icon = generic_political_rally
+		visible = { has_completed_focus = SP_dq_symbolic_cities }
+		available = { 60 = { is_controlled_by = ROOT } }
+		cost = 50
+		days_re_enable = 365
+		complete_effect = {
+			set_temp_variable = { sp_legit_change = 3 }
+			sp_add_legitimacy = yes
+		}
+		ai_will_do = { factor = 5 }
+	}
+	sp_ceremony_nuremberg = {
+		icon = generic_political_rally
+		visible = { has_completed_focus = SP_dq_symbolic_cities }
+		available = { 54 = { is_controlled_by = ROOT } }
+		cost = 50
+		days_re_enable = 365
+		complete_effect = {
+			set_temp_variable = { sp_legit_change = 3 }
+			sp_add_legitimacy = yes
+		}
+		ai_will_do = { factor = 5 }
+	}
+	sp_ceremony_aachen = {
+		icon = generic_political_rally
+		visible = { has_completed_focus = SP_dq_symbolic_cities }
+		available = { 51 = { is_controlled_by = ROOT } }
+		cost = 50
+		days_re_enable = 365
+		complete_effect = {
+			set_temp_variable = { sp_legit_change = 3 }
+			sp_add_legitimacy = yes
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	##### New Zollverein (13.4 Z) #####
+
+	sp_invite_to_zollverein = {
+		icon = generic_industry
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				is_subject = no
+				NOT = { has_country_flag = sp_zollverein_member }
+			}
+		}
+		visible = {
+			has_country_flag = sp_zollverein_founder
+			sp_germany_still_divided = yes
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			FROM = { country_event = { id = sp_ger.8 days = 3 } }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 0.2
+				FROM = { has_country_flag = sp_stays_independent }
+			}
+		}
+	}
+
+	sp_leave_zollverein = {
+		icon = generic_industry
+		visible = {
+			has_country_flag = sp_zollverein_member
+			NOT = { has_country_flag = sp_zollverein_founder }
+			sp_germany_still_divided = yes
+		}
+		cost = 25
+		complete_effect = {
+			sp_leave_zollverein = yes
+			random_country = {
+				limit = { has_country_flag = sp_zollverein_founder }
+				add_opinion_modifier = { target = ROOT modifier = sp_refused_zollverein }
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# After Z5 "The Call to Frankfurt": 180 days of debate (150 if the Assembly hurries).
+	sp_convene_constitutional_assembly = {
+		icon = generic_political_address
+		visible = {
+			has_completed_focus = SP_dq_call_to_frankfurt
+			NOT = { has_country_flag = sp_assembly_done }
+		}
+		available = {
+			NOT = { has_global_flag = sp_assembly_sitting }
+			sp_germany_still_divided = yes
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			sp_convene_constitutional_assembly = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	##### The Crown (13.4 H) #####
+
+	# After a failed Congress (sp_ger.15): the host may try again a year later.
+	sp_recall_congress_of_princes = {
+		icon = generic_monarchy
+		visible = {
+			has_country_flag = sp_congress_failed_once
+			NOT = { has_global_flag = sp_crown_decided }
+		}
+		available = {
+			NOT = { has_country_flag = sp_congress_cooldown }
+			NOT = { has_global_flag = sp_congress_in_session }
+			sp_may_take_crown_road = yes
+			sp_germany_still_divided = yes
+		}
+		cost = 100
+		complete_effect = {
+			sp_call_congress_of_princes = yes
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	##### The Revolution (13.4 R) #####
+
+	sp_fund_communist_cells = {
+		icon = generic_ignite_civil_war
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				NOT = { has_government = communism }
+			}
+		}
+		visible = {
+			has_completed_focus = SP_dq_fund_cells
+			sp_may_take_revolution_road = yes
+			sp_germany_still_divided = yes
+		}
+		available = {
+			has_equipment = { infantry_equipment > 499 }
+		}
+		cost = 25
+		days_re_enable = 60
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -500
+			}
+			FROM = { add_popularity = { ideology = communism popularity = 0.05 } }
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 2
+				FROM = { communism > 0.29 }
+			}
+		}
+	}
+
+	##### Blood and Iron (13.4 DB) #####
+
+	# DB1: half the usual time and cost to justify a war on a German state.
+	sp_forge_casus_belli = {
+		icon = generic_military
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				NOT = { has_war_with = ROOT }
+				NOT = { is_subject_of = ROOT }
+			}
+		}
+		visible = {
+			has_completed_focus = SP_dq_blood_and_iron
+			sp_may_take_blood_and_iron_road = yes
+			sp_germany_still_divided = yes
+		}
+		available = {
+			has_war = no
+		}
+		cost = 50
+		days_remove = 30
+		complete_effect = {
+			custom_effect_tooltip = sp_forge_casus_belli_tt
+		}
+		remove_effect = {
+			create_wargoal = {
+				type = annex_everything
+				target = FROM
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				FROM = { is_neighbor_of = ROOT }
+			}
+			modifier = {
+				factor = 0
+				FROM = { has_country_flag = sp_joined_a_leader }
+			}
+		}
+	}
+
+	# DB3: buy the silence of a South German League member before a war with Bavaria.
+	sp_secret_alliance = {
+		icon = generic_intelligence_operation
+		targets = { WUR HES BAY SAX THU }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				has_country_flag = sp_south_league_member
+				NOT = { original_tag = BAY }
+				NOT = { has_country_flag = sp_secret_pact_against_bavaria }
+			}
+		}
+		visible = {
+			has_completed_focus = SP_dq_secret_alliances
+			sp_germany_still_divided = yes
+		}
+		cost = 50
+		days_re_enable = 180
+		complete_effect = {
+			FROM = { country_event = { id = sp_ger.18 days = 3 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	##### Joining a leader (13.4 V1) #####
+
+	sp_join_unification_leader = {
+		icon = generic_form_nation
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				sp_leads_a_road = yes
+				is_subject = no
+			}
+		}
+		visible = {
+			has_completed_focus = SP_dq_join_voluntarily
+			NOT = { has_country_flag = sp_joined_a_leader }
+			NOT = { sp_leads_a_road = yes }
+			sp_germany_still_divided = yes
+		}
+		available = {
+			is_subject = no
+			has_war = no
+		}
+		complete_effect = {
+			sp_join_unification_leader = yes
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				FROM = { has_government = ROOT }
+			}
+			modifier = {
+				factor = 2
+				FROM = { check_variable = { sp_legitimacy > ROOT.sp_legitimacy } }
+			}
+			modifier = {
+				factor = 0.2
+				has_opinion = { target = FROM value < 0 }
+			}
 		}
 	}
 }

@@ -1,0 +1,203 @@
+# Shattered Peace: the 18 German core states and the four unions (RANCANGAN.md 7.8 and 13.4).
+# Every road proclaims a united Germany once its union holds 15 of the 18 core states used by
+# the vanilla reunification decision: 909 58 61 62 64 65 60 59 56 57 55 51 42 978 50 54 53 52.
+# Written once by hand from a short script; ROOT is the state that wants to proclaim.
+
+# State scope: owned by a member of the New Zollverein.
+sp_state_in_zollverein_union = {
+	owner = { has_country_flag = sp_zollverein_member }
+}
+
+# State scope: owned by us or by a kingdom under our crown.
+sp_state_in_crown_union = {
+	OR = {
+		is_owned_by = ROOT
+		owner = { is_subject_of = ROOT }
+	}
+}
+
+# State scope: owned by us or by a council republic of the Red Front.
+sp_state_in_revolution_union = {
+	OR = {
+		is_owned_by = ROOT
+		owner = {
+			has_government = communism
+			is_in_faction_with = ROOT
+		}
+	}
+}
+
+# State scope: controlled by us or owned by one of our subjects.
+sp_state_in_reich_union = {
+	OR = {
+		is_controlled_by = ROOT
+		owner = { is_subject_of = ROOT }
+	}
+}
+
+sp_zollverein_union_holds_15_core_states = {
+	custom_trigger_tooltip = {
+		tooltip = sp_zollverein_union_15_tt
+		count_triggers = {
+			amount = 15
+			909 = { sp_state_in_zollverein_union = yes }
+			58 = { sp_state_in_zollverein_union = yes }
+			61 = { sp_state_in_zollverein_union = yes }
+			62 = { sp_state_in_zollverein_union = yes }
+			64 = { sp_state_in_zollverein_union = yes }
+			65 = { sp_state_in_zollverein_union = yes }
+			60 = { sp_state_in_zollverein_union = yes }
+			59 = { sp_state_in_zollverein_union = yes }
+			56 = { sp_state_in_zollverein_union = yes }
+			57 = { sp_state_in_zollverein_union = yes }
+			55 = { sp_state_in_zollverein_union = yes }
+			51 = { sp_state_in_zollverein_union = yes }
+			42 = { sp_state_in_zollverein_union = yes }
+			978 = { sp_state_in_zollverein_union = yes }
+			50 = { sp_state_in_zollverein_union = yes }
+			54 = { sp_state_in_zollverein_union = yes }
+			53 = { sp_state_in_zollverein_union = yes }
+			52 = { sp_state_in_zollverein_union = yes }
+		}
+	}
+}
+
+sp_crown_union_holds_15_core_states = {
+	custom_trigger_tooltip = {
+		tooltip = sp_crown_union_15_tt
+		count_triggers = {
+			amount = 15
+			909 = { sp_state_in_crown_union = yes }
+			58 = { sp_state_in_crown_union = yes }
+			61 = { sp_state_in_crown_union = yes }
+			62 = { sp_state_in_crown_union = yes }
+			64 = { sp_state_in_crown_union = yes }
+			65 = { sp_state_in_crown_union = yes }
+			60 = { sp_state_in_crown_union = yes }
+			59 = { sp_state_in_crown_union = yes }
+			56 = { sp_state_in_crown_union = yes }
+			57 = { sp_state_in_crown_union = yes }
+			55 = { sp_state_in_crown_union = yes }
+			51 = { sp_state_in_crown_union = yes }
+			42 = { sp_state_in_crown_union = yes }
+			978 = { sp_state_in_crown_union = yes }
+			50 = { sp_state_in_crown_union = yes }
+			54 = { sp_state_in_crown_union = yes }
+			53 = { sp_state_in_crown_union = yes }
+			52 = { sp_state_in_crown_union = yes }
+		}
+	}
+}
+
+sp_revolution_union_holds_15_core_states = {
+	custom_trigger_tooltip = {
+		tooltip = sp_revolution_union_15_tt
+		count_triggers = {
+			amount = 15
+			909 = { sp_state_in_revolution_union = yes }
+			58 = { sp_state_in_revolution_union = yes }
+			61 = { sp_state_in_revolution_union = yes }
+			62 = { sp_state_in_revolution_union = yes }
+			64 = { sp_state_in_revolution_union = yes }
+			65 = { sp_state_in_revolution_union = yes }
+			60 = { sp_state_in_revolution_union = yes }
+			59 = { sp_state_in_revolution_union = yes }
+			56 = { sp_state_in_revolution_union = yes }
+			57 = { sp_state_in_revolution_union = yes }
+			55 = { sp_state_in_revolution_union = yes }
+			51 = { sp_state_in_revolution_union = yes }
+			42 = { sp_state_in_revolution_union = yes }
+			978 = { sp_state_in_revolution_union = yes }
+			50 = { sp_state_in_revolution_union = yes }
+			54 = { sp_state_in_revolution_union = yes }
+			53 = { sp_state_in_revolution_union = yes }
+			52 = { sp_state_in_revolution_union = yes }
+		}
+	}
+}
+
+sp_reich_union_holds_15_core_states = {
+	custom_trigger_tooltip = {
+		tooltip = sp_reich_union_15_tt
+		count_triggers = {
+			amount = 15
+			909 = { sp_state_in_reich_union = yes }
+			58 = { sp_state_in_reich_union = yes }
+			61 = { sp_state_in_reich_union = yes }
+			62 = { sp_state_in_reich_union = yes }
+			64 = { sp_state_in_reich_union = yes }
+			65 = { sp_state_in_reich_union = yes }
+			60 = { sp_state_in_reich_union = yes }
+			59 = { sp_state_in_reich_union = yes }
+			56 = { sp_state_in_reich_union = yes }
+			57 = { sp_state_in_reich_union = yes }
+			55 = { sp_state_in_reich_union = yes }
+			51 = { sp_state_in_reich_union = yes }
+			42 = { sp_state_in_reich_union = yes }
+			978 = { sp_state_in_reich_union = yes }
+			50 = { sp_state_in_reich_union = yes }
+			54 = { sp_state_in_reich_union = yes }
+			53 = { sp_state_in_reich_union = yes }
+			52 = { sp_state_in_reich_union = yes }
+		}
+	}
+}
+
+# Any core state at all, for the panel and tooltips.
+sp_is_german_core_state = {
+	OR = {
+		state = 909
+		state = 58
+		state = 61
+		state = 62
+		state = 64
+		state = 65
+		state = 60
+		state = 59
+		state = 56
+		state = 57
+		state = 55
+		state = 51
+		state = 42
+		state = 978
+		state = 50
+		state = 54
+		state = 53
+		state = 52
+	}
+}
+
+# The road to unification a state may take (13.4), by its government (5.1 and 7.3).
+sp_may_take_zollverein_road = {
+	OR = {
+		has_government = democratic
+		has_country_flag = sp_constitutional_monarchy	# set by the monarchy paths of the state trees
+	}
+}
+sp_may_take_crown_road = {
+	has_government = neutrality
+}
+sp_may_take_revolution_road = {
+	has_government = communism
+}
+sp_may_take_blood_and_iron_road = {
+	has_government = fascism
+}
+
+# The race is over once any road has proclaimed a united Germany (13.4).
+sp_germany_still_divided = {
+	custom_trigger_tooltip = {
+		tooltip = sp_germany_still_divided_tt
+		NOT = { has_global_flag = sp_germany_unified }
+	}
+}
+
+# The state leads a road to unification (13.4 V1).
+sp_leads_a_road = {
+	OR = {
+		has_country_flag = sp_zollverein_founder
+		has_country_flag = sp_kaiser_state
+		has_country_flag = sp_council_founder
+		has_completed_focus = SP_dq_blood_and_iron
+	}
+}

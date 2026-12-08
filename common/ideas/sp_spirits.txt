@@ -297,5 +297,71 @@ ideas = {
 				production_factory_max_efficiency_factor = -0.10
 			}
 		}
+			##### Stage 3: "The German Question" (RANCANGAN.md 13.4) #####
+
+		# V2 "Remain Independent" and sp_ger.24 option 2.
+		sp_proud_independence = {
+			picture = generic_neutrality_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.10
+			}
+		}
+
+		# DB2 "A Short War": the first 90 days of a war against a German state (timed).
+		sp_short_war = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				army_speed_factor = 0.10
+			}
+		}
+
+		# DB4 "Swift Annexation".
+		sp_rapid_annexation = {
+			picture = generic_pp_unity_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				compliance_growth = 0.10
+			}
+		}
+
+		# sp_ger.15: the host of a failed Congress of Princes, for a year (timed).
+		sp_snubbed_at_frankfurt = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				justify_war_goal_time = -0.5
+			}
+		}
+
+		# sp_ger.17 option 2: the rival council's support grows more slowly, for a year (timed).
+		sp_red_rivalry = {
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				communism_drift = -0.02
+			}
+		}
+
+		# sp_ger.105 option 1: guidance from the Comintern.
+		sp_comintern_guidance = {
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { has_government = communism }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = -0.10
+			}
+		}
 	}
 }

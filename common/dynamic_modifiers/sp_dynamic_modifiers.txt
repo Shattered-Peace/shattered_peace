@@ -61,3 +61,12 @@ sp_army_reforms = {
 	conscription_factor = sp_mil_conscription				# E9 The Landsturm
 	training_time_army_factor = sp_mil_training			# E12 An Army Ready
 }
+
+# Shattered Peace: membership of the New Zollverein (RANCANGAN.md 13.4 Z1 and Z2). Larger after Z2.
+sp_zollverein_membership = {
+	enable = { always = yes }
+	icon = GFX_idea_GER_german_trade
+
+	trade_opinion_factor = sp_zv_trade
+	consumer_goods_factor = sp_zv_cg
+}

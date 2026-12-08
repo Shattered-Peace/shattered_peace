@@ -1,0 +1,654 @@
+# Shattered Peace: events of "The German Question" (RANCANGAN.md 13.4, 14.3; texts RANCANGAN-EVENT.md wave 1).
+# sp_ger.19 (South German League) comes with the Bavarian tree in stage 5.
+
+add_namespace = sp_ger
+
+##### sp_ger.6  Particularism or Unity? (focus J2) #####
+country_event = {
+	id = sp_ger.6
+	title = sp_ger.6.t
+	desc = sp_ger.6.desc
+	picture = GFX_report_event_crowd_in_prague
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.6.a
+		ai_chance = {
+			factor = 35
+			modifier = {
+				add = 40
+				OR = {
+					original_tag = PRE
+					sp_may_take_zollverein_road = yes
+				}
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					original_tag = BAY
+					original_tag = SIL
+				}
+			}
+		}
+		sp_lean_unity = yes
+		add_stability = -0.03
+	}
+	option = {
+		name = sp_ger.6.b
+		ai_chance = {
+			factor = 35
+			modifier = {
+				add = 50
+				OR = {
+					original_tag = BAY
+					original_tag = SIL
+				}
+			}
+		}
+		sp_lean_particularism = yes
+		add_stability = 0.03
+	}
+	option = {
+		name = sp_ger.6.c
+		ai_chance = { factor = 30 }
+		add_political_power = 25
+	}
+}
+
+##### sp_ger.7  A New Customs Union (news, focus Z1 by the first state; FROM is the founder) #####
+news_event = {
+	id = sp_ger.7
+	title = sp_ger.7.t
+	desc = sp_ger.7.desc
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.7.a
+	}
+}
+
+##### sp_ger.8  Invitation to the Zollverein (decision, or focus Z3 for Luxembourg; FROM is the founder) #####
+country_event = {
+	id = sp_ger.8
+	title = sp_ger.8.t
+	desc = sp_ger.8.desc
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.8.a
+		ai_chance = {
+			factor = 40
+			modifier = {
+				add = 20
+				FROM = { check_variable = { sp_legitimacy > 49 } }
+			}
+			modifier = {
+				add = 20
+				has_opinion = { target = FROM value > 24 }
+			}
+			modifier = {
+				add = 15
+				has_government = democratic
+			}
+			modifier = {
+				add = -40
+				has_opinion = { target = FROM value < 0 }
+			}
+			modifier = {
+				add = -25
+				FROM = { has_idea = sp_hated_by_germany }
+			}
+			modifier = {
+				factor = 0.3
+				has_country_flag = sp_stays_independent
+			}
+		}
+		sp_join_zollverein = yes
+	}
+	option = {
+		name = sp_ger.8.b
+		ai_chance = { factor = 40 }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_refused_zollverein } }
+	}
+}
+
+##### sp_ger.9  The Assembly Meets in Frankfurt (news, decision after Z5) #####
+news_event = {
+	id = sp_ger.9
+	title = sp_ger.9.t
+	desc = sp_ger.9.desc
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.9.a
+	}
+}
+
+##### sp_ger.10  Greater or Lesser Germany? (founder, 60 days into the Assembly) #####
+country_event = {
+	id = sp_ger.10
+	title = sp_ger.10.t
+	desc = sp_ger.10.desc
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.10.a
+		ai_chance = { factor = 70 }
+		add_stability = 0.03
+		custom_effect_tooltip = sp_assembly_hurries_tt
+		hidden_effect = {
+			set_country_flag = sp_assembly_hurries
+			country_event = { id = sp_ger.11 days = 45 }
+		}
+	}
+	option = {
+		name = sp_ger.10.b
+		ai_chance = { factor = 30 }
+		set_global_flag = sp_greater_germany_seat
+		custom_effect_tooltip = sp_greater_germany_seat_tt
+		hidden_effect = {
+			country_event = { id = sp_ger.11 days = 60 }
+		}
+	}
+}
+
+##### sp_ger.11  The Basic Rights of the German People (founder, 120 days into the Assembly) #####
+country_event = {
+	id = sp_ger.11
+	title = sp_ger.11.t
+	desc = sp_ger.11.desc
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { has_country_flag = sp_assembly_hurries }
+				country_event = { id = sp_ger.12 days = 45 }
+			}
+			else = {
+				country_event = { id = sp_ger.12 days = 60 }
+			}
+		}
+	}
+
+	option = {
+		name = sp_ger.11.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				add = 30
+				has_government = democratic
+			}
+		}
+		add_stability = 0.05
+		add_popularity = { ideology = democratic popularity = 0.05 }
+	}
+	option = {
+		name = sp_ger.11.b
+		ai_chance = { factor = 40 }
+		add_political_power = 50
+		add_stability = -0.02
+	}
+}
+
+##### sp_ger.12  President or Emperor? (founder, at the end of the Assembly) #####
+country_event = {
+	id = sp_ger.12
+	title = sp_ger.12.t
+	desc = sp_ger.12.desc
+	picture = GFX_report_event_monarchy_question
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.12.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				add = 30
+				has_government = democratic
+			}
+		}
+		set_global_flag = sp_federation_republic
+		sp_finish_constitutional_assembly = yes
+	}
+	option = {
+		name = sp_ger.12.b
+		trigger = {
+			any_country = {
+				has_country_flag = sp_zollverein_member
+				has_country_flag = sp_constitutional_monarchy
+			}
+		}
+		ai_chance = { factor = 40 }
+		custom_effect_tooltip = sp_ger.12.b_tt
+		hidden_effect = {
+			every_country = {
+				limit = {
+					has_country_flag = sp_zollverein_member
+					has_country_flag = sp_constitutional_monarchy
+					NOT = {
+						any_other_country = {
+							has_country_flag = sp_zollverein_member
+							has_country_flag = sp_constitutional_monarchy
+							check_variable = { sp_legitimacy_rank < PREV.sp_legitimacy_rank }
+						}
+					}
+				}
+				save_global_event_target_as = sp_crown_offered_to
+				country_event = { id = sp_ger.13 days = 3 }
+			}
+		}
+	}
+}
+
+##### sp_ger.13  A Crown from Parliament (the constitutional king offered the crown) #####
+country_event = {
+	id = sp_ger.13
+	title = sp_ger.13.t
+	desc = sp_ger.13.desc
+	picture = GFX_report_event_monarchy_question
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.13.a
+		ai_chance = { factor = 60 }
+		set_global_flag = sp_federation_crowned
+		save_global_event_target_as = sp_federation_kaiser
+		custom_effect_tooltip = sp_ger.13.a_tt
+		random_country = {
+			limit = { has_country_flag = sp_zollverein_founder }
+			sp_finish_constitutional_assembly = yes
+		}
+	}
+	option = {
+		name = sp_ger.13.b
+		ai_chance = { factor = 40 }
+		set_global_flag = sp_federation_republic
+		set_temp_variable = { sp_legit_change = -5 }
+		sp_add_democratic_legitimacy = yes
+		random_country = {
+			limit = { has_country_flag = sp_zollverein_founder }
+			sp_finish_constitutional_assembly = yes
+		}
+	}
+}
+
+##### sp_ger.14  Invitation to the Congress of Princes (every German monarchy; FROM is the host) #####
+country_event = {
+	id = sp_ger.14
+	title = sp_ger.14.t
+	desc = sp_ger.14.desc
+	picture = GFX_report_event_monarchy_question
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.14.a
+		ai_chance = {
+			factor = 70
+			modifier = {
+				factor = 0.3
+				check_variable = { sp_legitimacy > FROM.sp_legitimacy }
+			}
+		}
+		set_country_flag = sp_congress_attends
+		custom_effect_tooltip = sp_ger.14.a_tt
+	}
+	option = {
+		name = sp_ger.14.b
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				check_variable = { sp_legitimacy > FROM.sp_legitimacy }
+			}
+		}
+		set_country_flag = sp_congress_boycott
+		custom_effect_tooltip = sp_ger.14.b_tt
+	}
+}
+
+##### sp_ger.15  The Congress Fails (news; FROM is the host, the boycotter is a global event target) #####
+news_event = {
+	id = sp_ger.15
+	title = sp_ger.15.t
+	desc = sp_ger.15.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.15.a
+		trigger = { has_country_flag = sp_congress_failed_host }
+		clr_country_flag = sp_congress_failed_host
+		set_temp_variable = { sp_legit_change = -5 }
+		sp_add_legitimacy = yes
+		set_country_flag = { flag = sp_congress_cooldown days = 365 }
+		add_timed_idea = { idea = sp_snubbed_at_frankfurt days = 365 }
+	}
+	option = {
+		name = sp_ger.15.b
+		trigger = { NOT = { has_country_flag = sp_congress_failed_host } }
+	}
+}
+
+##### sp_ger.16  The Princes Choose (news; the Kaiser is the global event target sp_kaiser) #####
+news_event = {
+	id = sp_ger.16
+	title = sp_ger.16.t
+	desc = sp_ger.16.desc
+	picture = GFX_report_event_monarchy_question
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.16.a
+	}
+}
+
+##### sp_ger.17  The Red Capital (a second council, or an invitation to the Red Front) #####
+country_event = {
+	id = sp_ger.17
+	title = sp_ger.17.t
+	desc = sp_ger.17.desc
+	picture = GFX_report_event_generic_communist_congress
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.17.a
+		ai_chance = { factor = 60 }
+		event_target:sp_red_inviter = { add_to_faction = ROOT }
+	}
+	option = {
+		name = sp_ger.17.b
+		ai_chance = { factor = 40 }
+		event_target:sp_red_inviter = {
+			add_opinion_modifier = { target = ROOT modifier = sp_red_rival }
+			add_timed_idea = { idea = sp_red_rivalry days = 365 }
+		}
+		event_target:sp_red_inviter = {
+			ROOT = { add_opinion_modifier = { target = PREV modifier = sp_red_rival } }
+		}
+		if = {
+			limit = { NOT = { has_country_flag = sp_council_founder } }
+			set_country_flag = sp_council_founder
+			if = {
+				limit = { is_in_faction = no }
+				create_faction = sp_red_front
+			}
+		}
+	}
+}
+
+##### sp_ger.18  A Secret Alliance (member of the South German League; FROM made the offer, DB3) #####
+country_event = {
+	id = sp_ger.18
+	title = sp_ger.18.t
+	desc = sp_ger.18.desc
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.18.a
+		ai_chance = { factor = 40 }
+		set_country_flag = sp_secret_pact_against_bavaria
+		add_opinion_modifier = { target = FROM modifier = sp_secret_pact }
+		custom_effect_tooltip = sp_ger.18.a_tt
+	}
+	option = {
+		name = sp_ger.18.b
+		ai_chance = { factor = 60 }
+		if = {
+			limit = { country_exists = BAY }
+			BAY = { add_opinion_modifier = { target = FROM modifier = sp_secret_pact_exposed } }
+		}
+	}
+}
+
+##### sp_ger.20 to .23  The four proclamations (news; the unifier is the global event target sp_unifier) #####
+news_event = {
+	id = sp_ger.20
+	title = sp_ger.20.t
+	desc = sp_ger.20.desc
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.20.a
+	}
+}
+
+news_event = {
+	id = sp_ger.21
+	title = sp_ger.21.t
+	desc = sp_ger.21.desc
+	picture = GFX_report_event_monarchy_question
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.21.a
+	}
+}
+
+news_event = {
+	id = sp_ger.22
+	title = sp_ger.22.t
+	desc = sp_ger.22.desc
+	picture = GFX_report_event_communists_cheer
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.22.a
+	}
+}
+
+news_event = {
+	id = sp_ger.23
+	title = sp_ger.23.t
+	desc = sp_ger.23.desc
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.23.a
+	}
+}
+
+##### sp_ger.24  A Choice for Those Left Outside (every German state outside the union; FROM is the unifier) #####
+country_event = {
+	id = sp_ger.24
+	title = sp_ger.24.t
+	desc = sp_ger.24.desc
+	picture = GFX_news_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.24.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				add = 20
+				has_opinion = { target = FROM value > 24 }
+			}
+			modifier = {
+				factor = 0.3
+				has_country_flag = sp_stays_independent
+			}
+		}
+		if = {
+			limit = { FROM = { has_country_flag = sp_unified_by_crown } }
+			set_country_flag = sp_autonomous_kingdom
+			FROM = {
+				puppet = ROOT
+				set_autonomy = {
+					target = ROOT
+					autonomy_state = autonomy_dominion
+				}
+			}
+		}
+		else = {
+			FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+		}
+	}
+	option = {
+		name = sp_ger.24.b
+		ai_chance = { factor = 40 }
+		sp_stay_independent = yes
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_refused_unification } }
+	}
+	option = {
+		name = sp_ger.24.c
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 0
+				FROM = { num_divisions > 20 }
+			}
+		}
+		declare_war_on = {
+			target = FROM
+			type = annex_everything
+		}
+	}
+}
+
+##### sp_ger.105  Moscow or Berlin? (focus R5; the design names the choice but has no event text) #####
+country_event = {
+	id = sp_ger.105
+	title = sp_ger.105.t
+	desc = sp_ger.105.desc
+	picture = GFX_report_event_generic_communist_congress
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.105.a
+		ai_chance = { factor = 50 }
+		set_country_flag = sp_council_path_comintern
+		add_ideas = sp_comintern_guidance
+		if = {
+			limit = { country_exists = SOV }
+			SOV = {
+				add_opinion_modifier = { target = ROOT modifier = sp_comintern_ties }
+				send_equipment = {
+					equipment = infantry_equipment
+					amount = 3000
+					target = ROOT
+				}
+			}
+		}
+	}
+	option = {
+		name = sp_ger.105.b
+		ai_chance = { factor = 50 }
+		set_country_flag = sp_council_path_independent
+		set_temp_variable = { sp_legit_change = 10 }
+		sp_add_legitimacy = yes
+		if = {
+			limit = { country_exists = SOV }
+			SOV = { add_opinion_modifier = { target = ROOT modifier = sp_independent_communists } }
+		}
+	}
+}
+
+##### sp_ger.106  Technical: counting the votes of the Congress of Princes (host, 30 days after H3) #####
+country_event = {
+	id = sp_ger.106
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# The strongest rival: the German monarchy, other than the host, highest in the legitimacy standings
+		every_other_country = {
+			limit = {
+				sp_is_german_fragment = yes
+				has_government = neutrality
+				is_subject = no
+				NOT = {
+					any_other_country = {
+						NOT = { has_country_flag = sp_congress_host }
+						sp_is_german_fragment = yes
+						has_government = neutrality
+						is_subject = no
+						check_variable = { sp_legitimacy_rank < PREV.sp_legitimacy_rank }
+					}
+				}
+			}
+			set_country_flag = sp_congress_rival
+		}
+		if = {
+			limit = {
+				any_country = {
+					has_country_flag = sp_congress_rival
+					has_country_flag = sp_congress_boycott
+				}
+			}
+			random_country = {
+				limit = { has_country_flag = sp_congress_rival }
+				save_global_event_target_as = sp_congress_boycotter
+			}
+			set_country_flag = sp_congress_failed_host
+			set_country_flag = sp_congress_failed_once
+			every_country = {
+				limit = {
+					OR = {
+						is_ai = no
+						has_country_flag = sp_congress_failed_host
+					}
+				}
+				news_event = { id = sp_ger.15 days = 1 }
+			}
+		}
+		else = {
+			sp_crown_the_kaiser = yes
+		}
+		sp_close_congress = yes
+	}
+}
+
+##### sp_ger.107  Where Shall the Kaiser Be Proclaimed? (focus H5; the design names the choice, no text) #####
+country_event = {
+	id = sp_ger.107
+	title = sp_ger.107.t
+	desc = sp_ger.107.desc
+	picture = GFX_report_event_monarchy_question
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.107.a
+		trigger = { 51 = { sp_state_in_crown_union = yes } }
+		ai_chance = { factor = 40 }
+		set_global_flag = sp_proclaimed_at_aachen
+		set_temp_variable = { sp_legit_change = 10 }
+		sp_add_legitimacy = yes
+		sp_proclaim_the_empire = yes
+	}
+	option = {
+		name = sp_ger.107.b
+		trigger = { 55 = { sp_state_in_crown_union = yes } }
+		ai_chance = { factor = 30 }
+		set_global_flag = sp_proclaimed_at_frankfurt
+		add_stability = 0.10
+		sp_proclaim_the_empire = yes
+	}
+	option = {
+		name = sp_ger.107.c
+		trigger = { 64 = { sp_state_in_crown_union = yes } }
+		ai_chance = { factor = 30 }
+		set_global_flag = sp_proclaimed_at_berlin
+		add_war_support = 0.10
+		sp_proclaim_the_empire = yes
+	}
+	option = {
+		name = sp_ger.107.e
+		trigger = {
+			NOT = { 51 = { sp_state_in_crown_union = yes } }
+			NOT = { 55 = { sp_state_in_crown_union = yes } }
+			NOT = { 64 = { sp_state_in_crown_union = yes } }
+		}
+		ai_chance = { factor = 30 }
+		set_global_flag = sp_proclaimed_at_capital
+		sp_proclaim_the_empire = yes
+	}
+}

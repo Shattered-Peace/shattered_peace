@@ -1,0 +1,385 @@
+# Shattered Peace: effects of the shared branch "The German Question" (RANCANGAN.md 13.4, 14.3, 14.5 A).
+# Stage 3. What happens after a proclamation (the united German tree, cosmetic names) is stage 7.
+
+##### New Zollverein (road of the democracies and constitutional monarchies) #####
+# Members have the country flag sp_zollverein_member and the dynamic modifier sp_zollverein_membership;
+# the founder also has sp_zollverein_founder. It is a list of members, not a faction (13.4).
+
+sp_found_zollverein = {
+	set_global_flag = sp_zollverein_exists
+	set_country_flag = sp_zollverein_founder
+	sp_join_zollverein = yes
+	hidden_effect = {
+		every_country = {
+			limit = { is_ai = no }
+			news_event = { id = sp_ger.7 days = 1 }
+		}
+	}
+}
+
+sp_join_zollverein = {
+	set_country_flag = sp_zollverein_member
+	custom_effect_tooltip = sp_join_zollverein_tt
+	hidden_effect = {
+		sp_set_zollverein_bonus = yes
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = sp_zollverein_membership } } }
+			add_dynamic_modifier = { modifier = sp_zollverein_membership }
+		}
+	}
+	if = {
+		limit = { sp_is_german_fragment = yes }
+		sp_lean_unity = yes
+	}
+}
+
+# Internal: the size of the member bonus, larger once Z2 "A Common Tariff" is done.
+sp_set_zollverein_bonus = {
+	if = {
+		limit = { has_global_flag = sp_zollverein_common_tariff }
+		set_variable = { sp_zv_trade = 0.2 }
+		set_variable = { sp_zv_cg = -0.03 }
+	}
+	else = {
+		set_variable = { sp_zv_trade = 0.1 }
+		set_variable = { sp_zv_cg = 0 }
+	}
+}
+
+sp_leave_zollverein = {
+	clr_country_flag = sp_zollverein_member
+	custom_effect_tooltip = sp_leave_zollverein_tt
+	hidden_effect = {
+		remove_dynamic_modifier = { modifier = sp_zollverein_membership }
+	}
+}
+
+# Z2: every member gets the larger bonus.
+sp_zollverein_common_tariff = {
+	set_global_flag = sp_zollverein_common_tariff
+	custom_effect_tooltip = sp_zollverein_common_tariff_tt
+	hidden_effect = {
+		every_country = {
+			limit = { has_country_flag = sp_zollverein_member }
+			sp_set_zollverein_bonus = yes
+		}
+	}
+}
+
+# The Constitutional Assembly (decision after Z5): 180 days of debate, 150 if it hurries (sp_ger.10).
+sp_convene_constitutional_assembly = {
+	set_global_flag = sp_assembly_sitting
+	custom_effect_tooltip = sp_assembly_convenes_tt
+	hidden_effect = {
+		every_country = {
+			limit = { is_ai = no }
+			news_event = { id = sp_ger.9 days = 1 }
+		}
+		country_event = { id = sp_ger.10 days = 60 }
+	}
+}
+
+##### The Crown (road of the monarchies) #####
+
+# H1: the League of Princes, a diplomatic league of the German monarchies (not a faction).
+sp_found_princes_league = {
+	set_country_flag = sp_princes_league_member
+	every_other_country = {
+		limit = {
+			sp_is_german_fragment = yes
+			has_government = neutrality
+		}
+		add_opinion_modifier = { target = ROOT modifier = sp_league_of_princes }
+		ROOT = { add_opinion_modifier = { target = PREV modifier = sp_league_of_princes } }
+	}
+}
+
+# H3 and the decision to try again: invite every German monarchy to Frankfurt (sp_ger.14). The votes
+# are counted 30 days later (sp_ger.106).
+sp_call_congress_of_princes = {
+	set_country_flag = sp_congress_host
+	set_global_flag = sp_congress_in_session
+	custom_effect_tooltip = sp_congress_called_tt
+	hidden_effect = {
+		every_other_country = {
+			limit = {
+				sp_is_german_fragment = yes
+				has_government = neutrality
+				is_subject = no
+			}
+			country_event = { id = sp_ger.14 days = 1 }
+		}
+		country_event = { id = sp_ger.106 days = 30 }
+	}
+}
+
+# Internal (sp_ger.106): the winner becomes Kaiser, every other attending monarchy an autonomous
+# kingdom under the winner's crown (13.4 H3).
+sp_crown_the_kaiser = {
+	set_global_flag = sp_crown_decided
+	every_country = {
+		limit = {
+			OR = {
+				has_country_flag = sp_congress_host
+				has_country_flag = sp_congress_attends
+			}
+		}
+		set_variable = { sp_vote = sp_legitimacy }
+		multiply_variable = { sp_vote = num_owned_states }
+	}
+	every_country = {
+		limit = {
+			OR = {
+				has_country_flag = sp_congress_host
+				has_country_flag = sp_congress_attends
+			}
+			NOT = {
+				any_other_country = {
+					OR = {
+						has_country_flag = sp_congress_host
+						has_country_flag = sp_congress_attends
+					}
+					OR = {
+						check_variable = { sp_vote > PREV.sp_vote }
+						AND = {
+							NOT = { check_variable = { sp_vote < PREV.sp_vote } }
+							check_variable = { sp_legitimacy_rank < PREV.sp_legitimacy_rank }
+						}
+					}
+				}
+			}
+		}
+		set_country_flag = sp_kaiser_state
+		save_global_event_target_as = sp_kaiser
+		unlock_national_focus = SP_dq_princes_league
+		unlock_national_focus = SP_dq_dynastic_claims
+		unlock_national_focus = SP_dq_congress_of_princes
+		set_temp_variable = { sp_legit_change = 10 }
+		sp_add_legitimacy = yes
+	}
+	every_country = {
+		limit = {
+			OR = {
+				has_country_flag = sp_congress_host
+				has_country_flag = sp_congress_attends
+			}
+			NOT = { has_country_flag = sp_kaiser_state }
+		}
+		set_country_flag = sp_autonomous_kingdom
+		random_country = {
+			limit = { has_country_flag = sp_kaiser_state }
+			puppet = PREV
+			set_autonomy = {
+				target = PREV
+				autonomy_state = autonomy_dominion
+			}
+		}
+	}
+	every_country = {
+		limit = { is_ai = no }
+		news_event = { id = sp_ger.16 days = 1 }
+	}
+}
+
+# Internal: the end of a congress, whatever happened.
+sp_close_congress = {
+	clr_global_flag = sp_congress_in_session
+	every_country = {
+		limit = {
+			OR = {
+				has_country_flag = sp_congress_host
+				has_country_flag = sp_congress_attends
+				has_country_flag = sp_congress_boycott
+				has_country_flag = sp_congress_rival
+			}
+		}
+		clr_country_flag = sp_congress_host
+		clr_country_flag = sp_congress_attends
+		clr_country_flag = sp_congress_boycott
+		clr_country_flag = sp_congress_rival
+	}
+}
+
+##### The Revolution (road of the communists) #####
+
+# R1: the first council founds the Central Council and the Red Front; a second one must choose (sp_ger.17).
+sp_found_central_council = {
+	if = {
+		limit = { NOT = { has_global_flag = sp_council_exists } }
+		set_global_flag = sp_council_exists
+		set_country_flag = sp_council_founder
+		create_faction = sp_red_front
+		custom_effect_tooltip = sp_central_council_founded_tt
+	}
+	else = {
+		custom_effect_tooltip = sp_central_council_exists_tt
+		hidden_effect = {
+			random_country = {
+				limit = { has_country_flag = sp_council_founder }
+				save_global_event_target_as = sp_red_inviter
+			}
+			country_event = { id = sp_ger.17 days = 1 }
+		}
+	}
+}
+
+# R3: other communist German states outside our Red Front are invited.
+sp_invite_to_red_front = {
+	custom_effect_tooltip = sp_invite_to_red_front_tt
+	hidden_effect = {
+		save_global_event_target_as = sp_red_inviter
+		every_other_country = {
+			limit = {
+				sp_is_german_fragment = yes
+				has_government = communism
+				NOT = { is_in_faction_with = ROOT }
+			}
+			country_event = { id = sp_ger.17 days = 1 }
+		}
+	}
+}
+
+# R4: a civil war in every German state where the communists have at least 40%.
+sp_simultaneous_uprising = {
+	custom_effect_tooltip = sp_simultaneous_uprising_tt
+	hidden_effect = {
+		every_other_country = {
+			limit = {
+				sp_is_german_fragment = yes
+				NOT = { has_government = communism }
+				communism > 0.39
+				has_civil_war = no
+			}
+			start_civil_war = {
+				ideology = communism
+				size = 0.5
+			}
+		}
+	}
+}
+
+##### Joining a leader (13.4 V1) and the choice after a proclamation (sp_ger.24) #####
+
+# ROOT joins FROM, which leads a road. Its kind of road decides how: a Zollverein member, a kingdom under
+# the Kaiser, a council republic in the Red Front, or a protected state of the Reich.
+sp_join_unification_leader = {
+	if = {
+		limit = { FROM = { has_country_flag = sp_zollverein_founder } }
+		sp_join_zollverein = yes
+	}
+	else_if = {
+		limit = { FROM = { has_country_flag = sp_council_founder } }
+		FROM = { add_to_faction = ROOT }
+	}
+	else = {
+		if = {
+			limit = { FROM = { has_country_flag = sp_kaiser_state } }
+			set_country_flag = sp_autonomous_kingdom
+		}
+		FROM = {
+			puppet = ROOT
+			set_autonomy = {
+				target = ROOT
+				autonomy_state = autonomy_dominion
+			}
+		}
+	}
+	set_country_flag = sp_joined_a_leader
+	add_stability = 0.05
+	FROM = {
+		set_temp_variable = { sp_legit_change = 5 }
+		sp_add_legitimacy = yes
+	}
+}
+
+# V2 and sp_ger.24 option 2.
+sp_stay_independent = {
+	set_country_flag = sp_stays_independent
+	add_ideas = sp_proud_independence
+	sp_lean_particularism_strong = yes
+}
+
+##### Proclamation (13.4 Z6, H5, R6, DB5; 7.8) #####
+# The caller first sets the road: country flag sp_unified_by_zollverein, _crown, _revolution or _reich.
+# Members of the union join; every other German state chooses (sp_ger.24).
+
+sp_proclaim_united_germany = {
+	set_global_flag = sp_germany_unified
+	set_country_flag = sp_united_germany
+	save_global_event_target_as = sp_unifier
+	custom_effect_tooltip = sp_proclaim_united_germany_tt
+	hidden_effect = {
+		every_other_country = {
+			limit = { sp_is_german_fragment = yes }
+			if = {
+				limit = {
+					ROOT = { has_country_flag = sp_unified_by_zollverein }
+					has_country_flag = sp_zollverein_member
+				}
+				ROOT = { annex_country = { target = PREV transfer_troops = yes } }
+			}
+			else_if = {
+				limit = {
+					ROOT = { has_country_flag = sp_unified_by_revolution }
+					has_government = communism
+					is_in_faction_with = ROOT
+				}
+				ROOT = { annex_country = { target = PREV transfer_troops = yes } }
+			}
+			else_if = {
+				limit = {
+					ROOT = { has_country_flag = sp_unified_by_reich }
+					is_subject_of = ROOT
+				}
+				ROOT = { annex_country = { target = PREV transfer_troops = yes } }
+			}
+			else_if = {
+				limit = {
+					ROOT = { has_country_flag = sp_unified_by_crown }
+					is_subject_of = ROOT
+				}
+				# The autonomous kingdoms stay kingdoms inside the Empire (13.4 H4).
+			}
+			else = {
+				country_event = { id = sp_ger.24 days = 3 }
+			}
+		}
+		sp_update_legitimacy_standings = yes
+	}
+}
+
+##### Wars between German states (7.1, 7.3, 13.4 DB2) #####
+# Called from on_declare_war: ROOT attacks FROM.
+sp_on_german_war = {
+	if = {
+		limit = {
+			sp_is_german_fragment = yes
+			FROM = { sp_is_german_fragment = yes }
+		}
+		set_temp_variable = { sp_legit_change = -10 }
+		sp_add_legitimacy = yes
+		if = {
+			limit = { has_completed_focus = SP_dq_short_war }
+			add_timed_idea = { idea = sp_short_war days = 90 }
+		}
+	}
+}
+
+# The end of the Constitutional Assembly, in the founder's scope (sp_ger.12 or sp_ger.13).
+sp_finish_constitutional_assembly = {
+	clr_global_flag = sp_assembly_sitting
+	set_country_flag = sp_assembly_done
+	clr_country_flag = sp_assembly_hurries
+}
+
+# H5, after sp_ger.107 picked the place.
+sp_proclaim_the_empire = {
+	set_country_flag = sp_unified_by_crown
+	sp_proclaim_united_germany = yes
+	hidden_effect = {
+		every_country = {
+			limit = { is_ai = no }
+			news_event = { id = sp_ger.21 days = 1 }
+		}
+	}
+}

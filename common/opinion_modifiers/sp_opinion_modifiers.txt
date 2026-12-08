@@ -52,4 +52,30 @@ opinion_modifiers = {
 	sp_hague_design_office = {	# G3: the submarine design office in The Hague
 		value = 10
 	}
+
+	##### Stage 3: "The German Question" (RANCANGAN.md 13.4, 14.3) #####
+	sp_league_of_princes = {	# H1
+		value = 15
+	}
+	sp_refused_zollverein = {	# sp_ger.8
+		value = -5
+	}
+	sp_red_rival = {			# sp_ger.17
+		value = -25
+	}
+	sp_secret_pact = {			# sp_ger.18
+		value = 15
+	}
+	sp_secret_pact_exposed = {	# sp_ger.18
+		value = -20
+	}
+	sp_refused_unification = {	# sp_ger.24
+		value = -25
+	}
+	sp_comintern_ties = {		# sp_ger.105
+		value = 25
+	}
+	sp_independent_communists = {	# sp_ger.105
+		value = -15
+	}
 }

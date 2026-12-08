@@ -1,0 +1,19 @@
+# Shattered Peace: where the German Empire was proclaimed (sp_ger.107, news sp_ger.21).
+defined_text = {
+	name = SP_PROCLAMATION_PLACE
+	text = {
+		trigger = { has_global_flag = sp_proclaimed_at_aachen }
+		localization_key = sp_place_aachen
+	}
+	text = {
+		trigger = { has_global_flag = sp_proclaimed_at_frankfurt }
+		localization_key = sp_place_frankfurt
+	}
+	text = {
+		trigger = { has_global_flag = sp_proclaimed_at_berlin }
+		localization_key = sp_place_berlin
+	}
+	text = {
+		localization_key = sp_place_capital
+	}
+}
