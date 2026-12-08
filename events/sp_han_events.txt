@@ -446,7 +446,10 @@ country_event = {
 			factor = 50
 			modifier = {
 				add = 30
-				has_country_flag = sp_mek_hansa_ready
+				OR = {
+					has_country_flag = sp_mek_hansa_ready
+					has_country_flag = sp_shl_hansa_ready
+				}
 			}
 			modifier = {
 				add = 15

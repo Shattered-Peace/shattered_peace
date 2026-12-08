@@ -392,7 +392,13 @@ country_event = {
 
 	option = {
 		name = sp_sax.10.a
-		ai_chance = { factor = 70 }
+		ai_chance = {
+			factor = 70
+			modifier = {
+				add = 20
+				has_country_flag = sp_shl_elbe_ready	# Schleswig-Holstein SHL5
+			}
+		}
 		add_opinion_modifier = { target = FROM modifier = sp_elbe_triangle }
 		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_elbe_triangle } }
 		if = {

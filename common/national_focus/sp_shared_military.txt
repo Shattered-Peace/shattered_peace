@@ -66,6 +66,10 @@ shared_focus = {
 				original_tag = SIL
 				has_completed_focus = SP_SIL_silesian_guard
 			}
+			AND = {
+				original_tag = SHL
+				has_completed_focus = SP_SHL_kiel_sailors
+			}
 		}
 	}
 	search_filters = { FOCUS_FILTER_ARMY_XP }

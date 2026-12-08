@@ -664,4 +664,53 @@ opinion_modifiers = {
 	sp_german_silesia = {
 		value = -15
 	}
+	# Schleswig-Holstein (13.15, stage 6)
+	sp_hapag = {				# SHX2
+		trade = yes
+		value = 10
+	}
+	sp_kiel_regatta = {			# SHX6
+		value = 10
+	}
+	sp_kiel_olympic_flags = {	# sp_shl.4
+		value = 5
+	}
+	sp_north_sea_forts = {		# SHX7
+		value = -15
+	}
+	sp_flensburg_rum = {		# SHX8
+		trade = yes
+		value = 10
+	}
+	sp_danish_minority = {		# SHL2
+		value = 15
+	}
+	sp_north_sea_trade = {		# SHL3
+		trade = yes
+		value = 15
+	}
+	sp_moldauhafen = {			# SHL5
+		trade = yes
+		value = 10
+	}
+	sp_scandinavian_bridge = {	# SHL6
+		trade = yes
+		value = 10
+	}
+	sp_american_door = {		# SHL7
+		trade = yes
+		value = 10
+	}
+	sp_one_revolution = {		# sp_shl.5
+		value = 20
+	}
+	sp_kiel_canal_closed = {	# sp_shl.6
+		value = -15
+	}
+	sp_schleswig_minority_rights = {	# sp_shl.7
+		value = 20
+	}
+	sp_schleswig_claim = {		# sp_shl.7
+		value = -25
+	}
 }

@@ -1,0 +1,340 @@
+# Shattered Peace: events of Schleswig-Holstein (namespace sp_shl). Texts: RANCANGAN-EVENT.md wave 7.
+# sp_shl.6-7 carry the choices of SHX5 and SHL1, which the design names without an event.
+# sp_shl.101-102 are technical (hidden).
+
+add_namespace = sp_shl
+
+##### sp_shl.1  Hamburg's Autonomy (SHP1) #####
+country_event = {
+	id = sp_shl.1
+	title = sp_shl.1.t
+	desc = sp_shl.1.desc
+	picture = GFX_report_event_hungary_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = sp_shl.1.a
+		ai_chance = { factor = 60 }
+		add_stability = 0.03
+		custom_effect_tooltip = SP_SHL_hamburg_free_tt
+		hidden_effect = {
+			add_to_variable = { sp_ref_trade = 0.05 }
+			sp_ensure_postwar_reforms = yes
+		}
+	}
+	option = {
+		name = sp_shl.1.b
+		ai_chance = { factor = 40 }
+		add_political_power = 50
+		add_stability = -0.03
+	}
+}
+
+##### sp_shl.2  Merchants or Sailors? (SHD2) #####
+country_event = {
+	id = sp_shl.2
+	title = sp_shl.2.t
+	desc = sp_shl.2.desc
+	picture = GFX_report_event_sailors_in_working_rig
+	is_triggered_only = yes
+
+	option = {
+		name = sp_shl.2.a
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 0
+				has_country_flag = sp_ai_path_hamburg
+			}
+		}
+		set_country_flag = sp_shl_kiel_line
+		custom_effect_tooltip = sp_shl.2.a_tt
+		if = {
+			limit = { has_idea = sp_kiel_hamburg_union }
+			remove_ideas = sp_kiel_hamburg_union
+		}
+	}
+	option = {
+		name = sp_shl.2.b
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 0
+				has_country_flag = sp_ai_path_kiel
+			}
+		}
+		set_country_flag = sp_shl_hamburg_line
+		custom_effect_tooltip = sp_shl.2.b_tt
+		if = {
+			limit = { has_idea = sp_kiel_hamburg_union }
+			remove_ideas = sp_kiel_hamburg_union
+		}
+	}
+}
+
+##### sp_shl.3  Black Flags in Dithmarschen (random, 1936 to 1938; sent by sp_shl.101) #####
+country_event = {
+	id = sp_shl.3
+	title = sp_shl.3.t
+	desc = {
+		text = sp_shl.3.desc
+		trigger = { NOT = { check_variable = { sp_landvolk_neglect > 0 } } }
+	}
+	desc = {
+		text = sp_shl.3.desc_again
+		trigger = { check_variable = { sp_landvolk_neglect > 0 } }
+	}
+	picture = GFX_report_event_peasant_revolt
+	is_triggered_only = yes
+
+	option = {
+		name = sp_shl.3.a
+		ai_chance = { factor = 50 }
+		add_political_power = -50
+		add_stability = 0.03
+		sp_shl_landvolk_toll = yes
+		set_variable = { sp_landvolk_neglect = 0 }
+	}
+	option = {
+		name = sp_shl.3.b
+		ai_chance = { factor = 30 }
+		add_stability = -0.03
+		add_popularity = { ideology = fascism popularity = 0.03 }
+		sp_shl_landvolk_toll = yes
+		set_variable = { sp_landvolk_neglect = 0 }
+		custom_effect_tooltip = sp_shl.3.b_tt
+		hidden_effect = {
+			random = {
+				chance = 25
+				country_event = { id = sp_shl.101 days = 300 random_days = 180 }
+			}
+		}
+	}
+	option = {
+		name = sp_shl.3.c
+		ai_chance = { factor = 20 }
+		sp_shl_landvolk_toll = yes
+		add_to_variable = { sp_landvolk_neglect = 1 }
+		custom_effect_tooltip = sp_shl.3.c_tt
+		hidden_effect = {
+			country_event = { id = sp_shl.101 days = 120 random_days = 120 }
+		}
+	}
+}
+
+##### sp_shl.4  Olympic Sails at Kiel (4 August 1936, if Prussia hosts the Games and SHX6 is done) #####
+country_event = {
+	id = sp_shl.4
+	title = sp_shl.4.t
+	desc = sp_shl.4.desc
+	picture = GFX_report_event_crowd_in_prague
+	is_triggered_only = yes
+
+	option = {
+		name = sp_shl.4.a
+		ai_chance = { factor = 50 }
+		add_political_power = 25
+		custom_effect_tooltip = SP_SHL_regatta_trade_tt
+		hidden_effect = {
+			add_to_variable = { sp_ref_trade = 0.05 }
+			sp_ensure_postwar_reforms = yes
+		}
+	}
+	option = {
+		name = sp_shl.4.b
+		ai_chance = { factor = 50 }
+		set_temp_variable = { sp_legit_change = 2 }
+		sp_add_legitimacy = yes
+		if = {
+			limit = { country_exists = PRE }
+			PRE = { add_opinion_modifier = { target = ROOT modifier = sp_kiel_olympic_flags } }
+		}
+		sp_lean_unity = yes
+	}
+}
+
+##### sp_shl.5  Thalmann's Hometown (SHK5) #####
+country_event = {
+	id = sp_shl.5
+	title = sp_shl.5.t
+	desc = {
+		text = sp_shl.5.desc
+		trigger = { PRE = { exists = yes has_government = communism } }
+	}
+	desc = {
+		text = sp_shl.5.desc_underground
+		trigger = { NOT = { PRE = { exists = yes has_government = communism } } }
+	}
+	picture = GFX_report_event_communists_cheer
+	is_triggered_only = yes
+
+	# One revolution, one centre: join red Berlin (as sp_ger.17 option 1), or back the rising in Prussia.
+	option = {
+		name = sp_shl.5.a
+		ai_chance = { factor = 40 }
+		set_country_flag = sp_shl_follows_berlin
+		if = {
+			limit = { PRE = { exists = yes has_government = communism } }
+			PRE = { add_opinion_modifier = { target = ROOT modifier = sp_one_revolution } }
+			add_opinion_modifier = { target = PRE modifier = sp_one_revolution }
+			if = {
+				limit = {
+					PRE = {
+						has_country_flag = sp_council_founder
+						is_faction_leader = yes
+					}
+					is_in_faction = no
+				}
+				PRE = { add_to_faction = ROOT }
+			}
+		}
+		else_if = {
+			limit = { country_exists = PRE }
+			custom_effect_tooltip = sp_shl.5.a_tt
+			PRE = { add_popularity = { ideology = communism popularity = 0.05 } }
+		}
+	}
+	# Hamburg takes orders from no one: the rivalry of the red capitals (as sp_ger.17 option 2).
+	option = {
+		name = sp_shl.5.b
+		ai_chance = { factor = 60 }
+		set_temp_variable = { sp_legit_change = 2 }
+		sp_add_legitimacy = yes
+		if = {
+			limit = { PRE = { exists = yes has_government = communism } }
+			PRE = { add_opinion_modifier = { target = ROOT modifier = sp_red_rival } }
+			add_opinion_modifier = { target = PRE modifier = sp_red_rival }
+			if = {
+				limit = { PRE = { has_country_flag = sp_council_founder } }
+				PRE = { add_timed_idea = { idea = sp_red_rivalry days = 365 } }
+			}
+		}
+		if = {
+			limit = { NOT = { has_completed_focus = SP_dq_central_council } }
+			custom_effect_tooltip = sp_shl.5.b_tt
+			reduce_focus_completion_cost = { focus = SP_dq_central_council cost = 18 }
+		}
+	}
+}
+
+##### sp_shl.6  The Kiel Canal (SHX5; the design names the choice, no text) #####
+country_event = {
+	id = sp_shl.6
+	title = sp_shl.6.t
+	desc = sp_shl.6.desc
+	picture = GFX_report_event_merchant_ship_01
+	is_triggered_only = yes
+
+	option = {
+		name = sp_shl.6.a
+		ai_chance = { factor = 60 }
+		custom_effect_tooltip = SP_SHL_canal_tolls_tt
+		hidden_effect = {
+			add_to_variable = { sp_ref_pp = 0.10 }
+			add_to_variable = { sp_ref_trade = 0.05 }
+			sp_ensure_postwar_reforms = yes
+		}
+	}
+	option = {
+		name = sp_shl.6.b
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				has_completed_focus = SP_wpb_defy_versailles
+			}
+		}
+		set_country_flag = sp_shl_canal_closed
+		set_temp_variable = { sp_legit_change = 5 }
+		sp_add_legitimacy = yes
+		custom_effect_tooltip = sp_shl.6.b_tt
+		every_country = {
+			limit = {
+				OR = {
+					tag = ENG
+					tag = FRA
+				}
+				exists = yes
+			}
+			add_opinion_modifier = { target = ROOT modifier = sp_kiel_canal_closed }
+		}
+	}
+}
+
+##### sp_shl.7  The Schleswig Question (SHL1; the design names the choice, no text) #####
+country_event = {
+	id = sp_shl.7
+	title = sp_shl.7.t
+	desc = sp_shl.7.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = sp_shl.7.a
+		ai_chance = { factor = 70 }
+		add_stability = 0.02
+		if = {
+			limit = { country_exists = DEN }
+			DEN = { add_opinion_modifier = { target = ROOT modifier = sp_schleswig_minority_rights } }
+			add_opinion_modifier = { target = DEN modifier = sp_schleswig_minority_rights }
+		}
+	}
+	option = {
+		name = sp_shl.7.b
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0.5
+				has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+			}
+		}
+		add_state_claim = 912
+		set_temp_variable = { sp_legit_change = 3 }
+		sp_add_legitimacy = yes
+		set_country_flag = sp_seed_north_schleswig
+		custom_effect_tooltip = sp_shl.7.b_tt
+		if = {
+			limit = { country_exists = DEN }
+			DEN = { add_opinion_modifier = { target = ROOT modifier = sp_schleswig_claim } }
+		}
+	}
+}
+
+##### Technical #####
+
+# Black Flags in Dithmarschen (sp_shl.3): only before 1939, and only while Holstein is ours and at peace at home.
+country_event = {
+	id = sp_shl.101
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				date < 1939.1.1
+				owns_state = 58
+				has_civil_war = no
+			}
+			country_event = { id = sp_shl.3 }
+		}
+	}
+}
+
+# 4 August 1936: the Olympic regatta opens at Kiel (sp_shl.4) if Prussia hosts the Games (P4) and SHX6 is done.
+country_event = {
+	id = sp_shl.102
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = sp_shl_kiel_regatta
+				owns_state = 58
+				country_exists = PRE
+				PRE = { has_country_flag = sp_olympics_hosted }
+			}
+			country_event = { id = sp_shl.4 }
+		}
+	}
+}

@@ -1,0 +1,40 @@
+# Shattered Peace: Schleswig-Holstein effects (RANCANGAN.md 13.15, stage 6).
+
+##### Startup (13.15 "Kecenderungan AI" and the dated events) #####
+# Both democratic lines also set sp_ai_path_democracy, which SHD1 and SHD2 follow.
+# HOI4 years have 365 days: 215 days is 4 August 1936, the first day of the Olympic regatta at Kiel.
+
+sp_shl_on_startup = {
+	if = {
+		limit = { is_ai = yes }
+		random_list = {
+			45 = {
+				set_country_flag = sp_ai_path_democracy
+				set_country_flag = sp_ai_path_kiel
+			}
+			35 = {
+				set_country_flag = sp_ai_path_democracy
+				set_country_flag = sp_ai_path_hamburg
+			}
+			20 = {
+				set_country_flag = sp_ai_path_communism
+			}
+		}
+	}
+	country_event = { id = sp_shl.102 days = 215 }						# 4 August 1936: the regatta at Kiel
+	country_event = { id = sp_shl.101 days = 90 random_days = 700 }		# Black Flags, April 1936 to March 1938
+}
+
+##### Black Flags in Dithmarschen (sp_shl.3) #####
+# Each time the unrest was left alone ("Let it pass"), the next outbreak costs more, whatever is chosen then.
+
+sp_shl_landvolk_toll = {
+	if = {
+		limit = { check_variable = { sp_landvolk_neglect > 0 } }
+		add_stability = -0.03
+	}
+	if = {
+		limit = { check_variable = { sp_landvolk_neglect > 1 } }
+		add_popularity = { ideology = fascism popularity = 0.02 }
+	}
+}
