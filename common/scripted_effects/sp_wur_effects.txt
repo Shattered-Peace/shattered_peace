@@ -1,0 +1,27 @@
+# Shattered Peace: Wurttemberg effects (RANCANGAN.md 13.10, stage 6).
+
+##### Startup (13.10 "Kecenderungan AI" and the dated events) #####
+# HOI4 years have 365 days: 490 days is 6 May 1937, 1398 days is 31 October 1939.
+
+sp_wur_on_startup = {
+	if = {
+		limit = { is_ai = yes }
+		random_list = {
+			55 = {
+				set_country_flag = sp_ai_path_monarchy
+			}
+			35 = {
+				modifier = {
+					factor = 1.5
+					has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+				}
+				set_country_flag = sp_ai_path_democracy
+			}
+			10 = {
+				set_country_flag = sp_ai_path_communism
+			}
+		}
+	}
+	country_event = { id = sp_wur.101 days = 490 }		# 6 May 1937: Lakehurst
+	country_event = { id = sp_wur.102 days = 1398 }		# 31 October 1939: Duke Albrecht dies
+}

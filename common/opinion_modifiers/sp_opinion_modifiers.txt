@@ -492,4 +492,38 @@ opinion_modifiers = {
 	sp_ruhr_claimed = {
 		value = -15
 	}
+
+	# Wurttemberg (13.10, stage 6)
+	sp_lake_constance_trade = {
+		trade = yes
+		value = 10
+	}
+	sp_lake_constance_refused = {
+		value = -5
+	}
+	sp_swiss_lake_trade = {
+		trade = yes
+		value = 15
+	}
+	sp_alsace_friendship = {
+		value = 15
+	}
+	sp_alsace_claim_kept = {
+		value = -10
+	}
+	sp_hessian_neighbours = {
+		value = 15
+	}
+	sp_league_equals = {
+		value = 10
+	}
+	sp_bavarian_protection = {
+		value = 20
+	}
+	sp_wirth_fulfilment = {
+		value = 15
+	}
+	sp_helium_request = {
+		value = 10
+	}
 }

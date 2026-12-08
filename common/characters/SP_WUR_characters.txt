@@ -1,0 +1,72 @@
+# Shattered Peace: Wurttemberg figures (RANCANGAN.md 13.10, stage 6). King Philipp Albrecht is the vanilla
+# WUR_philipp_albrecht; his later roles are added with add_country_leader_role. Heuss, Ruck, Maier and
+# Wirth have no portrait yet (stage 9) and show a generic face.
+characters = {
+
+	# Democratic path WD2: liberal deputy from Brackenheim.
+	SP_WUR_theodor_heuss = {
+		name = SP_WUR_theodor_heuss
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# Communist path WK3: led the Spartacist rising in Stuttgart in January 1919.
+	SP_WUR_fritz_ruck = {
+		name = SP_WUR_fritz_ruck
+		country_leader = {
+			ideology = marxism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# WP4: born in Heidenheim; Pour le Merite 1917. A general of the state army, not a politician.
+	SP_WUR_erwin_rommel = {
+		name = SP_WUR_erwin_rommel
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_erwin_rommel
+				small = GFX_idea_erwin_rommel
+			}
+		}
+		corps_commander = {
+			traits = { war_hero infantry_officer }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 1
+		}
+	}
+
+	# WD4: liberal lawyer from Schorndorf.
+	SP_WUR_reinhold_maier = {
+		name = SP_WUR_reinhold_maier
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_WUR_reinhold_maier
+			allowed = { original_tag = WUR }
+			available = { has_government = democratic }
+			traits = { silent_workhorse }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# WD5: Reich Chancellor 1921-1922, from Freiburg; the policy of fulfilment.
+	SP_WUR_joseph_wirth = {
+		name = SP_WUR_joseph_wirth
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_WUR_joseph_wirth
+			allowed = { original_tag = WUR }
+			available = { has_government = democratic }
+			traits = { democratic_reformer }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+}

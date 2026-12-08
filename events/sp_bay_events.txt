@@ -382,6 +382,10 @@ country_event = {
 				original_tag = WUR
 			}
 			modifier = {
+				add = 40
+				has_country_flag = sp_wur_awaits_league
+			}
+			modifier = {
 				add = -5
 				original_tag = AUS
 			}

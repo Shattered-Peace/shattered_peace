@@ -64,6 +64,7 @@ sp_army_reforms = {
 	conscription_factor = sp_mil_conscription				# E9 The Landsturm
 	training_time_army_factor = sp_mil_training			# E12 An Army Ready
 	planning_speed = sp_mil_planning					# Prussia F6 The Eastern Command
+	army_leader_start_level = sp_mil_leader_level				# Wurttemberg WX8 The Salem School
 }
 
 # Shattered Peace: membership of the New Zollverein (RANCANGAN.md 13.4 Z1 and Z2). Larger after Z2.

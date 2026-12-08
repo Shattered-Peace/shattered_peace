@@ -14,7 +14,6 @@ focus_tree = {
 		modifier = {
 			add = 10
 			OR = {
-				original_tag = WUR
 				original_tag = HES
 				original_tag = THU
 				original_tag = MEK

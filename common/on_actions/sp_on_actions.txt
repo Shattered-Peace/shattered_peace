@@ -19,6 +19,10 @@ on_actions = {
 				limit = { country_exists = BAY }
 				BAY = { sp_bay_on_startup = yes }
 			}
+			if = {									# Wurttemberg: AI path, Lakehurst 1937, Duke Albrecht 1939 (13.10)
+				limit = { country_exists = WUR }
+				WUR = { sp_wur_on_startup = yes }
+			}
 			if = {									# Rhineland: AI path (13.8)
 				limit = { country_exists = RHI }
 				RHI = { sp_rhi_on_startup = yes }

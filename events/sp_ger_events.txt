@@ -263,6 +263,10 @@ country_event = {
 			}
 			modifier = {
 				factor = 0
+				FROM = { has_country_flag = sp_wur_french_friendship }
+			}
+			modifier = {
+				factor = 0
 				has_global_flag = sp_france_distracted
 			}
 		}

@@ -523,5 +523,27 @@ ideas = {
 				consumer_goods_factor = -0.03
 			}
 		}
+
+		# Wurttemberg sp_wur.1: Baden has its Landtag back, the two crowns weigh half as much.
+		sp_two_crowns_eased = {
+			picture = ROM_royal_shield_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.015
+				political_power_factor = -0.025
+			}
+		}
+
+		# Wurttemberg sp_wur.6: mourning Duke Albrecht (timed, 30 days).
+		sp_mourning_albrecht = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.02
+			}
+		}
 	}
 }

@@ -1,0 +1,318 @@
+# Shattered Peace: Wurttemberg events (namespace sp_wur). Texts: RANCANGAN-EVENT.md wave 7.
+# sp_wur.7-9 carry the choices the design gives to WM3, WL4 and WL7 without an event of their own.
+# .101 and up are technical.
+
+add_namespace = sp_wur
+
+##### sp_wur.1  Baden's Demands (WP1) #####
+country_event = {
+	id = sp_wur.1
+	title = sp_wur.1.t
+	desc = sp_wur.1.desc
+	picture = GFX_report_event_royal_palace
+	is_triggered_only = yes
+
+	option = {
+		name = sp_wur.1.a
+		ai_chance = { factor = 60 }
+		add_stability = 0.03
+		add_political_power = -25
+		if = {
+			limit = { has_idea = sp_two_crowns }
+			swap_ideas = { remove_idea = sp_two_crowns add_idea = sp_two_crowns_eased }
+		}
+	}
+	option = {
+		name = sp_wur.1.b
+		ai_chance = { factor = 40 }
+		add_political_power = 25
+		add_stability = -0.02
+	}
+}
+
+##### sp_wur.2  A New Airship (WX2). The name chosen is kept as a global flag for sp_wur.3 and sp_hes.2. #####
+country_event = {
+	id = sp_wur.2
+	title = sp_wur.2.t
+	desc = sp_wur.2.desc
+	picture = GFX_report_event_airplane_factory
+	is_triggered_only = yes
+
+	option = {
+		name = sp_wur.2.a
+		ai_chance = { factor = 35 }
+		set_global_flag = sp_airship_hindenburg
+		add_war_support = 0.03
+		set_temp_variable = { sp_legit_change = 2 }
+		sp_add_legitimacy = yes
+	}
+	option = {
+		name = sp_wur.2.b
+		ai_chance = { factor = 40 }
+		set_global_flag = sp_airship_schwaben
+		add_stability = 0.03
+	}
+	option = {
+		name = sp_wur.2.c
+		ai_chance = { factor = 25 }
+		set_global_flag = sp_airship_deutschland
+		set_temp_variable = { sp_legit_change = 3 }
+		sp_add_legitimacy = yes
+		sp_lean_unity = yes
+	}
+}
+
+##### sp_wur.3  Fire at Lakehurst (news, 6 May 1937, if Wurttemberg took WX2) #####
+news_event = {
+	id = sp_wur.3
+	title = sp_wur.3.t
+	desc = {
+		text = sp_wur.3.desc_hindenburg
+		trigger = { has_global_flag = sp_airship_hindenburg }
+	}
+	desc = {
+		text = sp_wur.3.desc_schwaben
+		trigger = { has_global_flag = sp_airship_schwaben }
+	}
+	desc = {
+		text = sp_wur.3.desc_deutschland
+		trigger = {
+			NOT = { has_global_flag = sp_airship_hindenburg }
+			NOT = { has_global_flag = sp_airship_schwaben }
+		}
+	}
+	picture = GFX_report_event_hindenburg_flames
+	is_triggered_only = yes
+
+	option = {
+		name = sp_wur.3.a
+		trigger = { original_tag = WUR }
+		ai_chance = { factor = 50 }
+		add_political_power = -50
+		if = {
+			limit = { country_exists = USA }
+			USA = { add_opinion_modifier = { target = ROOT modifier = sp_helium_request } }
+		}
+		custom_effect_tooltip = sp_wur.3.a_tt
+	}
+	option = {
+		name = sp_wur.3.b
+		trigger = { original_tag = WUR }
+		ai_chance = { factor = 50 }
+		add_stability = -0.02
+		add_tech_bonus = {
+			name = sp_wur.3.b
+			bonus = 0.5
+			uses = 1
+			category = cat_air_engine
+		}
+	}
+	option = {
+		name = sp_wur.3.c
+		trigger = { NOT = { original_tag = WUR } }
+	}
+}
+
+##### sp_wur.4  Vorarlberg and Lake Constance (Austria, after WL3; FROM is Wurttemberg) #####
+country_event = {
+	id = sp_wur.4
+	title = sp_wur.4.t
+	desc = sp_wur.4.desc
+	picture = GFX_report_event_SWI_president_talking_flag
+	is_triggered_only = yes
+
+	option = {
+		name = sp_wur.4.a
+		ai_chance = { factor = 50 }
+		add_opinion_modifier = { target = FROM modifier = sp_lake_constance_trade }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_lake_constance_trade } }
+	}
+	option = {
+		name = sp_wur.4.b
+		ai_chance = { factor = 50 }
+		add_opinion_modifier = { target = FROM modifier = sp_lake_constance_refused }
+	}
+}
+
+##### sp_wur.5  January 1919 in Stuttgart (WK3; always an uprising) #####
+country_event = {
+	id = sp_wur.5
+	title = sp_wur.5.t
+	desc = sp_wur.5.desc
+	picture = GFX_report_event_generic_communist_militia
+	is_triggered_only = yes
+
+	option = {
+		name = sp_wur.5.a
+		sp_remember_old_regime = yes
+		set_country_flag = sp_large_uprising
+		if = { limit = { NOT = { has_character = SP_WUR_fritz_ruck } } recruit_character = SP_WUR_fritz_ruck }
+		sp_take_power_communism = yes
+		promote_character = SP_WUR_fritz_ruck
+		set_country_flag = sp_regime_changed
+		custom_effect_tooltip = sp_ger.29.a_tt
+		hidden_effect = {
+			country_event = { id = sp_ger.29 days = 1 }
+		}
+	}
+}
+
+##### sp_wur.6  The Death of Duke Albrecht (news, 31 October 1939) #####
+news_event = {
+	id = sp_wur.6
+	title = sp_wur.6.t
+	desc = {
+		text = sp_wur.6.desc
+		trigger = { WUR = { has_character = WUR_philipp_albrecht } }
+	}
+	desc = {
+		text = sp_wur.6.desc_republic
+		trigger = { WUR = { NOT = { has_character = WUR_philipp_albrecht } } }
+	}
+	picture = GFX_news_event_generic_funeral
+	is_triggered_only = yes
+
+	option = {
+		name = sp_wur.6.a
+		trigger = { original_tag = WUR }
+		add_timed_idea = { idea = sp_mourning_albrecht days = 30 }
+	}
+	option = {
+		name = sp_wur.6.a
+		trigger = { NOT = { original_tag = WUR } }
+	}
+}
+
+##### sp_wur.7  The Prince of Baden (WM3) #####
+country_event = {
+	id = sp_wur.7
+	title = sp_wur.7.t
+	desc = sp_wur.7.desc
+	picture = GFX_report_event_royal_palace
+	is_triggered_only = yes
+
+	option = {
+		name = sp_wur.7.a
+		ai_chance = { factor = 65 }
+		if = {
+			limit = { has_idea = sp_two_crowns }
+			remove_ideas = sp_two_crowns
+		}
+		if = {
+			limit = { has_idea = sp_two_crowns_eased }
+			remove_ideas = sp_two_crowns_eased
+		}
+		custom_effect_tooltip = sp_wur.7.a_tt
+	}
+	option = {
+		name = sp_wur.7.b
+		ai_chance = { factor = 35 }
+		add_stability = -0.03
+		custom_effect_tooltip = SP_WUR_centralisation_tt
+		hidden_effect = {
+			add_to_variable = { sp_ref_pp = 0.10 }
+			sp_ensure_postwar_reforms = yes
+		}
+	}
+}
+
+##### sp_wur.8  Alsace across the Rhine (WL4) #####
+country_event = {
+	id = sp_wur.8
+	title = sp_wur.8.t
+	desc = sp_wur.8.desc
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = sp_wur.8.a
+		ai_chance = { factor = 65 }
+		FRA = { add_opinion_modifier = { target = ROOT modifier = sp_alsace_friendship } }
+		add_opinion_modifier = { target = FRA modifier = sp_alsace_friendship }
+		set_country_flag = sp_wur_french_friendship
+		custom_effect_tooltip = sp_wur.8.a_tt
+	}
+	option = {
+		name = sp_wur.8.b
+		ai_chance = { factor = 35 }
+		set_country_flag = sp_seed_reichsland
+		set_temp_variable = { sp_legit_change = 2 }
+		sp_add_legitimacy = yes
+		FRA = { add_opinion_modifier = { target = ROOT modifier = sp_alsace_claim_kept } }
+		custom_effect_tooltip = sp_wur.8.b_tt
+	}
+}
+
+##### sp_wur.9  Bavaria: Partner or Protector? (WL7) #####
+country_event = {
+	id = sp_wur.9
+	title = sp_wur.9.t
+	desc = sp_wur.9.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = sp_wur.9.a
+		trigger = { has_country_flag = sp_south_league_member }
+		ai_chance = { factor = 50 }
+		add_stability = 0.03
+		BAY = { add_opinion_modifier = { target = ROOT modifier = sp_league_equals } }
+		add_opinion_modifier = { target = BAY modifier = sp_league_equals }
+	}
+	option = {
+		name = sp_wur.9.b
+		ai_chance = { factor = 35 }
+		set_country_flag = sp_promised_to_bavaria
+		BAY = { add_opinion_modifier = { target = ROOT modifier = sp_bavarian_protection } }
+		custom_effect_tooltip = sp_wur.9.b_tt
+	}
+	option = {
+		name = sp_wur.9.c
+		ai_chance = { factor = 15 }
+		sp_lean_particularism = yes
+		add_stability = 0.02
+	}
+}
+
+##### Technical #####
+
+# 6 May 1937: the airship burns at Lakehurst, if Wurttemberg built it (WX2).
+country_event = {
+	id = sp_wur.101
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_completed_focus = SP_WUR_zeppelin_from_friedrichshafen }
+			every_country = {
+				limit = {
+					OR = {
+						is_ai = no
+						tag = ROOT
+					}
+				}
+				news_event = { id = sp_wur.3 }
+			}
+		}
+	}
+}
+
+# 31 October 1939: Duke Albrecht dies at Altshausen.
+country_event = {
+	id = sp_wur.102
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_country = {
+			limit = {
+				OR = {
+					is_ai = no
+					tag = ROOT
+				}
+			}
+			news_event = { id = sp_wur.6 }
+		}
+	}
+}
