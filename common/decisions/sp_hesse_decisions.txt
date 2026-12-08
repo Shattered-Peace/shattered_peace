@@ -19,6 +19,7 @@ sp_hesse = {
 					NOT = { tag = ROOT }
 					is_subject = no
 					PREV = { has_opinion = { target = PREV value < -10 } }
+					NOT = { has_non_aggression_pact_with = PREV }
 				}
 			}
 		}
@@ -35,6 +36,10 @@ sp_hesse = {
 		}
 		ai_will_do = {
 			factor = 3
+			modifier = {
+				factor = 0
+				has_political_power < 150
+			}
 		}
 	}
 }

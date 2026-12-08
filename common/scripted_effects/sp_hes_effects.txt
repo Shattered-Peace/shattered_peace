@@ -36,6 +36,9 @@ sp_ask_frankfurt = {
 			HES = {
 				has_completed_focus = SP_HES_city_of_the_confederation
 				NOT = { has_war_with = ROOT }
+				is_subject = no
+				owns_state = 55
+				controls_state = 55
 			}
 		}
 		custom_effect_tooltip = sp_ask_frankfurt_tt

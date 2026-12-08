@@ -10,11 +10,11 @@ country_event = {
 	title = sp_hes.1.t
 	desc = {
 		text = sp_hes.1.desc_congress
-		trigger = { has_global_flag = sp_congress_in_session }
+		trigger = { FROM = { NOT = { has_country_flag = sp_frankfurt_for_assembly } } }
 	}
 	desc = {
 		text = sp_hes.1.desc_assembly
-		trigger = { NOT = { has_global_flag = sp_congress_in_session } }
+		trigger = { FROM = { has_country_flag = sp_frankfurt_for_assembly } }
 	}
 	picture = GFX_report_event_SWI_assembly_hall
 	is_triggered_only = yes
@@ -29,7 +29,7 @@ country_event = {
 		if = {
 			limit = {
 				has_completed_focus = SP_HES_host_of_the_paulskirche
-				NOT = { has_global_flag = sp_congress_in_session }
+				FROM = { has_country_flag = sp_frankfurt_for_assembly }
 			}
 			set_temp_variable = { sp_legit_change = 5 }
 			sp_add_legitimacy = yes
@@ -46,7 +46,7 @@ country_event = {
 		if = {
 			limit = {
 				has_completed_focus = SP_HES_host_of_the_paulskirche
-				NOT = { has_global_flag = sp_congress_in_session }
+				FROM = { has_country_flag = sp_frankfurt_for_assembly }
 			}
 			set_temp_variable = { sp_legit_change = 5 }
 			sp_add_legitimacy = yes
@@ -62,6 +62,7 @@ country_event = {
 				FROM = { original_tag = PRE }
 			}
 		}
+		custom_effect_tooltip = sp_hes.1.c_tt
 		add_opinion_modifier = { target = FROM modifier = sp_frankfurt_refused }
 		FROM = {
 			add_opinion_modifier = { target = ROOT modifier = sp_frankfurt_refused }
@@ -126,7 +127,14 @@ country_event = {
 country_event = {
 	id = sp_hes.3
 	title = sp_hes.3.t
-	desc = sp_hes.3.desc
+	desc = {
+		text = sp_hes.3.desc
+		trigger = { has_country_leader = { character = HES_philipp_of_hesse ruling_only = yes } }
+	}
+	desc = {
+		text = sp_hes.3.desc_republic
+		trigger = { NOT = { has_country_leader = { character = HES_philipp_of_hesse ruling_only = yes } } }
+	}
 	picture = GFX_report_event_europe_funeral
 	is_triggered_only = yes
 
@@ -220,6 +228,7 @@ country_event = {
 					is_subject = no
 					NOT = { has_war_with = ROOT }
 					ROOT = { has_opinion = { target = PREV value < -10 } }
+					NOT = { has_non_aggression_pact_with = ROOT }
 				}
 				save_event_target_as = sp_mediation_rival
 			}

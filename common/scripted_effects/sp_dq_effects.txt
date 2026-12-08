@@ -70,6 +70,7 @@ sp_zollverein_common_tariff = {
 sp_convene_constitutional_assembly = {
 	set_global_flag = sp_assembly_sitting
 	custom_effect_tooltip = sp_assembly_convenes_tt
+	set_country_flag = { flag = sp_frankfurt_for_assembly days = 3 }
 	sp_ask_frankfurt = yes
 	if = {						# 13.11 HSD5: Hesse calls the Assembly into its own Paulskirche
 		limit = { has_completed_focus = SP_HES_host_of_the_paulskirche }
