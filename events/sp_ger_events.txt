@@ -407,3 +407,94 @@ country_event = {
 		}
 	}
 }
+
+##### sp_ger.5  Freikorps at the Border (a neighbour disbanded its Freikorps, 13.3 E2b; FROM is that state) #####
+country_event = {
+	id = sp_ger.5
+	title = sp_ger.5.t
+	desc = sp_ger.5.desc
+	picture = GFX_news_event_CZE_militia_soldiers_waiting_with_guns
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.5.a
+		ai_chance = {
+			factor = 30
+			modifier = {
+				add = 40
+				has_government = fascism
+			}
+		}
+		add_manpower = 10000
+		add_popularity = { ideology = fascism popularity = 0.05 }
+		add_stability = -0.02
+	}
+	option = {
+		name = sp_ger.5.b
+		ai_chance = {
+			factor = 70
+			modifier = {
+				add = -40
+				has_government = fascism
+			}
+		}
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_returned_freikorps } }
+	}
+}
+
+##### sp_ger.104  Baltic or North Sea? (focus 13.3 G6; the design names the choice but has no event text) #####
+country_event = {
+	id = sp_ger.104
+	title = sp_ger.104.t
+	desc = sp_ger.104.desc
+	picture = GFX_report_event_sailors_in_working_rig
+	is_triggered_only = yes
+
+	# Baltic: light forces and mines against Poland and the Soviet Union
+	option = {
+		name = sp_ger.104.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				add = 40
+				OR = {
+					original_tag = PRE
+					original_tag = MEK
+				}
+			}
+		}
+		add_tech_bonus = {
+			name = sp_ger.104.a
+			bonus = 0.5
+			uses = 1
+			category = dd_tech
+			category = naval_minelaying
+		}
+	}
+	# North Sea: submarines and commerce raiding against Britain and Denmark
+	option = {
+		name = sp_ger.104.b
+		ai_chance = {
+			factor = 50
+			modifier = {
+				add = 40
+				OR = {
+					original_tag = HAN
+					original_tag = SHL
+				}
+			}
+		}
+		add_tech_bonus = {
+			name = sp_ger.104.b
+			bonus = 0.5
+			uses = 1
+			category = ss_tech
+		}
+		add_doctrine_cost_reduction = {
+			name = sp_ger.104.b
+			cost_reduction = 0.5
+			uses = 1
+			category = cat_trade_interdiction
+		}
+	}
+}

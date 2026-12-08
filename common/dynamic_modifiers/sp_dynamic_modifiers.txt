@@ -51,3 +51,13 @@ sp_foreign_credit = {
 
 	stability_factor = sp_credit_stability
 }
+
+# Shattered Peace: the lasting bonuses of the shared Military branch (RANCANGAN.md 13.3, stage 3).
+sp_army_reforms = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_army_war_college
+
+	mobilization_laws_cost_factor = sp_mil_law_cost		# E9 The Landsturm
+	conscription_factor = sp_mil_conscription				# E9 The Landsturm
+	training_time_army_factor = sp_mil_training			# E12 An Army Ready
+}

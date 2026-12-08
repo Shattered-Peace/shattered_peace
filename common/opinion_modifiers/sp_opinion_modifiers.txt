@@ -44,4 +44,12 @@ opinion_modifiers = {
 	sp_rhine_mobilisation = {	# sp_ger.38
 		value = -40
 	}
+
+	##### Stage 3: shared Military branch (RANCANGAN.md 13.3) #####
+	sp_returned_freikorps = {	# sp_ger.5: a neighbour sent our disbanded Freikorps back
+		value = 10
+	}
+	sp_hague_design_office = {	# G3: the submarine design office in The Hague
+		value = 10
+	}
 }

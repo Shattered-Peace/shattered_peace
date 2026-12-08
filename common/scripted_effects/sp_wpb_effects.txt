@@ -282,3 +282,14 @@ sp_update_foreign_credit = {
 		set_variable = { sp_credit_stability = 0 }
 	}
 }
+
+##### Army Reforms (one spirit for the lasting bonuses of the shared Military branch, 13.3) #####
+
+sp_ensure_army_reforms = {
+	if = {
+		limit = {
+			NOT = { has_dynamic_modifier = { modifier = sp_army_reforms } }
+		}
+		add_dynamic_modifier = { modifier = sp_army_reforms }
+	}
+}

@@ -49,3 +49,13 @@
  sp_ger.103.a_tt: "We remain the only heir of the Reich."
  sp_ger.103.b: "Let them have it, and its debts."
  sp_ger.103.c: "A burden shared is a burden halved."
+
+ sp_ger.5.t: "Freikorps at the Border"
+ sp_ger.5.desc: "[From.GetNameDefCap] has disbanded its Freikorps, and hundreds of armed veterans are now gathering on our border. They have no home but war. Their commander sends a short message: “We will serve anyone who still has the courage.”"
+ sp_ger.5.a: "Take them in."
+ sp_ger.5.b: "Send them back."
+
+ sp_ger.104.t: "Baltic or North Sea?"
+ sp_ger.104.desc: "Our small fleet cannot be strong everywhere. The admirals want to know which sea it should be built for: the Baltic, where Poland and the Soviet Union wait and where mines and fast boats rule the narrow waters, or the North Sea, where the Royal Navy and Denmark hold the gates and only a submarine can slip through."
+ sp_ger.104.a: "The Baltic is our sea."
+ sp_ger.104.b: "The North Sea, and the ocean beyond."
