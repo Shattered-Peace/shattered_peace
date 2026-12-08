@@ -1,0 +1,34 @@
+# Shattered Peace: Hanoverian effects (RANCANGAN.md 13.7, stage 5).
+
+##### Startup (13.7 "Kecenderungan AI Hannover" and the dated event) #####
+# HOI4 years have 365 days: 177 days is 27 June 1936.
+
+sp_han_on_startup = {
+	if = {
+		limit = { is_ai = yes }
+		random_list = {
+			60 = {
+				set_country_flag = sp_ai_path_monarchy
+			}
+			25 = {
+				modifier = {
+					factor = 1.5
+					has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+				}
+				set_country_flag = sp_ai_path_democracy
+			}
+			15 = {
+				modifier = {
+					factor = 2
+					has_game_rule = { rule = sp_german_ai_behavior option = AGGRESSIVE }
+				}
+				modifier = {
+					factor = 0.25
+					has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+				}
+				set_country_flag = sp_ai_path_fascism
+			}
+		}
+	}
+	country_event = { id = sp_han.15 days = 177 }		# 27 June 1936: seventy years since Langensalza
+}

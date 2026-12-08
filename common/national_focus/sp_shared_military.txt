@@ -16,6 +16,7 @@ shared_focus = {
 		NOT = { original_tag = PRE }
 		NOT = { original_tag = BAY }
 		NOT = { original_tag = SAX }
+		NOT = { original_tag = HAN }
 	}
 	bypass = {
 		OR = {
@@ -30,6 +31,10 @@ shared_focus = {
 			AND = {
 				original_tag = SAX
 				has_completed_focus = SP_SAX_saxon_army
+			}
+			AND = {
+				original_tag = HAN
+				has_completed_focus = SP_HAN_hanoverian_legion
 			}
 		}
 	}

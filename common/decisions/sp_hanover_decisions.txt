@@ -1,0 +1,24 @@
+# Shattered Peace: Hanover's decisions (RANCANGAN.md 14.5 D, stage 5).
+
+sp_hanover = {
+
+	# 14.5 D: equipment from Britain, after HL2. The design's volunteers are left out: no effect sends them.
+	sp_ask_british_aid = {
+		icon = generic_prepare_civil_war
+		available = {
+			country_exists = ENG
+			ENG = {
+				NOT = { has_war_with = ROOT }
+				has_opinion = { target = ROOT value > 0 }
+			}
+		}
+		cost = 50
+		days_re_enable = 180
+		complete_effect = {
+			ENG = { send_equipment = { equipment = infantry_equipment amount = 1500 target = ROOT } }
+			set_temp_variable = { sp_legit_change = -1 }
+			sp_add_legitimacy = yes
+		}
+		ai_will_do = { factor = 3 }
+	}
+}

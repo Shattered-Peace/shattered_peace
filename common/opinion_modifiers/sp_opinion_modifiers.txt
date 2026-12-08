@@ -340,4 +340,75 @@ opinion_modifiers = {
 	sp_league_door_closed = {
 		value = -5
 	}
+
+	# Hanover (13.7, stage 5)
+	sp_queen_from_berlin = {
+		value = 10
+	}
+	sp_welf_fund_settled = {
+		value = 20
+	}
+	sp_welf_fund_refused = {
+		value = -15
+	}
+	sp_welf_hohenzollern_union = {
+		value = 40
+	}
+	sp_welf_union_refused = {
+		value = -20
+	}
+	sp_bremen_new_york = {
+		trade = yes
+		value = 10
+	}
+	sp_american_goodwill = {
+		value = 15
+	}
+	sp_dollart_settled = {
+		trade = yes
+		value = 10
+	}
+	sp_anglo_german_friendship = {
+		value = 10
+	}
+	sp_langensalza_grudge = {
+		value = -10
+	}
+	sp_langensalza_remembered = {
+		value = -10
+	}
+	sp_langensalza_reconciled = {
+		value = 5
+	}
+	sp_titles_restored = {
+		value = 30
+	}
+	sp_titles_refused = {
+		value = -5
+	}
+	sp_wilhelmshaven_port = {
+		value = 40
+	}
+	sp_wilhelmshaven_refused = {
+		value = -5
+	}
+	sp_westphalia_pressed = {
+		value = -10
+	}
+	sp_westphalia_backed = {
+		value = 5
+	}
+	sp_westphalia_threatened = {
+		value = -25
+	}
+	sp_new_hansa = {
+		trade = yes
+		value = 15
+	}
+	sp_hansa_turns_away = {
+		value = -5
+	}
+	sp_hansa_refused = {
+		value = -5
+	}
 }

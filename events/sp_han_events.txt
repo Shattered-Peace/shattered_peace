@@ -1,0 +1,515 @@
+# Shattered Peace: Hanoverian events (namespace sp_han). Texts: RANCANGAN-EVENT.md wave 5.
+# Prussia's events for Hanover (transit rights sp_pre.15, the dynastic marriage sp_pre.8) are in
+# events/sp_pre_events.txt.
+
+add_namespace = sp_han
+
+##### sp_han.1  The Mandate of 1924 (HP5) #####
+country_event = {
+	id = sp_han.1
+	title = sp_han.1.t
+	desc = sp_han.1.desc
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+
+	option = {
+		name = sp_han.1.a
+		ai_chance = { factor = 45 }
+		add_popularity = { ideology = democratic popularity = 0.05 }
+		set_temp_variable = { sp_legit_change = 2 }
+		sp_add_democratic_legitimacy = yes
+	}
+	option = {
+		name = sp_han.1.b
+		ai_chance = { factor = 55 }
+		add_popularity = { ideology = neutrality popularity = 0.05 }
+		add_stability = 0.02
+	}
+}
+
+##### sp_han.2  The Welf Fund (Prussia, after HM3; FROM is Hanover) #####
+country_event = {
+	id = sp_han.2
+	title = sp_han.2.t
+	desc = sp_han.2.desc
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+
+	option = {
+		name = sp_han.2.a
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				has_country_flag = sp_prussian_king_returned
+			}
+		}
+		add_political_power = -100
+		FROM = { add_political_power = 100 }
+		add_opinion_modifier = { target = FROM modifier = sp_welf_fund_settled }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_welf_fund_settled } }
+	}
+	option = {
+		name = sp_han.2.b
+		ai_chance = { factor = 65 }
+		add_opinion_modifier = { target = FROM modifier = sp_welf_fund_refused }
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = sp_welf_fund_refused }
+			set_temp_variable = { sp_legit_change = 5 }
+			sp_add_legitimacy = yes
+		}
+	}
+}
+
+##### sp_han.3  A Welf-Hohenzollern Union (Prussia, after HL6; FROM is Hanover) #####
+country_event = {
+	id = sp_han.3
+	title = sp_han.3.t
+	desc = sp_han.3.desc
+	picture = GFX_report_event_carol_and_michael
+	is_triggered_only = yes
+
+	option = {
+		name = sp_han.3.a
+		ai_chance = {
+			factor = 55
+			modifier = {
+				add = 35
+				FROM = { has_country_flag = sp_welf_hohenzollern_marriage }
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_welf_hohenzollern_union }
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = sp_welf_hohenzollern_union }
+			set_country_flag = sp_backs_hohenzollern
+			set_country_flag = sp_welf_partner
+			set_country_flag = sp_han_renounced_westphalia
+		}
+		custom_effect_tooltip = sp_han.3.a_tt
+	}
+	option = {
+		name = sp_han.3.b
+		ai_chance = { factor = 45 }
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = sp_welf_union_refused }
+			set_temp_variable = { sp_legit_change = 3 }
+			sp_add_legitimacy = yes
+		}
+	}
+}
+
+##### sp_han.4  The Bloodhound (HD2) #####
+country_event = {
+	id = sp_han.4
+	title = sp_han.4.t
+	desc = sp_han.4.desc
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+
+	option = {
+		name = sp_han.4.a
+		ai_chance = { factor = 70 }
+		add_popularity = { ideology = communism popularity = -0.05 }
+		add_popularity = { ideology = democratic popularity = 0.03 }
+		add_stability = -0.02
+	}
+	option = {
+		name = sp_han.4.b
+		ai_chance = { factor = 30 }
+		add_popularity = { ideology = communism popularity = -0.02 }
+		add_popularity = { ideology = democratic popularity = 0.05 }
+		add_war_support = -0.03
+	}
+}
+
+##### sp_han.5  The Constitution Restored (HD3a: a peaceful change) #####
+country_event = {
+	id = sp_han.5
+	title = sp_han.5.t
+	desc = sp_han.5.desc
+	picture = GFX_report_event_hungary_parliament
+	is_triggered_only = yes
+
+	# The king stays as head of state; Noske governs.
+	option = {
+		name = sp_han.5.a
+		ai_chance = { factor = 70 }
+		if = { limit = { NOT = { has_character = SP_HAN_gustav_noske } } recruit_character = SP_HAN_gustav_noske }
+		sp_take_power_democratic = yes
+		promote_character = SP_HAN_gustav_noske
+		set_country_flag = sp_regime_changed
+		set_country_flag = sp_constitutional_monarchy
+		add_stability = 0.03
+		custom_effect_tooltip = sp_han.5.a_tt
+	}
+	# The king steps down and goes to Gmunden.
+	option = {
+		name = sp_han.5.b
+		ai_chance = { factor = 30 }
+		if = { limit = { NOT = { has_character = SP_HAN_gustav_noske } } recruit_character = SP_HAN_gustav_noske }
+		sp_take_power_democratic = yes
+		promote_character = SP_HAN_gustav_noske
+		set_country_flag = sp_regime_changed
+		if = {
+			limit = { has_character = HAN_ernest_august }
+			retire_character = HAN_ernest_august
+		}
+		if = {
+			limit = { has_idea = sp_restored_kingdom }
+			remove_ideas = sp_restored_kingdom
+		}
+		add_timed_idea = { idea = sp_abdication_unrest days = 180 }
+		every_other_country = {
+			limit = {
+				sp_is_german_fragment = yes
+				has_government = democratic
+			}
+			add_opinion_modifier = { target = ROOT modifier = sp_fellow_republic }
+		}
+	}
+}
+
+##### sp_han.6  The Strike at Hanomag (HD3b: a coup, then civil war) #####
+country_event = {
+	id = sp_han.6
+	title = sp_han.6.t
+	desc = sp_han.6.desc
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+
+	option = {
+		name = sp_han.6.a
+		sp_remember_old_regime = yes
+		if = { limit = { NOT = { has_character = SP_HAN_gustav_noske } } recruit_character = SP_HAN_gustav_noske }
+		sp_take_power_democratic = yes
+		promote_character = SP_HAN_gustav_noske
+		set_country_flag = sp_regime_changed
+		if = {
+			limit = { has_idea = sp_restored_kingdom }
+			remove_ideas = sp_restored_kingdom
+		}
+		custom_effect_tooltip = sp_ger.29.a_tt
+		hidden_effect = {
+			country_event = { id = sp_ger.29 days = 1 }
+		}
+	}
+}
+
+##### sp_han.7  The Harzburg Front (HF2; a coup with 20-40% support) #####
+country_event = {
+	id = sp_han.7
+	title = sp_han.7.t
+	desc = {
+		text = sp_han.7.desc
+		trigger = { NOT = { has_country_flag = sp_han_fascist_coup } }
+	}
+	desc = {
+		text = sp_han.7.desc_coup
+		trigger = { has_country_flag = sp_han_fascist_coup }
+	}
+	picture = GFX_report_event_gathering_protest
+	is_triggered_only = yes
+
+	option = {
+		name = sp_han.7.a
+		if = {
+			limit = { has_country_flag = sp_han_fascist_coup }
+			sp_remember_old_regime = yes
+		}
+		if = { limit = { NOT = { has_character = SP_HAN_alfred_hugenberg } } recruit_character = SP_HAN_alfred_hugenberg }
+		sp_take_power_fascism = yes
+		promote_character = SP_HAN_alfred_hugenberg
+		set_country_flag = sp_regime_changed
+		custom_effect_tooltip = sp_han.7.a_tt
+		if = {
+			limit = { has_country_flag = sp_han_fascist_coup }
+			clr_country_flag = sp_han_fascist_coup
+			custom_effect_tooltip = sp_ger.29.a_tt
+			hidden_effect = {
+				country_event = { id = sp_ger.29 days = 1 }
+			}
+		}
+	}
+}
+
+##### sp_han.8  The Free City of Bremen (HX1) #####
+country_event = {
+	id = sp_han.8
+	title = sp_han.8.t
+	desc = sp_han.8.desc
+	picture = GFX_report_event_hol_polderen
+	is_triggered_only = yes
+
+	option = {
+		name = sp_han.8.a
+		ai_chance = { factor = 70 }
+		add_stability = 0.03
+		custom_effect_tooltip = SP_HAN_bremen_trade_tt
+		hidden_effect = {
+			add_to_variable = { sp_ref_trade = 0.05 }
+			sp_ensure_postwar_reforms = yes
+		}
+	}
+	option = {
+		name = sp_han.8.b
+		ai_chance = { factor = 30 }
+		add_political_power = 50
+		add_stability = -0.03
+		custom_effect_tooltip = SP_HAN_bremen_trade_small_tt
+		hidden_effect = {
+			add_to_variable = { sp_ref_trade = 0.02 }
+			sp_ensure_postwar_reforms = yes
+		}
+	}
+}
+
+##### sp_han.9  The Blue Riband (HX2) #####
+country_event = {
+	id = sp_han.9
+	title = sp_han.9.t
+	desc = sp_han.9.desc
+	picture = GFX_report_event_merchant_ship_01
+	is_triggered_only = yes
+
+	option = {
+		name = sp_han.9.a
+		ai_chance = { factor = 50 }
+		add_political_power = -50
+		set_temp_variable = { sp_legit_change = 3 }
+		sp_add_legitimacy = yes
+		add_equipment_to_stockpile = { type = convoy_1 amount = 10 }
+	}
+	option = {
+		name = sp_han.9.b
+		ai_chance = { factor = 50 }
+		custom_effect_tooltip = SP_HAN_bremen_trade_small_tt
+		hidden_effect = {
+			add_to_variable = { sp_ref_trade = 0.02 }
+			sp_ensure_postwar_reforms = yes
+		}
+	}
+}
+
+##### sp_han.10  Muenster and Oldenburg (HX9) #####
+country_event = {
+	id = sp_han.10
+	title = sp_han.10.t
+	desc = sp_han.10.desc
+	picture = GFX_report_event_generic_calm_farmers
+	is_triggered_only = yes
+
+	option = {
+		name = sp_han.10.a
+		ai_chance = { factor = 60 }
+		add_stability = 0.03
+		set_temp_variable = { sp_legit_change = 2 }
+		sp_add_legitimacy = yes
+		add_political_power = -25
+	}
+	option = {
+		name = sp_han.10.b
+		ai_chance = { factor = 40 }
+		add_stability = -0.03
+		add_political_power = 25
+	}
+}
+
+##### sp_han.11  The Revoked Titles (Britain, after HL1; FROM is Hanover) #####
+country_event = {
+	id = sp_han.11
+	title = sp_han.11.t
+	desc = sp_han.11.desc
+	picture = GFX_report_event_eng_royal_family
+	is_triggered_only = yes
+
+	option = {
+		name = sp_han.11.a
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.5
+				FROM = {
+					OR = {
+						has_government = democratic
+						has_country_flag = sp_constitutional_monarchy
+					}
+				}
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_titles_restored }
+		FROM = {
+			set_country_flag = sp_han_titles_restored
+			if = {
+				limit = { NOT = { has_completed_focus = SP_HAN_british_support } }
+				reduce_focus_completion_cost = { focus = SP_HAN_british_support cost = 18 }
+			}
+		}
+	}
+	option = {
+		name = sp_han.11.b
+		ai_chance = { factor = 60 }
+		add_opinion_modifier = { target = FROM modifier = sp_titles_refused }
+	}
+}
+
+##### sp_han.12  A Port for Britain? (HL3) #####
+country_event = {
+	id = sp_han.12
+	title = sp_han.12.t
+	desc = sp_han.12.desc
+	picture = GFX_report_event_destroyers
+	is_triggered_only = yes
+
+	option = {
+		name = sp_han.12.a
+		ai_chance = { factor = 30 }
+		set_temp_variable = { sp_legit_change = -10 }
+		sp_add_legitimacy = yes
+		if = {
+			limit = { country_exists = ENG }
+			ENG = { add_opinion_modifier = { target = ROOT modifier = sp_wilhelmshaven_port } }
+			give_military_access = ENG
+			custom_effect_tooltip = sp_han.12.a_tt
+			hidden_effect = {
+				ENG = {
+					random = {
+						chance = 50
+						give_guarantee = ROOT
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = sp_han.12.b
+		ai_chance = { factor = 70 }
+		set_temp_variable = { sp_legit_change = 2 }
+		sp_add_legitimacy = yes
+		if = {
+			limit = { country_exists = ENG }
+			ENG = { add_opinion_modifier = { target = ROOT modifier = sp_wilhelmshaven_refused } }
+		}
+	}
+}
+
+##### sp_han.13  The Lost Westphalia (HL5) #####
+country_event = {
+	id = sp_han.13
+	title = sp_han.13.t
+	desc = sp_han.13.desc
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+
+	option = {
+		name = sp_han.13.a
+		ai_chance = { factor = 60 }
+		add_political_power = -50
+		custom_effect_tooltip = SP_HAN_westphalia_core_tt
+		if = {
+			limit = { country_exists = PRE }
+			PRE = { add_opinion_modifier = { target = ROOT modifier = sp_westphalia_pressed } }
+		}
+		every_other_country = {
+			limit = { has_country_flag = sp_south_league_member }
+			add_opinion_modifier = { target = ROOT modifier = sp_westphalia_backed }
+		}
+	}
+	option = {
+		name = sp_han.13.b
+		ai_chance = { factor = 40 }
+		add_war_support = 0.05
+		custom_effect_tooltip = SP_HAN_westphalia_core_tt
+		if = {
+			limit = { country_exists = PRE }
+			PRE = { add_opinion_modifier = { target = ROOT modifier = sp_westphalia_threatened } }
+		}
+		if = {
+			limit = { NOT = { has_completed_focus = SP_HAN_avenge_langensalza } }
+			reduce_focus_completion_cost = { focus = SP_HAN_avenge_langensalza cost = 9 }
+		}
+	}
+}
+
+##### sp_han.14  The Hanseatic Cities (Schleswig-Holstein and Mecklenburg, each on its own; FROM is Hanover) #####
+country_event = {
+	id = sp_han.14
+	title = sp_han.14.t
+	desc = sp_han.14.desc
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = sp_han.14.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				add = 15
+				original_tag = SHL
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_new_hansa }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_new_hansa } }
+		if = {
+			limit = { country_exists = PRE }
+			add_opinion_modifier = { target = PRE modifier = sp_hansa_turns_away }
+		}
+		sp_lean_unity = yes
+		custom_effect_tooltip = SP_HAN_hansa_trade_tt
+		hidden_effect = {
+			add_to_variable = { sp_ref_trade = 0.05 }
+			sp_ensure_postwar_reforms = yes
+		}
+		FROM = {
+			if = {
+				limit = { NOT = { has_country_flag = sp_new_hansa_bonus } }
+				set_country_flag = sp_new_hansa_bonus
+				custom_effect_tooltip = SP_HAN_hansa_trade_tt
+				hidden_effect = {
+					add_to_variable = { sp_ref_trade = 0.05 }
+					sp_ensure_postwar_reforms = yes
+				}
+			}
+		}
+	}
+	option = {
+		name = sp_han.14.b
+		ai_chance = {
+			factor = 50
+			modifier = {
+				add = -15
+				original_tag = SHL
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_hansa_refused }
+	}
+}
+
+##### sp_han.15  Seventy Years Since Langensalza (27 June 1936) #####
+country_event = {
+	id = sp_han.15
+	title = sp_han.15.t
+	desc = sp_han.15.desc
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+
+	option = {
+		name = sp_han.15.a
+		ai_chance = { factor = 55 }
+		add_stability = 0.02
+		set_temp_variable = { sp_legit_change = 3 }
+		sp_add_legitimacy = yes
+		if = {
+			limit = { country_exists = PRE }
+			PRE = { add_opinion_modifier = { target = ROOT modifier = sp_langensalza_remembered } }
+		}
+	}
+	option = {
+		name = sp_han.15.b
+		ai_chance = { factor = 45 }
+		add_stability = 0.02
+		if = {
+			limit = { country_exists = PRE }
+			PRE = { add_opinion_modifier = { target = ROOT modifier = sp_langensalza_reconciled } }
+		}
+	}
+}
