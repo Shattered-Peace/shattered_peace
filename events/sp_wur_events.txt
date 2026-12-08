@@ -235,7 +235,7 @@ country_event = {
 	option = {
 		name = sp_wur.8.b
 		ai_chance = { factor = 35 }
-		set_country_flag = sp_seed_reichsland
+		set_global_flag = sp_seed_reichsland
 		set_temp_variable = { sp_legit_change = 2 }
 		sp_add_legitimacy = yes
 		FRA = { add_opinion_modifier = { target = ROOT modifier = sp_alsace_claim_kept } }

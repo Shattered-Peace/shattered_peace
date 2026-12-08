@@ -935,7 +935,7 @@ focus_tree = {
 			factor = 2
 		}
 		completion_reward = {
-			set_country_flag = sp_seed_danube_swabians
+			set_global_flag = sp_seed_danube_swabians
 			custom_effect_tooltip = SP_WUR_danube_seed_tt
 		}
 	}

@@ -289,7 +289,7 @@ country_event = {
 		add_state_claim = 912
 		set_temp_variable = { sp_legit_change = 3 }
 		sp_add_legitimacy = yes
-		set_country_flag = sp_seed_north_schleswig
+		set_global_flag = sp_seed_north_schleswig
 		custom_effect_tooltip = sp_shl.7.b_tt
 		if = {
 			limit = { country_exists = DEN }

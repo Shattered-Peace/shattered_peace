@@ -1125,7 +1125,7 @@ focus_tree = {
 			factor = 2
 		}
 		completion_reward = {
-			set_country_flag = sp_seed_anglo_german_friendship
+			set_global_flag = sp_seed_anglo_german_friendship
 			custom_effect_tooltip = SP_HAN_anglo_german_seed_tt
 			if = {
 				limit = { country_exists = ENG }

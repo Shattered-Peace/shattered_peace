@@ -1562,7 +1562,7 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			set_country_flag = sp_seed_united_baltic_duchy
+			set_global_flag = sp_seed_united_baltic_duchy
 			custom_effect_tooltip = SP_PRE_baltic_seed_tt
 		}
 	}

@@ -352,7 +352,7 @@ focus_tree = {
 			factor = 3
 		}
 		completion_reward = {
-			set_country_flag = sp_seed_coal_steel_community
+			set_global_flag = sp_seed_coal_steel_community
 			custom_effect_tooltip = SP_RHI_community_seed_tt
 			every_country = {
 				limit = {

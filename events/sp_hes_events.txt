@@ -192,7 +192,7 @@ country_event = {
 	option = {
 		name = sp_hes.5.a
 		add_timed_idea = { idea = sp_mourning_friedrich_karl days = 30 }
-		set_country_flag = sp_seed_finnish_crown_wolfgang
+		set_global_flag = sp_seed_finnish_crown_wolfgang
 		custom_effect_tooltip = sp_hes.5.a_tt
 		if = {
 			limit = {

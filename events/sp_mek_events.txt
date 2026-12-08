@@ -17,12 +17,12 @@ country_event = {
 		if = { limit = { NOT = { has_character = SP_MEK_adolf_friedrich } } recruit_character = SP_MEK_adolf_friedrich }
 		set_country_flag = sp_mek_af_regent
 		if = {
-			limit = { has_country_flag = sp_seed_united_baltic_duchy }
-			set_country_flag = sp_seed_united_baltic_duchy_strong
+			limit = { has_global_flag = sp_seed_united_baltic_duchy }
+			set_global_flag = sp_seed_united_baltic_duchy_strong
 		}
 		if = {
-			limit = { has_country_flag = sp_seed_togo }
-			set_country_flag = sp_seed_togo_strong
+			limit = { has_global_flag = sp_seed_togo }
+			set_global_flag = sp_seed_togo_strong
 		}
 		set_temp_variable = { sp_legit_change = 5 }
 		sp_add_legitimacy = yes
