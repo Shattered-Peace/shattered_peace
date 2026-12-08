@@ -38,7 +38,7 @@ focus_tree = {
 	focus = {
 		id = SP_HES_four_lands_become_one
 		icon = GFX_goal_generic_national_unity
-		x = -50
+		x = -19
 		y = 0
 		cost = @sp_quick
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -53,9 +53,10 @@ focus_tree = {
 	focus = {
 		id = SP_HES_in_the_middle_of_germany
 		icon = GFX_focus_generic_public_meetings
-		x = -34
-		y = 0
+		x = -18
+		y = 1
 		cost = @sp_quick
+		prerequisite = { focus = SP_HES_four_lands_become_one }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
 			factor = 4
@@ -68,9 +69,10 @@ focus_tree = {
 	focus = {
 		id = SP_HES_crossroads_of_europe
 		icon = GFX_goal_generic_improve_relations
-		x = -17
-		y = 0
+		x = -7
+		y = 1
 		cost = @sp_quick
+		prerequisite = { focus = SP_HES_four_lands_become_one }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 4
@@ -83,9 +85,10 @@ focus_tree = {
 	focus = {
 		id = SP_HES_hessian_army
 		icon = GFX_goal_generic_allies_build_infantry
-		x = -4
-		y = 0
+		x = -12
+		y = 2
 		cost = @sp_quick
+		prerequisite = { focus = SP_HES_in_the_middle_of_germany }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			factor = 4
@@ -99,7 +102,7 @@ focus_tree = {
 	focus = {
 		id = SP_HES_future_of_hesse
 		icon = GFX_focus_generic_support_the_left_right
-		x = -50
+		x = -30
 		y = 1
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_four_lands_become_one }
@@ -115,7 +118,7 @@ focus_tree = {
 	focus = {
 		id = SP_HES_king_philipp
 		icon = GFX_focus_generic_monarchy_1
-		x = -55
+		x = -32
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_future_of_hesse }
@@ -147,7 +150,7 @@ focus_tree = {
 	focus = {
 		id = SP_HES_absolute_monarchy
 		icon = GFX_focus_generic_monarchy_2
-		x = -56
+		x = -32
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_king_philipp }
@@ -191,7 +194,7 @@ focus_tree = {
 	focus = {
 		id = SP_HES_constitutional_monarchy
 		icon = GFX_focus_generic_monarchist_sentiment
-		x = -54
+		x = -30
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_king_philipp }
@@ -233,7 +236,7 @@ focus_tree = {
 	focus = {
 		id = SP_HES_mafalda_of_savoy
 		icon = GFX_focus_generic_italy_first
-		x = -58
+		x = -34
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_king_philipp }
@@ -255,7 +258,7 @@ focus_tree = {
 	focus = {
 		id = SP_HES_kassel_or_darmstadt
 		icon = GFX_focus_generic_royal_wedding
-		x = -55
+		x = -32
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_absolute_monarchy focus = SP_HES_constitutional_monarchy }
@@ -271,7 +274,7 @@ focus_tree = {
 	focus = {
 		id = SP_HES_congress_in_frankfurt
 		icon = GFX_focus_generic_conference
-		x = -55
+		x = -32
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_kassel_or_darmstadt }
@@ -290,7 +293,7 @@ focus_tree = {
 	focus = {
 		id = SP_HES_peoples_state_of_hesse
 		icon = GFX_focus_generic_social_democracy
-		x = -49
+		x = -27
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_future_of_hesse }
@@ -320,7 +323,7 @@ focus_tree = {
 	focus = {
 		id = SP_HES_wilhelm_leuschner
 		icon = GFX_goal_support_democracy
-		x = -49
+		x = -27
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_peoples_state_of_hesse }
@@ -350,7 +353,7 @@ focus_tree = {
 	focus = {
 		id = SP_HES_constitution_of_1919
 		icon = GFX_focus_generic_universal_suffrage
-		x = -50
+		x = -28
 		y = 4
 		cost = @sp_major
 		prerequisite = { focus = SP_HES_wilhelm_leuschner }
@@ -398,7 +401,7 @@ focus_tree = {
 	focus = {
 		id = SP_HES_frankfurt_general_strike
 		icon = GFX_focus_generic_workers
-		x = -48
+		x = -26
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_wilhelm_leuschner }
@@ -448,7 +451,7 @@ focus_tree = {
 	focus = {
 		id = SP_HES_trade_unions
 		icon = GFX_focus_generic_full_employment
-		x = -49
+		x = -28
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_constitution_of_1919 focus = SP_HES_frankfurt_general_strike }
@@ -473,7 +476,7 @@ focus_tree = {
 	focus = {
 		id = SP_HES_host_of_the_paulskirche
 		icon = GFX_focus_generic_vote
-		x = -49
+		x = -28
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_trade_unions }
@@ -491,8 +494,8 @@ focus_tree = {
 	focus = {
 		id = SP_HES_city_of_the_confederation
 		icon = GFX_focus_generic_public_meetings
-		x = -40
-		y = 1
+		x = -22
+		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_in_the_middle_of_germany }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -509,10 +512,10 @@ focus_tree = {
 	focus = {
 		id = SP_HES_frankfurt_stock_exchange
 		icon = GFX_focus_generic_industry_investment
-		x = -37
-		y = 1
+		x = -23
+		y = 3
 		cost = @sp_normal
-		prerequisite = { focus = SP_HES_in_the_middle_of_germany }
+		prerequisite = { focus = SP_HES_city_of_the_confederation }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 4
@@ -530,8 +533,8 @@ focus_tree = {
 	focus = {
 		id = SP_HES_new_frankfurt
 		icon = GFX_focus_generic_low_cost_housing
-		x = -38
-		y = 2
+		x = -24
+		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_frankfurt_stock_exchange }
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
@@ -551,8 +554,8 @@ focus_tree = {
 	focus = {
 		id = SP_HES_rhein_main_airport
 		icon = GFX_focus_generic_air_bases
-		x = -36
-		y = 2
+		x = -22
+		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_frankfurt_stock_exchange }
 		available = {
@@ -583,10 +586,10 @@ focus_tree = {
 	focus = {
 		id = SP_HES_hoechst_and_merck
 		icon = GFX_goal_generic_oil_refinery
-		x = -34
-		y = 1
+		x = -16
+		y = 3
 		cost = @sp_normal
-		prerequisite = { focus = SP_HES_in_the_middle_of_germany }
+		prerequisite = { focus = SP_HES_marburg_and_giessen }
 		available = {
 			owns_state = 55
 		}
@@ -610,8 +613,8 @@ focus_tree = {
 	focus = {
 		id = SP_HES_henschel_in_kassel
 		icon = GFX_goal_generic_construct_mil_factory
-		x = -31
-		y = 1
+		x = -18
+		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_in_the_middle_of_germany }
 		available = {
@@ -632,8 +635,8 @@ focus_tree = {
 	focus = {
 		id = SP_HES_opel_from_russelsheim
 		icon = GFX_focus_generic_truck
-		x = -31
-		y = 2
+		x = -18
+		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_henschel_in_kassel }
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -657,8 +660,8 @@ focus_tree = {
 	focus = {
 		id = SP_HES_wetzlar_optics
 		icon = GFX_focus_generic_radio_communication
-		x = -28
-		y = 2
+		x = -14
+		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_HES_marburg_and_giessen }
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -678,8 +681,8 @@ focus_tree = {
 	focus = {
 		id = SP_HES_marburg_and_giessen
 		icon = GFX_focus_generic_university_1
-		x = -28
-		y = 1
+		x = -15
+		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_HES_in_the_middle_of_germany }
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -698,8 +701,8 @@ focus_tree = {
 	focus = {
 		id = SP_HES_heart_of_germany
 		icon = GFX_focus_generic_industry_3
-		x = -37
-		y = 3
+		x = -20
+		y = 5
 		cost = @sp_major
 		prerequisite = { focus = SP_HES_city_of_the_confederation }
 		prerequisite = { focus = SP_HES_rhein_main_airport }
@@ -728,8 +731,8 @@ focus_tree = {
 	focus = {
 		id = SP_HES_opel_and_america
 		icon = GFX_focus_generic_befriend_usa
-		x = -31
-		y = 3
+		x = -18
+		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_opel_from_russelsheim }
 		available = {
@@ -752,8 +755,8 @@ focus_tree = {
 	focus = {
 		id = SP_HES_mainz_and_france
 		icon = GFX_focus_generic_treaty
-		x = -23
-		y = 1
+		x = -10
+		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_HES_crossroads_of_europe }
 		available = {
@@ -772,8 +775,8 @@ focus_tree = {
 	focus = {
 		id = SP_HES_on_the_line_of_the_main
 		icon = GFX_goal_generic_defence
-		x = -20
-		y = 1
+		x = -7
+		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_HES_crossroads_of_europe }
 		bypass = {
@@ -791,10 +794,10 @@ focus_tree = {
 	focus = {
 		id = SP_HES_rhineland_neighbour
 		icon = GFX_goal_generic_trade
-		x = -17
-		y = 1
+		x = -8
+		y = 3
 		cost = @sp_quick
-		prerequisite = { focus = SP_HES_crossroads_of_europe }
+		prerequisite = { focus = SP_HES_on_the_line_of_the_main }
 		available = {
 			country_exists = RHI
 		}
@@ -811,10 +814,10 @@ focus_tree = {
 	focus = {
 		id = SP_HES_city_that_unites
 		icon = GFX_focus_generic_conference
-		x = -14
-		y = 1
+		x = -6
+		y = 3
 		cost = @sp_normal
-		prerequisite = { focus = SP_HES_crossroads_of_europe }
+		prerequisite = { focus = SP_HES_on_the_line_of_the_main }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 4
@@ -827,8 +830,8 @@ focus_tree = {
 	focus = {
 		id = SP_HES_contact_with_helsinki
 		icon = GFX_focus_generic_develop_finland_silhouette
-		x = -11
-		y = 1
+		x = -4
+		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_HES_crossroads_of_europe }
 		available = {
