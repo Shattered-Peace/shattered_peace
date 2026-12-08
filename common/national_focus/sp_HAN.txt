@@ -38,7 +38,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_kingdom_reborn
 		icon = GFX_focus_generic_monarchy_1
-		x = -52
+		x = -24
 		y = 0
 		cost = @sp_quick
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -53,9 +53,10 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_between_sea_and_mountains
 		icon = GFX_focus_generic_merchant_fleet
-		x = -34
-		y = 0
+		x = -21
+		y = 1
 		cost = @sp_quick
+		prerequisite = { focus = SP_HAN_kingdom_reborn }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
 			factor = 4
@@ -68,9 +69,10 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_old_friends_in_london
 		icon = GFX_focus_generic_british_trade
-		x = -17
-		y = 0
+		x = -8
+		y = 1
 		cost = @sp_quick
+		prerequisite = { focus = SP_HAN_kingdom_reborn }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 5
@@ -83,9 +85,10 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_hanoverian_legion
 		icon = GFX_goal_generic_allies_build_infantry
-		x = -4
-		y = 0
+		x = -14
+		y = 2
 		cost = @sp_quick
+		prerequisite = { focus = SP_HAN_between_sea_and_mountains }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			factor = 4
@@ -99,7 +102,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_mandate_of_1924
 		icon = GFX_focus_generic_vote
-		x = -44
+		x = -30
 		y = 1
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_kingdom_reborn }
@@ -118,7 +121,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_future_of_the_welf_kingdom
 		icon = GFX_focus_generic_support_the_left_right
-		x = -52
+		x = -38
 		y = 1
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_kingdom_reborn }
@@ -134,7 +137,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_king_ernst_august
 		icon = GFX_focus_generic_monarchy_1
-		x = -57
+		x = -42
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_future_of_the_welf_kingdom }
@@ -166,7 +169,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_absolute_monarchy
 		icon = GFX_focus_generic_monarchy_2
-		x = -58
+		x = -42
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_king_ernst_august }
@@ -210,7 +213,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_constitutional_monarchy
 		icon = GFX_focus_generic_monarchist_sentiment
-		x = -56
+		x = -40
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_king_ernst_august }
@@ -252,7 +255,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_heir_to_the_throne
 		icon = GFX_focus_generic_monarchy_1
-		x = -60
+		x = -44
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_HAN_king_ernst_august }
@@ -274,7 +277,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_welf_fund_returned
 		icon = GFX_focus_generic_stockpile_currency
-		x = -57
+		x = -42
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_absolute_monarchy focus = SP_HAN_constitutional_monarchy }
@@ -299,7 +302,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_kaisers_daughter
 		icon = GFX_focus_generic_royal_wedding
-		x = -57
+		x = -42
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_welf_fund_returned }
@@ -321,7 +324,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_german_hanoverian_party
 		icon = GFX_focus_generic_election
-		x = -52
+		x = -37
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_future_of_the_welf_kingdom }
@@ -351,7 +354,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_governor_noske
 		icon = GFX_goal_support_democracy
-		x = -52
+		x = -37
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_german_hanoverian_party }
@@ -382,7 +385,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_hanoverian_constitution
 		icon = GFX_focus_generic_universal_suffrage
-		x = -53
+		x = -38
 		y = 4
 		cost = @sp_major
 		prerequisite = { focus = SP_HAN_governor_noske }
@@ -419,7 +422,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_hanover_general_strike
 		icon = GFX_focus_generic_workers
-		x = -51
+		x = -36
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_governor_noske }
@@ -457,7 +460,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_gottingen_seven
 		icon = GFX_focus_generic_university_1
-		x = -52
+		x = -38
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_hanoverian_constitution focus = SP_HAN_hanover_general_strike }
@@ -479,7 +482,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_open_ports
 		icon = GFX_goal_generic_trade
-		x = -52
+		x = -38
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_gottingen_seven }
@@ -499,7 +502,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_towards_federation
 		icon = GFX_goal_generic_national_unity
-		x = -52
+		x = -38
 		y = 7
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_open_ports }
@@ -516,7 +519,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_hugenberg_media_empire
 		icon = GFX_goal_generic_propaganda
-		x = -47
+		x = -33
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_future_of_the_welf_kingdom }
@@ -546,7 +549,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_harzburg_front
 		icon = GFX_goal_support_fascism
-		x = -47
+		x = -33
 		y = 3
 		cost = @sp_major
 		prerequisite = { focus = SP_HAN_hugenberg_media_empire }
@@ -586,7 +589,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_films_for_the_nation
 		icon = GFX_focus_generic_fascist_propaganda
-		x = -48
+		x = -34
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_harzburg_front }
@@ -610,7 +613,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_capital_and_nation
 		icon = GFX_goal_generic_construct_mil_factory
-		x = -46
+		x = -32
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_harzburg_front }
@@ -633,7 +636,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_towards_blood_and_iron
 		icon = GFX_goal_generic_major_war
-		x = -48
+		x = -34
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_films_for_the_nation }
@@ -650,7 +653,7 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_avenge_langensalza
 		icon = GFX_goal_generic_more_territorial_claims
-		x = -48
+		x = -34
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_towards_blood_and_iron }
@@ -678,8 +681,8 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_free_city_of_bremen
 		icon = GFX_goal_generic_positive_trade_relations
-		x = -40
-		y = 1
+		x = -24
+		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_HAN_between_sea_and_mountains }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -694,8 +697,8 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_norddeutscher_lloyd
 		icon = GFX_focus_generic_merchant_fleet
-		x = -40
-		y = 2
+		x = -24
+		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_free_city_of_bremen }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -716,8 +719,8 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_wietze_oil
 		icon = GFX_goal_generic_oil_refinery
-		x = -37
-		y = 1
+		x = -18
+		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_between_sea_and_mountains }
 		available = {
@@ -735,8 +738,8 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_continental_rubber
 		icon = GFX_focus_generic_rubber
-		x = -37
-		y = 2
+		x = -18
+		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_wietze_oil }
 		available = {
@@ -757,8 +760,8 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_harz_mines
 		icon = GFX_focus_generic_mining_industry
-		x = -34
-		y = 1
+		x = -16
+		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_between_sea_and_mountains }
 		available = {
@@ -776,8 +779,8 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_ilsede_steel
 		icon = GFX_focus_generic_steel_mill
-		x = -34
-		y = 2
+		x = -16
+		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_harz_mines }
 		available = {
@@ -799,10 +802,10 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_hanomag
 		icon = GFX_goal_generic_army_motorized
-		x = -31
-		y = 1
+		x = -16
+		y = 4
 		cost = @sp_normal
-		prerequisite = { focus = SP_HAN_between_sea_and_mountains }
+		prerequisite = { focus = SP_HAN_ilsede_steel }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		ai_will_do = {
 			factor = 3
@@ -820,8 +823,8 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_wilhelmshaven_base
 		icon = GFX_focus_generic_north_atlantic_fleet
-		x = -41
-		y = 3
+		x = -26
+		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_norddeutscher_lloyd }
 		available = {
@@ -846,10 +849,10 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_munster_and_oldenburg
 		icon = GFX_focus_generic_catholic_dominion
-		x = -28
-		y = 1
+		x = -20
+		y = 3
 		cost = @sp_quick
-		prerequisite = { focus = SP_HAN_between_sea_and_mountains }
+		prerequisite = { focus = SP_HAN_free_city_of_bremen }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		ai_will_do = {
 			factor = 3
@@ -862,8 +865,8 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_north_sea_kingdom
 		icon = GFX_goal_generic_build_navy
-		x = -37
-		y = 4
+		x = -22
+		y = 5
 		cost = @sp_major
 		prerequisite = { focus = SP_HAN_norddeutscher_lloyd }
 		prerequisite = { focus = SP_HAN_ilsede_steel }
@@ -884,8 +887,8 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_route_to_america
 		icon = GFX_focus_generic_befriend_usa
-		x = -39
-		y = 3
+		x = -24
+		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_norddeutscher_lloyd }
 		available = {
@@ -909,8 +912,8 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_hanseatic_cities
 		icon = GFX_goal_generic_positive_trade_relations
-		x = -42
-		y = 2
+		x = -28
+		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_free_city_of_bremen }
 		available = {
@@ -941,8 +944,8 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_revoked_titles
 		icon = GFX_focus_generic_british_trade
-		x = -24
-		y = 1
+		x = -11
+		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_old_friends_in_london }
 		available = {
@@ -964,8 +967,8 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_british_support
 		icon = GFX_focus_generic_military_mission
-		x = -24
-		y = 2
+		x = -11
+		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_revoked_titles }
 		available = {
@@ -987,8 +990,8 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_port_for_the_royal_navy
 		icon = GFX_goal_generic_dangerous_deal
-		x = -25
-		y = 3
+		x = -12
+		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_british_support }
 		available = {
@@ -1007,8 +1010,8 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_memories_of_langensalza
 		icon = GFX_goal_generic_political_pressure
-		x = -20
-		y = 1
+		x = -7
+		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_HAN_old_friends_in_london }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1038,8 +1041,8 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_lost_westphalia
 		icon = GFX_goal_generic_more_territorial_claims
-		x = -20
-		y = 2
+		x = -8
+		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_memories_of_langensalza }
 		available = {
@@ -1062,10 +1065,10 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_welf_hohenzollern_union
 		icon = GFX_focus_generic_royal_wedding
-		x = -12
-		y = 1
+		x = -6
+		y = 3
 		cost = @sp_normal
-		prerequisite = { focus = SP_HAN_old_friends_in_london }
+		prerequisite = { focus = SP_HAN_memories_of_langensalza }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = SP_HAN_union_opened_tt
@@ -1093,8 +1096,8 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_dollart_and_the_netherlands
 		icon = GFX_focus_generic_influence_benelux
-		x = -16
-		y = 1
+		x = -4
+		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_HAN_old_friends_in_london }
 		available = {
@@ -1118,8 +1121,8 @@ focus_tree = {
 	focus = {
 		id = SP_HAN_anglo_german_friendship
 		icon = GFX_focus_generic_approach_the_west
-		x = -23
-		y = 3
+		x = -10
+		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_british_support }
 		search_filters = { FOCUS_FILTER_POLITICAL }
