@@ -1,0 +1,25 @@
+# Shattered Peace: national spirits of United Germany (RANCANGAN.md 13.9, stage 7).
+ideas = {
+	country = {
+
+		# JR2 Nationalise Heavy Industry: the works stumble for half a year (timed).
+		sp_jb_nationalisation_turmoil = {
+			picture = generic_central_management
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.05
+			}
+		}
+
+		# JM5 National Discipline: a firm hand in every land the Reich holds.
+		sp_jb_national_discipline = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				resistance_target = -0.10
+			}
+		}
+	}
+}

@@ -376,12 +376,21 @@ sp_proclaim_united_germany = {
 				ROOT = { annex_country = { target = PREV transfer_troops = yes } }
 			}
 			else_if = {
+				# 13.9: the council republics of the Red Front stay council republics inside the union,
+				# as subjects that JA10 can integrate one by one.
 				limit = {
 					ROOT = { has_country_flag = sp_unified_by_revolution }
 					has_government = communism
 					is_in_faction_with = ROOT
 				}
-				ROOT = { annex_country = { target = PREV transfer_troops = yes } }
+				set_country_flag = sp_council_member
+				ROOT = {
+					puppet = PREV
+					set_autonomy = {
+						target = PREV
+						autonomy_state = sp_autonomy_german_state
+					}
+				}
 			}
 			else_if = {
 				limit = {

@@ -1,0 +1,38 @@
+# Shattered Peace: figures of United Germany (RANCANGAN.md 13.9, stage 7). Bruning and Luther have no
+# portrait yet (stage 9) and show a generic face; Erhard uses the game's own small portrait.
+characters = {
+
+	# JF5 The Freiburg School (Federation): economist from Furth, follower of the Freiburg ordoliberals.
+	SP_JB_ludwig_erhard = {
+		name = SP_JB_ludwig_erhard
+		portraits = {
+			army = {
+				small = GFX_portrait_GER_ludwig_erhard_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_JB_ludwig_erhard_advisor
+			allowed = {
+				sp_is_german_fragment = yes
+			}
+			available = {
+				has_completed_focus = SP_jb_freiburg_school
+			}
+			traits = {
+				economic_reformer
+			}
+		}
+	}
+
+	# sp_jb.6 (Empire): Catholic Centre politician; in his memoirs he wrote that he had planned to restore the
+	# monarchy (some historians doubt it).
+	SP_JB_heinrich_bruning = {
+		name = SP_JB_heinrich_bruning
+	}
+
+	# sp_jb.6 (Empire): finance minister who helped stabilise the mark at the end of 1923.
+	SP_JB_hans_luther = {
+		name = SP_JB_hans_luther
+	}
+}

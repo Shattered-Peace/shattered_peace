@@ -43,4 +43,30 @@ sp_united_germany = {
 			factor = 3
 		}
 	}
+
+	##### JK3 The Privileges of the Kings: a kingdom may give up its own government of its free will #####
+	sp_jb_offer_voluntary_union = {
+		icon = generic_monarchy
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				is_subject_of = ROOT
+			}
+		}
+		visible = {
+			has_country_flag = sp_united_germany
+			has_completed_focus = SP_jb_privileges_of_the_kings
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			FROM = { country_event = { id = sp_jb.15 days = 3 } }
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
 }

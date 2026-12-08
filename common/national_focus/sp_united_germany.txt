@@ -336,4 +336,559 @@ focus_tree = {
 			custom_effect_tooltip = SP_jb_opens_revision_tt
 		}
 	}
+
+	focus = {
+		id = SP_jb_federal_constitution
+		icon = GFX_focus_generic_universal_suffrage
+		x = -21
+		y = 1
+		cost = @sp_major
+		prerequisite = { focus = SP_jb_first_day }
+		allow_branch = {
+			has_country_flag = sp_unified_by_zollverein
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_stability = 0.10
+		}
+	}
+
+	focus = {
+		id = SP_jb_council_of_states
+		icon = GFX_focus_generic_vote
+		x = -23
+		y = 2
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_federal_constitution }
+		allow_branch = {
+			has_country_flag = sp_unified_by_zollverein
+		}
+		search_filters = { FOCUS_FILTER_BALANCE_OF_POWER }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			sp_lean_unity = yes
+			custom_effect_tooltip = SP_jb_council_of_states_tt
+		}
+	}
+
+	focus = {
+		id = SP_jb_national_parties
+		icon = GFX_focus_generic_election
+		x = -19
+		y = 2
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_federal_constitution }
+		allow_branch = {
+			has_country_flag = sp_unified_by_zollverein
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.10 }
+		}
+	}
+
+	focus = {
+		id = SP_jb_first_chancellor
+		icon = GFX_goal_support_democracy
+		x = -19
+		y = 3
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_national_parties }
+		allow_branch = {
+			has_country_flag = sp_unified_by_zollverein
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			sp_jb_pick_chancellor_candidates = yes
+			country_event = { id = sp_jb.5 }
+		}
+	}
+
+	focus = {
+		id = SP_jb_freiburg_school
+		icon = GFX_focus_generic_economic_recovery
+		x = -19
+		y = 4
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_first_chancellor }
+		allow_branch = {
+			has_country_flag = sp_unified_by_zollverein
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			custom_effect_tooltip = SP_jb_freiburg_tt
+			hidden_effect = {
+				add_to_variable = { sp_ref_start_eff = 0.05 }
+				add_to_variable = { sp_ref_cg = -0.05 }
+				sp_ensure_postwar_reforms = yes
+			}
+			if = { limit = { NOT = { has_character = SP_JB_ludwig_erhard } } recruit_character = SP_JB_ludwig_erhard }
+			custom_effect_tooltip = SP_jb_erhard_tt
+		}
+	}
+
+	focus = {
+		id = SP_jb_steadfast_republic
+		icon = GFX_focus_generic_democratic_europe
+		x = -21
+		y = 5
+		cost = @sp_major
+		prerequisite = { focus = SP_jb_council_of_states }
+		prerequisite = { focus = SP_jb_freiburg_school }
+		allow_branch = {
+			has_country_flag = sp_unified_by_zollverein
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_stability = 0.10
+			set_country_flag = sp_jb_steadfast
+			custom_effect_tooltip = SP_jb_opens_western_peace_tt
+		}
+	}
+
+	focus = {
+		id = SP_jb_coronation
+		icon = GFX_focus_ger_revive_kaiserreich
+		x = -21
+		y = 1
+		cost = @sp_major
+		prerequisite = { focus = SP_jb_first_day }
+		allow_branch = {
+			has_country_flag = sp_unified_by_crown
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_stability = 0.10
+			custom_effect_tooltip = SP_jb_coronation_tt
+		}
+	}
+
+	focus = {
+		id = SP_jb_new_reichstag
+		icon = GFX_focus_generic_monarchist_sentiment
+		x = -23
+		y = 2
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_coronation }
+		allow_branch = {
+			has_country_flag = sp_unified_by_crown
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			country_event = { id = sp_jb.14 }
+		}
+	}
+
+	focus = {
+		id = SP_jb_privileges_of_the_kings
+		icon = GFX_focus_generic_court
+		x = -19
+		y = 2
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_coronation }
+		allow_branch = {
+			has_country_flag = sp_unified_by_crown
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			custom_effect_tooltip = SP_jb_privileges_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						sp_is_german_fragment = yes
+						is_subject_of = ROOT
+					}
+					add_stability = 0.10
+					add_opinion_modifier = { target = ROOT modifier = sp_jb_royal_privileges }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_emperors_chancellor
+		icon = GFX_focus_generic_advisors
+		x = -23
+		y = 3
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_new_reichstag }
+		allow_branch = {
+			has_country_flag = sp_unified_by_crown
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			country_event = { id = sp_jb.6 }
+		}
+	}
+
+	focus = {
+		id = SP_jb_imperial_guard
+		icon = GFX_goal_generic_special_forces
+		x = -19
+		y = 3
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_privileges_of_the_kings }
+		allow_branch = {
+			has_country_flag = sp_unified_by_crown
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			army_experience = 25
+			division_template = {
+				name = "Kaiserliche Garde"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					artillery_brigade = { x = 2 y = 0 }
+					artillery_brigade = { x = 2 y = 1 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+					artillery = { x = 0 y = 2 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_steadfast_empire
+		icon = GFX_focus_generic_monarchy_2
+		x = -21
+		y = 4
+		cost = @sp_major
+		prerequisite = { focus = SP_jb_emperors_chancellor }
+		prerequisite = { focus = SP_jb_imperial_guard }
+		allow_branch = {
+			has_country_flag = sp_unified_by_crown
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_stability = 0.10
+			set_country_flag = sp_jb_steadfast
+		}
+	}
+
+	focus = {
+		id = SP_jb_council_system
+		icon = GFX_focus_generic_worker_administration
+		x = -21
+		y = 1
+		cost = @sp_major
+		prerequisite = { focus = SP_jb_first_day }
+		allow_branch = {
+			has_country_flag = sp_unified_by_revolution
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_stability = 0.10
+			custom_effect_tooltip = SP_jb_council_system_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						sp_is_german_fragment = yes
+						is_subject_of = ROOT
+					}
+					add_opinion_modifier = { target = ROOT modifier = sp_jb_council_bond }
+					ROOT = { add_opinion_modifier = { target = PREV modifier = sp_jb_council_bond } }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_nationalise_heavy_industry
+		icon = GFX_focus_generic_central_planning
+		x = -23
+		y = 2
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_council_system }
+		allow_branch = {
+			has_country_flag = sp_unified_by_revolution
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			sp_add_military_factory = yes
+			sp_add_military_factory = yes
+			add_timed_idea = { idea = sp_jb_nationalisation_turmoil days = 180 }
+		}
+	}
+
+	focus = {
+		id = SP_jb_german_red_army
+		icon = GFX_focus_generic_communist
+		x = -19
+		y = 2
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_council_system }
+		allow_branch = {
+			has_country_flag = sp_unified_by_revolution
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			custom_effect_tooltip = SP_jb_red_army_tt
+			hidden_effect = {
+				add_to_variable = { sp_mil_conscription = 0.05 }
+				sp_ensure_army_reforms = yes
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_moscow_or_berlin_answer
+		icon = GFX_focus_generic_soviet_politics
+		x = -23
+		y = 3
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_nationalise_heavy_industry }
+		allow_branch = {
+			has_country_flag = sp_unified_by_revolution
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = sp_council_path_comintern }
+				custom_effect_tooltip = SP_jb_moscow_line_tt
+				if = {
+					limit = { country_exists = SOV }
+					SOV = { add_opinion_modifier = { target = ROOT modifier = sp_jb_moscow_line } }
+					add_opinion_modifier = { target = SOV modifier = sp_jb_moscow_line }
+				}
+			}
+			else_if = {
+				limit = { has_country_flag = sp_council_path_independent }
+				custom_effect_tooltip = SP_jb_berlin_line_tt
+				add_political_power = 50
+				if = {
+					limit = { country_exists = SOV }
+					SOV = { add_opinion_modifier = { target = ROOT modifier = sp_jb_berlin_line } }
+				}
+			}
+			else = {
+				country_event = { id = sp_ger.105 }
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_land_reform_in_the_east
+		icon = GFX_focus_generic_land_redistribution
+		x = -19
+		y = 3
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_german_red_army }
+		allow_branch = {
+			has_country_flag = sp_unified_by_revolution
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_popularity = { ideology = neutrality popularity = -0.10 }
+			custom_effect_tooltip = SP_jb_land_reform_tt
+		}
+	}
+
+	focus = {
+		id = SP_jb_steadfast_council_republic
+		icon = GFX_focus_generic_self_management
+		x = -21
+		y = 4
+		cost = @sp_major
+		prerequisite = { focus = SP_jb_moscow_or_berlin_answer }
+		prerequisite = { focus = SP_jb_land_reform_in_the_east }
+		allow_branch = {
+			has_country_flag = sp_unified_by_revolution
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_stability = 0.10
+			set_country_flag = sp_jb_steadfast
+			custom_effect_tooltip = SP_jb_opens_export_revolution_tt
+		}
+	}
+
+	focus = {
+		id = SP_jb_great_general_staff
+		icon = GFX_focus_generic_military_academy
+		x = -21
+		y = 1
+		cost = @sp_major
+		prerequisite = { focus = SP_jb_first_day }
+		allow_branch = {
+			has_country_flag = sp_unified_by_reich
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			army_experience = 50
+			custom_effect_tooltip = sp_ref_planning_10_tt
+			hidden_effect = {
+				add_to_variable = { sp_ref_planning = 0.1 }
+				sp_ensure_postwar_reforms = yes
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_military_state
+		icon = GFX_focus_generic_military_dictatorship
+		x = -23
+		y = 2
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_great_general_staff }
+		allow_branch = {
+			has_country_flag = sp_unified_by_reich
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			add_war_support = 0.10
+		}
+	}
+
+	focus = {
+		id = SP_jb_veterans_as_backbone
+		icon = GFX_focus_generic_soldier_salute
+		x = -19
+		y = 2
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_great_general_staff }
+		allow_branch = {
+			has_country_flag = sp_unified_by_reich
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			add_manpower = 10000
+			if = {
+				limit = { has_completed_focus = SP_wpb_embrace_stahlhelm }
+				custom_effect_tooltip = SP_jb_stahlhelm_veterans_tt
+				add_manpower = 10000
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_war_industry
+		icon = GFX_goal_generic_construct_mil_factory
+		x = -23
+		y = 3
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_military_state }
+		allow_branch = {
+			has_country_flag = sp_unified_by_reich
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			sp_add_military_factory = yes
+			sp_add_military_factory = yes
+		}
+	}
+
+	focus = {
+		id = SP_jb_national_discipline
+		icon = GFX_focus_generic_national_security
+		x = -19
+		y = 3
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_veterans_as_backbone }
+		allow_branch = {
+			has_country_flag = sp_unified_by_reich
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_ideas = sp_jb_national_discipline
+		}
+	}
+
+	focus = {
+		id = SP_jb_steadfast_reich
+		icon = GFX_focus_generic_full_social_mobilization
+		x = -21
+		y = 4
+		cost = @sp_major
+		prerequisite = { focus = SP_jb_war_industry }
+		prerequisite = { focus = SP_jb_national_discipline }
+		allow_branch = {
+			has_country_flag = sp_unified_by_reich
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_stability = 0.10
+			set_country_flag = sp_jb_steadfast
+		}
+	}
 }

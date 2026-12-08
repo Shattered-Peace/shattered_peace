@@ -402,3 +402,328 @@ country_event = {
 		add_stability = 0.05
 	}
 }
+
+##### sp_jb.5  The First Chancellor (JF4; candidates picked by sp_jb_pick_chancellor_candidates) #####
+country_event = {
+	id = sp_jb.5
+	title = sp_jb.5.t
+	desc = sp_jb.5.desc
+	picture = GFX_report_event_NOR_storting
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.5.adenauer
+		trigger = { has_country_flag = sp_jb_candidate_adenauer }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				original_tag = RHI
+			}
+		}
+		sp_jb_appoint_chancellor_adenauer = yes
+		add_stability = 0.05
+		if = { limit = { country_exists = FRA } FRA = { add_opinion_modifier = { target = ROOT modifier = sp_jb_chancellor_adenauer } } }
+		set_country_flag = sp_jb_chancellor_adenauer
+		custom_effect_tooltip = SP_jb_adenauer_tt
+	}
+
+	option = {
+		name = sp_jb.5.braun
+		trigger = { has_country_flag = sp_jb_candidate_braun }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				original_tag = PRE
+			}
+		}
+		sp_jb_appoint_chancellor_braun = yes
+		add_popularity = { ideology = democratic popularity = 0.10 }
+		add_stability = -0.02
+		custom_effect_tooltip = SP_jb_braun_tt
+		hidden_effect = { add_to_variable = { sp_ref_pp = 0.10 } sp_ensure_postwar_reforms = yes }
+	}
+
+	option = {
+		name = sp_jb.5.goerdeler
+		trigger = { has_country_flag = sp_jb_candidate_goerdeler }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				original_tag = SAX
+			}
+		}
+		sp_jb_appoint_chancellor_goerdeler = yes
+		custom_effect_tooltip = SP_jb_goerdeler_tt
+		hidden_effect = { add_to_variable = { sp_ref_cg = -0.05 } sp_ensure_postwar_reforms = yes }
+		if = { limit = { NOT = { has_completed_focus = SP_jb_freiburg_school } } reduce_focus_completion_cost = { focus = SP_jb_freiburg_school cost = 18 } }
+	}
+
+	option = {
+		name = sp_jb.5.heuss
+		trigger = { has_country_flag = sp_jb_candidate_heuss }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				original_tag = WUR
+			}
+		}
+		sp_jb_appoint_chancellor_heuss = yes
+		add_stability = 0.03
+		custom_effect_tooltip = SP_jb_heuss_tt
+		hidden_effect = { add_to_variable = { sp_ref_research = 0.03 } sp_ensure_postwar_reforms = yes }
+	}
+
+	option = {
+		name = sp_jb.5.held
+		trigger = { has_country_flag = sp_jb_candidate_held }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				original_tag = BAY
+			}
+		}
+		sp_jb_appoint_chancellor_held = yes
+		add_stability = 0.03
+	}
+
+	option = {
+		name = sp_jb.5.schaffer
+		trigger = { has_country_flag = sp_jb_candidate_schaffer }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				original_tag = BAY
+			}
+		}
+		sp_jb_appoint_chancellor_schaffer = yes
+		add_stability = 0.03
+	}
+
+	option = {
+		name = sp_jb.5.noske
+		trigger = { has_country_flag = sp_jb_candidate_noske }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				original_tag = HAN
+			}
+		}
+		sp_jb_appoint_chancellor_noske = yes
+		army_experience = 15
+	}
+
+	option = {
+		name = sp_jb.5.leuschner
+		trigger = { has_country_flag = sp_jb_candidate_leuschner }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				original_tag = HES
+			}
+		}
+		sp_jb_appoint_chancellor_leuschner = yes
+		add_stability = 0.03
+	}
+
+	option = {
+		name = sp_jb.5.frolich
+		trigger = { has_country_flag = sp_jb_candidate_frolich }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				original_tag = THU
+			}
+		}
+		sp_jb_appoint_chancellor_frolich = yes
+		add_popularity = { ideology = democratic popularity = 0.05 }
+	}
+
+	option = {
+		name = sp_jb.5.petersen
+		trigger = { has_country_flag = sp_jb_candidate_petersen }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				original_tag = SHL
+			}
+		}
+		sp_jb_appoint_chancellor_petersen = yes
+		custom_effect_tooltip = SP_jb_petersen_tt
+		hidden_effect = { add_to_variable = { sp_ref_trade = 0.05 } sp_ensure_postwar_reforms = yes }
+	}
+
+	option = {
+		name = sp_jb.5.ulitzka
+		trigger = { has_country_flag = sp_jb_candidate_ulitzka }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				original_tag = SIL
+			}
+		}
+		sp_jb_appoint_chancellor_ulitzka = yes
+		add_stability = 0.03
+	}
+
+	option = {
+		name = sp_jb.5.stelling
+		trigger = { has_country_flag = sp_jb_candidate_stelling }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				original_tag = MEK
+			}
+		}
+		sp_jb_appoint_chancellor_stelling = yes
+		add_stability = 0.03
+	}
+}
+
+##### sp_jb.6  The Emperor's Chancellor (JK4) #####
+# The chancellor serves as a political adviser; the Emperor stays head of state and government (design note).
+country_event = {
+	id = sp_jb.6
+	title = sp_jb.6.t
+	desc = sp_jb.6.desc
+	picture = GFX_report_event_carol_speech
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.6.a
+		ai_chance = { factor = 40 }
+		if = { limit = { NOT = { has_character = SP_JB_heinrich_bruning } } recruit_character = SP_JB_heinrich_bruning }
+		add_advisor_role = {
+			character = SP_JB_heinrich_bruning
+			advisor = {
+				slot = political_advisor
+				idea_token = SP_JB_heinrich_bruning_chancellor
+				cost = 0
+				traits = { compassionate_gentleman }
+			}
+			activate = yes
+		}
+		if = {
+			limit = {
+				OR = {
+					owns_state = 53
+					owns_state = 42
+					owns_state = 51
+				}
+			}
+			custom_effect_tooltip = sp_jb.6.a_tt
+			add_stability = 0.03
+		}
+	}
+	option = {
+		name = sp_jb.6.b
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				original_tag = PRE
+			}
+		}
+		if = { limit = { NOT = { has_character = SP_PRE_august_von_mackensen } } recruit_character = SP_PRE_august_von_mackensen }
+		add_advisor_role = {
+			character = SP_PRE_august_von_mackensen
+			advisor = {
+				slot = political_advisor
+				idea_token = SP_PRE_august_von_mackensen_chancellor
+				cost = 0
+			}
+			activate = yes
+		}
+		add_war_support = 0.10
+		army_experience = 25
+		add_stability = -0.02
+	}
+	option = {
+		name = sp_jb.6.c
+		ai_chance = { factor = 30 }
+		if = { limit = { NOT = { has_character = SP_JB_hans_luther } } recruit_character = SP_JB_hans_luther }
+		add_advisor_role = {
+			character = SP_JB_hans_luther
+			advisor = {
+				slot = political_advisor
+				idea_token = SP_JB_hans_luther_chancellor
+				cost = 0
+				traits = { economist }
+			}
+			activate = yes
+		}
+		add_political_power = 50
+	}
+}
+
+##### sp_jb.14  A New Reichstag (JK2; the design names the choice, no text) #####
+country_event = {
+	id = sp_jb.14
+	title = sp_jb.14.t
+	desc = sp_jb.14.desc
+	picture = GFX_report_event_german_reichstag_gathering
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.14.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				has_government = democratic
+			}
+		}
+		set_country_flag = sp_constitutional_monarchy
+		add_popularity = { ideology = democratic popularity = 0.10 }
+		add_stability = 0.05
+	}
+	option = {
+		name = sp_jb.14.b
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				has_government = neutrality
+			}
+		}
+		add_popularity = { ideology = neutrality popularity = 0.10 }
+		add_political_power = 75
+	}
+}
+
+##### sp_jb.15  Into the Empire? (a kingdom inside the Empire; FROM is the Empire, decision of JK3) #####
+country_event = {
+	id = sp_jb.15
+	title = sp_jb.15.t
+	desc = sp_jb.15.desc
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.15.a
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				has_opinion = { target = FROM value > 49 }
+			}
+		}
+		FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+	}
+	option = {
+		name = sp_jb.15.b
+		ai_chance = { factor = 70 }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_jb_crown_kept } }
+	}
+}

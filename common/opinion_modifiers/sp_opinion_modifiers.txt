@@ -739,4 +739,22 @@ opinion_modifiers = {
 	sp_jb_austria_refused = {			# sp_jb.4 option 3
 		value = -10
 	}
+	sp_jb_chancellor_adenauer = {		# sp_jb.5
+		value = 15
+	}
+	sp_jb_royal_privileges = {			# JK3
+		value = 20
+	}
+	sp_jb_crown_kept = {				# sp_jb.15 option 2
+		value = -5
+	}
+	sp_jb_council_bond = {				# JR1
+		value = 25
+	}
+	sp_jb_moscow_line = {				# JR4
+		value = 25
+	}
+	sp_jb_berlin_line = {				# JR4
+		value = -15
+	}
 }
