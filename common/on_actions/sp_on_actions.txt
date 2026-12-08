@@ -2,7 +2,12 @@
 on_actions = {
 	on_startup = {
 		effect = {
-			sp_update_legitimacy_standings = yes	# legitimacy standings (RANCANGAN.md 14.5 A)
+			sp_update_legitimacy_standings = yes	# legitimacy standings (RANCANGAN.md 14.5 A), also runs the German translator
+		}
+	}
+	on_annex = {
+		effect = {
+			sp_update_legitimacy_standings = yes	# a German state may be gone, and its neighbours with it (16.3)
 		}
 	}
 }

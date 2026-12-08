@@ -1,0 +1,123 @@
+# Shattered Peace: the "German translator" (stage 2: RANCANGAN.md 16.3).
+#
+# Vanilla content for other countries often refers to GER, which never exists in this mod. Instead
+# of rewriting those focus trees, the ones we fix (stage 8) refer to a variable that always points
+# to "Germany" as that country sees it:
+#   global.sp_germany   the German state at the top of the legitimacy standings
+#   sp_germany          on every non-German country: its German neighbour from the table below,
+#                       or global.sp_germany when it has none (or that neighbour is gone)
+# Use it as a scope: var:sp_germany = { ... }
+#
+# Neighbours (16.3, plus Austria and Switzerland added for the same reason). A neighbour is whoever
+# owns the listed core state, as long as that is a German state; with two states, the owner higher
+# in the legitimacy standings wins.
+#   Poland, Lithuania       Brandenburg 64 (Prussia)
+#   Czechoslovakia          Saxony 65 or Upper Bavaria 52
+#   Netherlands, Belgium    Rhineland 51
+#   Denmark                 Holstein 58 (Schleswig-Holstein)
+#   Austria                 Upper Bavaria 52
+#   Switzerland             Wurttemberg 50
+# After unification (stage 7) these will point to the united German state.
+#
+# Kept up to date by sp_update_legitimacy_standings (on startup and on every legitimacy change)
+# and on every annexation (common/on_actions/sp_on_actions.txt).
+
+sp_update_german_translator = {
+	# 1. Everyone starts with the leader of the legitimacy standings
+	every_country = {
+		limit = {
+			sp_is_german_fragment = yes
+			check_variable = { var = sp_legitimacy_rank value = 1 compare = equals }
+		}
+		set_variable = { global.sp_germany = THIS }
+	}
+	every_country = {
+		limit = {
+			NOT = { sp_is_german_fragment = yes }
+		}
+		set_variable = { sp_germany = global.sp_germany }
+	}
+
+	# 2. Neighbours look to the German state next door
+	every_country = {
+		limit = {
+			sp_is_german_fragment = yes
+			owns_state = 64
+		}
+		if = {
+			limit = { country_exists = POL }
+			POL = { set_variable = { sp_germany = PREV } }
+		}
+		if = {
+			limit = { country_exists = LIT }
+			LIT = { set_variable = { sp_germany = PREV } }
+		}
+	}
+	every_country = {
+		limit = {
+			sp_is_german_fragment = yes
+			OR = {
+				owns_state = 65
+				owns_state = 52
+			}
+			NOT = {
+				any_other_country = {
+					sp_is_german_fragment = yes
+					OR = {
+						owns_state = 65
+						owns_state = 52
+					}
+					check_variable = { sp_legitimacy_rank < PREV.sp_legitimacy_rank }
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = CZE }
+			CZE = { set_variable = { sp_germany = PREV } }
+		}
+	}
+	every_country = {
+		limit = {
+			sp_is_german_fragment = yes
+			owns_state = 51
+		}
+		if = {
+			limit = { country_exists = HOL }
+			HOL = { set_variable = { sp_germany = PREV } }
+		}
+		if = {
+			limit = { country_exists = BEL }
+			BEL = { set_variable = { sp_germany = PREV } }
+		}
+	}
+	every_country = {
+		limit = {
+			sp_is_german_fragment = yes
+			owns_state = 58
+		}
+		if = {
+			limit = { country_exists = DEN }
+			DEN = { set_variable = { sp_germany = PREV } }
+		}
+	}
+	every_country = {
+		limit = {
+			sp_is_german_fragment = yes
+			owns_state = 52
+		}
+		if = {
+			limit = { country_exists = AUS }
+			AUS = { set_variable = { sp_germany = PREV } }
+		}
+	}
+	every_country = {
+		limit = {
+			sp_is_german_fragment = yes
+			owns_state = 50
+		}
+		if = {
+			limit = { country_exists = SWI }
+			SWI = { set_variable = { sp_germany = PREV } }
+		}
+	}
+}

@@ -80,4 +80,5 @@ sp_update_legitimacy_standings = {
 			PREV = { add_to_variable = { sp_legitimacy_rank = 1 } }
 		}
 	}
+	sp_update_german_translator = yes	# the leader of the standings may have changed (16.3)
 }
