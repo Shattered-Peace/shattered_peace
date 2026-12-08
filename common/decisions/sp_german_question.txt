@@ -327,6 +327,11 @@ sp_german_question = {
 				factor = 0.2
 				has_opinion = { target = FROM value < 0 }
 			}
+			modifier = {
+				factor = 10
+				has_country_flag = sp_promised_to_saxony
+				FROM = { original_tag = SAX }
+			}
 		}
 	}
 }

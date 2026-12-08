@@ -15,6 +15,16 @@ sp_found_south_league = {
 			create_faction = sp_south_german_league
 		}
 		custom_effect_tooltip = sp_south_league_founded_tt
+		hidden_effect = {
+			# Saxony took SL8 "Facing Prussia" before the League existed: it now asks to join (sp_sax.104).
+			every_other_country = {
+				limit = {
+					has_country_flag = sp_sax_may_join_league
+					NOT = { has_country_flag = sp_south_league_member }
+				}
+				country_event = { id = sp_sax.104 days = 5 }
+			}
+		}
 	}
 	sp_invite_to_south_league = yes
 }

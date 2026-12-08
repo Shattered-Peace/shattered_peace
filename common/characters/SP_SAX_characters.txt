@@ -1,0 +1,71 @@
+# Shattered Peace: Saxon figures (RANCANGAN.md 13.6, stage 5). King Georg is the vanilla
+# SAX_george_of_saxony; his later roles are added with add_country_leader_role. The portraits of
+# Friedrich Christian (No Step Back) and of Goerdeler, Brandler and Ulbricht (Gotterdammerung) need a DLC;
+# without it they show a generic face.
+characters = {
+
+	# Monarchy path SM2b, or the succession after Georg's death (sp_ger.35). Head of the House of Wettin
+	# since 1932. His role becomes Monarchism (SM3a) or conservatism (SM3b) like Georg's.
+	SP_SAX_friedrich_christian = {
+		name = SP_SAX_friedrich_christian
+		portraits = {
+			civilian = {
+				large = GFX_portrait_POL_friedrich_christian
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# Democratic path SD2: Mayor of Leipzig since 1930 (German National People's Party, conservative).
+	SP_SAX_carl_goerdeler = {
+		name = SP_SAX_carl_goerdeler
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_carl_friedrich_goerdeler
+				small = GFX_portrait_GER_carl_friedrich_goerdeler_small
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# Communist path SK3: leads the workers' government until SK4. Expelled in 1929, he founded the
+	# Communist Party Opposition, independent of Moscow.
+	SP_SAX_heinrich_brandler = {
+		name = SP_SAX_heinrich_brandler
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_heinrich_brandler
+				small = GFX_portrait_GER_heinrich_brandler_small
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# SK4 (sp_sax.7) option 2: born in Leipzig in 1893, loyal to the Moscow line.
+	SP_SAX_walter_ulbricht = {
+		name = SP_SAX_walter_ulbricht
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_walter_ulbricht
+				small = GFX_portrait_GER_walter_ulbricht_small
+			}
+		}
+		country_leader = {
+			ideology = stalinism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

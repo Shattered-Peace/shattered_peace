@@ -18,6 +18,8 @@
  sp_fascism_support_20_tt: "Fascist support is at least §Y20%§!"
  sp_communism_support_10_tt: "Communist support is at least §Y10%§!"
  sp_communism_support_25_tt: "Communist support is at least §Y25%§!"
+ sp_communism_support_40_tt: "Communist support is at least §Y40%§!"
+ sp_communism_support_20_40_tt: "Communist support is between §Y20%§! and §Y40%§!"
  sp_legitimacy_60_tt: "Legitimacy is at least §Y60§!"
 
  # Focus tooltips

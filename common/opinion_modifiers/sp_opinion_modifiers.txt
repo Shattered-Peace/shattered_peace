@@ -257,4 +257,87 @@ opinion_modifiers = {
 	sp_jacobite_letter_kept = {
 		value = -5
 	}
+
+	# Saxony (13.6, stage 5): sp_sax.2, the first case at the Reich court
+	sp_case_won = {
+		value = 10
+	}
+	sp_case_lost = {
+		value = -10
+	}
+	sp_case_compromise = {
+		value = 5
+	}
+	# sp_sax.8 and sp_sax.9
+	sp_wound_1815_reopened = {
+		value = -15
+	}
+	sp_wound_1815_noted = {
+		value = -5
+	}
+	sp_shared_grudge_prussia = {
+		value = 10
+	}
+	sp_leipzig_centenary = {
+		value = 5
+	}
+	# The Elbe: SL1, sp_sax.10, SL9 (trade relations)
+	sp_elbe_route = {
+		trade = yes
+		value = 10
+	}
+	sp_elbe_triangle = {
+		trade = yes
+		value = 10
+	}
+	sp_elbe_triangle_refused = {
+		value = -5
+	}
+	sp_gate_to_bohemia = {
+		trade = yes
+		value = 10
+	}
+	# sp_sax.11 to sp_sax.16
+	sp_sudeten_quiet_help = {
+		value = 15
+	}
+	sp_sudeten_loud = {
+		value = -20
+	}
+	sp_sorbian_autonomy = {
+		value = 10
+	}
+	sp_sorbian_assimilation = {
+		value = -10
+	}
+	sp_augustus_legacy = {
+		value = 25
+	}
+	sp_augustus_courtesy = {
+		value = 10
+	}
+	sp_saxon_comrades = {
+		value = 20
+	}
+	sp_saxon_caution = {
+		value = 5
+	}
+	sp_brandler_independence = {
+		value = -10
+	}
+	sp_ulbricht_loyalty = {
+		value = 20
+	}
+	sp_central_german_bloc = {
+		value = 15
+	}
+	sp_red_brothers_refused = {
+		value = -5
+	}
+	sp_saxony_in_league = {
+		value = -10
+	}
+	sp_league_door_closed = {
+		value = -5
+	}
 }

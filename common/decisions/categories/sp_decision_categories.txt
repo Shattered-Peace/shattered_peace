@@ -41,3 +41,12 @@ sp_bavaria = {
 		original_tag = BAY
 	}
 }
+
+# RANCANGAN.md 14.5 D: Saxony's own decisions (stage 5).
+sp_saxony = {
+	icon = generic_industry
+	visible = {
+		original_tag = SAX
+		has_completed_focus = SP_SAX_leipzig_trade_fair
+	}
+}

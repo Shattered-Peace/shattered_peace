@@ -783,6 +783,13 @@ country_event = {
 				factor = 0.5
 				has_country_flag = sp_stays_independent
 			}
+			modifier = {
+				factor = 2
+				OR = {
+					has_country_flag = sp_elbe_route
+					FROM = { has_country_flag = sp_elbe_route }
+				}
+			}
 		}
 		set_country_flag = sp_project_elbe_accepted
 		custom_effect_tooltip = sp_ger.26.a_tt
@@ -968,6 +975,99 @@ country_event = {
 		set_country_flag = sp_regency_opened_democracy
 		custom_effect_tooltip = sp_ger.34.c_tt
 		retire_character = PRE_eitel_friedrich
+	}
+}
+
+##### sp_ger.35  The Death of King Georg (Saxony, 7 May 1943, if Georg is still king; sent by sp_sax.102) #####
+country_event = {
+	id = sp_ger.35
+	title = sp_ger.35.t
+	desc = sp_ger.35.desc
+	picture = GFX_report_event_europe_funeral
+	is_triggered_only = yes
+
+	# Friedrich Christian becomes king, with the same kind of rule as Georg had.
+	option = {
+		name = sp_ger.35.a
+		ai_chance = {
+			factor = 70
+			modifier = {
+				factor = 0
+				has_country_flag = sp_ai_path_democracy
+				NOT = { has_country_flag = sp_regime_changed }
+			}
+		}
+		if = { limit = { NOT = { has_character = SP_SAX_friedrich_christian } } recruit_character = SP_SAX_friedrich_christian }
+		if = {
+			limit = { has_country_flag = sp_sax_absolute }
+			remove_country_leader_role = {
+				character = SP_SAX_friedrich_christian
+				ideology = despotism
+			}
+			add_country_leader_role = {
+				character = SP_SAX_friedrich_christian
+				promote_leader = yes
+				country_leader = {
+					ideology = sp_monarchism
+					expire = "1965.1.1.1"
+				}
+			}
+		}
+		else_if = {
+			limit = { has_government = democratic }
+			add_country_leader_role = {
+				character = SP_SAX_friedrich_christian
+				promote_leader = yes
+				country_leader = {
+					ideology = conservatism
+					expire = "1965.1.1.1"
+				}
+			}
+		}
+		else = {
+			promote_character = SP_SAX_friedrich_christian
+		}
+		set_country_flag = sp_sax_king_fc
+		set_country_flag = sp_sax_crown_settled
+		retire_character = SAX_george_of_saxony
+		# The monarchy path goes on from here: absolute or constitutional (13.6 SM3a, SM3b).
+		if = {
+			limit = { NOT = { has_completed_focus = SP_SAX_priest_king } }
+			unlock_national_focus = SP_SAX_priest_king
+		}
+		if = {
+			limit = {
+				NOT = { has_completed_focus = SP_SAX_georg_accepts_the_crown }
+				NOT = { has_completed_focus = SP_SAX_throne_for_friedrich_christian }
+			}
+			unlock_national_focus = SP_SAX_throne_for_friedrich_christian
+		}
+	}
+	# Only before any path has changed the government: Friedrich Christian is regent for a year, and the
+	# republic or the workers' government can come without 40% support.
+	option = {
+		name = sp_ger.35.b
+		trigger = {
+			has_government = neutrality
+			NOT = { has_country_flag = sp_regime_changed }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0
+				has_country_flag = sp_ai_path_monarchy
+			}
+			modifier = {
+				factor = 3
+				has_country_flag = sp_ai_path_communism
+			}
+		}
+		if = { limit = { NOT = { has_character = SP_SAX_friedrich_christian } } recruit_character = SP_SAX_friedrich_christian }
+		promote_character = SP_SAX_friedrich_christian
+		set_country_flag = sp_sax_king_fc
+		retire_character = SAX_george_of_saxony
+		set_country_flag = { flag = sp_sax_throne_open days = 365 }
+		custom_effect_tooltip = sp_ger.35.b_tt
 	}
 }
 

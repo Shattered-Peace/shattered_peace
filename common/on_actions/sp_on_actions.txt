@@ -19,6 +19,10 @@ on_actions = {
 				limit = { country_exists = BAY }
 				BAY = { sp_bay_on_startup = yes }
 			}
+			if = {									# Saxony: AI path, Leipzig 1938, Georg's death (13.6)
+				limit = { country_exists = SAX }
+				SAX = { sp_sax_on_startup = yes }
+			}
 			if = {									# Prussia: AI path, Olympics, real deaths (13.2)
 				limit = { country_exists = PRE }
 				PRE = { sp_pre_on_startup = yes }

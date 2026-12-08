@@ -185,6 +185,7 @@ ideas = {
 			picture = gre_political_instability
 			allowed = { always = no }
 			allowed_civil_war = { has_government = neutrality }
+			cancel = { NOT = { has_government = neutrality } }
 			removal_cost = -1
 			modifier = {
 				stability_factor = -0.05
@@ -474,6 +475,30 @@ ideas = {
 			modifier = {
 				war_support_factor = 0.05
 				army_defence_factor = 0.05
+			}
+		}
+
+		# Saxony SX2: Auto Union builds the trucks.
+		sp_auto_union = {
+			picture = generic_motorized_equipment_manufacturer_1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				motorized_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+		}
+
+		# Saxony's decision "The Leipzig Fair" (14.5 D), timed, 180 days.
+		sp_leipzig_fair_held = {
+			picture = GER_german_trade
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.25
 			}
 		}
 	}

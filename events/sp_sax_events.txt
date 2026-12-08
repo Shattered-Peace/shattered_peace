@@ -1,0 +1,689 @@
+# Shattered Peace: Saxon events (namespace sp_sax). Texts: RANCANGAN-EVENT.md wave 4.
+# .101 and up are technical. The death of King Georg is sp_ger.35 (events/sp_ger_events.txt).
+
+add_namespace = sp_sax
+
+##### sp_sax.1  Throne or Altar (SP1) #####
+country_event = {
+	id = sp_sax.1
+	title = sp_sax.1.t
+	desc = sp_sax.1.desc
+	picture = GFX_report_event_throne_of_romania
+	is_triggered_only = yes
+
+	option = {
+		name = sp_sax.1.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				has_country_flag = sp_ai_path_monarchy
+			}
+		}
+		add_popularity = { ideology = neutrality popularity = 0.05 }
+		if = {
+			limit = { NOT = { has_completed_focus = SP_SAX_georg_accepts_the_crown } }
+			reduce_focus_completion_cost = { focus = SP_SAX_georg_accepts_the_crown cost = 9 }
+		}
+	}
+	option = {
+		name = sp_sax.1.b
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				has_country_flag = sp_ai_path_democracy
+			}
+		}
+		add_popularity = { ideology = democratic popularity = 0.03 }
+		if = {
+			limit = { NOT = { has_completed_focus = SP_SAX_throne_for_friedrich_christian } }
+			reduce_focus_completion_cost = { focus = SP_SAX_throne_for_friedrich_christian cost = 9 }
+		}
+		if = {
+			limit = { NOT = { has_completed_focus = SP_SAX_saxon_constitution } }
+			reduce_focus_completion_cost = { focus = SP_SAX_saxon_constitution cost = 18 }
+		}
+	}
+}
+
+##### sp_sax.2  The First Case at Leipzig (SP5) #####
+# The parties: Prussia and Hanover if both exist, otherwise two other German states.
+country_event = {
+	id = sp_sax.2
+	title = sp_sax.2.t
+	desc = {
+		text = sp_sax.2.desc
+		trigger = { has_event_target = sp_case_weak }
+	}
+	desc = {
+		text = sp_sax.2.desc_empty
+		trigger = { NOT = { has_event_target = sp_case_weak } }
+	}
+	picture = GFX_report_event_gre_trial
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					country_exists = PRE
+					country_exists = HAN
+					NOT = { tag = PRE }
+					NOT = { tag = HAN }
+				}
+				PRE = { save_event_target_as = sp_case_strong }
+				HAN = { save_event_target_as = sp_case_weak }
+			}
+			else = {
+				random_other_country = {
+					limit = { sp_is_german_fragment = yes }
+					save_event_target_as = sp_case_strong
+					set_country_flag = sp_case_party
+				}
+				random_other_country = {
+					limit = {
+						sp_is_german_fragment = yes
+						NOT = { has_country_flag = sp_case_party }
+					}
+					save_event_target_as = sp_case_weak
+				}
+				every_country = {
+					limit = { has_country_flag = sp_case_party }
+					clr_country_flag = sp_case_party
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sp_sax.2.a
+		ai_chance = { factor = 60 }
+		set_temp_variable = { sp_legit_change = 3 }
+		sp_add_legitimacy = yes
+		if = {
+			limit = { has_event_target = sp_case_weak }
+			event_target:sp_case_weak = { add_opinion_modifier = { target = ROOT modifier = sp_case_won } }
+			event_target:sp_case_strong = { add_opinion_modifier = { target = ROOT modifier = sp_case_lost } }
+		}
+	}
+	option = {
+		name = sp_sax.2.b
+		ai_chance = { factor = 40 }
+		add_political_power = -25
+		set_temp_variable = { sp_legit_change = 1 }
+		sp_add_legitimacy = yes
+		if = {
+			limit = { has_event_target = sp_case_weak }
+			event_target:sp_case_weak = { add_opinion_modifier = { target = ROOT modifier = sp_case_compromise } }
+			event_target:sp_case_strong = { add_opinion_modifier = { target = ROOT modifier = sp_case_compromise } }
+		}
+	}
+}
+
+##### sp_sax.3  A Jesuit in Luther's Land (SM1; the options can undo the stability penalty of SM1) #####
+country_event = {
+	id = sp_sax.3
+	title = sp_sax.3.t
+	desc = sp_sax.3.desc
+	picture = GFX_report_event_SWI_open_air_gathering
+	is_triggered_only = yes
+
+	option = {
+		name = sp_sax.3.a
+		ai_chance = { factor = 40 }
+		add_stability = 0.02
+		set_temp_variable = { sp_legit_change = -1 }
+		sp_add_legitimacy = yes
+	}
+	option = {
+		name = sp_sax.3.b
+		ai_chance = { factor = 40 }
+		add_political_power = -50
+		add_stability = 0.02
+	}
+	option = {
+		name = sp_sax.3.c
+		ai_chance = { factor = 20 }
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+	}
+}
+
+##### sp_sax.4  The Priest Returns to the Altar (SM2b, SD3a or SK3a, only while Georg is king) #####
+# The change of ruler is made by the focus; this event tells the story.
+country_event = {
+	id = sp_sax.4
+	title = sp_sax.4.t
+	desc = {
+		text = sp_sax.4.desc_fc
+		trigger = { has_country_flag = sp_sax_priest_fc }
+	}
+	desc = {
+		text = sp_sax.4.desc_republic
+		trigger = { has_country_flag = sp_sax_priest_republic }
+	}
+	desc = {
+		text = sp_sax.4.desc_workers
+		trigger = { has_country_flag = sp_sax_priest_workers }
+	}
+	picture = GFX_report_event_regency
+	is_triggered_only = yes
+
+	option = {
+		name = sp_sax.4.a
+		clr_country_flag = sp_sax_priest_fc
+		clr_country_flag = sp_sax_priest_republic
+		clr_country_flag = sp_sax_priest_workers
+	}
+}
+
+##### sp_sax.5  The Dresden General Strike (SD3b: a coup, then civil war) #####
+country_event = {
+	id = sp_sax.5
+	title = sp_sax.5.t
+	desc = sp_sax.5.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+
+	option = {
+		name = sp_sax.5.a
+		sp_remember_old_regime = yes
+		if = { limit = { NOT = { has_character = SP_SAX_carl_goerdeler } } recruit_character = SP_SAX_carl_goerdeler }
+		sp_take_power_democratic = yes
+		promote_character = SP_SAX_carl_goerdeler
+		set_country_flag = sp_regime_changed
+		if = {
+			limit = { has_idea = sp_fragile_throne }
+			remove_ideas = sp_fragile_throne
+		}
+		custom_effect_tooltip = sp_ger.29.a_tt
+		hidden_effect = {
+			country_event = { id = sp_ger.29 days = 1 }
+		}
+	}
+}
+
+##### sp_sax.6  The Chemnitz Conference (SK3b) #####
+country_event = {
+	id = sp_sax.6
+	title = sp_sax.6.t
+	desc = sp_sax.6.desc
+	picture = GFX_report_event_communist_party_leadership
+	is_triggered_only = yes
+
+	option = {
+		name = sp_sax.6.a
+		ai_chance = { factor = 85 }
+		sp_remember_old_regime = yes
+		if = { limit = { NOT = { has_character = SP_SAX_heinrich_brandler } } recruit_character = SP_SAX_heinrich_brandler }
+		sp_take_power_communism = yes
+		promote_character = SP_SAX_heinrich_brandler
+		set_country_flag = sp_regime_changed
+		if = {
+			limit = { has_idea = sp_fragile_throne }
+			remove_ideas = sp_fragile_throne
+		}
+		if = {
+			limit = {
+				country_exists = SOV
+				SOV = { has_government = communism }
+			}
+			custom_effect_tooltip = sp_sax.6.a_tt
+			hidden_effect = {
+				SOV = { send_equipment = { equipment = infantry_equipment amount = 1500 target = ROOT } }
+			}
+		}
+		custom_effect_tooltip = sp_ger.29.a_tt
+		hidden_effect = {
+			country_event = { id = sp_ger.29 days = 1 }
+		}
+	}
+	option = {
+		name = sp_sax.6.b
+		ai_chance = { factor = 15 }
+		add_popularity = { ideology = communism popularity = -0.05 }
+		custom_effect_tooltip = sp_sax.6.b_tt
+		hidden_effect = {
+			country_event = { id = sp_sax.103 days = 180 }
+		}
+	}
+}
+
+##### sp_sax.7  Brandler or Ulbricht (SK4) #####
+country_event = {
+	id = sp_sax.7
+	title = sp_sax.7.t
+	desc = sp_sax.7.desc
+	picture = GFX_report_event_communist_leader
+	is_triggered_only = yes
+
+	option = {
+		name = sp_sax.7.a
+		ai_chance = { factor = 45 }
+		if = { limit = { NOT = { has_character = SP_SAX_heinrich_brandler } } recruit_character = SP_SAX_heinrich_brandler }
+		promote_character = SP_SAX_heinrich_brandler
+		set_temp_variable = { sp_legit_change = 5 }
+		sp_add_legitimacy = yes
+		if = {
+			limit = { country_exists = SOV }
+			SOV = { add_opinion_modifier = { target = ROOT modifier = sp_brandler_independence } }
+		}
+		set_country_flag = sp_sax_brandler
+		custom_effect_tooltip = sp_sax.7.a_tt
+	}
+	option = {
+		name = sp_sax.7.b
+		ai_chance = { factor = 55 }
+		if = { limit = { NOT = { has_character = SP_SAX_walter_ulbricht } } recruit_character = SP_SAX_walter_ulbricht }
+		promote_character = SP_SAX_walter_ulbricht
+		if = {
+			limit = { has_character = SP_SAX_heinrich_brandler }
+			retire_character = SP_SAX_heinrich_brandler
+		}
+		if = {
+			limit = { country_exists = SOV }
+			SOV = {
+				add_opinion_modifier = { target = ROOT modifier = sp_ulbricht_loyalty }
+				send_equipment = { equipment = infantry_equipment amount = 3000 target = ROOT }
+			}
+		}
+		set_country_flag = sp_sax_ulbricht
+		custom_effect_tooltip = sp_sax.7.b_tt
+	}
+}
+
+##### sp_sax.8  The Wound of 1815 (SX9) #####
+country_event = {
+	id = sp_sax.8
+	title = sp_sax.8.t
+	desc = sp_sax.8.desc
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = sp_sax.8.a
+		ai_chance = { factor = 60 }
+		if = {
+			limit = { country_exists = PRE }
+			PRE = { add_opinion_modifier = { target = ROOT modifier = sp_wound_1815_reopened } }
+		}
+		set_temp_variable = { sp_legit_change = 3 }
+		sp_add_legitimacy = yes
+		every_country = {
+			limit = {
+				OR = {
+					original_tag = HAN
+					original_tag = BAY
+				}
+				exists = yes
+				NOT = { tag = ROOT }
+			}
+			add_opinion_modifier = { target = ROOT modifier = sp_shared_grudge_prussia }
+		}
+	}
+	option = {
+		name = sp_sax.8.b
+		ai_chance = { factor = 40 }
+		if = {
+			limit = { country_exists = PRE }
+			PRE = { add_opinion_modifier = { target = ROOT modifier = sp_wound_1815_noted } }
+		}
+		add_political_power = 25
+	}
+}
+
+##### sp_sax.9  One Hundred and Twenty-Five Years Since Leipzig (18 October 1938, after SX8) #####
+country_event = {
+	id = sp_sax.9
+	title = sp_sax.9.t
+	desc = sp_sax.9.desc
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = sp_sax.9.a
+		ai_chance = { factor = 70 }
+		set_temp_variable = { sp_legit_change = 5 }
+		sp_add_legitimacy = yes
+		sp_lean_unity = yes
+		custom_effect_tooltip = sp_sax.9.a_tt
+		hidden_effect = {
+			every_other_country = {
+				limit = {
+					sp_is_german_fragment = yes
+					NOT = { has_war_with = ROOT }
+				}
+				add_opinion_modifier = { target = ROOT modifier = sp_leipzig_centenary }
+				ROOT = { add_opinion_modifier = { target = PREV modifier = sp_leipzig_centenary } }
+			}
+		}
+	}
+	option = {
+		name = sp_sax.9.b
+		ai_chance = { factor = 30 }
+		add_stability = 0.03
+	}
+}
+
+##### sp_sax.10  The Elbe Triangle (Schleswig-Holstein and Czechoslovakia, each on its own; FROM is Saxony) #####
+country_event = {
+	id = sp_sax.10
+	title = sp_sax.10.t
+	desc = {
+		text = sp_sax.10.desc_shl
+		trigger = { original_tag = SHL }
+	}
+	desc = {
+		text = sp_sax.10.desc_cze
+		trigger = { NOT = { original_tag = SHL } }
+	}
+	picture = GFX_report_event_merchant_ship_01
+	is_triggered_only = yes
+
+	option = {
+		name = sp_sax.10.a
+		ai_chance = { factor = 70 }
+		add_opinion_modifier = { target = FROM modifier = sp_elbe_triangle }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_elbe_triangle } }
+		if = {
+			limit = { sp_is_german_fragment = yes }
+			custom_effect_tooltip = SP_SAX_triangle_trade_tt
+			hidden_effect = {
+				add_to_variable = { sp_ref_trade = 0.05 }
+				sp_ensure_postwar_reforms = yes
+			}
+		}
+		FROM = {
+			if = {
+				limit = { NOT = { has_country_flag = sp_elbe_triangle_bonus } }
+				set_country_flag = sp_elbe_triangle_bonus
+				custom_effect_tooltip = SP_SAX_triangle_trade_tt
+				hidden_effect = {
+					add_to_variable = { sp_ref_trade = 0.05 }
+					sp_ensure_postwar_reforms = yes
+				}
+			}
+		}
+	}
+	option = {
+		name = sp_sax.10.b
+		ai_chance = { factor = 30 }
+		add_opinion_modifier = { target = FROM modifier = sp_elbe_triangle_refused }
+	}
+}
+
+##### sp_sax.11  The Sudeten Minority (SL3) #####
+country_event = {
+	id = sp_sax.11
+	title = sp_sax.11.t
+	desc = sp_sax.11.desc
+	picture = GFX_report_event_cze_little_entente
+	is_triggered_only = yes
+
+	option = {
+		name = sp_sax.11.a
+		ai_chance = { factor = 65 }
+		if = {
+			limit = { country_exists = CZE }
+			CZE = { add_opinion_modifier = { target = ROOT modifier = sp_sudeten_quiet_help } }
+		}
+	}
+	option = {
+		name = sp_sax.11.b
+		ai_chance = { factor = 35 }
+		set_temp_variable = { sp_legit_change = 3 }
+		sp_add_legitimacy = yes
+		add_popularity = { ideology = fascism popularity = 0.02 }
+		if = {
+			limit = { country_exists = CZE }
+			CZE = { add_opinion_modifier = { target = ROOT modifier = sp_sudeten_loud } }
+		}
+		custom_effect_tooltip = sp_sax.11.b_tt
+	}
+}
+
+##### sp_sax.12  The Sorbian Delegation (SL4) #####
+country_event = {
+	id = sp_sax.12
+	title = sp_sax.12.t
+	desc = sp_sax.12.desc
+	picture = GFX_report_event_museum
+	is_triggered_only = yes
+
+	option = {
+		name = sp_sax.12.a
+		ai_chance = { factor = 55 }
+		add_stability = 0.03
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		if = {
+			limit = { country_exists = CZE }
+			CZE = { add_opinion_modifier = { target = ROOT modifier = sp_sorbian_autonomy } }
+		}
+	}
+	option = {
+		name = sp_sax.12.b
+		ai_chance = { factor = 45 }
+		add_stability = -0.03
+		add_popularity = { ideology = fascism popularity = 0.03 }
+		if = {
+			limit = { country_exists = CZE }
+			CZE = { add_opinion_modifier = { target = ROOT modifier = sp_sorbian_assimilation } }
+		}
+	}
+}
+
+##### sp_sax.13  The Legacy of Augustus the Strong (Poland, after SL5; FROM is Saxony) #####
+country_event = {
+	id = sp_sax.13
+	title = sp_sax.13.t
+	desc = sp_sax.13.desc
+	picture = GFX_report_event_romania_poland_visit
+	is_triggered_only = yes
+
+	option = {
+		name = sp_sax.13.a
+		ai_chance = { factor = 65 }
+		add_opinion_modifier = { target = FROM modifier = sp_augustus_legacy }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_augustus_legacy } }
+		set_country_flag = sp_prefers_saxony
+		custom_effect_tooltip = sp_sax.13.a_tt
+		random = {
+			chance = 50
+			give_guarantee = FROM
+		}
+	}
+	option = {
+		name = sp_sax.13.b
+		ai_chance = { factor = 35 }
+		add_opinion_modifier = { target = FROM modifier = sp_augustus_courtesy }
+	}
+}
+
+##### sp_sax.14  The Comintern and October (the Soviet Union, after SL6; FROM is Saxony) #####
+country_event = {
+	id = sp_sax.14
+	title = sp_sax.14.t
+	desc = sp_sax.14.desc
+	picture = GFX_report_event_stalin_meeting
+	is_triggered_only = yes
+
+	option = {
+		name = sp_sax.14.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 1.5
+				FROM = { has_country_leader = { character = SP_SAX_walter_ulbricht } }
+			}
+		}
+		send_equipment = { equipment = infantry_equipment amount = 2000 target = FROM }
+		FROM = { army_experience = 10 }
+		add_opinion_modifier = { target = FROM modifier = sp_saxon_comrades }
+	}
+	option = {
+		name = sp_sax.14.b
+		ai_chance = { factor = 40 }
+		add_opinion_modifier = { target = FROM modifier = sp_saxon_caution }
+	}
+}
+
+##### sp_sax.15  Red Brothers in Thuringia (Thuringia, after SL7; FROM is Saxony) #####
+country_event = {
+	id = sp_sax.15
+	title = sp_sax.15.t
+	desc = {
+		text = sp_sax.15.desc
+		trigger = { FROM = { has_government = communism } }
+	}
+	desc = {
+		text = sp_sax.15.desc_trade
+		trigger = { FROM = { NOT = { has_government = communism } } }
+	}
+	picture = GFX_report_event_communists_cheer
+	is_triggered_only = yes
+
+	option = {
+		name = sp_sax.15.a
+		trigger = { is_subject = no }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				has_government = communism
+				FROM = { has_government = communism }
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_central_german_bloc }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_central_german_bloc } }
+		if = {
+			limit = { FROM = { sp_leads_a_road = yes } }
+			sp_join_unification_leader = yes
+		}
+		else = {
+			set_country_flag = sp_promised_to_saxony
+			custom_effect_tooltip = sp_sax.15.a_tt
+		}
+	}
+	option = {
+		name = sp_sax.15.b
+		ai_chance = {
+			factor = 80
+			modifier = {
+				factor = 0.5
+				has_government = communism
+				FROM = { has_government = communism }
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_red_brothers_refused }
+	}
+}
+
+##### sp_sax.16  Saxony Knocks at the League's Door (the League's leader; FROM is Saxony) #####
+country_event = {
+	id = sp_sax.16
+	title = sp_sax.16.t
+	desc = sp_sax.16.desc
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+
+	option = {
+		name = sp_sax.16.a
+		ai_chance = { factor = 60 }
+		FROM = {
+			set_country_flag = sp_south_league_member
+			clr_country_flag = sp_refused_south_league
+		}
+		if = {
+			limit = {
+				is_faction_leader = yes
+				FROM = { is_in_faction = no }
+			}
+			add_to_faction = FROM
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_south_league_ally }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_south_league_ally } }
+		if = {
+			limit = { country_exists = PRE }
+			custom_effect_tooltip = sp_sax.16.a_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						has_country_flag = sp_south_league_member
+						NOT = { original_tag = PRE }
+					}
+					PRE = { add_opinion_modifier = { target = PREV modifier = sp_saxony_in_league } }
+				}
+			}
+		}
+	}
+	option = {
+		name = sp_sax.16.b
+		ai_chance = { factor = 40 }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_league_door_closed } }
+	}
+}
+
+##### Technical #####
+
+# 18 October 1938: the anniversary, if Saxony took SX8 and still stands on its own.
+country_event = {
+	id = sp_sax.101
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_completed_focus = SP_SAX_battle_of_nations_monument
+				is_subject = no
+			}
+			country_event = { id = sp_sax.9 }
+		}
+	}
+}
+
+# 7 May 1943: Georg drowns. The event only matters while he is king (sp_ger.35).
+country_event = {
+	id = sp_sax.102
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_country_leader = { character = SAX_george_of_saxony } }
+			country_event = { id = sp_ger.35 days = 1 }
+		}
+	}
+}
+
+# 180 days after "Not yet" at Chemnitz (sp_sax.6): the councils meet again, if nothing has changed.
+country_event = {
+	id = sp_sax.103
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_government = neutrality
+				NOT = { has_country_flag = sp_regime_changed }
+				has_civil_war = no
+			}
+			country_event = { id = sp_sax.6 }
+		}
+	}
+}
+
+# The South German League was founded after Saxony took SL8: Saxony asks its leader to be let in.
+country_event = {
+	id = sp_sax.104
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_other_country = {
+			limit = { has_country_flag = sp_south_league_leader }
+			country_event = { id = sp_sax.16 days = 3 }
+		}
+	}
+}

@@ -308,6 +308,10 @@ country_event = {
 				factor = 0.5
 				FROM = { has_country_flag = sp_wittelsbach_strong_empire }
 			}
+			modifier = {
+				factor = 2
+				FROM = { has_country_flag = sp_dresden_splendour }
+			}
 		}
 		set_country_flag = sp_congress_attends
 		custom_effect_tooltip = sp_ger.14.a_tt
@@ -538,7 +542,17 @@ country_event = {
 
 	option = {
 		name = sp_ger.105.a
-		ai_chance = { factor = 50 }
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 3
+				has_country_flag = sp_sax_ulbricht
+			}
+			modifier = {
+				factor = 0.2
+				has_country_flag = sp_sax_brandler
+			}
+		}
 		set_country_flag = sp_council_path_comintern
 		add_ideas = sp_comintern_guidance
 		if = {
@@ -555,7 +569,17 @@ country_event = {
 	}
 	option = {
 		name = sp_ger.105.b
-		ai_chance = { factor = 50 }
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 3
+				has_country_flag = sp_sax_brandler
+			}
+			modifier = {
+				factor = 0.2
+				has_country_flag = sp_sax_ulbricht
+			}
+		}
 		set_country_flag = sp_council_path_independent
 		set_temp_variable = { sp_legit_change = 10 }
 		sp_add_legitimacy = yes

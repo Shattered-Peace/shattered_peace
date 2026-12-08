@@ -43,6 +43,7 @@ sp_postwar_reforms = {
 	trade_opinion_factor = sp_ref_trade							# A6 Towards a Common Mark, the Elbe waterway
 	production_factory_max_efficiency_factor = sp_ref_max_eff	# the Mittelland Canal (14.5 B)
 	research_speed_factor = sp_ref_research					# Prussia X9 Remnants of the Reich Ministries
+	drift_defence_factor = sp_ref_drift_defence				# Saxony SX6 The City of Books
 }
 
 # Shattered Peace: 13.1 A5 "Seek Foreign Credit". Stability follows how the lender (the United

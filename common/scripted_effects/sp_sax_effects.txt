@@ -1,0 +1,28 @@
+# Shattered Peace: Saxon effects (RANCANGAN.md 13.6, stage 5).
+
+##### Startup (13.6 "Kecenderungan AI Saxony" and the dated events) #####
+# Saxony has no fascist path. HOI4 years have 365 days: 1020 days is 18 October 1938, 2681 days is
+# 7 May 1943.
+
+sp_sax_on_startup = {
+	if = {
+		limit = { is_ai = yes }
+		random_list = {
+			45 = {
+				set_country_flag = sp_ai_path_communism
+			}
+			30 = {
+				modifier = {
+					factor = 1.5
+					has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+				}
+				set_country_flag = sp_ai_path_democracy
+			}
+			25 = {
+				set_country_flag = sp_ai_path_monarchy
+			}
+		}
+	}
+	country_event = { id = sp_sax.101 days = 1020 }		# 18 October 1938: 125 years since the Battle of Leipzig
+	country_event = { id = sp_sax.102 days = 2681 }		# 7 May 1943: King Georg drowns
+}
