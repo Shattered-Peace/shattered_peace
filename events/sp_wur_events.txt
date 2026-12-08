@@ -163,11 +163,11 @@ news_event = {
 	title = sp_wur.6.t
 	desc = {
 		text = sp_wur.6.desc
-		trigger = { WUR = { has_character = WUR_philipp_albrecht } }
+		trigger = { WUR = { has_country_leader = { character = WUR_philipp_albrecht ruling_only = yes } } }
 	}
 	desc = {
 		text = sp_wur.6.desc_republic
-		trigger = { WUR = { NOT = { has_character = WUR_philipp_albrecht } } }
+		trigger = { WUR = { NOT = { has_country_leader = { character = WUR_philipp_albrecht ruling_only = yes } } } }
 	}
 	picture = GFX_news_event_generic_funeral
 	is_triggered_only = yes
@@ -253,7 +253,10 @@ country_event = {
 
 	option = {
 		name = sp_wur.9.a
-		trigger = { has_country_flag = sp_south_league_member }
+		trigger = {
+			has_country_flag = sp_south_league_member
+			BAY = { has_country_flag = sp_south_league_member }
+		}
 		ai_chance = { factor = 50 }
 		add_stability = 0.03
 		BAY = { add_opinion_modifier = { target = ROOT modifier = sp_league_equals } }

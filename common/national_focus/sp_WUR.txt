@@ -823,8 +823,8 @@ focus_tree = {
 		y = 1
 		cost = @sp_quick
 		prerequisite = { focus = SP_WUR_between_france_and_bavaria }
-		available = {
-			NOT = { has_country_flag = sp_south_league_member }
+		bypass = {
+			has_country_flag = sp_south_league_member
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {

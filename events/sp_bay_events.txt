@@ -364,11 +364,21 @@ country_event = {
 	title = sp_bay.13.t
 	desc = {
 		text = sp_bay.13.desc
-		trigger = { NOT = { original_tag = AUS } }
+		trigger = {
+			NOT = { original_tag = AUS }
+			FROM = { NOT = { original_tag = WUR } }
+		}
 	}
 	desc = {
 		text = sp_bay.13.desc_aus
-		trigger = { original_tag = AUS }
+		trigger = {
+			original_tag = AUS
+			FROM = { NOT = { original_tag = WUR } }
+		}
+	}
+	desc = {
+		text = sp_bay.13.desc_wur
+		trigger = { FROM = { original_tag = WUR } }
 	}
 	picture = GFX_report_event_generic_sign_treaty1
 	is_triggered_only = yes

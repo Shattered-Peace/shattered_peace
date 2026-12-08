@@ -1,0 +1,29 @@
+# Shattered Peace: Wurttemberg's decisions (RANCANGAN.md 13.10, stage 6).
+
+# WL1 said Wurttemberg would wait for Bavaria. If Bavaria can no longer found the League, Stuttgart can.
+sp_german_question = {
+	sp_wur_found_south_league = {
+		icon = generic_military
+		visible = {
+			original_tag = WUR
+			has_country_flag = sp_wur_awaits_league
+			NOT = { has_global_flag = sp_south_league_exists }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = sp_wur_found_south_league_tt
+				OR = {
+					NOT = { country_exists = BAY }
+					BAY = { is_subject = yes }
+				}
+			}
+			is_subject = no
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			sp_found_south_league = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+}

@@ -142,6 +142,7 @@
 
  sp_bay.13.t: "Invitation to the South German League"
  sp_bay.13.desc: "An envoy from Munich brings a draft treaty: a South German League, an alliance of the states south of the Main. Its terms are simple: an attack on one member is an attack on all. In 1866 the southern states did fight together against Prussia, but late and divided. Bavaria promises that this time everyone will be ready."
+ sp_bay.13.desc_wur: "An envoy from Stuttgart brings a draft treaty: a South German League of the states south of the Main, now that Bavaria can no longer lead one. Its terms are simple: an attack on one member is an attack on all. In 1866 the south fought together against Prussia, but late and divided. Württemberg means to see that it does not happen that way again."
  sp_bay.13.desc_aus: "An envoy from Munich comes to Vienna with an unusual offer: to join the South German League, not as a German state but as an ally. In 1866 Austria and the southern states fought together against Prussia, and lost together. Bavaria hopes that this time the ending will be different."
  sp_bay.13.a: "The south stands together."
  sp_bay.13.b: "We will not be dragged into other people's wars."
