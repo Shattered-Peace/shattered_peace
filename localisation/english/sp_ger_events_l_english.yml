@@ -59,3 +59,38 @@
  sp_ger.104.desc: "Our small fleet cannot be strong everywhere. The admirals want to know which sea it should be built for: the Baltic, where Poland and the Soviet Union wait and where mines and fast boats rule the narrow waters, or the North Sea, where the Royal Navy and Denmark hold the gates and only a submarine can slip through."
  sp_ger.104.a: "The Baltic is our sea."
  sp_ger.104.b: "The North Sea, and the ocean beyond."
+
+ sp_ger.25.t: "France Has Troubles of Its Own"
+ sp_ger.25.desc: "The French government has fallen once again, the latest of several this year. War debts pile up, strikes paralyse the ports, and the old generals quarrel over the budget. In the middle of the chaos, Paris announces that its guarantee for the Rhineland “will be reviewed”."
+ sp_ger.25.a: "Even the victors are not spared."
+ sp_ger.25.a_tt: "France's guarantee for the Rhenish Republic ends and the §YFrench Protectorate§! is lifted, unless the Rhineland has secured it. From now on France is less willing to intervene in German affairs."
+
+ sp_ger.27.t: "Election Day"
+ sp_ger.27.desc: "The ballot boxes are closed. Observers expect [Root.GetRulingParty] to stay in power, but the young people in the streets want faster change."
+ sp_ger.27.a: "The people have spoken."
+
+ sp_ger.32.t: "Hans von Seeckt Dies"
+ sp_ger.32.desc: "Generaloberst Hans von Seeckt, chief of the Reichswehr from 1920 to 1926, has died in Berlin at the age of seventy. He made the small army of Versailles into a school of leaders, and quietly began the cooperation with the Soviet Union that led to Rapallo. Without him the Reich might have fallen sooner; with him it still could not be saved."
+ sp_ger.32.a: "A soldier of a time that is gone."
+
+ sp_ger.36.t: "Whose Ship?"
+ sp_ger.36.desc: "The old battleship [SP_SHIP_NAME], which bears the name of our own land, lies in a harbour of [SP_SHIP_OWNER]. Our people are asking how a ship with our name can sail under another flag. The foreign minister is advised to demand her back."
+ sp_ger.36.a: "Demand the ship."
+ sp_ger.36.a_tt: "[SP_SHIP_OWNER] will decide whether to hand her over."
+ sp_ger.36.b: "It is only a name."
+ sp_ship_schleswig_holstein: "Schleswig-Holstein"
+ sp_ship_schlesien: "Schlesien"
+ sp_ship_hannover: "Hannover"
+ sp_ship_hessen: "Hessen"
+ sp_ship_owner_han: "[HAN.GetNameDef]"
+ sp_ship_owner_shl: "[SHL.GetNameDef]"
+
+ sp_ger.108.t: "A Claim on Our Ship"
+ sp_ger.108.desc: "[From.GetNameDefCap] demands the return of the old battleship that bears its name. She is old and slow, but she is one of the few big ships we have, and the sailors have grown fond of her."
+ sp_ger.108.a: "Let them have her."
+ sp_ger.108.a_tt: "[From.GetNameDefCap] has no harbour, so we send the ship's bell and ensign instead."
+ sp_ger.108.b: "She sails under our flag."
+
+ sp_returned_our_ship: "Returned Our Namesake Ship"
+ sp_kept_our_ship: "Kept Our Namesake Ship"
+ sp_seeckt_mourned: "Mourned Seeckt"

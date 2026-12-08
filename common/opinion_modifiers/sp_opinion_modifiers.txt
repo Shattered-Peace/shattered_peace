@@ -78,4 +78,15 @@ opinion_modifiers = {
 	sp_independent_communists = {	# sp_ger.105
 		value = -15
 	}
+
+	##### Stage 3: other shared events (RANCANGAN-EVENT.md wave 1) #####
+	sp_returned_our_ship = {	# sp_ger.108
+		value = 15
+	}
+	sp_kept_our_ship = {		# sp_ger.108
+		value = -10
+	}
+	sp_seeckt_mourned = {		# sp_ger.32, only after 13.2 L3b
+		value = -5
+	}
 }

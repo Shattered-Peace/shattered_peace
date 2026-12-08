@@ -498,3 +498,180 @@ country_event = {
 		}
 	}
 }
+
+##### sp_ger.25  France Has Troubles of Its Own (news; the effects run once in sp_ger.109) #####
+news_event = {
+	id = sp_ger.25
+	title = sp_ger.25.t
+	desc = sp_ger.25.desc
+	picture = GFX_report_event_worried_french
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.25.a
+		custom_effect_tooltip = sp_ger.25.a_tt
+	}
+}
+
+##### sp_ger.27  Election Day (German democracies, on_new_term_election) #####
+country_event = {
+	id = sp_ger.27
+	title = sp_ger.27.t
+	desc = sp_ger.27.desc
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+
+	trigger = {
+		sp_is_german_fragment = yes
+		has_government = democratic
+	}
+
+	option = {
+		name = sp_ger.27.a
+		add_stability = 0.02
+		add_popularity = { ideology = democratic popularity = 0.03 }
+	}
+}
+
+##### sp_ger.32  Hans von Seeckt Dies (news, 27 December 1936; the effect runs once in sp_ger.110) #####
+news_event = {
+	id = sp_ger.32
+	title = sp_ger.32.t
+	desc = sp_ger.32.desc
+	picture = GFX_news_event_generic_funeral
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.32.a
+	}
+}
+
+##### sp_ger.36  Whose Ship? (March 1936; the state whose name an old battleship of another state bears) #####
+country_event = {
+	id = sp_ger.36
+	title = sp_ger.36.t
+	desc = sp_ger.36.desc
+	picture = GFX_report_event_sailors_in_working_rig
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.36.a
+		ai_chance = { factor = 50 }
+		custom_effect_tooltip = sp_ger.36.a_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					OR = {
+						original_tag = SHL
+						original_tag = SIL
+					}
+					country_exists = HAN
+				}
+				HAN = { country_event = { id = sp_ger.108 days = 5 } }
+			}
+			else_if = {
+				limit = {
+					OR = {
+						original_tag = HAN
+						original_tag = HES
+					}
+					country_exists = SHL
+				}
+				SHL = { country_event = { id = sp_ger.108 days = 5 } }
+			}
+		}
+	}
+	option = {
+		name = sp_ger.36.b
+		ai_chance = { factor = 50 }
+	}
+}
+
+##### sp_ger.108  A Claim on Our Ship (the owner; FROM is the state named on the ship; no text in the design) #####
+country_event = {
+	id = sp_ger.108
+	title = sp_ger.108.t
+	desc = sp_ger.108.desc
+	picture = GFX_report_event_sailors_in_working_rig
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.108.a
+		ai_chance = { factor = 40 }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_returned_our_ship } }
+		if = {
+			limit = { FROM = { any_owned_state = { is_coastal = yes } } }
+			if = {
+				limit = { FROM = { original_tag = SHL } }
+				transfer_ship = { prefer_name = "Schleswig-Holstein" type = battleship target = FROM }
+			}
+			else_if = {
+				limit = { FROM = { original_tag = HAN } }
+				transfer_ship = { prefer_name = "Hannover" type = battleship target = FROM }
+			}
+		}
+		else = {
+			custom_effect_tooltip = sp_ger.108.a_tt
+		}
+	}
+	option = {
+		name = sp_ger.108.b
+		ai_chance = { factor = 60 }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_kept_our_ship } }
+	}
+}
+
+##### Technical: France's troubles (sp_ger.25), once, at a random date in 1937 to 1939 #####
+country_event = {
+	id = sp_ger.109
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = sp_france_distracted
+		if = {
+			limit = {
+				country_exists = RHI
+				NOT = { RHI = { has_country_flag = sp_rhineland_keeps_protection } }	# 13.8 RDM1 (stage 5)
+			}
+			diplomatic_relation = {
+				country = RHI
+				relation = guarantee
+				active = no
+			}
+			RHI = {
+				if = {
+					limit = { has_idea = sp_french_protectorate }
+					remove_ideas = sp_french_protectorate
+				}
+			}
+		}
+		every_country = {
+			limit = { is_ai = no }
+			news_event = { id = sp_ger.25 days = 1 }
+		}
+	}
+}
+
+##### Technical: Seeckt's death (sp_ger.32), on 27 December 1936 #####
+country_event = {
+	id = sp_ger.110
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				any_country = { has_country_flag = sp_spirit_of_rapallo }	# 13.2 L3b (stage 4)
+			}
+			every_country = {
+				limit = { has_country_flag = sp_spirit_of_rapallo }
+				ROOT = { add_opinion_modifier = { target = PREV modifier = sp_seeckt_mourned } }
+			}
+		}
+		every_country = {
+			limit = { is_ai = no }
+			news_event = { id = sp_ger.32 days = 1 }
+		}
+	}
+}

@@ -7,6 +7,25 @@ on_actions = {
 				limit = { is_ai = no }
 				news_event = { id = sp_ger.1 days = 1 }
 			}
+			if = {									# France has troubles of its own, 1937 to 1939 (sp_ger.25)
+				limit = { country_exists = FRA }
+				FRA = { country_event = { id = sp_ger.109 days = 365 random_days = 1094 } }
+			}
+			if = {									# Seeckt dies on 27 December 1936 (sp_ger.32); HOI4 years have 365 days
+				limit = { country_exists = SOV }
+				SOV = { country_event = { id = sp_ger.110 days = 360 } }
+			}
+			every_country = {						# Whose ship? (sp_ger.36), in March 1936
+				limit = {
+					OR = {
+						original_tag = SHL
+						original_tag = SIL
+						original_tag = HAN
+						original_tag = HES
+					}
+				}
+				country_event = { id = sp_ger.36 days = 59 random_days = 30 }
+			}
 		}
 	}
 	on_annex = {
@@ -35,6 +54,11 @@ on_actions = {
 				}
 				country_event = { id = sp_ger.17 days = 7 }
 			}
+		}
+	}
+	on_new_term_election = {
+		random_events = {
+			100 = sp_ger.27						# election day in a German democracy (14.2)
 		}
 	}
 	on_monthly = {

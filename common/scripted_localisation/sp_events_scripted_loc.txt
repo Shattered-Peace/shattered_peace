@@ -1,0 +1,36 @@
+# Shattered Peace: names for sp_ger.36 "Whose Ship?" (RANCANGAN.md 19.2: Hanover holds the old battleships
+# Schleswig-Holstein and Schlesien, Schleswig-Holstein holds Hannover and Hessen).
+defined_text = {
+	name = SP_SHIP_NAME
+	text = {
+		trigger = { original_tag = SHL }
+		localization_key = sp_ship_schleswig_holstein
+	}
+	text = {
+		trigger = { original_tag = SIL }
+		localization_key = sp_ship_schlesien
+	}
+	text = {
+		trigger = { original_tag = HAN }
+		localization_key = sp_ship_hannover
+	}
+	text = {
+		localization_key = sp_ship_hessen
+	}
+}
+
+defined_text = {
+	name = SP_SHIP_OWNER
+	text = {
+		trigger = {
+			OR = {
+				original_tag = SHL
+				original_tag = SIL
+			}
+		}
+		localization_key = sp_ship_owner_han
+	}
+	text = {
+		localization_key = sp_ship_owner_shl
+	}
+}
