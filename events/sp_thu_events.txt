@@ -1,0 +1,191 @@
+# Shattered Peace: Thuringian events (namespace sp_thu). Texts: RANCANGAN-EVENT.md wave 7.
+# sp_thu.7 carries the choice the design gives to THL5 without an event of its own.
+
+add_namespace = sp_thu
+
+##### sp_thu.1  Village or Town? (THD2) #####
+country_event = {
+	id = sp_thu.1
+	title = sp_thu.1.t
+	desc = sp_thu.1.desc
+	picture = GFX_report_event_generic_calm_farmers
+	is_triggered_only = yes
+
+	option = {
+		name = sp_thu.1.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 0
+				has_country_flag = sp_ai_path_frolich
+			}
+		}
+		set_country_flag = sp_thu_baum_line
+		custom_effect_tooltip = sp_thu.1.a_tt
+	}
+	option = {
+		name = sp_thu.1.b
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0
+				has_country_flag = sp_ai_path_baum
+			}
+		}
+		set_country_flag = sp_thu_frolich_line
+		custom_effect_tooltip = sp_thu.1.b_tt
+	}
+}
+
+##### sp_thu.2  A Closed Door for the Bauhaus (THDB2) #####
+country_event = {
+	id = sp_thu.2
+	title = sp_thu.2.t
+	desc = sp_thu.2.desc
+	picture = GFX_report_event_hol_cabinet_de_geer
+	is_triggered_only = yes
+
+	option = {
+		name = sp_thu.2.a
+		set_country_flag = sp_thu_bauhaus_refused
+		custom_effect_tooltip = sp_thu.2.a_tt
+		add_popularity = { ideology = communism popularity = -0.03 }
+		add_stability = 0.02
+	}
+}
+
+##### sp_thu.3  Gropius Comes Home to Weimar (THX2) #####
+country_event = {
+	id = sp_thu.3
+	title = sp_thu.3.t
+	desc = sp_thu.3.desc
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	option = {
+		name = sp_thu.3.a
+		ai_chance = { factor = 50 }
+		add_political_power = -50
+		custom_effect_tooltip = SP_THU_bauhaus_all_tt
+		hidden_effect = {
+			add_to_variable = { sp_ref_max_eff = 0.03 }
+			add_to_variable = { sp_ref_cg = -0.02 }
+			sp_ensure_postwar_reforms = yes
+		}
+	}
+	option = {
+		name = sp_thu.3.b
+		ai_chance = { factor = 50 }
+		custom_effect_tooltip = SP_THU_bauhaus_school_tt
+		hidden_effect = {
+			add_to_variable = { sp_ref_research = 0.02 }
+			sp_ensure_postwar_reforms = yes
+		}
+	}
+}
+
+##### sp_thu.4  The Legend of the Kyffhauser (THX7) #####
+country_event = {
+	id = sp_thu.4
+	title = sp_thu.4.t
+	desc = sp_thu.4.desc
+	picture = GFX_report_event_national_park
+	is_triggered_only = yes
+
+	option = {
+		name = sp_thu.4.a
+		ai_chance = { factor = 55 }
+		set_temp_variable = { sp_legit_change = 3 }
+		sp_add_legitimacy = yes
+		sp_lean_unity = yes
+		add_war_support = 0.03
+	}
+	option = {
+		name = sp_thu.4.b
+		ai_chance = { factor = 45 }
+		add_stability = 0.02
+	}
+}
+
+##### sp_thu.5  Coburg That Left (Bavaria, after THL2; FROM is Thuringia) #####
+country_event = {
+	id = sp_thu.5
+	title = sp_thu.5.t
+	desc = sp_thu.5.desc
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+
+	option = {
+		name = sp_thu.5.a
+		ai_chance = { factor = 65 }
+		add_opinion_modifier = { target = FROM modifier = sp_coburg_open_border }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_coburg_open_border } }
+		custom_effect_tooltip = SP_THU_coburg_trade_tt
+		hidden_effect = {
+			add_to_variable = { sp_ref_trade = 0.02 }
+			sp_ensure_postwar_reforms = yes
+		}
+		FROM = {
+			custom_effect_tooltip = SP_THU_coburg_trade_tt
+			hidden_effect = {
+				add_to_variable = { sp_ref_trade = 0.02 }
+				sp_ensure_postwar_reforms = yes
+			}
+		}
+	}
+	option = {
+		name = sp_thu.5.b
+		ai_chance = { factor = 35 }
+		add_opinion_modifier = { target = FROM modifier = sp_coburg_settled }
+	}
+}
+
+##### sp_thu.6  Leuna Occupied Again (THK3b: an uprising) #####
+country_event = {
+	id = sp_thu.6
+	title = sp_thu.6.t
+	desc = sp_thu.6.desc
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = sp_thu.6.a
+		sp_remember_old_regime = yes
+		if = { limit = { NOT = { has_character = SP_THU_theodor_neubauer } } recruit_character = SP_THU_theodor_neubauer }
+		sp_take_power_communism = yes
+		promote_character = SP_THU_theodor_neubauer
+		set_country_flag = sp_regime_changed
+		clr_country_flag = sp_thu_baum_line
+		clr_country_flag = sp_thu_frolich_line
+		custom_effect_tooltip = sp_ger.29.a_tt
+		hidden_effect = {
+			country_event = { id = sp_ger.29 days = 1 }
+		}
+	}
+}
+
+##### sp_thu.7  Between Prussia and Saxony (THL5) #####
+country_event = {
+	id = sp_thu.7
+	title = sp_thu.7.t
+	desc = sp_thu.7.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = sp_thu.7.a
+		ai_chance = { factor = 50 }
+		set_country_flag = sp_thu_seeks_protector
+		if = {
+			limit = { NOT = { has_completed_focus = SP_dq_join_voluntarily } }
+			reduce_focus_completion_cost = { focus = SP_dq_join_voluntarily cost = 10 }
+		}
+		custom_effect_tooltip = sp_thu.7.a_tt
+	}
+	option = {
+		name = sp_thu.7.b
+		ai_chance = { factor = 50 }
+		add_ideas = sp_thuringian_neutrality
+		add_stability = 0.02
+	}
+}

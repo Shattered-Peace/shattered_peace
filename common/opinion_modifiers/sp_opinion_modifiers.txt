@@ -575,4 +575,22 @@ opinion_modifiers = {
 	sp_mediation_rejected = {
 		value = -10
 	}
+
+	# Thuringia (13.12, stage 6)
+	sp_jena_optics = {
+		value = 10
+	}
+	sp_central_german_brothers = {
+		value = 15
+	}
+	sp_coburg_open_border = {
+		trade = yes
+		value = 15
+	}
+	sp_coburg_settled = {
+		value = -5
+	}
+	sp_leuna_fuel = {
+		value = 10
+	}
 }

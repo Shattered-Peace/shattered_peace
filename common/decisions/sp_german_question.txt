@@ -342,6 +342,15 @@ sp_german_question = {
 				has_country_flag = sp_promised_to_bavaria
 				FROM = { original_tag = BAY }
 			}
+			modifier = {
+				factor = 3
+				has_country_flag = sp_thu_leans_to_saxony
+				FROM = { original_tag = SAX }
+			}
+			modifier = {
+				factor = 3
+				has_country_flag = sp_thu_seeks_protector
+			}
 		}
 	}
 }

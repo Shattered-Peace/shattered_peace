@@ -563,6 +563,10 @@ country_event = {
 				has_government = communism
 				FROM = { has_government = communism }
 			}
+			modifier = {
+				factor = 2
+				has_country_flag = sp_thu_red_brothers
+			}
 		}
 		add_opinion_modifier = { target = FROM modifier = sp_central_german_bloc }
 		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_central_german_bloc } }

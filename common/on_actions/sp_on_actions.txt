@@ -19,6 +19,10 @@ on_actions = {
 				limit = { country_exists = BAY }
 				BAY = { sp_bay_on_startup = yes }
 			}
+			if = {									# Thuringia: AI path (13.12)
+				limit = { country_exists = THU }
+				THU = { sp_thu_on_startup = yes }
+			}
 			if = {									# Hesse: AI path, deaths of 1937 and 1940 (13.11)
 				limit = { country_exists = HES }
 				HES = { sp_hes_on_startup = yes }

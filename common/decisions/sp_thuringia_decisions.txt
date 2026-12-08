@@ -1,0 +1,39 @@
+# Shattered Peace: Thuringia's decisions (RANCANGAN.md 13.12, stage 6).
+
+sp_thuringia = {
+
+	# THL4: Leuna fuel for a German neighbour; it gains fuel and goodwill, Thuringia legitimacy.
+	sp_thu_sell_fuel = {
+		icon = generic_industry
+		targets = { PRE BAY SAX HAN RHI WUR HES MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		available = {
+			owns_state = 60
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			custom_effect_tooltip = sp_thu_sell_fuel_tt
+			FROM = {
+				add_fuel = 2000
+				add_opinion_modifier = { target = ROOT modifier = sp_leuna_fuel }
+			}
+			set_temp_variable = { sp_legit_change = 1 }
+			sp_add_legitimacy = yes
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 0
+				has_political_power < 100
+			}
+		}
+	}
+}

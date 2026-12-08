@@ -77,3 +77,12 @@ sp_hesse = {
 		has_completed_focus = SP_HES_city_that_unites
 	}
 }
+
+# RANCANGAN.md 13.12 THL4: Thuringia's own decisions (stage 6).
+sp_thuringia = {
+	icon = generic_industry
+	visible = {
+		original_tag = THU
+		has_completed_focus = SP_THU_fuel_for_whom
+	}
+}

@@ -20,6 +20,7 @@ shared_focus = {
 		NOT = { original_tag = RHI }
 		NOT = { original_tag = WUR }
 		NOT = { original_tag = HES }
+		NOT = { original_tag = THU }
 	}
 	bypass = {
 		OR = {
@@ -50,6 +51,10 @@ shared_focus = {
 			AND = {
 				original_tag = HES
 				has_completed_focus = SP_HES_hessian_army
+			}
+			AND = {
+				original_tag = THU
+				has_completed_focus = SP_THU_state_police
 			}
 		}
 	}

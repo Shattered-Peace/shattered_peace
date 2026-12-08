@@ -1,0 +1,24 @@
+# Shattered Peace: Thuringian figures (RANCANGAN.md 13.12, stage 6). Erwin Baum, the starting leader, is
+# the vanilla THU_erwin_baum. Frolich and Neubauer have no portrait yet (stage 9) and show a generic face.
+characters = {
+
+	# Democratic path, Frolich line (THDF1): Prime Minister of Thuringia 1921-1924 (Social Democrat).
+	SP_THU_august_frolich = {
+		name = SP_THU_august_frolich
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# Communist path (THK3a or THK3b): Communist minister in the Thuringian government of 1923.
+	SP_THU_theodor_neubauer = {
+		name = SP_THU_theodor_neubauer
+		country_leader = {
+			ideology = leninism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

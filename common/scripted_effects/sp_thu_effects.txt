@@ -1,0 +1,23 @@
+# Shattered Peace: Thuringian effects (RANCANGAN.md 13.12, stage 6).
+
+##### Startup (13.12 "Kecenderungan AI") #####
+# Both democratic lines also set sp_ai_path_democracy, which THD1 and THD2 follow.
+
+sp_thu_on_startup = {
+	if = {
+		limit = { is_ai = yes }
+		random_list = {
+			45 = {
+				set_country_flag = sp_ai_path_democracy
+				set_country_flag = sp_ai_path_baum
+			}
+			30 = {
+				set_country_flag = sp_ai_path_democracy
+				set_country_flag = sp_ai_path_frolich
+			}
+			25 = {
+				set_country_flag = sp_ai_path_communism
+			}
+		}
+	}
+}
