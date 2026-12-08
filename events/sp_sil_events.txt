@@ -178,7 +178,10 @@ country_event = {
 			}
 		}
 		72 = { remove_claim_by = ROOT }
-		CZE = { add_opinion_modifier = { target = ROOT modifier = sp_sil_cieszyn_friend } }
+		if = {
+			limit = { country_exists = CZE }
+			CZE = { add_opinion_modifier = { target = ROOT modifier = sp_sil_cieszyn_friend } }
+		}
 		set_country_flag = sp_sil_czech_friendship
 	}
 	option = {
@@ -186,7 +189,10 @@ country_event = {
 		ai_chance = { factor = 50 }
 		set_temp_variable = { sp_legit_change = 2 }
 		sp_add_legitimacy = yes
-		CZE = { add_opinion_modifier = { target = ROOT modifier = sp_sil_cieszyn_claim } }
+		if = {
+			limit = { country_exists = CZE }
+			CZE = { add_opinion_modifier = { target = ROOT modifier = sp_sil_cieszyn_claim } }
+		}
 		custom_effect_tooltip = sp_sil.6.b_tt
 	}
 }
@@ -209,7 +215,10 @@ country_event = {
 			}
 		}
 		74 = { remove_claim_by = ROOT }
-		CZE = { add_opinion_modifier = { target = ROOT modifier = sp_sil_sudeten_friend } }
+		if = {
+			limit = { country_exists = CZE }
+			CZE = { add_opinion_modifier = { target = ROOT modifier = sp_sil_sudeten_friend } }
+		}
 		set_country_flag = sp_sil_czech_friendship
 	}
 	option = {
@@ -217,7 +226,10 @@ country_event = {
 		ai_chance = { factor = 50 }
 		set_temp_variable = { sp_legit_change = 2 }
 		sp_add_legitimacy = yes
-		CZE = { add_opinion_modifier = { target = ROOT modifier = sp_sil_sudeten_claim } }
+		if = {
+			limit = { country_exists = CZE }
+			CZE = { add_opinion_modifier = { target = ROOT modifier = sp_sil_sudeten_claim } }
+		}
 		custom_effect_tooltip = sp_sil.7.b_tt
 	}
 }

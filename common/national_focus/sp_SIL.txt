@@ -224,7 +224,6 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			set_country_flag = sp_sil_neutral_republic
 			sp_stay_independent = yes
 			sp_lean_particularism_full = yes
 			add_stability = 0.10
@@ -378,10 +377,14 @@ focus_tree = {
 				promote_leader = yes
 				country_leader = {
 					ideology = sp_monarchism
+					traits = { SIL_prince_of_pless_trait }
 					expire = "1965.1.1.1"
 				}
 			}
 			set_country_flag = sp_regime_changed
+			clr_country_flag = sp_sil_regional_line
+			clr_country_flag = sp_sil_catholic_line
+			sp_lean_unity = yes
 			custom_effect_tooltip = SP_PRE_opens_crown_road_tt
 			if = {
 				limit = { has_country_flag = sp_sil_pless_coup }
@@ -473,7 +476,7 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
-			add_popularity = { ideology = fascism popularity = 0.10 }
+			add_popularity = { ideology = fascism popularity = 0.15 }
 		}
 	}
 
@@ -514,6 +517,8 @@ focus_tree = {
 			sp_take_power_fascism = yes
 			promote_character = SP_SIL_karl_hoefer
 			set_country_flag = sp_regime_changed
+			clr_country_flag = sp_sil_regional_line
+			clr_country_flag = sp_sil_catholic_line
 			country_event = { id = sp_ger.28 }
 		}
 	}
@@ -991,9 +996,12 @@ focus_tree = {
 			set_country_flag = sp_sil_presses_katowice
 			if = {
 				limit = {
+					NOT = { has_country_flag = sp_sil_katowice_answered }
 					country_exists = PRE
+					PRE = { has_completed_focus = SP_PRE_katowice_question }
 					762 = { is_claimed_by = PRE }
 				}
+				set_country_flag = sp_sil_katowice_answered
 				country_event = { id = sp_sil.3 days = 3 }
 			}
 		}
@@ -1009,6 +1017,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 2
+			modifier = {
+				factor = 10
+				has_country_flag = sp_ai_path_fascism
+			}
 		}
 		completion_reward = {
 			add_popularity = { ideology = fascism popularity = 0.05 }
