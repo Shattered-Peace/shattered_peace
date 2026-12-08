@@ -1558,6 +1558,7 @@ focus_tree = {
 				add_opinion_modifier = { target = LUX modifier = sp_jb_luxembourg_customs }
 			}
 			else = {
+				custom_effect_tooltip = sp_jb_guarantors_tt
 				create_wargoal = {
 					type = puppet_wargoal_focus
 					target = LUX
@@ -1677,6 +1678,7 @@ focus_tree = {
 			if = {
 				limit = {
 					has_global_flag = sp_seed_coal_steel_community
+					NOT = { tag = RHI }
 					country_exists = RHI
 					RHI = { is_subject = no }
 				}
@@ -1750,7 +1752,7 @@ focus_tree = {
 		prerequisite = { focus = SP_jb_brest_litovsk_order }
 		available = {
 			country_exists = LIT
-			LIT = { is_subject = no }
+			LIT = { is_subject = no NOT = { has_war_with = ROOT } }
 		}
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		ai_will_do = {
@@ -1770,7 +1772,7 @@ focus_tree = {
 		prerequisite = { focus = SP_jb_brest_litovsk_order }
 		available = {
 			country_exists = FIN
-			FIN = { is_subject = no }
+			FIN = { is_subject = no NOT = { has_war_with = ROOT } }
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
@@ -1876,8 +1878,21 @@ focus_tree = {
 			hidden_effect = {
 				every_country = {
 					limit = {
-						is_subject_of = ROOT
-						NOT = { sp_is_german_fragment = yes }
+						OR = {
+							is_subject_of = ROOT
+							is_guaranteed_by = ROOT
+						}
+						OR = {
+							tag = FIN
+							tag = EST
+							tag = LAT
+							tag = LIT
+							tag = POL
+							tag = UKR
+							tag = GEO
+							tag = BLR
+						}
+						NOT = { has_idea = sp_jb_eastern_shield }
 					}
 					add_ideas = sp_jb_eastern_shield
 				}
@@ -1888,7 +1903,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_mitteleuropa
 		icon = GFX_focus_GER_mitteleuropa
-		x = -20
+		x = -25
 		y = 7
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_heart_of_europe }
@@ -1910,7 +1925,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_danubian_union
 		icon = GFX_focus_HABSBURG_part_of_something_bigger
-		x = -22
+		x = -27
 		y = 8
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_mitteleuropa }
@@ -1952,12 +1967,13 @@ focus_tree = {
 	focus = {
 		id = SP_jb_berlin_baghdad_railway
 		icon = GFX_focus_generic_befriend_turkey
-		x = -20
+		x = -25
 		y = 8
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_mitteleuropa }
 		available = {
 			country_exists = TUR
+			TUR = { NOT = { has_war_with = ROOT } }
 		}
 		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
 		ai_will_do = {
@@ -1976,7 +1992,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_the_balkans
 		icon = GFX_focus_generic_befriend_bulgaria
-		x = -18
+		x = -23
 		y = 8
 		cost = @sp_normal
 		prerequisite = { focus = SP_jb_mitteleuropa }
@@ -1986,7 +2002,10 @@ focus_tree = {
 		}
 		completion_reward = {
 			if = {
-				limit = { country_exists = BUL }
+				limit = {
+					country_exists = BUL
+					BUL = { NOT = { has_war_with = ROOT } }
+				}
 				BUL = {
 					set_country_flag = sp_jb_mitteleuropa_partner
 					add_opinion_modifier = { target = ROOT modifier = sp_jb_bulgarian_friendship }
@@ -2008,7 +2027,7 @@ focus_tree = {
 	focus = {
 		id = SP_jb_central_european_market
 		icon = GFX_goal_generic_positive_trade_relations
-		x = -20
+		x = -25
 		y = 9
 		cost = @sp_major
 		prerequisite = { focus = SP_jb_danubian_union }
@@ -2236,9 +2255,26 @@ focus_tree = {
 						remove_claim_by = ROOT
 					}
 				}
+				# release makes a puppet (effects documentation); set_autonomy then makes it free, as vanilla does.
 				if = { limit = { owns_state = 777 } release = TOG }
 				if = { limit = { owns_state = 773 } release = CMR }
 				if = { limit = { owns_state = 541 } release = NMB }
+				every_country = {
+					limit = {
+						OR = {
+							tag = TOG
+							tag = CMR
+							tag = NMB
+						}
+						is_subject_of = ROOT
+					}
+					ROOT = {
+						set_autonomy = {
+							target = PREV
+							autonomy_state = autonomy_free
+						}
+					}
+				}
 			}
 			else = {
 				custom_effect_tooltip = SP_jb_colonies_force_tt
@@ -2248,7 +2284,11 @@ focus_tree = {
 							777 = {
 								is_claimed_by = ROOT
 								NOT = { is_owned_by = ROOT }
-								owner = { NOT = { sp_is_german_fragment = yes } }
+								owner = {
+									NOT = { sp_is_german_fragment = yes }
+									NOT = { is_subject_of = ROOT }
+									NOT = { is_in_faction_with = ROOT }
+								}
 							}
 						}
 						777 = {
@@ -2268,7 +2308,11 @@ focus_tree = {
 							773 = {
 								is_claimed_by = ROOT
 								NOT = { is_owned_by = ROOT }
-								owner = { NOT = { sp_is_german_fragment = yes } }
+								owner = {
+									NOT = { sp_is_german_fragment = yes }
+									NOT = { is_subject_of = ROOT }
+									NOT = { is_in_faction_with = ROOT }
+								}
 							}
 						}
 						773 = {
@@ -2288,7 +2332,11 @@ focus_tree = {
 							546 = {
 								is_claimed_by = ROOT
 								NOT = { is_owned_by = ROOT }
-								owner = { NOT = { sp_is_german_fragment = yes } }
+								owner = {
+									NOT = { sp_is_german_fragment = yes }
+									NOT = { is_subject_of = ROOT }
+									NOT = { is_in_faction_with = ROOT }
+								}
 							}
 						}
 						546 = {
@@ -2308,7 +2356,11 @@ focus_tree = {
 							768 = {
 								is_claimed_by = ROOT
 								NOT = { is_owned_by = ROOT }
-								owner = { NOT = { sp_is_german_fragment = yes } }
+								owner = {
+									NOT = { sp_is_german_fragment = yes }
+									NOT = { is_subject_of = ROOT }
+									NOT = { is_in_faction_with = ROOT }
+								}
 							}
 						}
 						768 = {
@@ -2328,7 +2380,11 @@ focus_tree = {
 							769 = {
 								is_claimed_by = ROOT
 								NOT = { is_owned_by = ROOT }
-								owner = { NOT = { sp_is_german_fragment = yes } }
+								owner = {
+									NOT = { sp_is_german_fragment = yes }
+									NOT = { is_subject_of = ROOT }
+									NOT = { is_in_faction_with = ROOT }
+								}
 							}
 						}
 						769 = {
@@ -2348,7 +2404,11 @@ focus_tree = {
 							541 = {
 								is_claimed_by = ROOT
 								NOT = { is_owned_by = ROOT }
-								owner = { NOT = { sp_is_german_fragment = yes } }
+								owner = {
+									NOT = { sp_is_german_fragment = yes }
+									NOT = { is_subject_of = ROOT }
+									NOT = { is_in_faction_with = ROOT }
+								}
 							}
 						}
 						541 = {
@@ -2368,7 +2428,11 @@ focus_tree = {
 							979 = {
 								is_claimed_by = ROOT
 								NOT = { is_owned_by = ROOT }
-								owner = { NOT = { sp_is_german_fragment = yes } }
+								owner = {
+									NOT = { sp_is_german_fragment = yes }
+									NOT = { is_subject_of = ROOT }
+									NOT = { is_in_faction_with = ROOT }
+								}
 							}
 						}
 						979 = {
@@ -2388,7 +2452,11 @@ focus_tree = {
 							737 = {
 								is_claimed_by = ROOT
 								NOT = { is_owned_by = ROOT }
-								owner = { NOT = { sp_is_german_fragment = yes } }
+								owner = {
+									NOT = { sp_is_german_fragment = yes }
+									NOT = { is_subject_of = ROOT }
+									NOT = { is_in_faction_with = ROOT }
+								}
 							}
 						}
 						737 = {
@@ -2408,7 +2476,11 @@ focus_tree = {
 							725 = {
 								is_claimed_by = ROOT
 								NOT = { is_owned_by = ROOT }
-								owner = { NOT = { sp_is_german_fragment = yes } }
+								owner = {
+									NOT = { sp_is_german_fragment = yes }
+									NOT = { is_subject_of = ROOT }
+									NOT = { is_in_faction_with = ROOT }
+								}
 							}
 						}
 						725 = {
@@ -2428,7 +2500,11 @@ focus_tree = {
 							726 = {
 								is_claimed_by = ROOT
 								NOT = { is_owned_by = ROOT }
-								owner = { NOT = { sp_is_german_fragment = yes } }
+								owner = {
+									NOT = { sp_is_german_fragment = yes }
+									NOT = { is_subject_of = ROOT }
+									NOT = { is_in_faction_with = ROOT }
+								}
 							}
 						}
 						726 = {
@@ -2448,7 +2524,11 @@ focus_tree = {
 							633 = {
 								is_claimed_by = ROOT
 								NOT = { is_owned_by = ROOT }
-								owner = { NOT = { sp_is_german_fragment = yes } }
+								owner = {
+									NOT = { sp_is_german_fragment = yes }
+									NOT = { is_subject_of = ROOT }
+									NOT = { is_in_faction_with = ROOT }
+								}
 							}
 						}
 						633 = {
@@ -2468,7 +2548,11 @@ focus_tree = {
 							647 = {
 								is_claimed_by = ROOT
 								NOT = { is_owned_by = ROOT }
-								owner = { NOT = { sp_is_german_fragment = yes } }
+								owner = {
+									NOT = { sp_is_german_fragment = yes }
+									NOT = { is_subject_of = ROOT }
+									NOT = { is_in_faction_with = ROOT }
+								}
 							}
 						}
 						647 = {
@@ -2488,7 +2572,11 @@ focus_tree = {
 							684 = {
 								is_claimed_by = ROOT
 								NOT = { is_owned_by = ROOT }
-								owner = { NOT = { sp_is_german_fragment = yes } }
+								owner = {
+									NOT = { sp_is_german_fragment = yes }
+									NOT = { is_subject_of = ROOT }
+									NOT = { is_in_faction_with = ROOT }
+								}
 							}
 						}
 						684 = {
@@ -2508,7 +2596,11 @@ focus_tree = {
 							743 = {
 								is_claimed_by = ROOT
 								NOT = { is_owned_by = ROOT }
-								owner = { NOT = { sp_is_german_fragment = yes } }
+								owner = {
+									NOT = { sp_is_german_fragment = yes }
+									NOT = { is_subject_of = ROOT }
+									NOT = { is_in_faction_with = ROOT }
+								}
 							}
 						}
 						743 = {
@@ -2712,7 +2804,7 @@ focus_tree = {
 			}
 			if = {
 				limit = { country_exists = SOV }
-				SOV = { add_opinion_modifier = { target = ROOT modifier = sp_jb_berlin_line } }
+				SOV = { add_opinion_modifier = { target = ROOT modifier = sp_jb_comintern_rival } }
 			}
 		}
 	}
@@ -2727,6 +2819,16 @@ focus_tree = {
 		prerequisite = { focus = SP_jb_export_revolution_east }
 		allow_branch = {
 			has_country_flag = sp_unified_by_revolution
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SP_jb_european_councils_needed_tt
+				NOT = { has_country_flag = sp_council_path_comintern }
+				OR = {
+					is_in_faction = no
+					is_faction_leader = yes
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {

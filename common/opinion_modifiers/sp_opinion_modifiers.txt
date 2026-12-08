@@ -847,4 +847,7 @@ opinion_modifiers = {
 	sp_jb_councils_refused = {		# sp_jb.24
 		value = -10
 	}
+	sp_jb_comintern_rival = {		# JRV3
+		value = -20
+	}
 }

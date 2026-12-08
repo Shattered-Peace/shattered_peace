@@ -1046,18 +1046,27 @@ country_event = {
 		custom_effect_tooltip = sp_jb.9.b_tt
 		add_opinion_modifier = { target = FROM modifier = sp_jb_hessian_friendship }
 		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_jb_hessian_friendship } }
+		# An ally in Germany's faction if Germany can lead one; otherwise at least a German guarantee.
 		if = {
-			limit = { is_in_faction = no }
+			limit = {
+				is_in_faction = no
+				FROM = {
+					OR = {
+						is_in_faction = no
+						is_faction_leader = yes
+					}
+				}
+			}
 			FROM = {
 				if = {
 					limit = { is_in_faction = no }
 					create_faction = sp_eastern_league
 				}
-				if = {
-					limit = { is_faction_leader = yes }
-					add_to_faction = ROOT
-				}
+				add_to_faction = ROOT
 			}
+		}
+		else = {
+			FROM = { give_guarantee = ROOT }
 		}
 	}
 	option = {
@@ -1085,21 +1094,32 @@ country_event = {
 	# Return one mandate: Tanganyika from Britain; Togo, or else Cameroon, from France.
 	option = {
 		name = sp_jb.10.a
+		trigger = {
+			OR = {
+				AND = {
+					tag = ENG
+					owns_state = 546
+				}
+				AND = {
+					NOT = { tag = ENG }
+					OR = {
+						owns_state = 777
+						owns_state = 773
+					}
+				}
+			}
+		}
 		ai_chance = { factor = 15 }
 		add_opinion_modifier = { target = FROM modifier = sp_jb_colonial_return }
 		if = {
-			limit = {
-				tag = ENG
-				owns_state = 546
-			}
+			limit = { tag = ENG }
 			FROM = { transfer_state = 546 }
 		}
 		else_if = {
 			limit = { owns_state = 777 }
 			FROM = { transfer_state = 777 }
 		}
-		else_if = {
-			limit = { owns_state = 773 }
+		else = {
 			FROM = { transfer_state = 773 }
 		}
 	}
@@ -1144,6 +1164,7 @@ country_event = {
 				}
 			}
 		}
+		custom_effect_tooltip = sp_jb_guarantors_tt
 		create_wargoal = {
 			type = puppet_wargoal_focus
 			target = BEL
@@ -1202,10 +1223,13 @@ country_event = {
 		set_country_flag = sp_jb_east_friendly
 		SOV = { add_opinion_modifier = { target = ROOT modifier = sp_jb_brest_friendly } }
 		add_opinion_modifier = { target = SOV modifier = sp_jb_brest_friendly }
-		diplomatic_relation = {
-			country = SOV
-			relation = non_aggression_pact
-			active = yes
+		if = {
+			limit = { NOT = { has_war_with = SOV } }
+			diplomatic_relation = {
+				country = SOV
+				relation = non_aggression_pact
+				active = yes
+			}
 		}
 	}
 	option = {
