@@ -323,6 +323,28 @@ sp_proclaim_united_germany = {
 	set_country_flag = sp_united_germany
 	save_global_event_target_as = sp_unifier
 	custom_effect_tooltip = sp_proclaim_united_germany_tt
+	# 13.9 and 15.3: the name and flag of the road, and the tree of United Germany. keep_completed carries
+	# over the finished focuses of the shared branches; seeds are country flags, so they carry over too.
+	custom_effect_tooltip = sp_united_germany_tree_tt
+	hidden_effect = {
+		if = {
+			limit = { has_country_flag = sp_unified_by_zollverein }
+			set_cosmetic_tag = SP_german_federation
+		}
+		else_if = {
+			limit = { has_country_flag = sp_unified_by_crown }
+			set_cosmetic_tag = SP_german_empire
+		}
+		else_if = {
+			limit = { has_country_flag = sp_unified_by_revolution }
+			set_cosmetic_tag = SP_german_council_republic
+		}
+		else_if = {
+			limit = { has_country_flag = sp_unified_by_reich }
+			set_cosmetic_tag = SP_german_reich
+		}
+		load_focus_tree = { tree = sp_united_germany_focus keep_completed = yes }
+	}
 	hidden_effect = {
 		every_other_country = {
 			limit = { sp_is_german_fragment = yes }

@@ -7,3 +7,7 @@
  sp_test_gain_democratic_legitimacy: "Test: Gain 5 Standing with Democracies"
  sp_test_lean_unity: "Test: Lean towards Unity"
  sp_test_lean_particularism: "Test: Lean towards Particularism"
+ sp_test_proclaim_federation: "Test: Proclaim the German Federation"
+ sp_test_proclaim_empire: "Test: Proclaim the German Empire"
+ sp_test_proclaim_council_republic: "Test: Proclaim the German Council Republic"
+ sp_test_proclaim_reich: "Test: Proclaim the German Reich"

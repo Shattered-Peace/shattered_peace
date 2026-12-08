@@ -13,17 +13,10 @@ shared_focus = {
 	y = 0
 	cost = @sp_quick
 	available = {
-		NOT = { original_tag = SHL }
-		NOT = { original_tag = PRE }
-		NOT = { original_tag = BAY }
-		NOT = { original_tag = SAX }
-		NOT = { original_tag = HAN }
-		NOT = { original_tag = RHI }
-		NOT = { original_tag = WUR }
-		NOT = { original_tag = HES }
-		NOT = { original_tag = THU }
-		NOT = { original_tag = MEK }
-		NOT = { original_tag = SIL }
+		OR = {
+			has_country_flag = sp_united_germany
+			NOT = { sp_is_german_fragment = yes }
+		}
 	}
 	bypass = {
 		OR = {

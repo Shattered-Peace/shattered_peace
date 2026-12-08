@@ -51,4 +51,44 @@ sp_test_tools = {
 		}
 		ai_will_do = { factor = 0 }
 	}
+
+	# Stage 7: proclaim United Germany at once along one road, to test its tree, name and flag.
+	sp_test_proclaim_federation = {
+		icon = generic_political_discourse
+		visible = { sp_germany_still_divided = yes }
+		complete_effect = {
+			set_country_flag = sp_unified_by_zollverein
+			sp_proclaim_united_germany = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	sp_test_proclaim_empire = {
+		icon = generic_political_discourse
+		visible = { sp_germany_still_divided = yes }
+		complete_effect = {
+			sp_proclaim_the_empire = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	sp_test_proclaim_council_republic = {
+		icon = generic_political_discourse
+		visible = { sp_germany_still_divided = yes }
+		complete_effect = {
+			set_country_flag = sp_unified_by_revolution
+			sp_proclaim_united_germany = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	sp_test_proclaim_reich = {
+		icon = generic_political_discourse
+		visible = { sp_germany_still_divided = yes }
+		complete_effect = {
+			set_country_flag = sp_unified_by_reich
+			sp_proclaim_united_germany = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
 }

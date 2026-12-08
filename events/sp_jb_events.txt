@@ -1,0 +1,398 @@
+# Shattered Peace: events of United Germany (namespace sp_jb). Texts: RANCANGAN-EVENT.md wave 8.
+# Stage 7, part 1 (A. Consolidation): sp_jb.1-4. sp_jb.11-13 carry the choices of JA11, JA13 and JA6,
+# which the design names without an event. sp_jb.5-10 come with the later parts of the tree.
+
+add_namespace = sp_jb
+
+##### sp_jb.1  The Capital of Germany (JA1) #####
+country_event = {
+	id = sp_jb.1
+	title = sp_jb.1.t
+	desc = {
+		text = sp_jb.1.desc_berlin
+		trigger = {
+			original_tag = PRE
+			owns_state = 64
+		}
+	}
+	desc = {
+		text = sp_jb.1.desc
+		trigger = {
+			OR = {
+				NOT = { original_tag = PRE }
+				NOT = { owns_state = 64 }
+			}
+		}
+	}
+	picture = GFX_report_event_german_reichstag_gathering
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.1.a
+		trigger = { owns_state = 64 }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				original_tag = PRE
+			}
+		}
+		set_capital = { state = 64 }
+		add_political_power = 50
+		sp_lean_particularism = yes
+	}
+	option = {
+		name = sp_jb.1.b
+		trigger = { owns_state = 55 }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 1.7
+				has_country_flag = sp_unified_by_zollverein
+			}
+		}
+		set_capital = { state = 55 }
+		add_stability = 0.05
+		add_political_power = -50
+		sp_lean_unity_strong = yes
+	}
+	# The capital of the winner (not for Prussia, whose capital is Berlin already, unless it lost Berlin).
+	option = {
+		name = sp_jb.1.c
+		trigger = {
+			OR = {
+				NOT = { original_tag = PRE }
+				NOT = { owns_state = 64 }
+			}
+		}
+		ai_chance = { factor = 25 }
+		add_stability = 0.03
+		every_other_country = {
+			limit = { sp_is_german_fragment = yes }
+			add_opinion_modifier = { target = ROOT modifier = sp_jb_capital_pride }
+		}
+	}
+}
+
+##### sp_jb.2  Those Who Have Not Joined (JA2, while a German state stays outside the union) #####
+country_event = {
+	id = sp_jb.2
+	title = sp_jb.2.t
+	desc = sp_jb.2.desc
+	picture = GFX_report_event_gre_cabinet_meeting
+	is_triggered_only = yes
+
+	# Privileges as in 1870: the others are asked again, and may join with their own government.
+	option = {
+		name = sp_jb.2.a
+		ai_chance = { factor = 50 }
+		add_political_power = -50
+		set_country_flag = sp_jb_privileges_offered
+		custom_effect_tooltip = sp_jb.2.a_tt
+		hidden_effect = {
+			every_other_country = {
+				limit = {
+					sp_is_german_fragment = yes
+					NOT = { is_subject_of = ROOT }
+					NOT = { has_war_with = ROOT }
+				}
+				country_event = { id = sp_ger.24 days = 3 }
+			}
+		}
+	}
+	# Join, or face us: a war goal on every German state outside the union.
+	option = {
+		name = sp_jb.2.b
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				has_country_flag = sp_unified_by_reich
+			}
+			modifier = {
+				factor = 0.25
+				has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+			}
+		}
+		add_named_threat = { threat = 3 name = sp_threat_join_or_else }
+		every_other_country = {
+			limit = {
+				sp_is_german_fragment = yes
+				NOT = { is_subject_of = ROOT }
+				NOT = { has_war_with = ROOT }
+			}
+			ROOT = {
+				create_wargoal = {
+					type = annex_everything
+					target = PREV
+				}
+			}
+		}
+	}
+	# Let them choose their own road: their independence is recognised.
+	option = {
+		name = sp_jb.2.c
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				has_country_flag = sp_unified_by_zollverein
+			}
+		}
+		add_stability = 0.03
+		set_country_flag = sp_jb_independence_recognised
+		every_other_country = {
+			limit = {
+				sp_is_german_fragment = yes
+				NOT = { is_subject_of = ROOT }
+			}
+			add_opinion_modifier = { target = ROOT modifier = sp_jb_independence_recognised }
+		}
+	}
+}
+
+##### sp_jb.3  Germany Back on the Map (ENG, FRA, SOV, USA, each on its own; FROM is United Germany, JA12) #####
+country_event = {
+	id = sp_jb.3
+	title = sp_jb.3.t
+	desc = sp_jb.3.desc
+	picture = GFX_report_event_gre_allied_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.3.a
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.5
+				tag = ENG
+			}
+			modifier = {
+				factor = 1.75
+				tag = USA
+			}
+			modifier = {
+				factor = 0.75
+				tag = FRA
+			}
+			modifier = {
+				factor = 1.5
+				tag = SOV
+				FROM = { has_country_flag = sp_unified_by_revolution }
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_jb_recognised }
+		FROM = { sp_jb_count_recognition = yes }
+	}
+	option = {
+		name = sp_jb.3.b
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 0.7
+				tag = USA
+			}
+			modifier = {
+				factor = 1.4
+				tag = FRA
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_jb_recognised_wary }
+		FROM = { sp_jb_count_recognition = yes }
+	}
+	option = {
+		name = sp_jb.3.c
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 4
+				OR = {
+					tag = FRA
+					tag = SOV
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					tag = FRA
+					tag = SOV
+				}
+				FROM = {
+					OR = {
+						has_country_flag = sp_unified_by_crown
+						has_country_flag = sp_unified_by_reich
+					}
+				}
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_jb_not_recognised }
+		add_named_threat = { threat = 1 name = sp_threat_germany_unrecognised }
+	}
+}
+
+##### sp_jb.4  The Austrian Question (Austria; FROM is United Germany, after sp_jb.12 option 2) #####
+country_event = {
+	id = sp_jb.4
+	title = sp_jb.4.t
+	desc = sp_jb.4.desc
+	picture = GFX_report_event_AUS_military_march
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.4.a
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				OR = {
+					has_global_flag = sp_seed_greater_germany_tyrol
+					has_global_flag = sp_greater_germany_seat
+				}
+			}
+		}
+		custom_effect_tooltip = sp_jb.4.a_tt
+		every_country = {
+			limit = {
+				OR = {
+					tag = ITA
+					tag = FRA
+				}
+			}
+			add_opinion_modifier = { target = FROM modifier = sp_jb_anschluss_alarm }
+		}
+		FROM = {
+			add_named_threat = { threat = 5 name = sp_threat_austria_joined }
+			annex_country = { target = ROOT transfer_troops = yes }
+		}
+	}
+	option = {
+		name = sp_jb.4.b
+		ai_chance = { factor = 45 }
+		add_opinion_modifier = { target = FROM modifier = sp_jb_austrian_customs_union }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_jb_austrian_customs_union } }
+	}
+	option = {
+		name = sp_jb.4.c
+		ai_chance = { factor = 35 }
+		set_global_flag = sp_austria_stays_austria	# for the Austria-Hungary phase (12.1)
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_jb_austria_refused } }
+	}
+}
+
+##### sp_jb.11  Versailles: The Final Act (JA11, while any Versailles spirit or reparation debt is left) #####
+country_event = {
+	id = sp_jb.11
+	title = sp_jb.11.t
+	desc = sp_jb.11.desc
+	picture = GFX_report_event_french_british_officers
+	is_triggered_only = yes
+
+	# Defy it as one nation: as 13.1 D5a, but larger.
+	option = {
+		name = sp_jb.11.a
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				OR = {
+					has_country_flag = sp_unified_by_crown
+					has_country_flag = sp_unified_by_reich
+				}
+			}
+		}
+		sp_remove_versailles = yes
+		sp_remove_reparation_debt = yes
+		custom_effect_tooltip = sp_jb.11.a_tt
+		add_war_support = 0.15
+		add_named_threat = { threat = 5 name = sp_threat_defy_versailles }
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { country_event = { id = sp_ger.37 days = 3 } }
+		}
+		if = {
+			limit = { country_exists = ENG }
+			ENG = { country_event = { id = sp_ger.37 days = 3 } }
+		}
+	}
+	# Negotiate a final settlement: as 13.1 D5b, but it ends the treaty's limits and debts at once.
+	option = {
+		name = sp_jb.11.b
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 2
+				has_country_flag = sp_unified_by_zollverein
+			}
+		}
+		sp_remove_versailles = yes
+		sp_remove_reparation_debt = yes
+		custom_effect_tooltip = sp_jb.11.b_tt
+		add_stability = 0.05
+		every_country = {
+			limit = {
+				OR = {
+					tag = FRA
+					tag = ENG
+				}
+			}
+			add_opinion_modifier = { target = ROOT modifier = sp_fulfilment }
+		}
+	}
+}
+
+##### sp_jb.12  The Austrian Question (JA13; the design names the choice, the text is for Austria's event) #####
+country_event = {
+	id = sp_jb.12
+	title = sp_jb.12.t
+	desc = sp_jb.12.desc
+	picture = GFX_report_event_german_reichstag_gathering
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.12.a
+		ai_chance = { factor = 50 }
+		set_country_flag = sp_jb_lesser_germany
+		add_stability = 0.03
+	}
+	option = {
+		name = sp_jb.12.b
+		trigger = {
+			country_exists = AUS
+			NOT = { has_war_with = AUS }
+			NOT = { AUS = { is_subject_of = ROOT } }
+		}
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				OR = {
+					has_global_flag = sp_seed_greater_germany_tyrol
+					has_global_flag = sp_greater_germany_seat
+				}
+			}
+		}
+		set_country_flag = sp_jb_greater_germany
+		custom_effect_tooltip = sp_jb.12.b_tt
+		AUS = { country_event = { id = sp_jb.4 days = 3 } }
+	}
+}
+
+##### sp_jb.13  One Army (JA6, Empire only: Bavaria kept its army in peacetime inside the Empire of 1871) #####
+country_event = {
+	id = sp_jb.13
+	title = sp_jb.13.t
+	desc = sp_jb.13.desc
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.13.a
+		ai_chance = { factor = 50 }
+		army_experience = 25
+	}
+	option = {
+		name = sp_jb.13.b
+		ai_chance = { factor = 50 }
+		add_stability = 0.05
+	}
+}

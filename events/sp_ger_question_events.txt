@@ -503,6 +503,10 @@ country_event = {
 				has_opinion = { target = FROM value > 24 }
 			}
 			modifier = {
+				add = 30
+				FROM = { has_country_flag = sp_jb_privileges_offered }	# 13.9 JA2, sp_jb.2 option 1
+			}
+			modifier = {
 				factor = 0.3
 				has_country_flag = sp_stays_independent
 			}
@@ -510,6 +514,18 @@ country_event = {
 		if = {
 			limit = { FROM = { has_country_flag = sp_unified_by_crown } }
 			set_country_flag = sp_autonomous_kingdom
+			FROM = {
+				puppet = ROOT
+				set_autonomy = {
+					target = ROOT
+					autonomy_state = sp_autonomy_german_state
+				}
+			}
+		}
+		else_if = {
+			# 13.9 JA2: the privileges of 1870 let a state join and keep its own government.
+			limit = { FROM = { has_country_flag = sp_jb_privileges_offered } }
+			set_country_flag = sp_autonomous_member
 			FROM = {
 				puppet = ROOT
 				set_autonomy = {

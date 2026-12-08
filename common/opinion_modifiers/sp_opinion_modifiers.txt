@@ -713,4 +713,30 @@ opinion_modifiers = {
 	sp_schleswig_claim = {		# sp_shl.7
 		value = -25
 	}
+	# United Germany (13.9, stage 7)
+	sp_jb_capital_pride = {				# sp_jb.1 option 3
+		value = -5
+	}
+	sp_jb_independence_recognised = {	# sp_jb.2 option 3
+		value = 20
+	}
+	sp_jb_recognised = {				# sp_jb.3
+		value = 20
+	}
+	sp_jb_recognised_wary = {			# sp_jb.3
+		value = 5
+	}
+	sp_jb_not_recognised = {			# sp_jb.3
+		value = -30
+	}
+	sp_jb_anschluss_alarm = {			# sp_jb.4 option 1
+		value = -30
+	}
+	sp_jb_austrian_customs_union = {	# sp_jb.4 option 2
+		trade = yes
+		value = 20
+	}
+	sp_jb_austria_refused = {			# sp_jb.4 option 3
+		value = -10
+	}
 }

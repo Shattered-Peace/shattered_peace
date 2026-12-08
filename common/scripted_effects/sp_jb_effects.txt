@@ -1,0 +1,20 @@
+# Shattered Peace: effects of United Germany (RANCANGAN.md 13.9, stage 7).
+
+##### JA12 International Recognition (sp_jb.3) #####
+# In United Germany's scope. JA12 counts the great powers asked (sp_jb_recognitions_needed); when every one
+# of them has recognised the new state, it gains stability once.
+
+sp_jb_count_recognition = {
+	custom_effect_tooltip = sp_jb_count_recognition_tt
+	hidden_effect = {
+		add_to_variable = { sp_jb_recognitions = 1 }
+		if = {
+			limit = {
+				check_variable = { var = sp_jb_recognitions value = sp_jb_recognitions_needed compare = greater_than_or_equals }
+				NOT = { has_country_flag = sp_jb_recognised_by_all }
+			}
+			set_country_flag = sp_jb_recognised_by_all
+			add_stability = 0.05
+		}
+	}
+}

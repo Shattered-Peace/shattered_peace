@@ -9,6 +9,15 @@ sp_german_question = {
 	}
 }
 
+# RANCANGAN.md 13.9: the decisions of United Germany (stage 7), for the state that proclaimed it.
+sp_united_germany = {
+	icon = generic_political_discourse
+	picture = GFX_decision_cat_picture_unite_germany
+	visible = {
+		has_country_flag = sp_united_germany
+	}
+}
+
 # Temporary testing aid (game rule sp_test_tools). Remove before release (stage 10).
 sp_test_tools = {
 	icon = generic_research

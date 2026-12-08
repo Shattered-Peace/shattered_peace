@@ -1,0 +1,25 @@
+# Shattered Peace: triggers of United Germany (RANCANGAN.md 13.9, stage 7).
+
+# State scope: one of the 18 core German states that the proclamation counts (13.4, 7.8).
+sp_is_german_heartland = {
+	OR = {
+		state = 909
+		state = 58
+		state = 61
+		state = 62
+		state = 64
+		state = 65
+		state = 60
+		state = 59
+		state = 56
+		state = 57
+		state = 55
+		state = 51
+		state = 42
+		state = 978
+		state = 50
+		state = 54
+		state = 53
+		state = 52
+	}
+}

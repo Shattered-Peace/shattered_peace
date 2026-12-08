@@ -1,0 +1,46 @@
+# Shattered Peace: decisions of United Germany (RANCANGAN.md 13.9, stage 7).
+
+sp_united_germany = {
+
+	##### JA10 Overcoming Particularism: the autonomous members are brought in one by one #####
+	# The kingdoms under the Kaiser and the states that joined with the privileges of sp_jb.2 are subjects
+	# (autonomy sp_autonomy_german_state). After 90 days the member is annexed.
+	sp_jb_integrate_member = {
+		icon = generic_political_discourse
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				is_subject_of = ROOT
+			}
+		}
+		visible = {
+			has_country_flag = sp_united_germany
+			has_completed_focus = SP_jb_overcoming_particularism
+		}
+		available = {
+			has_war = no
+		}
+		cost = 100
+		days_remove = 90
+		complete_effect = {
+			custom_effect_tooltip = sp_jb_integrate_member_tt
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					FROM = {
+						exists = yes
+						is_subject_of = ROOT
+					}
+				}
+				annex_country = { target = FROM transfer_troops = yes }
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+	}
+}
