@@ -12,6 +12,13 @@ shared_focus = {
 	x = 45
 	y = 0
 	cost = @sp_quick
+	available = {
+		NOT = { original_tag = PRE }
+	}
+	bypass = {
+		original_tag = PRE
+		has_completed_focus = SP_PRE_count_the_reichswehr
+	}
 	search_filters = { FOCUS_FILTER_ARMY_XP }
 	ai_will_do = {
 		factor = 3

@@ -97,4 +97,75 @@ opinion_modifiers = {
 	sp_elbe_partner = {			# the Elbe waterway, Czechoslovakia's opinion of its German partners
 		value = 15
 	}
+
+	##### Stage 4: Prussia (RANCANGAN.md 13.2 and its events) #####
+	sp_doorn_ties = {
+		value = 15
+	}
+	sp_doorn_letter = {
+		value = 10
+	}
+	sp_kaiser_released = {
+		value = 15
+	}
+	sp_released_the_kaiser = {
+		value = -5
+	}
+	sp_kaiser_returned = {
+		value = -25
+	}
+	sp_article_227_defied = {
+		value = -15
+	}
+	sp_hohenzollern_kin = {
+		value = 25
+	}
+	sp_family_ties_only = {
+		value = 5
+	}
+	sp_dynastic_marriage = {
+		value = 30
+	}
+	sp_marriage_refused = {
+		value = -5
+	}
+	sp_transit_granted = {
+		value = 10
+	}
+	sp_transit_refused = {
+		value = -20
+	}
+	sp_corridor_refused = {
+		value = -15
+	}
+	sp_free_city_friend = {
+		value = 25
+	}
+	sp_rapallo_partner = {
+		value = 20
+	}
+	sp_no_deals_with_kings = {
+		value = -10
+	}
+	sp_katowice_support = {
+		value = 25
+	}
+	sp_katowice_claimed = {
+		value = -20
+	}
+	sp_memel_pressure = {
+		value = -10
+	}
+	sp_hanover_friendship = {
+		value = 15
+	}
+	sp_hanover_pressure = {
+		value = -15
+	}
+	sp_fellow_republic = {
+		value = 15
+	}
+	sp_olympic_partner = {
+		value = 10
+	}
 }

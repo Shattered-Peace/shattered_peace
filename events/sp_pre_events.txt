@@ -1,0 +1,815 @@
+# Shattered Peace: Prussian events (namespace sp_pre). Texts: RANCANGAN-EVENT.md wave 2.
+# sp_pre.23 and .24 are choices the design names (13.2 L4 and L9) without event text; .101 and up are
+# technical. The shared Prussian events sp_ger.30, .31, .33 and .34 are in sp_ger_events.txt.
+
+add_namespace = sp_pre
+
+##### sp_pre.1  The Regency Council Meets (P1) #####
+country_event = {
+	id = sp_pre.1
+	title = sp_pre.1.t
+	desc = sp_pre.1.desc
+	picture = GFX_report_event_monarchy_question
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.1.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 0.2
+				OR = {
+					has_country_flag = sp_ai_path_democracy
+					has_country_flag = sp_ai_path_fascism
+				}
+			}
+		}
+		add_popularity = { ideology = neutrality popularity = 0.05 }
+		add_stability = 0.03
+	}
+	option = {
+		name = sp_pre.1.b
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 4
+				has_country_flag = sp_ai_path_democracy
+			}
+		}
+		add_popularity = { ideology = democratic popularity = 0.05 }
+		add_stability = -0.02
+	}
+	option = {
+		name = sp_pre.1.c
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 5
+				has_country_flag = sp_ai_path_fascism
+			}
+		}
+		add_popularity = { ideology = fascism popularity = 0.05 }
+	}
+}
+
+##### sp_pre.2  The Olympics in Berlin (P4) #####
+country_event = {
+	id = sp_pre.2
+	title = sp_pre.2.t
+	desc = sp_pre.2.desc
+	picture = GFX_report_event_crowd_in_prague
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.2.a
+		ai_chance = { factor = 40 }
+		set_country_flag = sp_team_prussia
+		sp_lean_particularism = yes
+		custom_effect_tooltip = sp_pre.2.a_tt
+	}
+	option = {
+		name = sp_pre.2.b
+		ai_chance = { factor = 60 }
+		custom_effect_tooltip = sp_pre.2.b_tt
+		hidden_effect = {
+			every_other_country = {
+				limit = { sp_is_german_fragment = yes }
+				country_event = { id = sp_ger.30 days = 2 }
+			}
+		}
+	}
+}
+
+##### sp_pre.3  A Letter from Doorn (M1) #####
+country_event = {
+	id = sp_pre.3
+	title = sp_pre.3.t
+	desc = sp_pre.3.desc
+	picture = GFX_report_event_DEN_exiled_king
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.3.a
+		ai_chance = { factor = 50 }
+		reduce_focus_completion_cost = { focus = SP_PRE_return_of_wilhelm_ii cost = 3 }
+		if = {
+			limit = { country_exists = HOL }
+			HOL = { add_opinion_modifier = { target = ROOT modifier = sp_doorn_letter } }
+		}
+	}
+	option = {
+		name = sp_pre.3.b
+		ai_chance = { factor = 50 }
+		reduce_focus_completion_cost = { focus = SP_PRE_crown_prince_takes_throne cost = 3 }
+	}
+}
+
+##### sp_pre.4  A Request from Berlin (the Netherlands, after M2a; FROM is Prussia) #####
+country_event = {
+	id = sp_pre.4
+	title = sp_pre.4.t
+	desc = sp_pre.4.desc
+	picture = GFX_news_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.4.a
+		ai_chance = { factor = 70 }
+		add_opinion_modifier = { target = FROM modifier = sp_kaiser_released }
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { add_opinion_modifier = { target = ROOT modifier = sp_released_the_kaiser } }
+		}
+		if = {
+			limit = { country_exists = ENG }
+			ENG = { add_opinion_modifier = { target = ROOT modifier = sp_released_the_kaiser } }
+		}
+		FROM = { sp_pre_kaiser_returns = yes }
+	}
+	option = {
+		name = sp_pre.4.b
+		ai_chance = { factor = 30 }
+		custom_effect_tooltip = sp_pre.4.b_tt
+		hidden_effect = {
+			FROM = { country_event = { id = sp_pre.102 days = 90 } }
+		}
+	}
+}
+
+##### sp_pre.5  The Kaiser Returns to Berlin (news; the effects are Prussia's option) #####
+news_event = {
+	id = sp_pre.5
+	title = sp_pre.5.t
+	desc = sp_pre.5.desc
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.5.a
+		trigger = { original_tag = PRE }
+		recruit_character = SP_PRE_wilhelm_ii
+		promote_character = {
+			character = SP_PRE_wilhelm_ii
+			ideology = sp_monarchism
+		}
+		set_country_flag = sp_prussian_king_returned
+		set_country_flag = sp_kaiser_wilhelm_ii
+		if = {
+			limit = { has_idea = sp_hohenzollern_regency }
+			remove_ideas = sp_hohenzollern_regency
+		}
+		set_temp_variable = { sp_legit_change = 15 }
+		sp_add_legitimacy = yes
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { add_opinion_modifier = { target = ROOT modifier = sp_kaiser_returned } }
+		}
+		if = {
+			limit = { country_exists = ENG }
+			ENG = { add_opinion_modifier = { target = ROOT modifier = sp_kaiser_returned } }
+		}
+		hidden_effect = {
+			country_event = { id = sp_pre.6 days = 30 }
+		}
+	}
+	option = {
+		name = sp_pre.5.b
+		trigger = { NOT = { original_tag = PRE } }
+	}
+}
+
+##### sp_pre.6  Article 227 (30 days after sp_pre.5) #####
+country_event = {
+	id = sp_pre.6
+	title = sp_pre.6.t
+	desc = sp_pre.6.desc
+	picture = GFX_report_event_french_british_officers
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.6.a
+		ai_chance = { factor = 60 }
+		add_war_support = 0.05
+		add_named_threat = { threat = 2 name = sp_threat_article_227 }
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { add_opinion_modifier = { target = ROOT modifier = sp_article_227_defied } }
+		}
+		if = {
+			limit = { country_exists = ENG }
+			ENG = { add_opinion_modifier = { target = ROOT modifier = sp_article_227_defied } }
+		}
+	}
+	option = {
+		name = sp_pre.6.b
+		ai_chance = { factor = 40 }
+		add_political_power = -75
+		sp_increase_reparation_debt = yes
+	}
+}
+
+##### sp_pre.7  A Kaiser for All Germany (Hanover and Hesse, after M5; FROM is Prussia) #####
+country_event = {
+	id = sp_pre.7
+	title = sp_pre.7.t
+	desc = sp_pre.7.desc
+	picture = GFX_report_event_monarchy_question
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.7.a
+		ai_chance = { factor = 40 }
+		add_opinion_modifier = { target = FROM modifier = sp_hohenzollern_kin }
+		set_country_flag = sp_backs_hohenzollern
+		custom_effect_tooltip = sp_pre.7.a_tt
+	}
+	option = {
+		name = sp_pre.7.b
+		ai_chance = { factor = 60 }
+		add_opinion_modifier = { target = FROM modifier = sp_family_ties_only }
+	}
+}
+
+##### sp_pre.8  A Dynastic Marriage (Hanover, after L9 on the monarchy path; FROM is Prussia) #####
+country_event = {
+	id = sp_pre.8
+	title = sp_pre.8.t
+	desc = sp_pre.8.desc
+	picture = GFX_news_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.8.a
+		ai_chance = { factor = 35 }
+		set_country_flag = sp_welf_hohenzollern_marriage
+		add_opinion_modifier = { target = FROM modifier = sp_dynastic_marriage }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_dynastic_marriage } }
+		custom_effect_tooltip = sp_pre.8.a_tt
+	}
+	option = {
+		name = sp_pre.8.b
+		ai_chance = { factor = 65 }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_marriage_refused } }
+	}
+}
+
+##### sp_pre.9  Otto Braun Comes Home (D2) #####
+country_event = {
+	id = sp_pre.9
+	title = sp_pre.9.t
+	desc = sp_pre.9.desc
+	picture = GFX_news_event_journalists_speech
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.9.a
+		add_popularity = { ideology = democratic popularity = 0.10 }
+		add_stability = -0.03
+	}
+}
+
+##### sp_pre.10  The General Strike (D3b) #####
+country_event = {
+	id = sp_pre.10
+	title = sp_pre.10.t
+	desc = sp_pre.10.desc
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.10.a
+		sp_remember_old_regime = yes
+		recruit_character = SP_PRE_otto_braun
+		sp_take_power_democratic = yes
+		promote_character = SP_PRE_otto_braun
+		set_country_flag = sp_regime_changed
+		if = {
+			limit = { has_idea = sp_hohenzollern_regency }
+			remove_ideas = sp_hohenzollern_regency
+		}
+		if = {
+			limit = { has_idea = sp_three_class_franchise }
+			remove_ideas = sp_three_class_franchise
+		}
+		custom_effect_tooltip = sp_ger.29.a_tt
+		hidden_effect = {
+			country_event = { id = sp_ger.29 days = 1 }
+		}
+	}
+}
+
+##### sp_pre.11  The Second Kapp Putsch (F2a or F2b below 40% support) #####
+country_event = {
+	id = sp_pre.11
+	title = sp_pre.11.t
+	desc = sp_pre.11.desc
+	picture = GFX_report_event_ARG_coup_detat
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.11.a
+		sp_remember_old_regime = yes
+		sp_take_power_fascism = yes
+		if = {
+			limit = { has_country_flag = sp_pre_junta_mackensen }
+			promote_character = SP_PRE_august_von_mackensen
+		}
+		else = {
+			promote_character = SP_PRE_hermann_ehrhardt
+		}
+		set_country_flag = sp_regime_changed
+		custom_effect_tooltip = sp_ger.29.a_tt
+		hidden_effect = {
+			country_event = { id = sp_ger.29 days = 1 }
+		}
+	}
+}
+
+##### sp_pre.12  Raid in Wedding (30% chance after K1) #####
+country_event = {
+	id = sp_pre.12
+	title = sp_pre.12.t
+	desc = sp_pre.12.desc
+	picture = GFX_report_event_generic_communist_militia
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.12.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 0
+				has_country_flag = sp_ai_path_communism
+			}
+		}
+		add_popularity = { ideology = communism popularity = -0.05 }
+		add_stability = -0.02
+	}
+	option = {
+		name = sp_pre.12.b
+		ai_chance = { factor = 50 }
+		add_popularity = { ideology = communism popularity = 0.03 }
+	}
+}
+
+##### sp_pre.13  Bloody May (K3) #####
+country_event = {
+	id = sp_pre.13
+	title = sp_pre.13.t
+	desc = sp_pre.13.desc
+	picture = GFX_news_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.13.a
+		add_popularity = { ideology = communism popularity = 0.10 }
+		add_stability = -0.10
+	}
+}
+
+##### sp_pre.14  Red Berlin Rises (K4; always an uprising) #####
+country_event = {
+	id = sp_pre.14
+	title = sp_pre.14.t
+	desc = sp_pre.14.desc
+	picture = GFX_report_event_communist_leader
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.14.a
+		sp_remember_old_regime = yes
+		set_country_flag = sp_large_uprising
+		sp_take_power_communism = yes
+		promote_character = SP_PRE_ernst_thalmann
+		set_country_flag = sp_regime_changed
+		if = {
+			limit = { has_idea = sp_hohenzollern_regency }
+			remove_ideas = sp_hohenzollern_regency
+		}
+		if = {
+			limit = { has_idea = sp_three_class_franchise }
+			remove_ideas = sp_three_class_franchise
+		}
+		custom_effect_tooltip = sp_ger.29.a_tt
+		hidden_effect = {
+			country_event = { id = sp_ger.29 days = 1 }
+		}
+	}
+}
+
+##### sp_pre.15  The Old Transit Rights (Hanover, after X1; FROM is Prussia) #####
+country_event = {
+	id = sp_pre.15
+	title = sp_pre.15.t
+	desc = sp_pre.15.desc
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.15.a
+		ai_chance = {
+			factor = 45
+			modifier = {
+				add = 20
+				has_opinion = { target = FROM value > 0 }
+			}
+			modifier = {
+				add = 25
+				FROM = { has_country_flag = sp_hanover_friendship }
+			}
+		}
+		FROM = { set_country_flag = sp_hanover_transit }
+		diplomatic_relation = {
+			country = FROM
+			relation = military_access
+			active = yes
+		}
+		add_ideas = sp_transit_fees
+		add_opinion_modifier = { target = FROM modifier = sp_transit_granted }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_transit_granted } }
+	}
+	option = {
+		name = sp_pre.15.b
+		ai_chance = { factor = 55 }
+		FROM = {
+			create_wargoal = {
+				type = take_state_focus
+				target = ROOT
+				generator = { 59 56 }
+			}
+			add_opinion_modifier = { target = ROOT modifier = sp_transit_refused }
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_transit_refused }
+	}
+}
+
+##### sp_pre.16  Sealed Trains (Poland, after L1; FROM is Prussia) #####
+country_event = {
+	id = sp_pre.16
+	title = sp_pre.16.t
+	desc = sp_pre.16.desc
+	picture = GFX_report_event_romanian_train
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.16.a
+		ai_chance = { factor = 60 }
+		FROM = { set_country_flag = sp_corridor_transit }
+		add_political_power = 25
+		custom_effect_tooltip = sp_pre.16.a_tt
+	}
+	option = {
+		name = sp_pre.16.b
+		ai_chance = { factor = 40 }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_corridor_refused } }
+	}
+}
+
+##### sp_pre.17  The Danzig Crisis (news for Prussia, Poland and human players, after L2) #####
+news_event = {
+	id = sp_pre.17
+	title = sp_pre.17.t
+	desc = sp_pre.17.desc
+	picture = GFX_report_event_crowd_in_prague
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.17.a
+	}
+}
+
+##### sp_pre.18  Appeal to Geneva (L3a) #####
+country_event = {
+	id = sp_pre.18
+	title = sp_pre.18.t
+	desc = {
+		text = sp_pre.18.desc_won
+		trigger = { has_country_flag = sp_danzig_vote_won }
+	}
+	desc = {
+		text = sp_pre.18.desc_lost
+		trigger = { NOT = { has_country_flag = sp_danzig_vote_won } }
+	}
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	# The chance depends on legitimacy and on how France and Britain see Prussia (RANCANGAN-EVENT.md).
+	immediate = {
+		hidden_effect = {
+			random_list = {
+				30 = {
+					modifier = {
+						add = 20
+						FRA = { has_opinion = { target = ROOT value > 0 } }
+					}
+					modifier = {
+						add = 20
+						ENG = { has_opinion = { target = ROOT value > 0 } }
+					}
+					modifier = {
+						add = 15
+						check_variable = { sp_legitimacy > 69 }
+					}
+					set_country_flag = sp_danzig_vote_won
+				}
+				50 = {
+					set_country_flag = sp_danzig_plebiscite_failed
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sp_pre.18.a
+		trigger = { has_country_flag = sp_danzig_vote_won }
+		if = {
+			limit = {
+				country_exists = POL
+				85 = { is_owned_by = POL }
+			}
+			POL = { release = DNZ }
+		}
+		if = {
+			limit = { country_exists = DNZ }
+			give_guarantee = DNZ
+			DNZ = { add_opinion_modifier = { target = ROOT modifier = sp_free_city_friend } }
+		}
+		set_temp_variable = { sp_legit_change = 10 }
+		sp_add_legitimacy = yes
+	}
+	option = {
+		name = sp_pre.18.b
+		trigger = { NOT = { has_country_flag = sp_danzig_vote_won } }
+		set_temp_variable = { sp_legit_change = -3 }
+		sp_add_legitimacy = yes
+		custom_effect_tooltip = sp_pre.18.b_tt
+	}
+}
+
+##### sp_pre.19  The Spirit of Rapallo (the Soviet Union, after L3b; FROM is Prussia) #####
+country_event = {
+	id = sp_pre.19
+	title = sp_pre.19.t
+	desc = sp_pre.19.desc
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.19.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				add = 30
+				FROM = { has_government = communism }
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_rapallo_partner }
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = sp_rapallo_partner }
+			add_tech_bonus = {
+				name = sp_pre.19.a
+				bonus = 0.5
+				uses = 2
+				category = armor
+				category = light_fighter
+			}
+		}
+	}
+	option = {
+		name = sp_pre.19.b
+		ai_chance = { factor = 40 }
+		add_opinion_modifier = { target = FROM modifier = sp_no_deals_with_kings }
+	}
+}
+
+##### sp_pre.20  The Memel Ultimatum (Lithuania, after sp_pre.23; FROM is Prussia) #####
+country_event = {
+	id = sp_pre.20
+	title = sp_pre.20.t
+	desc = sp_pre.20.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.20.a
+		ai_chance = {
+			factor = 55
+			modifier = {
+				add = -25
+				any_other_country = { has_guaranteed = ROOT }
+			}
+		}
+		FROM = { transfer_state = 188 }
+	}
+	option = {
+		name = sp_pre.20.b
+		ai_chance = { factor = 45 }
+		FROM = {
+			create_wargoal = {
+				type = take_state_focus
+				target = ROOT
+				generator = { 188 }
+			}
+		}
+	}
+}
+
+##### sp_pre.21  The Eastern Dilemma (L6, once the South German League exists) #####
+# A third option, seeking a pact with Bavaria first (sp_bay.17), is added with the Bavarian tree in stage 5.
+country_event = {
+	id = sp_pre.21
+	title = sp_pre.21.t
+	desc = sp_pre.21.desc
+	picture = GFX_report_event_french_british_officers
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.21.a
+		ai_chance = { factor = 40 }
+		every_other_country = {
+			limit = { has_country_flag = sp_south_league_member }
+			create_wargoal = {
+				type = topple_government
+				target = ROOT
+			}
+		}
+	}
+	option = {
+		name = sp_pre.21.b
+		ai_chance = { factor = 60 }
+		add_timed_idea = { idea = sp_two_front_caution days = 365 }
+	}
+}
+
+##### sp_pre.22  The Katowice Question (L7) #####
+country_event = {
+	id = sp_pre.22
+	title = sp_pre.22.t
+	desc = sp_pre.22.desc
+	picture = GFX_report_event_crowd_in_prague
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.22.a
+		ai_chance = { factor = 40 }
+		if = {
+			limit = { country_exists = SIL }
+			SIL = { add_opinion_modifier = { target = ROOT modifier = sp_katowice_support } }
+		}
+		sp_lean_unity = yes
+		remove_state_claim = 762
+	}
+	option = {
+		name = sp_pre.22.b
+		ai_chance = { factor = 60 }
+		add_state_claim = 762
+		if = {
+			limit = { country_exists = SIL }
+			SIL = { add_opinion_modifier = { target = ROOT modifier = sp_katowice_claimed } }
+		}
+	}
+}
+
+##### sp_pre.23  Memel: Pressure or Ultimatum? (L4; the design names the choice, no text) #####
+country_event = {
+	id = sp_pre.23
+	title = sp_pre.23.t
+	desc = sp_pre.23.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.23.a
+		ai_chance = { factor = 60 }
+		add_state_claim = 188
+		LIT = { add_opinion_modifier = { target = ROOT modifier = sp_memel_pressure } }
+	}
+	option = {
+		name = sp_pre.23.b
+		ai_chance = { factor = 40 }
+		custom_effect_tooltip = sp_pre.23.b_tt
+		hidden_effect = {
+			LIT = { country_event = { id = sp_pre.20 days = 2 } }
+		}
+	}
+}
+
+##### sp_pre.24  Hanover: Friendship or Pressure? (L9; the design names the choice, no text) #####
+country_event = {
+	id = sp_pre.24
+	title = sp_pre.24.t
+	desc = sp_pre.24.desc
+	picture = GFX_news_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = sp_pre.24.a
+		ai_chance = { factor = 60 }
+		set_country_flag = sp_hanover_friendship
+		add_opinion_modifier = { target = HAN modifier = sp_hanover_friendship }
+		HAN = { add_opinion_modifier = { target = ROOT modifier = sp_hanover_friendship } }
+		if = {
+			limit = { has_country_flag = sp_prussian_king_returned }
+			custom_effect_tooltip = sp_pre.24.a_tt
+			hidden_effect = {
+				HAN = { country_event = { id = sp_pre.8 days = 5 } }
+			}
+		}
+	}
+	option = {
+		name = sp_pre.24.b
+		ai_chance = { factor = 40 }
+		create_wargoal = {
+			type = take_state_focus
+			target = HAN
+			generator = { 59 56 }
+		}
+		HAN = { add_opinion_modifier = { target = ROOT modifier = sp_hanover_pressure } }
+	}
+}
+
+##### Technical #####
+
+# The Netherlands said "not yet" (sp_pre.4): Prussia asks again 90 days later.
+country_event = {
+	id = sp_pre.102
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { country_exists = HOL }
+			HOL = { country_event = { id = sp_pre.4 days = 1 } }
+		}
+		else = {
+			sp_pre_kaiser_returns = yes
+		}
+	}
+}
+
+# 4 June 1941: Wilhelm II dies at Doorn, or in Berlin if he is Kaiser (sp_ger.33).
+country_event = {
+	id = sp_pre.103
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_country_flag = sp_kaiser_wilhelm_ii }
+			country_event = { id = sp_ger.33 days = 1 }
+		}
+	}
+}
+
+# 16 August 1936: the Berlin Olympics close (sp_ger.31) if Prussia hosted them (P4).
+country_event = {
+	id = sp_pre.104
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_country_flag = sp_olympics_hosted }
+			set_variable = { sp_olympic_team_count = 0 }
+			every_other_country = {
+				limit = { has_country_flag = sp_joined_olympic_team }
+				PREV = { add_to_variable = { sp_olympic_team_count = 1 } }
+			}
+			if = {
+				limit = { has_country_flag = sp_team_prussia }
+				add_stability = 0.05
+			}
+			else = {
+				set_temp_variable = { sp_legit_change = sp_olympic_team_count }
+				multiply_temp_variable = { sp_legit_change = 2 }
+				sp_add_legitimacy = yes
+			}
+			every_country = {
+				limit = {
+					OR = {
+						is_ai = no
+						original_tag = PRE
+					}
+				}
+				news_event = { id = sp_ger.31 days = 1 }
+			}
+		}
+	}
+}
+
+# 8 December 1942: Prince Eitel Friedrich dies at Potsdam. If he is still regent: sp_ger.34.
+country_event = {
+	id = sp_pre.105
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_idea = sp_hohenzollern_regency }
+			country_event = { id = sp_ger.34 days = 1 }
+		}
+		else = {
+			retire_character = PRE_eitel_friedrich
+		}
+	}
+}

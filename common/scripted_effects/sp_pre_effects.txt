@@ -1,0 +1,56 @@
+# Shattered Peace: Prussian effects (RANCANGAN.md 13.2, stage 4).
+
+# M2a, once the Netherlands lets Wilhelm II go (sp_pre.4) or if there is no Netherlands to ask: the news
+# goes to every human player and to Prussia, whose option brings him home (sp_pre.5).
+sp_pre_kaiser_returns = {
+	custom_effect_tooltip = sp_pre_kaiser_returns_tt
+	hidden_effect = {
+		every_country = {
+			limit = {
+				OR = {
+					is_ai = no
+					original_tag = PRE
+				}
+			}
+			news_event = { id = sp_pre.5 days = 1 }
+		}
+	}
+}
+
+# On startup: the AI picks its political path (13.2 "Kecenderungan AI": monarchy 60, fascism 20,
+# democracy 15, communism 5), leaning with the German AI Behaviour rule. Dates of the real deaths
+# and of the Olympics are scheduled. HOI4 years have 365 days.
+sp_pre_on_startup = {
+	if = {
+		limit = { is_ai = yes }
+		random_list = {
+			60 = {
+				set_country_flag = sp_ai_path_monarchy
+			}
+			20 = {
+				modifier = {
+					factor = 2
+					has_game_rule = { rule = sp_german_ai_behavior option = AGGRESSIVE }
+				}
+				modifier = {
+					factor = 0.25
+					has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+				}
+				set_country_flag = sp_ai_path_fascism
+			}
+			15 = {
+				modifier = {
+					factor = 2
+					has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+				}
+				set_country_flag = sp_ai_path_democracy
+			}
+			5 = {
+				set_country_flag = sp_ai_path_communism
+			}
+		}
+	}
+	country_event = { id = sp_pre.104 days = 227 }		# 16 August 1936
+	country_event = { id = sp_pre.103 days = 1979 }		# 4 June 1941
+	country_event = { id = sp_pre.105 days = 2531 }		# 8 December 1942
+}

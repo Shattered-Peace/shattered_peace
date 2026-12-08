@@ -363,5 +363,64 @@ ideas = {
 				political_power_factor = -0.10
 			}
 		}
+			##### Stage 4: Prussia (RANCANGAN.md 13.2) #####
+
+		# M3a
+		sp_absolute_monarchy = {
+			picture = generic_pp_unity_bonus
+			allowed = { always = no }
+			allowed_civil_war = { has_government = neutrality }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = 0.10
+			}
+		}
+
+		# D4
+		sp_bulwark_of_democracy = {
+			picture = generic_constitutional_guarantees
+			allowed = { always = no }
+			allowed_civil_war = { has_government = democratic }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				fascism_drift = -0.02
+				communism_drift = -0.02
+			}
+		}
+
+		# D5: a police loyal to the republic makes coups harder and occupation easier.
+		sp_republican_police = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { has_government = democratic }
+			removal_cost = -1
+			modifier = {
+				foreign_subversive_activites = -0.5
+				resistance_growth = -0.10
+			}
+		}
+
+		# sp_pre.15 option 1: Hanover's fee for Prussian trains (about 5 political power a month).
+		sp_transit_fees = {
+			picture = generic_foreign_capital
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.16
+			}
+		}
+
+		# sp_pre.21 option 2: the Corridor war is postponed, the west and south are held (timed).
+		sp_two_front_caution = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.10
+			}
+		}
 	}
 }

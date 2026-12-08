@@ -15,6 +15,10 @@ on_actions = {
 				limit = { country_exists = SOV }
 				SOV = { country_event = { id = sp_ger.110 days = 360 } }
 			}
+			if = {									# Prussia: AI path, Olympics, real deaths (13.2)
+				limit = { country_exists = PRE }
+				PRE = { sp_pre_on_startup = yes }
+			}
 			every_country = {						# Whose ship? (sp_ger.36), in March 1936
 				limit = {
 					OR = {

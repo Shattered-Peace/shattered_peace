@@ -319,3 +319,15 @@ sp_add_dockyard = {
 		}
 	}
 }
+
+# 13.2 sp_pre.6: the reparation bill grows by one step (none, reduced, full).
+sp_increase_reparation_debt = {
+	if = {
+		limit = { has_idea = sp_reparation_debt_reduced }
+		swap_ideas = { remove_idea = sp_reparation_debt_reduced add_idea = sp_reparation_debt }
+	}
+	else_if = {
+		limit = { NOT = { has_idea = sp_reparation_debt } }
+		add_ideas = sp_reparation_debt_reduced
+	}
+}
