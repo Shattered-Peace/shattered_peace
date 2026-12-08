@@ -850,6 +850,14 @@ country_event = {
 				factor = 0.4
 				has_opinion = { target = FROM value < -10 }
 			}
+			modifier = {
+				factor = 1.5
+				has_country_flag = sp_bay_garmisch_together
+			}
+			modifier = {
+				factor = 0
+				has_country_flag = sp_bay_refuses_joint_team
+			}
 		}
 		set_country_flag = sp_joined_olympic_team
 		sp_lean_unity = yes
@@ -960,5 +968,18 @@ country_event = {
 		set_country_flag = sp_regency_opened_democracy
 		custom_effect_tooltip = sp_ger.34.c_tt
 		retire_character = PRE_eitel_friedrich
+	}
+}
+
+##### sp_ger.19  The South German League Rises (news, 7.4; the members' spirit is given in sp_on_german_war) #####
+news_event = {
+	id = sp_ger.19
+	title = sp_ger.19.t
+	desc = sp_ger.19.desc
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.19.a
 	}
 }

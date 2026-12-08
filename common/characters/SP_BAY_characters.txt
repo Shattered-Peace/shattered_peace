@@ -1,0 +1,86 @@
+# Shattered Peace: Bavarian figures (RANCANGAN.md 13.5, stage 5). King Rupprecht is the vanilla
+# BAY_rupprecht_of_bavaria; his monarchy roles are added with add_country_leader_role. Held, Schaffer,
+# Toller and Muhsam have no portrait yet (stage 9) and show a generic face.
+characters = {
+
+	# Democratic path BD2: Prime Minister of Bavaria 1924-1933, Bavarian People's Party (Catholic, conservative).
+	SP_BAY_heinrich_held = {
+		name = SP_BAY_heinrich_held
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# Succeeds Held on 4 August 1938 (sp_bay.7). Chairman of the Bavarian People's Party since 1929.
+	SP_BAY_fritz_schaffer = {
+		name = SP_BAY_fritz_schaffer
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# Fascist path BF2a: a junta (sub-ideology Militarism).
+	SP_BAY_franz_von_epp = {
+		name = SP_BAY_franz_von_epp
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_franz_ritter_von_epp
+				small = GFX_portrait_GER_franz_ritter_von_epp_small
+			}
+		}
+		country_leader = {
+			ideology = sp_militarism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# Fascist path BF2b: the Black Front, without racial ideology in this world (RANCANGAN.md 2.2).
+	SP_BAY_otto_strasser = {
+		name = SP_BAY_otto_strasser
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_otto_strasser
+				small = GFX_portrait_GER_otto_strasser_small
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# Communist path BK4 and BK5: council communism, or anarchism after sp_bay.10.
+	SP_BAY_ernst_toller = {
+		name = SP_BAY_ernst_toller
+		country_leader = {
+			ideology = marxism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		country_leader = {
+			ideology = anarchist_communism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# sp_bay.10 option 2: the anarchist poet becomes an advisor.
+	SP_BAY_erich_muhsam = {
+		name = SP_BAY_erich_muhsam
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_BAY_erich_muhsam
+			allowed = { original_tag = BAY }
+			available = { has_government = communism }
+			traits = { communist_revolutionary }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+}

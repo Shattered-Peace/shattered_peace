@@ -1,0 +1,89 @@
+# Shattered Peace: Bavaria's decisions (RANCANGAN.md 14.5 A and D, stage 5).
+
+sp_bavaria = {
+
+	# 7.4: the League can also be founded later, once a German state has attacked another or grown too big.
+	sp_activate_south_league = {
+		icon = generic_military
+		visible = {
+			NOT = { has_global_flag = sp_south_league_exists }
+			NOT = { has_completed_focus = SP_BAY_south_german_league }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = sp_activate_south_league_tt
+				OR = {
+					has_global_flag = sp_german_war_fought
+					any_other_country = {
+						sp_is_german_fragment = yes
+						check_variable = { num_owned_states > 7 }
+					}
+				}
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			sp_found_south_league = yes
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	sp_mission_to_vienna = {
+		icon = generic_political_address
+		visible = {
+			country_exists = AUS
+			NOT = { has_completed_focus = SP_BAY_brothers_in_vienna }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			AUS = { country_event = { id = sp_bay.14 days = 3 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	sp_mission_to_rome = {
+		icon = generic_political_address
+		visible = {
+			country_exists = ITA
+			NOT = { has_completed_focus = SP_BAY_friend_in_rome }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			ITA = { country_event = { id = sp_bay.16 days = 3 } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
+
+# 14.5 A: the League's leader invites the southern states.
+sp_german_question = {
+	sp_invite_to_south_league = {
+		icon = generic_military
+		targets = { WUR HES AUS }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				is_subject = no
+				NOT = { has_country_flag = sp_south_league_member }
+				OR = {
+					NOT = { original_tag = AUS }
+					has_country_flag = sp_austria_brotherhood
+				}
+			}
+		}
+		visible = {
+			has_country_flag = sp_south_league_leader
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			FROM = { country_event = { id = sp_bay.13 days = 3 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+}

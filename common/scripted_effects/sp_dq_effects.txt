@@ -366,6 +366,25 @@ sp_on_german_war = {
 			limit = { has_completed_focus = SP_dq_short_war }
 			add_timed_idea = { idea = sp_short_war days = 90 }
 		}
+		set_global_flag = sp_german_war_fought
+		# 7.4: a member of the South German League is attacked by a German state outside it (sp_ger.19)
+		if = {
+			limit = {
+				has_global_flag = sp_south_league_exists
+				FROM = { has_country_flag = sp_south_league_member }
+				NOT = { has_country_flag = sp_south_league_member }
+				NOT = { has_global_flag = sp_south_league_rose_recently }
+			}
+			set_global_flag = { flag = sp_south_league_rose_recently days = 180 }
+			every_country = {
+				limit = { has_country_flag = sp_south_league_member }
+				add_timed_idea = { idea = sp_league_mobilised days = 180 }
+			}
+			every_country = {
+				limit = { is_ai = no }
+				news_event = { id = sp_ger.19 days = 1 }
+			}
+		}
 	}
 }
 

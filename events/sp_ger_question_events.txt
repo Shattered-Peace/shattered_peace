@@ -294,6 +294,20 @@ country_event = {
 				factor = 0.3
 				check_variable = { sp_legitimacy > FROM.sp_legitimacy }
 			}
+			modifier = {
+				factor = 3
+				has_country_flag = sp_backs_hohenzollern
+				FROM = { original_tag = PRE }
+			}
+			modifier = {
+				factor = 3
+				has_country_flag = sp_backs_wittelsbach
+				FROM = { original_tag = BAY }
+			}
+			modifier = {
+				factor = 0.5
+				FROM = { has_country_flag = sp_wittelsbach_strong_empire }
+			}
 		}
 		set_country_flag = sp_congress_attends
 		custom_effect_tooltip = sp_ger.14.a_tt

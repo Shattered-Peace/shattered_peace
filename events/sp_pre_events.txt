@@ -611,7 +611,6 @@ country_event = {
 }
 
 ##### sp_pre.21  The Eastern Dilemma (L6, once the South German League exists) #####
-# A third option, seeking a pact with Bavaria first (sp_bay.17), is added with the Bavarian tree in stage 5.
 country_event = {
 	id = sp_pre.21
 	title = sp_pre.21.t
@@ -634,6 +633,16 @@ country_event = {
 		name = sp_pre.21.b
 		ai_chance = { factor = 60 }
 		add_timed_idea = { idea = sp_two_front_caution days = 365 }
+	}
+	option = {
+		name = sp_pre.21.c
+		trigger = { country_exists = BAY }
+		ai_chance = { factor = 30 }
+		add_political_power = -100
+		custom_effect_tooltip = sp_pre.21.c_tt
+		hidden_effect = {
+			BAY = { country_event = { id = sp_bay.17 days = 3 } }
+		}
 	}
 }
 

@@ -1,0 +1,79 @@
+# Shattered Peace: Bavarian effects (RANCANGAN.md 13.5 and 7.4, stage 5).
+
+##### The South German League (7.4) #####
+# A defensive faction led by Bavaria. Members have the country flag sp_south_league_member; states that
+# refused have sp_refused_south_league. Founded by BX8, or by the decision sp_activate_south_league.
+
+sp_found_south_league = {
+	if = {
+		limit = { NOT = { has_global_flag = sp_south_league_exists } }
+		set_global_flag = sp_south_league_exists
+		set_country_flag = sp_south_league_member
+		set_country_flag = sp_south_league_leader
+		if = {
+			limit = { is_in_faction = no }
+			create_faction = sp_south_german_league
+		}
+		custom_effect_tooltip = sp_south_league_founded_tt
+	}
+	sp_invite_to_south_league = yes
+}
+
+# Invite Wurttemberg and Hesse, and Austria if it has called Bavaria a brother (sp_bay.14).
+sp_invite_to_south_league = {
+	custom_effect_tooltip = sp_south_league_invites_tt
+	hidden_effect = {
+		every_country = {
+			limit = {
+				OR = {
+					original_tag = WUR
+					original_tag = HES
+					AND = {
+						original_tag = AUS
+						has_country_flag = sp_austria_brotherhood
+					}
+				}
+				exists = yes
+				is_subject = no
+				NOT = { has_country_flag = sp_south_league_member }
+			}
+			country_event = { id = sp_bay.13 days = 3 }
+		}
+	}
+}
+
+##### Startup (13.5 "Kecenderungan AI" and the dated events) #####
+
+sp_bay_on_startup = {
+	if = {
+		limit = { is_ai = yes }
+		random_list = {
+			65 = {
+				set_country_flag = sp_ai_path_monarchy
+			}
+			20 = {
+				modifier = {
+					factor = 1.5
+					has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+				}
+				set_country_flag = sp_ai_path_democracy
+			}
+			10 = {
+				modifier = {
+					factor = 2
+					has_game_rule = { rule = sp_german_ai_behavior option = AGGRESSIVE }
+				}
+				modifier = {
+					factor = 0.25
+					has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+				}
+				set_country_flag = sp_ai_path_fascism
+			}
+			5 = {
+				set_country_flag = sp_ai_path_communism
+			}
+		}
+	}
+	country_event = { id = sp_bay.2 days = 36 }			# 6 February 1936: the Winter Olympics open at Garmisch
+	country_event = { id = sp_bay.102 days = 945 }		# 4 August 1938: Heinrich Held dies
+}

@@ -14,10 +14,19 @@ shared_focus = {
 	cost = @sp_quick
 	available = {
 		NOT = { original_tag = PRE }
+		NOT = { original_tag = BAY }
 	}
 	bypass = {
-		original_tag = PRE
-		has_completed_focus = SP_PRE_count_the_reichswehr
+		OR = {
+			AND = {
+				original_tag = PRE
+				has_completed_focus = SP_PRE_count_the_reichswehr
+			}
+			AND = {
+				original_tag = BAY
+				has_completed_focus = SP_BAY_royal_bavarian_army
+			}
+		}
 	}
 	search_filters = { FOCUS_FILTER_ARMY_XP }
 	ai_will_do = {

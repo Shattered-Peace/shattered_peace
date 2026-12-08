@@ -422,5 +422,59 @@ ideas = {
 				army_defence_factor = 0.10
 			}
 		}
+			##### Stage 5: Bavaria (RANCANGAN.md 13.5) #####
+
+		# BX10: Bavarian Pride becomes Bavarian Federalism (shifts towards Unity are no longer halved).
+		sp_bavarian_federalism = {
+			picture = YUG_federal_defense_council
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+			}
+		}
+
+		# sp_bay.5: the king steps down (timed, 180 days).
+		sp_abdication_unrest = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.05
+			}
+		}
+
+		# sp_bay.7: Bavaria mourns Heinrich Held (timed, 60 days).
+		sp_mourning_held = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.03
+			}
+		}
+
+		# BL5: a defensive line along the Main.
+		sp_main_river_line = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.05
+			}
+		}
+
+		# sp_ger.19: a German state has attacked a member of the South German League (timed, 180 days).
+		sp_league_mobilised = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.05
+				army_defence_factor = 0.05
+			}
+		}
 	}
 }

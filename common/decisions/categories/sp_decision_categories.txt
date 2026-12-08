@@ -33,3 +33,11 @@ sp_versailles = {
 		has_completed_focus = SP_wpb_fulfilment_policy
 	}
 }
+
+# RANCANGAN.md 14.5 D: Bavaria's own decisions (stage 5).
+sp_bavaria = {
+	icon = generic_monarchy
+	visible = {
+		original_tag = BAY
+	}
+}

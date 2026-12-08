@@ -1,0 +1,815 @@
+# Shattered Peace: Bavarian events (namespace sp_bay). Texts: RANCANGAN-EVENT.md wave 3.
+# .101 and up are technical.
+
+add_namespace = sp_bay
+
+##### sp_bay.1  Memories of 1923 (BP1) #####
+country_event = {
+	id = sp_bay.1
+	title = sp_bay.1.t
+	desc = sp_bay.1.desc
+	picture = GFX_report_event_royal_parade
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.1.a
+		ai_chance = { factor = 60 }
+		sp_lean_particularism = yes
+		add_stability = 0.03
+	}
+	option = {
+		name = sp_bay.1.b
+		ai_chance = { factor = 40 }
+		set_temp_variable = { sp_legit_change = 3 }
+		sp_add_legitimacy = yes
+		sp_lean_unity = yes
+	}
+}
+
+##### sp_bay.2  The Winter Olympics at Garmisch (6 February 1936) #####
+country_event = {
+	id = sp_bay.2
+	title = sp_bay.2.t
+	desc = sp_bay.2.desc
+	picture = GFX_report_event_FIN_three_country_cairn_flag_raising
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.2.a
+		ai_chance = { factor = 55 }
+		add_stability = 0.03
+		sp_lean_particularism = yes
+	}
+	option = {
+		name = sp_bay.2.b
+		ai_chance = { factor = 45 }
+		set_temp_variable = { sp_legit_change = 3 }
+		sp_add_legitimacy = yes
+		sp_lean_unity = yes
+		set_country_flag = sp_bay_garmisch_together
+		every_other_country = {
+			limit = { sp_is_german_fragment = yes }
+			add_opinion_modifier = { target = ROOT modifier = sp_garmisch_guests }
+		}
+	}
+}
+
+##### sp_bay.3  The Lost Palatinate (BP5) #####
+country_event = {
+	id = sp_bay.3
+	title = sp_bay.3.t
+	desc = sp_bay.3.desc
+	picture = GFX_report_event_gathering_protest
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.3.a
+		if = {
+			limit = { country_exists = RHI }
+			add_opinion_modifier = { target = RHI modifier = sp_lost_palatinate }
+		}
+	}
+}
+
+##### sp_bay.4  An Emperor from the House of Wittelsbach (BM4) #####
+country_event = {
+	id = sp_bay.4
+	title = sp_bay.4.t
+	desc = sp_bay.4.desc
+	picture = GFX_report_event_royal_visit
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.4.a
+		ai_chance = { factor = 65 }
+		every_other_country = {
+			limit = {
+				sp_is_german_fragment = yes
+				has_government = neutrality
+				NOT = { original_tag = PRE }
+			}
+			add_opinion_modifier = { target = ROOT modifier = sp_wittelsbach_princes }
+			set_country_flag = sp_backs_wittelsbach
+		}
+		custom_effect_tooltip = sp_bay.4.a_tt
+	}
+	option = {
+		name = sp_bay.4.b
+		ai_chance = { factor = 35 }
+		set_temp_variable = { sp_legit_change = 5 }
+		sp_add_legitimacy = yes
+		add_war_support = 0.05
+		if = {
+			limit = { country_exists = PRE }
+			PRE = { add_opinion_modifier = { target = ROOT modifier = sp_wittelsbach_ambition } }
+		}
+		set_country_flag = sp_wittelsbach_strong_empire
+		custom_effect_tooltip = sp_bay.4.b_tt
+	}
+}
+
+##### sp_bay.5  The Second Anif Declaration (BD3a: the king steps down) #####
+country_event = {
+	id = sp_bay.5
+	title = sp_bay.5.t
+	desc = sp_bay.5.desc
+	picture = GFX_report_event_carol_abdicates
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.5.a
+		if = { limit = { NOT = { has_character = SP_BAY_heinrich_held } } recruit_character = SP_BAY_heinrich_held }
+		sp_take_power_democratic = yes
+		promote_character = SP_BAY_heinrich_held
+		set_country_flag = sp_regime_changed
+		add_timed_idea = { idea = sp_abdication_unrest days = 180 }
+		every_other_country = {
+			limit = {
+				sp_is_german_fragment = yes
+				has_government = democratic
+			}
+			add_opinion_modifier = { target = ROOT modifier = sp_fellow_republic }
+		}
+	}
+}
+
+##### sp_bay.6  Morning on the Theresienwiese (BD3b: a general strike, then civil war) #####
+country_event = {
+	id = sp_bay.6
+	title = sp_bay.6.t
+	desc = sp_bay.6.desc
+	picture = GFX_report_event_marching_liberals
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.6.a
+		sp_remember_old_regime = yes
+		if = { limit = { NOT = { has_character = SP_BAY_heinrich_held } } recruit_character = SP_BAY_heinrich_held }
+		sp_take_power_democratic = yes
+		promote_character = SP_BAY_heinrich_held
+		set_country_flag = sp_regime_changed
+		custom_effect_tooltip = sp_ger.29.a_tt
+		hidden_effect = {
+			country_event = { id = sp_ger.29 days = 1 }
+		}
+	}
+}
+
+##### sp_bay.7  Heinrich Held Dies (4 August 1938) #####
+country_event = {
+	id = sp_bay.7
+	title = sp_bay.7.t
+	desc = sp_bay.7.desc
+	picture = GFX_report_event_europe_funeral
+	is_triggered_only = yes
+
+	# Held leads the country: Fritz Schaffer takes over.
+	option = {
+		name = sp_bay.7.a
+		trigger = { has_country_leader = { character = SP_BAY_heinrich_held } }
+		if = { limit = { NOT = { has_character = SP_BAY_fritz_schaffer } } recruit_character = SP_BAY_fritz_schaffer }
+		promote_character = SP_BAY_fritz_schaffer
+		retire_character = SP_BAY_heinrich_held
+		add_timed_idea = { idea = sp_mourning_held days = 60 }
+	}
+	# Held heads the government under the king (BM2b).
+	option = {
+		name = sp_bay.7.b
+		trigger = { NOT = { has_country_leader = { character = SP_BAY_heinrich_held } } }
+		add_stability = -0.02
+	}
+}
+
+##### sp_bay.8  The Veterans of Epp (BF2a) #####
+country_event = {
+	id = sp_bay.8
+	title = sp_bay.8.t
+	desc = {
+		text = sp_bay.8.desc
+		trigger = { NOT = { has_country_flag = sp_bay_fascist_coup } }
+	}
+	desc = {
+		text = sp_bay.8.desc_coup
+		trigger = { has_country_flag = sp_bay_fascist_coup }
+	}
+	picture = GFX_report_event_HUN_charles_von_habsburg_marching
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.8.a
+		if = {
+			limit = { has_country_flag = sp_bay_fascist_coup }
+			sp_remember_old_regime = yes
+		}
+		sp_take_power_fascism = yes
+		promote_character = SP_BAY_franz_von_epp
+		set_country_flag = sp_regime_changed
+		if = {
+			limit = { has_country_flag = sp_bay_fascist_coup }
+			clr_country_flag = sp_bay_fascist_coup
+			custom_effect_tooltip = sp_ger.29.a_tt
+			hidden_effect = {
+				country_event = { id = sp_ger.29 days = 1 }
+			}
+		}
+	}
+}
+
+##### sp_bay.9  The Black Front (BF2b) #####
+country_event = {
+	id = sp_bay.9
+	title = sp_bay.9.t
+	desc = sp_bay.9.desc
+	picture = GFX_report_event_fascist_militia
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.9.a
+		if = {
+			limit = { has_country_flag = sp_bay_fascist_coup }
+			sp_remember_old_regime = yes
+		}
+		sp_take_power_fascism = yes
+		promote_character = SP_BAY_otto_strasser
+		set_country_flag = sp_regime_changed
+		if = {
+			limit = { has_country_flag = sp_bay_fascist_coup }
+			clr_country_flag = sp_bay_fascist_coup
+			custom_effect_tooltip = sp_ger.29.a_tt
+			hidden_effect = {
+				country_event = { id = sp_ger.29 days = 1 }
+			}
+		}
+	}
+}
+
+##### sp_bay.10  The Poets of the Revolution (BK2) #####
+country_event = {
+	id = sp_bay.10
+	title = sp_bay.10.t
+	desc = sp_bay.10.desc
+	picture = GFX_report_event_generic_communist_congress
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.10.a
+		ai_chance = { factor = 65 }
+		set_country_flag = sp_bay_toller_line
+		if = {
+			limit = { country_exists = SOV }
+			SOV = { add_opinion_modifier = { target = ROOT modifier = sp_council_communists } }
+		}
+	}
+	option = {
+		name = sp_bay.10.b
+		ai_chance = { factor = 35 }
+		set_country_flag = sp_bay_anarchist_line
+		if = { limit = { NOT = { has_character = SP_BAY_erich_muhsam } } recruit_character = SP_BAY_erich_muhsam }
+		add_popularity = { ideology = communism popularity = 0.05 }
+		add_manpower = 5000
+	}
+}
+
+##### sp_bay.11  The Second Bavarian Soviet Republic (BK4; always an uprising) #####
+country_event = {
+	id = sp_bay.11
+	title = sp_bay.11.t
+	desc = sp_bay.11.desc
+	picture = GFX_report_event_spr_anarchist_uprising
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.11.a
+		sp_remember_old_regime = yes
+		set_country_flag = sp_large_uprising
+		sp_take_power_communism = yes
+		if = {
+			limit = { has_country_flag = sp_bay_anarchist_line }
+			promote_character = {
+				character = SP_BAY_ernst_toller
+				ideology = anarchist_communism
+			}
+		}
+		else = {
+			promote_character = {
+				character = SP_BAY_ernst_toller
+				ideology = marxism
+			}
+		}
+		set_country_flag = sp_regime_changed
+		custom_effect_tooltip = sp_ger.29.a_tt
+		hidden_effect = {
+			country_event = { id = sp_ger.29 days = 1 }
+		}
+	}
+}
+
+##### sp_bay.12  Cardinal Faulhaber (BX2; a different choice if Bavaria is communist) #####
+country_event = {
+	id = sp_bay.12
+	title = sp_bay.12.t
+	desc = {
+		text = sp_bay.12.desc
+		trigger = { NOT = { has_government = communism } }
+	}
+	desc = {
+		text = sp_bay.12.desc_red
+		trigger = { has_government = communism }
+	}
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.12.a
+		trigger = { NOT = { has_government = communism } }
+		ai_chance = { factor = 70 }
+		add_stability = 0.03
+		add_popularity = { ideology = neutrality popularity = 0.05 }
+		add_popularity = { ideology = democratic popularity = -0.03 }
+		set_temp_variable = { sp_legit_change = 2 }
+		sp_add_legitimacy = yes
+	}
+	option = {
+		name = sp_bay.12.b
+		trigger = { NOT = { has_government = communism } }
+		ai_chance = { factor = 30 }
+		add_stability = 0.03
+		add_popularity = { ideology = democratic popularity = 0.03 }
+	}
+	option = {
+		name = sp_bay.12.c
+		trigger = { has_government = communism }
+		ai_chance = { factor = 40 }
+		add_stability = -0.05
+	}
+	option = {
+		name = sp_bay.12.e
+		trigger = { has_government = communism }
+		ai_chance = { factor = 60 }
+		add_popularity = { ideology = communism popularity = -0.03 }
+	}
+}
+
+##### sp_bay.13  Invitation to the South German League (Wurttemberg, Hesse, Austria; FROM is Bavaria) #####
+country_event = {
+	id = sp_bay.13
+	title = sp_bay.13.t
+	desc = {
+		text = sp_bay.13.desc
+		trigger = { NOT = { original_tag = AUS } }
+	}
+	desc = {
+		text = sp_bay.13.desc_aus
+		trigger = { original_tag = AUS }
+	}
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.13.a
+		ai_chance = {
+			factor = 45
+			modifier = {
+				add = 30
+				original_tag = WUR
+			}
+			modifier = {
+				add = -5
+				original_tag = AUS
+			}
+		}
+		set_country_flag = sp_south_league_member
+		clr_country_flag = sp_refused_south_league
+		if = {
+			limit = {
+				is_in_faction = no
+				FROM = { is_faction_leader = yes }
+			}
+			FROM = { add_to_faction = ROOT }
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_south_league_ally }
+	}
+	option = {
+		name = sp_bay.13.b
+		ai_chance = {
+			factor = 55
+			modifier = {
+				add = -30
+				original_tag = WUR
+			}
+			modifier = {
+				add = 5
+				original_tag = AUS
+			}
+		}
+		set_country_flag = sp_refused_south_league
+		add_opinion_modifier = { target = FROM modifier = sp_south_league_refused }
+	}
+}
+
+##### sp_bay.14  Brothers in Vienna (Austria, after BL2 or the mission; FROM is Bavaria) #####
+country_event = {
+	id = sp_bay.14
+	title = sp_bay.14.t
+	desc = sp_bay.14.desc
+	picture = GFX_report_event_AUS_military_march
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.14.a
+		ai_chance = { factor = 55 }
+		set_country_flag = sp_austria_brotherhood
+		add_opinion_modifier = { target = FROM modifier = sp_alpine_brothers }
+		if = {
+			limit = { country_exists = ITA }
+			ITA = { add_opinion_modifier = { target = ROOT modifier = sp_alpine_courtesy_italy } }
+		}
+		custom_effect_tooltip = sp_bay.14.a_tt
+	}
+	option = {
+		name = sp_bay.14.b
+		ai_chance = { factor = 45 }
+		add_opinion_modifier = { target = FROM modifier = sp_alpine_courtesy }
+	}
+}
+
+##### sp_bay.15  Tyrol and Salzburg (BL3) #####
+country_event = {
+	id = sp_bay.15
+	title = sp_bay.15.t
+	desc = sp_bay.15.desc
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.15.a
+		ai_chance = { factor = 35 }
+		set_country_flag = sp_bay_embraced_tyrol
+		set_global_flag = sp_seed_greater_germany_tyrol
+		if = {
+			limit = { country_exists = AUS }
+			AUS = { add_opinion_modifier = { target = ROOT modifier = sp_tyrol_embraced } }
+		}
+		if = {
+			limit = { country_exists = ITA }
+			ITA = { add_opinion_modifier = { target = ROOT modifier = sp_tyrol_italy } }
+		}
+		set_temp_variable = { sp_legit_change = 3 }
+		sp_add_legitimacy = yes
+		custom_effect_tooltip = sp_bay.15.a_tt
+	}
+	option = {
+		name = sp_bay.15.b
+		ai_chance = { factor = 65 }
+		if = {
+			limit = { country_exists = AUS }
+			AUS = { add_opinion_modifier = { target = ROOT modifier = sp_vienna_respected } }
+		}
+	}
+}
+
+##### sp_bay.16  A Friend in Rome (Italy, after BL4 or the mission; FROM is Bavaria) #####
+country_event = {
+	id = sp_bay.16
+	title = sp_bay.16.t
+	desc = sp_bay.16.desc
+	picture = GFX_report_event_ITA_grand_council
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.16.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 0.15
+				FROM = { has_country_flag = sp_bay_embraced_tyrol }
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_roman_friend }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_roman_friend } }
+		send_equipment = {
+			equipment = infantry_equipment
+			amount = 2000
+			target = FROM
+		}
+		random = {
+			chance = 50
+			give_guarantee = FROM
+		}
+		FROM = {
+			set_temp_variable = { sp_legit_change = -5 }
+			sp_add_legitimacy = yes
+		}
+	}
+	option = {
+		name = sp_bay.16.b
+		ai_chance = { factor = 40 }
+		add_opinion_modifier = { target = FROM modifier = sp_roman_refusal }
+	}
+}
+
+##### sp_bay.17  The Line of the Main (Prussia after BL5, or Bavaria after sp_pre.21; FROM made the offer) #####
+country_event = {
+	id = sp_bay.17
+	title = sp_bay.17.t
+	desc = {
+		text = sp_bay.17.desc_pre
+		trigger = { original_tag = PRE }
+	}
+	desc = {
+		text = sp_bay.17.desc_bay
+		trigger = { NOT = { original_tag = PRE } }
+	}
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.17.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				add = 20
+				has_opinion = { target = FROM value > 0 }
+			}
+			modifier = {
+				add = -25
+				original_tag = BAY
+				any_other_country = {
+					has_country_flag = sp_south_league_member
+					is_in_faction_with = ROOT
+				}
+			}
+		}
+		diplomatic_relation = {
+			country = FROM
+			relation = non_aggression_pact
+			active = yes
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_main_line_pact }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_main_line_pact } }
+		custom_effect_tooltip = sp_bay.17.a_tt
+		hidden_effect = {
+			country_event = { id = sp_bay.101 days = 1825 }
+		}
+	}
+	option = {
+		name = sp_bay.17.b
+		ai_chance = { factor = 50 }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_main_line_refused } }
+	}
+}
+
+##### sp_bay.18  The Palatinate: Demand or Compromise (BL6) #####
+country_event = {
+	id = sp_bay.18
+	title = sp_bay.18.t
+	desc = sp_bay.18.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.18.a
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				has_government = fascism
+			}
+		}
+		add_state_claim = 42
+		if = {
+			limit = { country_exists = RHI }
+			RHI = { add_opinion_modifier = { target = ROOT modifier = sp_palatinate_demanded } }
+		}
+		sp_lean_particularism = yes
+	}
+	option = {
+		name = sp_bay.18.b
+		trigger = {
+			country_exists = RHI
+			NOT = { has_country_flag = sp_bay_trade_refused }
+		}
+		ai_chance = { factor = 60 }
+		sp_lean_unity = yes
+		custom_effect_tooltip = sp_bay.18.b_tt
+		hidden_effect = {
+			RHI = { country_event = { id = sp_bay.19 days = 3 } }
+		}
+	}
+}
+
+##### sp_bay.19  Steel for Grain (the Rhineland; FROM is Bavaria) #####
+country_event = {
+	id = sp_bay.19
+	title = sp_bay.19.t
+	desc = sp_bay.19.desc
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.19.a
+		ai_chance = { factor = 55 }
+		FROM = {
+			capital_scope = { add_resource = { type = steel amount = 8 } }
+			add_opinion_modifier = { target = ROOT modifier = sp_steel_for_grain }
+			sp_lean_unity = yes
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_steel_for_grain }
+		add_stability = 0.03
+		custom_effect_tooltip = SP_BAY_grain_imports_tt
+		hidden_effect = {
+			add_to_variable = { sp_ref_cg = -0.02 }
+			sp_ensure_postwar_reforms = yes
+		}
+		sp_lean_unity = yes
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { add_opinion_modifier = { target = ROOT modifier = sp_rhineland_drifts } }
+		}
+	}
+	option = {
+		name = sp_bay.19.b
+		ai_chance = { factor = 45 }
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = sp_steel_refused }
+			set_country_flag = sp_bay_trade_refused
+			country_event = { id = sp_bay.18 days = 5 }
+		}
+	}
+}
+
+##### sp_bay.20  Egerland (Czechoslovakia; FROM is Bavaria) #####
+country_event = {
+	id = sp_bay.20
+	title = sp_bay.20.t
+	desc = sp_bay.20.desc
+	picture = GFX_report_event_crowd_in_prague
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.20.a
+		ai_chance = { factor = 50 }
+		add_opinion_modifier = { target = FROM modifier = sp_egerland_commission }
+		FROM = {
+			set_temp_variable = { sp_legit_change = 2 }
+			sp_add_legitimacy = yes
+		}
+	}
+	option = {
+		name = sp_bay.20.b
+		ai_chance = { factor = 50 }
+		add_opinion_modifier = { target = FROM modifier = sp_egerland_refused }
+	}
+}
+
+##### sp_bay.21  France and the Palatinate (France; FROM is Bavaria) #####
+country_event = {
+	id = sp_bay.21
+	title = sp_bay.21.t
+	desc = sp_bay.21.desc
+	picture = GFX_report_event_worried_french
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.21.a
+		ai_chance = {
+			factor = 70
+			modifier = {
+				factor = 0.3
+				has_global_flag = sp_france_distracted
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_palatinate_protected }
+	}
+	option = {
+		name = sp_bay.21.b
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2.7
+				has_global_flag = sp_france_distracted
+			}
+		}
+		set_global_flag = sp_france_neutral_on_palatinate
+		add_opinion_modifier = { target = FROM modifier = sp_palatinate_neutral }
+	}
+}
+
+##### sp_bay.22  Facing Prussia (BL9) #####
+country_event = {
+	id = sp_bay.22
+	title = sp_bay.22.t
+	desc = sp_bay.22.desc
+	picture = GFX_report_event_royal_palace
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.22.a
+		ai_chance = { factor = 50 }
+		if = {
+			limit = { country_exists = PRE }
+			add_opinion_modifier = { target = PRE modifier = sp_bavarian_rivalry_renewed }
+		}
+		set_country_flag = sp_bay_refuses_joint_team
+		sp_lean_particularism = yes
+		every_country = {
+			limit = { has_country_flag = sp_south_league_member }
+			add_stability = 0.02
+		}
+	}
+	option = {
+		name = sp_bay.22.b
+		ai_chance = { factor = 30 }
+		add_political_power = 25
+	}
+	option = {
+		name = sp_bay.22.c
+		ai_chance = { factor = 20 }
+		if = {
+			limit = { country_exists = PRE }
+			add_opinion_modifier = { target = PRE modifier = sp_north_south_talks }
+			PRE = { add_opinion_modifier = { target = ROOT modifier = sp_north_south_talks } }
+		}
+		sp_lean_unity = yes
+		if = {
+			limit = { NOT = { has_completed_focus = SP_BAY_line_of_the_main } }
+			reduce_focus_completion_cost = { focus = SP_BAY_line_of_the_main cost = 9 }
+		}
+	}
+}
+
+##### sp_bay.23  The Jacobite Heir (BL11) #####
+country_event = {
+	id = sp_bay.23
+	title = sp_bay.23.t
+	desc = sp_bay.23.desc
+	picture = GFX_report_event_eng_royal_family
+	is_triggered_only = yes
+
+	option = {
+		name = sp_bay.23.a
+		ai_chance = { factor = 85 }
+		if = {
+			limit = { country_exists = ENG }
+			ENG = { add_opinion_modifier = { target = ROOT modifier = sp_jacobite_courtesy } }
+		}
+	}
+	option = {
+		name = sp_bay.23.b
+		ai_chance = { factor = 15 }
+		if = {
+			limit = { country_exists = ENG }
+			ENG = { add_opinion_modifier = { target = ROOT modifier = sp_jacobite_letter_kept } }
+		}
+		set_temp_variable = { sp_legit_change = 1 }
+		sp_add_legitimacy = yes
+	}
+}
+
+##### Technical #####
+
+# Five years after sp_bay.17: the Main pact runs out (ROOT signed it; it is ended with every partner).
+country_event = {
+	id = sp_bay.101
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_country = {
+			limit = {
+				OR = {
+					original_tag = PRE
+					original_tag = BAY
+				}
+				NOT = { tag = ROOT }
+			}
+			ROOT = {
+				diplomatic_relation = {
+					country = PREV
+					relation = non_aggression_pact
+					active = no
+				}
+			}
+		}
+	}
+}
+
+# 4 August 1938: Heinrich Held dies at Regensburg. The event only matters if he leads Bavaria, or
+# heads its government under the king (BM2b).
+country_event = {
+	id = sp_bay.102
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					has_country_leader = { character = SP_BAY_heinrich_held }
+					has_country_flag = sp_bay_held_premier
+				}
+			}
+			country_event = { id = sp_bay.7 days = 1 }
+		}
+	}
+}

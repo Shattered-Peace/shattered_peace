@@ -168,4 +168,93 @@ opinion_modifiers = {
 	sp_olympic_partner = {
 		value = 10
 	}
+
+	##### Stage 5: Bavaria (RANCANGAN.md 13.5 and its events) #####
+	sp_lost_palatinate = {
+		value = -10
+	}
+	sp_garmisch_guests = {
+		value = 5
+	}
+	sp_wittelsbach_princes = {
+		value = 10
+	}
+	sp_wittelsbach_ambition = {
+		value = -15
+	}
+	sp_council_communists = {
+		value = 10
+	}
+	sp_south_league_ally = {
+		value = 15
+	}
+	sp_south_league_refused = {
+		value = -10
+	}
+	sp_alpine_brothers = {
+		value = 20
+	}
+	sp_alpine_courtesy = {
+		value = 5
+	}
+	sp_alpine_courtesy_italy = {
+		value = -5
+	}
+	sp_tyrol_embraced = {
+		value = -20
+	}
+	sp_tyrol_italy = {
+		value = -10
+	}
+	sp_vienna_respected = {
+		value = 15
+	}
+	sp_roman_friend = {
+		value = 15
+	}
+	sp_roman_refusal = {
+		value = -5
+	}
+	sp_main_line_pact = {
+		value = 15
+	}
+	sp_main_line_refused = {
+		value = -10
+	}
+	sp_palatinate_demanded = {
+		value = -20
+	}
+	sp_steel_for_grain = {
+		value = 15
+	}
+	sp_steel_refused = {
+		value = -10
+	}
+	sp_rhineland_drifts = {
+		value = -5
+	}
+	sp_egerland_commission = {
+		value = 15
+	}
+	sp_egerland_refused = {
+		value = -5
+	}
+	sp_palatinate_protected = {
+		value = -10
+	}
+	sp_palatinate_neutral = {
+		value = 10
+	}
+	sp_bavarian_rivalry_renewed = {
+		value = -10
+	}
+	sp_north_south_talks = {
+		value = 15
+	}
+	sp_jacobite_courtesy = {
+		value = 10
+	}
+	sp_jacobite_letter_kept = {
+		value = -5
+	}
 }

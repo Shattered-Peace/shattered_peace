@@ -15,6 +15,10 @@ on_actions = {
 				limit = { country_exists = SOV }
 				SOV = { country_event = { id = sp_ger.110 days = 360 } }
 			}
+			if = {	# Bavaria: AI path, Garmisch, Held's death (13.5)
+				limit = { country_exists = BAY }
+				BAY = { sp_bay_on_startup = yes }
+			}
 			if = {									# Prussia: AI path, Olympics, real deaths (13.2)
 				limit = { country_exists = PRE }
 				PRE = { sp_pre_on_startup = yes }
