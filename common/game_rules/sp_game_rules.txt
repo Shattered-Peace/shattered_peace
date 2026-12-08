@@ -1,0 +1,45 @@
+# Shattered Peace: the mod's own game rules (stage 2, part 5: RANCANGAN.md 7.9 and 18.4).
+# They are read with has_game_rule from stage 3 onwards (AI strategies, unification thresholds and
+# stage lengths); in stage 2 they only appear on the rules screen.
+
+sp_german_ai_behavior = {
+	name = "SP_RULE_GERMAN_AI_BEHAVIOR"
+	desc = "SP_RULE_GERMAN_AI_BEHAVIOR_DESC"
+	group = "SP_RULE_GROUP_SHATTERED_PEACE"
+	option = {
+		name = PEACEFUL
+		text = "SP_RULE_OPTION_PEACEFUL"
+		desc = "SP_RULE_GERMAN_AI_PEACEFUL_DESC"
+	}
+	default = {
+		name = BALANCED
+		text = "SP_RULE_OPTION_BALANCED"
+		desc = "SP_RULE_GERMAN_AI_BALANCED_DESC"
+	}
+	option = {
+		name = AGGRESSIVE
+		text = "SP_RULE_OPTION_AGGRESSIVE"
+		desc = "SP_RULE_GERMAN_AI_AGGRESSIVE_DESC"
+	}
+}
+
+sp_unification_speed = {
+	name = "SP_RULE_UNIFICATION_SPEED"
+	desc = "SP_RULE_UNIFICATION_SPEED_DESC"
+	group = "SP_RULE_GROUP_SHATTERED_PEACE"
+	option = {
+		name = SLOW
+		text = "SP_RULE_OPTION_SLOW"
+		desc = "SP_RULE_UNIFICATION_SLOW_DESC"
+	}
+	default = {
+		name = NORMAL
+		text = "SP_RULE_OPTION_NORMAL"
+		desc = "SP_RULE_UNIFICATION_NORMAL_DESC"
+	}
+	option = {
+		name = FAST
+		text = "SP_RULE_OPTION_FAST"
+		desc = "SP_RULE_UNIFICATION_FAST_DESC"
+	}
+}
