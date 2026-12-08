@@ -1,7 +1,8 @@
 # Shattered Peace: events of United Germany (namespace sp_jb). Texts: RANCANGAN-EVENT.md wave 8.
-# Design events: sp_jb.1-4 (A. Consolidation), sp_jb.5-6 (B. Politics), sp_jb.7-8 (D. Revision); sp_jb.9-10
-# come with E. The war aims. Added events carry choices the design names without text: sp_jb.11-13 (JA11,
-# JA13, JA6), sp_jb.14-15 (JK2, JK3), sp_jb.16-19 (JV4, JV8 and Czechoslovakia's answer, JV9).
+# Design events: sp_jb.1-4 (A. Consolidation), sp_jb.5-6 (B. Politics), sp_jb.7-8 (D. Revision), sp_jb.9-10
+# (E. War aims). Added events carry choices the design names without text: sp_jb.11-13 (JA11, JA13, JA6),
+# sp_jb.14-15 (JK2, JK3), sp_jb.16-19 (JV4, JV8 and Czechoslovakia's answer, JV9), sp_jb.20-24 (JW3, JO1,
+# JO2, JO3, JRV4).
 
 add_namespace = sp_jb
 
@@ -1001,5 +1002,339 @@ country_event = {
 				}
 			}
 		}
+	}
+}
+
+##### sp_jb.9  The King from Hesse (Finland; FROM is United Germany, JO4) #####
+country_event = {
+	id = sp_jb.9
+	title = sp_jb.9.t
+	desc = {
+		text = sp_jb.9.desc
+		trigger = { date < 1940.5.28 }
+	}
+	desc = {
+		text = sp_jb.9.desc_wolfgang
+		trigger = { date > 1940.5.27 }
+	}
+	picture = GFX_report_event_FIN_svinhufvud_speech
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.9.a
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 1.5
+				country_exists = SOV
+			}
+		}
+		FROM = { give_guarantee = ROOT }
+		add_opinion_modifier = { target = FROM modifier = sp_jb_hessian_friendship }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_jb_hessian_friendship } }
+	}
+	option = {
+		name = sp_jb.9.b
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				has_global_flag = sp_seed_finnish_crown
+			}
+		}
+		set_cosmetic_tag = FIN_kingdom_of_finland
+		custom_effect_tooltip = sp_jb.9.b_tt
+		add_opinion_modifier = { target = FROM modifier = sp_jb_hessian_friendship }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_jb_hessian_friendship } }
+		if = {
+			limit = { is_in_faction = no }
+			FROM = {
+				if = {
+					limit = { is_in_faction = no }
+					create_faction = sp_eastern_league
+				}
+				if = {
+					limit = { is_faction_leader = yes }
+					add_to_faction = ROOT
+				}
+			}
+		}
+	}
+	option = {
+		name = sp_jb.9.c
+		ai_chance = { factor = 35 }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_jb_finland_alone } }
+	}
+}
+
+##### sp_jb.10  The Colonial Demands (Britain and France, each on its own; FROM is United Germany, JX4) #####
+country_event = {
+	id = sp_jb.10
+	title = sp_jb.10.t
+	desc = {
+		text = sp_jb.10.desc_london
+		trigger = { tag = ENG }
+	}
+	desc = {
+		text = sp_jb.10.desc_paris
+		trigger = { NOT = { tag = ENG } }
+	}
+	picture = GFX_report_event_imperial_conference
+	is_triggered_only = yes
+
+	# Return one mandate: Tanganyika from Britain; Togo, or else Cameroon, from France.
+	option = {
+		name = sp_jb.10.a
+		ai_chance = { factor = 15 }
+		add_opinion_modifier = { target = FROM modifier = sp_jb_colonial_return }
+		if = {
+			limit = {
+				tag = ENG
+				owns_state = 546
+			}
+			FROM = { transfer_state = 546 }
+		}
+		else_if = {
+			limit = { owns_state = 777 }
+			FROM = { transfer_state = 777 }
+		}
+		else_if = {
+			limit = { owns_state = 773 }
+			FROM = { transfer_state = 773 }
+		}
+	}
+	option = {
+		name = sp_jb.10.b
+		ai_chance = { factor = 50 }
+		custom_effect_tooltip = sp_jb.10.b_tt
+		add_opinion_modifier = { target = FROM modifier = sp_jb_colonial_trade }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_jb_colonial_trade } }
+	}
+	option = {
+		name = sp_jb.10.c
+		ai_chance = { factor = 35 }
+		add_opinion_modifier = { target = FROM modifier = sp_jb_mandates_kept }
+	}
+}
+
+##### sp_jb.20  The Belgian Question (JW3; the design names the choice, no text) #####
+country_event = {
+	id = sp_jb.20
+	title = sp_jb.20.t
+	desc = sp_jb.20.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	# A vassal: not for a Federation unless Belgium refused the vote in Eupen-Malmedy (sp_jb.7).
+	option = {
+		name = sp_jb.20.a
+		trigger = {
+			OR = {
+				NOT = { has_country_flag = sp_unified_by_zollverein }
+				has_country_flag = sp_jb_eupen_refused
+			}
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				OR = {
+					has_country_flag = sp_unified_by_crown
+					has_country_flag = sp_unified_by_reich
+				}
+			}
+		}
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = BEL
+		}
+	}
+	option = {
+		name = sp_jb.20.b
+		ai_chance = { factor = 30 }
+		set_country_flag = sp_jb_flanders_policy
+		custom_effect_tooltip = sp_jb.20.b_tt
+		BEL = {
+			add_stability = -0.05
+			add_opinion_modifier = { target = ROOT modifier = sp_jb_flanders_policy }
+		}
+	}
+	option = {
+		name = sp_jb.20.c
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				has_country_flag = sp_unified_by_zollverein
+			}
+			modifier = {
+				factor = 2
+				has_country_flag = sp_jb_eupen_returned
+			}
+		}
+		add_stability = 0.03
+		BEL = { add_opinion_modifier = { target = ROOT modifier = sp_jb_belgium_neutral } }
+		add_opinion_modifier = { target = BEL modifier = sp_jb_belgium_neutral }
+	}
+}
+
+##### sp_jb.21  The Order of Brest-Litovsk (JO1, while the Soviet Union exists; added choice) #####
+country_event = {
+	id = sp_jb.21
+	title = sp_jb.21.t
+	desc = sp_jb.21.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.21.a
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 3
+				has_global_flag = sp_seed_rapallo
+			}
+			modifier = {
+				factor = 3
+				has_country_flag = sp_unified_by_revolution
+			}
+		}
+		set_country_flag = sp_jb_east_friendly
+		SOV = { add_opinion_modifier = { target = ROOT modifier = sp_jb_brest_friendly } }
+		add_opinion_modifier = { target = SOV modifier = sp_jb_brest_friendly }
+		diplomatic_relation = {
+			country = SOV
+			relation = non_aggression_pact
+			active = yes
+		}
+	}
+	option = {
+		name = sp_jb.21.b
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 2
+				OR = {
+					has_country_flag = sp_unified_by_crown
+					has_country_flag = sp_unified_by_reich
+				}
+			}
+		}
+		set_country_flag = sp_jb_east_hostile
+		add_war_support = 0.05
+		SOV = { add_opinion_modifier = { target = ROOT modifier = sp_jb_brest_hostile } }
+	}
+}
+
+##### sp_jb.22  A Baltic Duchy under German Protection (Latvia and Estonia, each on its own; JO2) #####
+country_event = {
+	id = sp_jb.22
+	title = sp_jb.22.t
+	desc = sp_jb.22.desc
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.22.a
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 1.5
+				has_global_flag = sp_seed_united_baltic_duchy
+			}
+			modifier = {
+				factor = 2
+				has_global_flag = sp_seed_united_baltic_duchy_strong
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_jb_german_protection }
+		FROM = { puppet = ROOT }
+	}
+	option = {
+		name = sp_jb.22.b
+		ai_chance = { factor = 80 }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_jb_protection_refused } }
+		if = {
+			limit = {
+				FROM = {
+					OR = {
+						has_country_flag = sp_unified_by_crown
+						has_country_flag = sp_unified_by_reich
+						has_country_flag = sp_jb_revision_by_arms
+					}
+				}
+			}
+			FROM = {
+				create_wargoal = {
+					type = puppet_wargoal_focus
+					target = ROOT
+				}
+			}
+		}
+	}
+}
+
+##### sp_jb.23  A King for Lithuania? (Lithuania; FROM is United Germany, JO3) #####
+country_event = {
+	id = sp_jb.23
+	title = sp_jb.23.t
+	desc = sp_jb.23.desc
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.23.a
+		ai_chance = { factor = 15 }
+		custom_effect_tooltip = sp_jb.23.a_tt
+		add_opinion_modifier = { target = FROM modifier = sp_jb_german_protection }
+		FROM = { puppet = ROOT }
+	}
+	option = {
+		name = sp_jb.23.b
+		ai_chance = { factor = 85 }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_jb_protection_refused } }
+		if = {
+			limit = {
+				FROM = {
+					OR = {
+						has_country_flag = sp_unified_by_crown
+						has_country_flag = sp_unified_by_reich
+					}
+				}
+			}
+			FROM = {
+				create_wargoal = {
+					type = puppet_wargoal_focus
+					target = ROOT
+				}
+			}
+		}
+	}
+}
+
+##### sp_jb.24  The European Council Republic (a communist country in Europe; FROM is United Germany, JRV4) #####
+country_event = {
+	id = sp_jb.24
+	title = sp_jb.24.t
+	desc = sp_jb.24.desc
+	picture = GFX_report_event_generic_communist_congress
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.24.a
+		ai_chance = { factor = 50 }
+		add_opinion_modifier = { target = FROM modifier = sp_jb_european_councils }
+		if = {
+			limit = {
+				is_in_faction = no
+				FROM = { is_faction_leader = yes }
+			}
+			FROM = { add_to_faction = ROOT }
+		}
+	}
+	option = {
+		name = sp_jb.24.b
+		ai_chance = { factor = 50 }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_jb_councils_refused } }
 	}
 }

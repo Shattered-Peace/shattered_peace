@@ -1514,4 +1514,1242 @@ focus_tree = {
 			custom_effect_tooltip = SP_jb_revision_done_tt
 		}
 	}
+
+	focus = {
+		id = SP_jb_september_programme
+		icon = GFX_goal_generic_occupy_start_war
+		x = -12
+		y = 9
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_revision_complete }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			custom_effect_tooltip = SP_jb_west_opens_tt
+			if = {
+				limit = { has_country_flag = sp_jb_chancellor_adenauer }
+				custom_effect_tooltip = SP_jb_adenauer_west_tt
+				reduce_focus_completion_cost = { focus = SP_jb_peace_in_the_west cost = 18 }
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_luxembourg
+		icon = GFX_focus_generic_influence_benelux
+		x = -16
+		y = 10
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_september_programme }
+		available = {
+			country_exists = LUX
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = sp_unified_by_zollverein }
+				custom_effect_tooltip = SP_jb_luxembourg_customs_tt
+				LUX = { add_opinion_modifier = { target = ROOT modifier = sp_jb_luxembourg_customs } }
+				add_opinion_modifier = { target = LUX modifier = sp_jb_luxembourg_customs }
+			}
+			else = {
+				create_wargoal = {
+					type = puppet_wargoal_focus
+					target = LUX
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_belgian_question
+		icon = GFX_focus_generic_influence_benelux
+		x = -14
+		y = 10
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_september_programme }
+		available = {
+			country_exists = BEL
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			country_event = { id = sp_jb.20 }
+		}
+	}
+
+	focus = {
+		id = SP_jb_longwy_briey
+		icon = GFX_focus_generic_mining_industry
+		x = -12
+		y = 10
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_september_programme }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = { owns_state = 17 }
+					17 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
+				add_state_claim = 17
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_revanche
+		icon = GFX_goal_generic_major_war
+		x = -12
+		y = 11
+		cost = @sp_major
+		prerequisite = { focus = SP_jb_longwy_briey }
+		allow_branch = {
+			OR = {
+				has_country_flag = sp_unified_by_crown
+				has_country_flag = sp_unified_by_reich
+			}
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			if = {
+				limit = {
+					28 = {
+						NOT = { is_owned_by = ROOT }
+						owner = { NOT = { sp_is_german_fragment = yes } }
+					}
+				}
+				28 = {
+					owner = {
+						ROOT = {
+							create_wargoal = {
+								type = take_state_focus
+								target = PREV
+								generator = { 28 17 }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_peace_in_the_west
+		icon = GFX_focus_generic_the_council_of_europe
+		x = -12
+		y = 11
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_september_programme }
+		prerequisite = { focus = SP_jb_steadfast_republic }
+		allow_branch = {
+			OR = {
+				has_country_flag = sp_unified_by_zollverein
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			if = {
+				limit = { country_exists = FRA }
+				FRA = { add_opinion_modifier = { target = ROOT modifier = sp_jb_franco_german_reconciliation } }
+				add_opinion_modifier = { target = FRA modifier = sp_jb_franco_german_reconciliation }
+			}
+			custom_effect_tooltip = SP_jb_peace_in_the_west_tt
+			28 = { remove_claim_by = ROOT }
+			17 = { remove_claim_by = ROOT }
+			if = {
+				limit = {
+					has_global_flag = sp_seed_coal_steel_community
+					country_exists = RHI
+					RHI = { is_subject = no }
+				}
+				custom_effect_tooltip = SP_jb_coal_steel_rhineland_tt
+				RHI = { country_event = { id = sp_ger.24 days = 3 } }
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_brest_litovsk_order
+		icon = GFX_focus_GER_brest_litovsk_borders
+		x = -5
+		y = 9
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_revision_complete }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			if = {
+				limit = { has_global_flag = sp_seed_united_baltic_duchy }
+				custom_effect_tooltip = SP_jb_baltic_seed_tt
+				reduce_focus_completion_cost = { focus = SP_jb_united_baltic_duchy cost = 18 }
+			}
+			if = {
+				limit = { country_exists = SOV }
+				country_event = { id = sp_jb.21 }
+			}
+			else = {
+				custom_effect_tooltip = SP_jb_protector_tt
+				set_country_flag = sp_jb_east_protector
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_united_baltic_duchy
+		icon = GFX_focus_generic_baltic_sea_empire
+		x = -9
+		y = 10
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_brest_litovsk_order }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			custom_effect_tooltip = SP_jb_baltic_duchy_tt
+			every_country = {
+				limit = {
+					OR = {
+						tag = LAT
+						tag = EST
+					}
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+				}
+				country_event = { id = sp_jb.22 days = 3 }
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_kingdom_of_lithuania
+		icon = GFX_focus_generic_baltic_entente
+		x = -7
+		y = 10
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_brest_litovsk_order }
+		available = {
+			country_exists = LIT
+			LIT = { is_subject = no }
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			LIT = { country_event = { id = sp_jb.23 days = 3 } }
+		}
+	}
+
+	focus = {
+		id = SP_jb_hessian_king_for_finland
+		icon = GFX_focus_generic_develop_finland_silhouette
+		x = -5
+		y = 10
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_brest_litovsk_order }
+		available = {
+			country_exists = FIN
+			FIN = { is_subject = no }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			FIN = { country_event = { id = sp_jb.9 days = 3 } }
+		}
+	}
+
+	focus = {
+		id = SP_jb_hetmanate_of_ukraine
+		icon = GFX_focus_GER_brest_litovsk_borders
+		x = -3
+		y = 10
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_brest_litovsk_order }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			if = {
+				limit = { country_exists = UKR }
+				custom_effect_tooltip = SP_jb_protect_ukraine_tt
+				give_guarantee = UKR
+				UKR = { add_opinion_modifier = { target = ROOT modifier = sp_jb_german_protection } }
+			}
+			else_if = {
+				limit = { has_country_flag = sp_jb_east_friendly }
+				custom_effect_tooltip = SP_jb_ukraine_shelved_tt
+				add_political_power = 50
+			}
+			else = {
+				if = {
+					limit = {
+						NOT = { owns_state = 193 }
+						193 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+					}
+					add_state_claim = 193
+				}
+				if = {
+					limit = {
+						NOT = { owns_state = 202 }
+						202 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+					}
+					add_state_claim = 202
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_georgia_and_the_caucasus
+		icon = GFX_focus_generic_befriend_monarchist_georgia
+		x = -1
+		y = 10
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_brest_litovsk_order }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 2
+		}
+		completion_reward = {
+			if = {
+				limit = { country_exists = GEO }
+				custom_effect_tooltip = SP_jb_protect_georgia_tt
+				give_guarantee = GEO
+				GEO = { add_opinion_modifier = { target = ROOT modifier = sp_jb_german_protection } }
+			}
+			else_if = {
+				limit = { has_country_flag = sp_jb_east_friendly }
+				custom_effect_tooltip = SP_jb_ukraine_shelved_tt
+				add_political_power = 25
+			}
+			else = {
+				if = {
+					limit = {
+						NOT = { owns_state = 231 }
+						231 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+					}
+					add_state_claim = 231
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_shield_of_eastern_europe
+		icon = GFX_goal_generic_fortify_city
+		x = -5
+		y = 11
+		cost = @sp_major
+		prerequisite = { focus = SP_jb_united_baltic_duchy focus = SP_jb_kingdom_of_lithuania }
+		prerequisite = { focus = SP_jb_hetmanate_of_ukraine focus = SP_jb_georgia_and_the_caucasus }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			army_experience = 25
+			custom_effect_tooltip = SP_jb_eastern_shield_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						is_subject_of = ROOT
+						NOT = { sp_is_german_fragment = yes }
+					}
+					add_ideas = sp_jb_eastern_shield
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_mitteleuropa
+		icon = GFX_focus_GER_mitteleuropa
+		x = -20
+		y = 7
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_heart_of_europe }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			custom_effect_tooltip = SP_jb_mitteleuropa_tt
+			if = {
+				limit = { has_global_flag = sp_seed_mitteleuropa }
+				custom_effect_tooltip = SP_jb_mitteleuropa_seed_tt
+				add_political_power = 50
+				reduce_focus_completion_cost = { focus = SP_jb_central_european_market cost = 35 }
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_danubian_union
+		icon = GFX_focus_HABSBURG_part_of_something_bigger
+		x = -22
+		y = 8
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_mitteleuropa }
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			every_country = {
+				limit = {
+					OR = {
+						tag = AUS
+						tag = HUN
+						AND = {
+							has_global_flag = sp_seed_danubian_federation
+							OR = {
+								tag = CZE
+								tag = YUG
+							}
+						}
+						AND = {
+							has_global_flag = sp_seed_danube_swabians
+							OR = {
+								tag = ROM
+								tag = YUG
+							}
+						}
+					}
+					NOT = { has_war_with = ROOT }
+				}
+				set_country_flag = sp_jb_mitteleuropa_partner
+				add_opinion_modifier = { target = ROOT modifier = sp_jb_mitteleuropa }
+				ROOT = { add_opinion_modifier = { target = PREV modifier = sp_jb_mitteleuropa } }
+			}
+			custom_effect_tooltip = SP_jb_danubian_tt
+		}
+	}
+
+	focus = {
+		id = SP_jb_berlin_baghdad_railway
+		icon = GFX_focus_generic_befriend_turkey
+		x = -20
+		y = 8
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_mitteleuropa }
+		available = {
+			country_exists = TUR
+		}
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			TUR = {
+				set_country_flag = sp_jb_mitteleuropa_partner
+				add_opinion_modifier = { target = ROOT modifier = sp_jb_mitteleuropa }
+			}
+			add_opinion_modifier = { target = TUR modifier = sp_jb_mitteleuropa }
+			custom_effect_tooltip = SP_jb_baghdad_tt
+		}
+	}
+
+	focus = {
+		id = SP_jb_the_balkans
+		icon = GFX_focus_generic_befriend_bulgaria
+		x = -18
+		y = 8
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_mitteleuropa }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			if = {
+				limit = { country_exists = BUL }
+				BUL = {
+					set_country_flag = sp_jb_mitteleuropa_partner
+					add_opinion_modifier = { target = ROOT modifier = sp_jb_bulgarian_friendship }
+				}
+				add_opinion_modifier = { target = BUL modifier = sp_jb_bulgarian_friendship }
+			}
+			every_country = {
+				limit = {
+					OR = {
+						tag = ROM
+						tag = YUG
+					}
+				}
+				add_opinion_modifier = { target = ROOT modifier = sp_jb_balkan_influence }
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_central_european_market
+		icon = GFX_goal_generic_positive_trade_relations
+		x = -20
+		y = 9
+		cost = @sp_major
+		prerequisite = { focus = SP_jb_danubian_union }
+		prerequisite = { focus = SP_jb_berlin_baghdad_railway focus = SP_jb_the_balkans }
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			custom_effect_tooltip = SP_jb_common_market_tt
+			hidden_effect = {
+				add_to_variable = { sp_ref_trade = 0.1 }
+				sp_ensure_postwar_reforms = yes
+			}
+			custom_effect_tooltip = SP_jb_common_market_partners_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						has_country_flag = sp_jb_mitteleuropa_partner
+						NOT = { has_war_with = ROOT }
+					}
+					add_ideas = sp_jb_central_european_market
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_place_in_the_sun
+		icon = GFX_goal_generic_more_territorial_claims
+		x = -29
+		y = 5
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_heart_of_europe }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			custom_effect_tooltip = SP_jb_colonies_open_tt
+		}
+	}
+
+	focus = {
+		id = SP_jb_mittelafrika
+		icon = GFX_focus_generic_africa_liberation
+		x = -31
+		y = 6
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_place_in_the_sun }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = { owns_state = 777 }
+					777 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
+				add_state_claim = 777
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 773 }
+					773 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
+				add_state_claim = 773
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 546 }
+					546 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
+				add_state_claim = 546
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 768 }
+					768 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
+				add_state_claim = 768
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 769 }
+					769 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
+				add_state_claim = 769
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 541 }
+					541 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
+				add_state_claim = 541
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_pacific_colonies
+		icon = GFX_focus_generic_western_pacific
+		x = -29
+		y = 6
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_place_in_the_sun }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 2
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = { owns_state = 979 }
+					979 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
+				add_state_claim = 979
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 737 }
+					737 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
+				add_state_claim = 737
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 725 }
+					725 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
+				add_state_claim = 725
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 726 }
+					726 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
+				add_state_claim = 726
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 633 }
+					633 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
+				add_state_claim = 633
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 647 }
+					647 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
+				add_state_claim = 647
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 684 }
+					684 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
+				add_state_claim = 684
+			}
+			if = {
+				limit = {
+					NOT = { owns_state = 743 }
+					743 = { owner = { NOT = { sp_is_german_fragment = yes } } }
+				}
+				add_state_claim = 743
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_negotiation_or_force
+		icon = GFX_focus_generic_treaty
+		x = -30
+		y = 7
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_mittelafrika }
+		prerequisite = { focus = SP_jb_pacific_colonies }
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = sp_unified_by_zollverein }
+				custom_effect_tooltip = SP_jb_colonies_negotiate_tt
+				every_country = {
+					limit = {
+						OR = {
+							tag = ENG
+							tag = FRA
+						}
+						NOT = { has_war_with = ROOT }
+					}
+					country_event = { id = sp_jb.10 days = 3 }
+				}
+			}
+			else_if = {
+				limit = { has_country_flag = sp_unified_by_revolution }
+				custom_effect_tooltip = SP_jb_colonies_free_tt
+				add_stability = 0.03
+				set_country_flag = sp_jb_free_colonies
+				hidden_effect = {
+					every_state = {
+						limit = {
+							is_claimed_by = ROOT
+							OR = {
+								state = 777
+								state = 773
+								state = 546
+								state = 768
+								state = 769
+								state = 541
+								state = 979
+								state = 737
+								state = 725
+								state = 726
+								state = 633
+								state = 647
+								state = 684
+								state = 743
+							}
+						}
+						remove_claim_by = ROOT
+					}
+				}
+				if = { limit = { owns_state = 777 } release = TOG }
+				if = { limit = { owns_state = 773 } release = CMR }
+				if = { limit = { owns_state = 541 } release = NMB }
+			}
+			else = {
+				custom_effect_tooltip = SP_jb_colonies_force_tt
+				hidden_effect = {
+					if = {
+						limit = {
+							777 = {
+								is_claimed_by = ROOT
+								NOT = { is_owned_by = ROOT }
+								owner = { NOT = { sp_is_german_fragment = yes } }
+							}
+						}
+						777 = {
+							owner = {
+								ROOT = {
+									create_wargoal = {
+										type = take_state_focus
+										target = PREV
+										generator = { 777 }
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = {
+							773 = {
+								is_claimed_by = ROOT
+								NOT = { is_owned_by = ROOT }
+								owner = { NOT = { sp_is_german_fragment = yes } }
+							}
+						}
+						773 = {
+							owner = {
+								ROOT = {
+									create_wargoal = {
+										type = take_state_focus
+										target = PREV
+										generator = { 773 }
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = {
+							546 = {
+								is_claimed_by = ROOT
+								NOT = { is_owned_by = ROOT }
+								owner = { NOT = { sp_is_german_fragment = yes } }
+							}
+						}
+						546 = {
+							owner = {
+								ROOT = {
+									create_wargoal = {
+										type = take_state_focus
+										target = PREV
+										generator = { 546 }
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = {
+							768 = {
+								is_claimed_by = ROOT
+								NOT = { is_owned_by = ROOT }
+								owner = { NOT = { sp_is_german_fragment = yes } }
+							}
+						}
+						768 = {
+							owner = {
+								ROOT = {
+									create_wargoal = {
+										type = take_state_focus
+										target = PREV
+										generator = { 768 }
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = {
+							769 = {
+								is_claimed_by = ROOT
+								NOT = { is_owned_by = ROOT }
+								owner = { NOT = { sp_is_german_fragment = yes } }
+							}
+						}
+						769 = {
+							owner = {
+								ROOT = {
+									create_wargoal = {
+										type = take_state_focus
+										target = PREV
+										generator = { 769 }
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = {
+							541 = {
+								is_claimed_by = ROOT
+								NOT = { is_owned_by = ROOT }
+								owner = { NOT = { sp_is_german_fragment = yes } }
+							}
+						}
+						541 = {
+							owner = {
+								ROOT = {
+									create_wargoal = {
+										type = take_state_focus
+										target = PREV
+										generator = { 541 }
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = {
+							979 = {
+								is_claimed_by = ROOT
+								NOT = { is_owned_by = ROOT }
+								owner = { NOT = { sp_is_german_fragment = yes } }
+							}
+						}
+						979 = {
+							owner = {
+								ROOT = {
+									create_wargoal = {
+										type = take_state_focus
+										target = PREV
+										generator = { 979 }
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = {
+							737 = {
+								is_claimed_by = ROOT
+								NOT = { is_owned_by = ROOT }
+								owner = { NOT = { sp_is_german_fragment = yes } }
+							}
+						}
+						737 = {
+							owner = {
+								ROOT = {
+									create_wargoal = {
+										type = take_state_focus
+										target = PREV
+										generator = { 737 }
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = {
+							725 = {
+								is_claimed_by = ROOT
+								NOT = { is_owned_by = ROOT }
+								owner = { NOT = { sp_is_german_fragment = yes } }
+							}
+						}
+						725 = {
+							owner = {
+								ROOT = {
+									create_wargoal = {
+										type = take_state_focus
+										target = PREV
+										generator = { 725 }
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = {
+							726 = {
+								is_claimed_by = ROOT
+								NOT = { is_owned_by = ROOT }
+								owner = { NOT = { sp_is_german_fragment = yes } }
+							}
+						}
+						726 = {
+							owner = {
+								ROOT = {
+									create_wargoal = {
+										type = take_state_focus
+										target = PREV
+										generator = { 726 }
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = {
+							633 = {
+								is_claimed_by = ROOT
+								NOT = { is_owned_by = ROOT }
+								owner = { NOT = { sp_is_german_fragment = yes } }
+							}
+						}
+						633 = {
+							owner = {
+								ROOT = {
+									create_wargoal = {
+										type = take_state_focus
+										target = PREV
+										generator = { 633 }
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = {
+							647 = {
+								is_claimed_by = ROOT
+								NOT = { is_owned_by = ROOT }
+								owner = { NOT = { sp_is_german_fragment = yes } }
+							}
+						}
+						647 = {
+							owner = {
+								ROOT = {
+									create_wargoal = {
+										type = take_state_focus
+										target = PREV
+										generator = { 647 }
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = {
+							684 = {
+								is_claimed_by = ROOT
+								NOT = { is_owned_by = ROOT }
+								owner = { NOT = { sp_is_german_fragment = yes } }
+							}
+						}
+						684 = {
+							owner = {
+								ROOT = {
+									create_wargoal = {
+										type = take_state_focus
+										target = PREV
+										generator = { 684 }
+									}
+								}
+							}
+						}
+					}
+					if = {
+						limit = {
+							743 = {
+								is_claimed_by = ROOT
+								NOT = { is_owned_by = ROOT }
+								owner = { NOT = { sp_is_german_fragment = yes } }
+							}
+						}
+						743 = {
+							owner = {
+								ROOT = {
+									create_wargoal = {
+										type = take_state_focus
+										target = PREV
+										generator = { 743 }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_colonial_fleet
+		icon = GFX_focus_generic_africa_naval
+		x = -27
+		y = 6
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_place_in_the_sun }
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			sp_add_dockyard = yes
+			sp_add_dockyard = yes
+			add_equipment_to_stockpile = { type = convoy_1 amount = 30 }
+		}
+	}
+
+	focus = {
+		id = SP_jb_scapa_flow_revenge
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		x = -37
+		y = 5
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_heart_of_europe }
+		mutually_exclusive = { focus = SP_jb_anglo_german_friendship }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			navy_experience = 25
+			set_country_flag = sp_jb_naval_race
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = ROOT modifier = sp_jb_naval_race } }
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_anglo_german_friendship
+		icon = GFX_focus_generic_british_trade
+		x = -35
+		y = 5
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_heart_of_europe }
+		mutually_exclusive = { focus = SP_jb_scapa_flow_revenge }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SP_jb_anglo_seed_needed_tt
+				has_global_flag = sp_seed_anglo_german_friendship
+			}
+			country_exists = ENG
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			ENG = { add_opinion_modifier = { target = ROOT modifier = sp_jb_anglo_german_friendship } }
+			add_opinion_modifier = { target = ENG modifier = sp_jb_anglo_german_friendship }
+		}
+	}
+
+	focus = {
+		id = SP_jb_new_tirpitz_plan
+		icon = GFX_focus_generic_large_navy
+		x = -36
+		y = 6
+		cost = @sp_major
+		prerequisite = { focus = SP_jb_scapa_flow_revenge focus = SP_jb_anglo_german_friendship }
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			sp_add_dockyard = yes
+			sp_add_dockyard = yes
+			sp_add_dockyard = yes
+			add_tech_bonus = {
+				name = SP_jb_new_tirpitz_plan
+				bonus = 0.25
+				uses = 2
+				category = bb_tech
+				category = ca_tech
+				category = dd_tech
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_freedom_of_the_seas
+		icon = GFX_focus_generic_merchant_fleet
+		x = -36
+		y = 7
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_new_tirpitz_plan }
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE FOCUS_FILTER_NAVY_XP }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 50 }
+			custom_effect_tooltip = SP_jb_freedom_of_seas_tt
+			hidden_effect = {
+				add_to_variable = { sp_ref_trade = 0.05 }
+				sp_ensure_postwar_reforms = yes
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_export_revolution_west
+		icon = GFX_focus_generic_spur_communist_revolutions
+		x = -22
+		y = 10
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_steadfast_council_republic }
+		allow_branch = {
+			has_country_flag = sp_unified_by_revolution
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			custom_effect_tooltip = SP_jb_export_west_tt
+		}
+	}
+
+	focus = {
+		id = SP_jb_export_revolution_east
+		icon = GFX_focus_generic_infiltration
+		x = -20
+		y = 10
+		cost = @sp_normal
+		prerequisite = { focus = SP_jb_steadfast_council_republic }
+		allow_branch = {
+			has_country_flag = sp_unified_by_revolution
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			custom_effect_tooltip = SP_jb_export_east_tt
+		}
+	}
+
+	focus = {
+		id = SP_jb_comintern_in_berlin
+		icon = GFX_focus_generic_join_comintern
+		x = -18
+		y = 10
+		cost = @sp_major
+		prerequisite = { focus = SP_jb_steadfast_council_republic }
+		allow_branch = {
+			has_country_flag = sp_unified_by_revolution
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SP_jb_berlin_line_needed_tt
+				has_country_flag = sp_council_path_independent
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			set_country_flag = sp_jb_comintern_in_berlin
+			add_political_power = 100
+			custom_effect_tooltip = SP_jb_comintern_berlin_tt
+			every_country = {
+				limit = {
+					has_government = communism
+					NOT = { tag = ROOT }
+					NOT = { tag = SOV }
+				}
+				add_opinion_modifier = { target = ROOT modifier = sp_jb_red_berlin }
+			}
+			if = {
+				limit = { country_exists = SOV }
+				SOV = { add_opinion_modifier = { target = ROOT modifier = sp_jb_berlin_line } }
+			}
+		}
+	}
+
+	focus = {
+		id = SP_jb_european_council_republic
+		icon = GFX_focus_generic_communist
+		x = -20
+		y = 11
+		cost = @sp_major
+		prerequisite = { focus = SP_jb_export_revolution_west }
+		prerequisite = { focus = SP_jb_export_revolution_east }
+		allow_branch = {
+			has_country_flag = sp_unified_by_revolution
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			if = {
+				limit = { is_in_faction = no }
+				create_faction = sp_european_councils
+			}
+			custom_effect_tooltip = SP_jb_european_councils_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						has_government = communism
+						is_in_faction = no
+						NOT = { tag = ROOT }
+						NOT = { tag = SOV }
+						capital_scope = { is_on_continent = europe }
+					}
+					country_event = { id = sp_jb.24 days = 3 }
+				}
+			}
+		}
+	}
 }

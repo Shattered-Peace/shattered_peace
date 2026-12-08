@@ -781,4 +781,70 @@ opinion_modifiers = {
 	sp_jb_sudeten_pressure = {			# sp_jb.17 option 2
 		value = -30
 	}
+	sp_jb_luxembourg_customs = {		# JW2
+		trade = yes
+		value = 20
+	}
+	sp_jb_franco_german_reconciliation = {		# JW6
+		value = 50
+	}
+	sp_jb_german_protection = {		# JO2-JO6
+		value = 25
+	}
+	sp_jb_protection_refused = {		# sp_jb.22-23
+		value = -15
+	}
+	sp_jb_mitteleuropa = {		# JC2-JC3
+		trade = yes
+		value = 20
+	}
+	sp_jb_bulgarian_friendship = {		# JC4
+		value = 30
+	}
+	sp_jb_balkan_influence = {		# JC4
+		value = 15
+	}
+	sp_jb_naval_race = {		# JS1a
+		value = -25
+	}
+	sp_jb_anglo_german_friendship = {		# JS1b
+		value = 40
+	}
+	sp_jb_red_berlin = {		# JRV3
+		value = 25
+	}
+	sp_jb_hessian_friendship = {		# sp_jb.9
+		value = 30
+	}
+	sp_jb_finland_alone = {		# sp_jb.9
+		value = -5
+	}
+	sp_jb_colonial_return = {		# sp_jb.10
+		value = 25
+	}
+	sp_jb_colonial_trade = {		# sp_jb.10
+		trade = yes
+		value = 15
+	}
+	sp_jb_mandates_kept = {		# sp_jb.10
+		value = -15
+	}
+	sp_jb_flanders_policy = {		# sp_jb.20
+		value = -20
+	}
+	sp_jb_belgium_neutral = {		# sp_jb.20
+		value = 25
+	}
+	sp_jb_brest_friendly = {		# sp_jb.21
+		value = 30
+	}
+	sp_jb_brest_hostile = {		# sp_jb.21
+		value = -30
+	}
+	sp_jb_european_councils = {		# sp_jb.24
+		value = 25
+	}
+	sp_jb_councils_refused = {		# sp_jb.24
+		value = -10
+	}
 }

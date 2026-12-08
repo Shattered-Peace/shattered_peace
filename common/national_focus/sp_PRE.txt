@@ -1409,6 +1409,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			set_country_flag = sp_spirit_of_rapallo
+			set_global_flag = sp_seed_rapallo
 			add_popularity = { ideology = communism popularity = 0.05 }
 			SOV = { country_event = { id = sp_pre.19 days = 3 } }
 		}

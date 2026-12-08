@@ -73,4 +73,51 @@ sp_united_germany = {
 			factor = 2
 		}
 	}
+
+	##### JRV1, JRV2: export the revolution, west and east (Council Republic) #####
+	sp_jb_fund_revolution_west = {
+		icon = generic_ignite_civil_war
+		targets = { FRA BEL HOL LUX }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { has_government = communism }
+			}
+		}
+		visible = {
+			has_completed_focus = SP_jb_export_revolution_west
+		}
+		cost = 50
+		days_re_enable = 90
+		complete_effect = {
+			FROM = { add_popularity = { ideology = communism popularity = 0.05 } }
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	sp_jb_fund_revolution_east = {
+		icon = generic_ignite_civil_war
+		targets = { POL LIT LAT EST }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { has_government = communism }
+			}
+		}
+		visible = {
+			has_completed_focus = SP_jb_export_revolution_east
+		}
+		cost = 50
+		days_re_enable = 90
+		complete_effect = {
+			FROM = { add_popularity = { ideology = communism popularity = 0.05 } }
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
 }

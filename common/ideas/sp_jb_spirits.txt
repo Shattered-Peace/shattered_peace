@@ -31,5 +31,26 @@ ideas = {
 				justify_war_goal_time = -0.5
 			}
 		}
+
+		# JO7: the small states behind the German shield (given to our eastern subjects).
+		sp_jb_eastern_shield = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.10
+			}
+		}
+
+		# JC5: the members of the Central European market (given to every partner of Mitteleuropa).
+		sp_jb_central_european_market = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.10
+				consumer_goods_factor = -0.02
+			}
+		}
 	}
 }
