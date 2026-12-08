@@ -47,7 +47,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_foreign_backed_currency
 	icon = GFX_focus_generic_concessions
-	x = 4
+	x = 6
 	y = 1
 	cost = @sp_quick
 	prerequisite = { focus = SP_wpb_end_notgeld }
@@ -94,7 +94,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_state_central_bank
 	icon = GFX_focus_generic_improve_the_administration
-	x = 3
+	x = 2
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_wpb_own_currency focus = SP_wpb_foreign_backed_currency }
@@ -127,7 +127,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_revalue_war_bonds
 	icon = GFX_focus_generic_economic_recovery
-	x = 1
+	x = 0
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_wpb_state_central_bank }
@@ -156,7 +156,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_inflate_debt_away
 	icon = GFX_focus_generic_devaluation
-	x = 3
+	x = 2
 	y = 3
 	cost = @sp_quick
 	prerequisite = { focus = SP_wpb_state_central_bank }
@@ -184,10 +184,10 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_foreign_credit
 	icon = GFX_focus_generic_american_investments
-	x = 5
-	y = 3
+	x = 0
+	y = 4
 	cost = @sp_normal
-	prerequisite = { focus = SP_wpb_state_central_bank }
+	prerequisite = { focus = SP_wpb_revalue_war_bonds focus = SP_wpb_inflate_debt_away }
 	available = {
 		custom_trigger_tooltip = {
 			tooltip = sp_not_reich_heir_tt
@@ -216,7 +216,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_common_mark
 	icon = GFX_focus_generic_monetary_union
-	x = 7
+	x = 4
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_wpb_state_central_bank }
@@ -244,7 +244,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_veterans_return
 	icon = GFX_focus_generic_soldier_salute
-	x = 14
+	x = 12
 	y = 0
 	cost = @sp_quick
 	search_filters = { FOCUS_FILTER_MANPOWER }
@@ -259,7 +259,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_embrace_stahlhelm
 	icon = GFX_focus_generic_fascist_troops
-	x = 10
+	x = 9
 	y = 1
 	cost = @sp_quick
 	prerequisite = { focus = SP_wpb_veterans_return }
@@ -352,10 +352,10 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_war_victims_relief
 	icon = GFX_focus_generic_field_hostpital
-	x = 18
-	y = 1
+	x = 9
+	y = 2
 	cost = @sp_normal
-	prerequisite = { focus = SP_wpb_veterans_return }
+	prerequisite = { focus = SP_wpb_embrace_stahlhelm focus = SP_wpb_embrace_reichsbanner focus = SP_wpb_embrace_rotfront focus = SP_wpb_veterans_pension_law }
 	search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY }
 	ai_will_do = {
 		factor = 2
@@ -369,8 +369,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_unemployment_insurance
 	icon = GFX_focus_generic_full_employment
-	x = 17
-	y = 2
+	x = 8
+	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_wpb_war_victims_relief }
 	search_filters = { FOCUS_FILTER_STABILITY }
@@ -390,8 +390,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_homes_for_the_people
 	icon = GFX_focus_generic_low_cost_housing
-	x = 19
-	y = 2
+	x = 10
+	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_wpb_war_victims_relief }
 	search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
@@ -411,8 +411,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_generation_rises
 	icon = GFX_focus_generic_population_growth
-	x = 18
-	y = 3
+	x = 8
+	y = 4
 	cost = @sp_normal
 	prerequisite = { focus = SP_wpb_unemployment_insurance focus = SP_wpb_homes_for_the_people }
 	search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
@@ -428,7 +428,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_count_factories
 	icon = GFX_focus_generic_industry_1
-	x = 24
+	x = 19
 	y = 0
 	cost = @sp_quick
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -447,7 +447,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_rationalisation
 	icon = GFX_focus_generic_modernize_industry
-	x = 23
+	x = 18
 	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_wpb_count_factories }
@@ -463,7 +463,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_work_programme
 	icon = GFX_focus_generic_public_works
-	x = 25
+	x = 20
 	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_wpb_count_factories }
@@ -487,7 +487,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_electricity_for_all
 	icon = GFX_focus_generic_electrification
-	x = 23
+	x = 18
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_wpb_rationalisation }
@@ -507,7 +507,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_roads_and_rails
 	icon = GFX_focus_generic_railroad
-	x = 25
+	x = 20
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_wpb_work_programme }
@@ -543,7 +543,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_cross_border_projects
 	icon = GFX_focus_generic_road_investment
-	x = 24
+	x = 18
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_wpb_electricity_for_all focus = SP_wpb_roads_and_rails }
@@ -559,11 +559,10 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_industry_rises
 	icon = GFX_focus_generic_industry_3
-	x = 24
+	x = 18
 	y = 4
 	cost = @sp_major
-	prerequisite = { focus = SP_wpb_electricity_for_all focus = SP_wpb_cross_border_projects }
-	prerequisite = { focus = SP_wpb_roads_and_rails focus = SP_wpb_cross_border_projects }
+	prerequisite = { focus = SP_wpb_cross_border_projects }
 	search_filters = { FOCUS_FILTER_INDUSTRY }
 	ai_will_do = {
 		factor = 3
@@ -577,7 +576,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_reich_heir_question
 	icon = GFX_focus_generic_treaty
-	x = 30
+	x = 24
 	y = 0
 	cost = @sp_quick
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -592,7 +591,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_hidden_general_staff
 	icon = GFX_focus_generic_secret_service_agency
-	x = 29
+	x = 22
 	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_wpb_reich_heir_question }
@@ -613,7 +612,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_gliding_clubs
 	icon = GFX_focus_generic_pilot_training
-	x = 31
+	x = 24
 	y = 1
 	cost = @sp_quick
 	prerequisite = { focus = SP_wpb_reich_heir_question }
@@ -635,7 +634,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_civil_aviation_cover
 	icon = GFX_goal_generic_air_production
-	x = 31
+	x = 24
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_wpb_gliding_clubs }
@@ -662,7 +661,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_defy_versailles
 	icon = GFX_goal_generic_forceful_treaty
-	x = 30
+	x = 22
 	y = 3
 	cost = @sp_major
 	prerequisite = { focus = SP_wpb_hidden_general_staff }
@@ -705,7 +704,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_fulfilment_policy
 	icon = GFX_focus_generic_diplomatic_treaty
-	x = 33
+	x = 26
 	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_wpb_reich_heir_question }
@@ -741,7 +740,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_wpb_remilitarisation
 	icon = GFX_goal_generic_position_armies
-	x = 30
+	x = 22
 	y = 4
 	cost = @sp_quick
 	prerequisite = { focus = SP_wpb_defy_versailles }

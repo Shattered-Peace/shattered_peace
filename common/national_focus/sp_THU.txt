@@ -31,6 +31,8 @@ focus_tree = {
 	shared_focus = SP_wpb_count_factories
 	shared_focus = SP_wpb_reich_heir_question
 	shared_focus = SP_mil_state_army
+	shared_focus = SP_mil_imperial_air_veterans
+	shared_focus = SP_mil_high_seas_fleet_remnant
 	shared_focus = SP_dq_german_question
 
 	focus = {
