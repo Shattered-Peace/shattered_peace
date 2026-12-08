@@ -1,0 +1,222 @@
+# Shattered Peace: shared decisions of stage 3 (RANCANGAN.md 14.5 B and C).
+
+##### Projects Across the Borders (14.5 B) #####
+# The proposer pays 75 political power. Every other owner of a project state is asked (event); if anyone
+# refuses, the project still runs but with a smaller result, and the one who refused loses legitimacy.
+sp_cross_border_projects = {
+
+	sp_project_mittelland = {
+		icon = generic_construction
+		visible = {
+			NOT = { has_global_flag = sp_project_mittelland_begun }
+			OR = {
+				owns_state = 57
+				owns_state = 59
+				owns_state = 64
+			}
+		}
+		available = {
+			57 = {
+				owner = {
+					sp_is_german_fragment = yes
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			59 = {
+				owner = {
+					sp_is_german_fragment = yes
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			64 = {
+				owner = {
+					sp_is_german_fragment = yes
+					NOT = { has_war_with = ROOT }
+				}
+			}
+		}
+		cost = 75
+		days_remove = 180
+		complete_effect = {
+			sp_begin_project_mittelland = yes
+		}
+		remove_effect = {
+			sp_finish_project_mittelland = yes
+		}
+		ai_will_do = {
+			factor = 5
+		}
+	}
+
+	sp_project_hafraba = {
+		icon = generic_construction
+		visible = {
+			NOT = { has_global_flag = sp_project_hafraba_begun }
+			OR = {
+				owns_state = 58
+				owns_state = 59
+				owns_state = 55
+				owns_state = 978
+			}
+		}
+		available = {
+			58 = {
+				owner = {
+					sp_is_german_fragment = yes
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			59 = {
+				owner = {
+					sp_is_german_fragment = yes
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			55 = {
+				owner = {
+					sp_is_german_fragment = yes
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			978 = {
+				owner = {
+					sp_is_german_fragment = yes
+					NOT = { has_war_with = ROOT }
+				}
+			}
+		}
+		cost = 75
+		days_remove = 240
+		complete_effect = {
+			sp_begin_project_hafraba = yes
+		}
+		remove_effect = {
+			sp_finish_project_hafraba = yes
+		}
+		ai_will_do = {
+			factor = 5
+		}
+	}
+
+	sp_project_elbe = {
+		icon = generic_construction
+		visible = {
+			NOT = { has_global_flag = sp_project_elbe_begun }
+			OR = {
+				owns_state = 65
+				owns_state = 58
+			}
+		}
+		available = {
+			65 = {
+				owner = {
+					sp_is_german_fragment = yes
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			58 = {
+				owner = {
+					sp_is_german_fragment = yes
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			country_exists = CZE
+			CZE = { NOT = { has_war_with = ROOT } }
+		}
+		cost = 75
+		days_remove = 120
+		complete_effect = {
+			sp_begin_project_elbe = yes
+		}
+		remove_effect = {
+			sp_finish_project_elbe = yes
+		}
+		ai_will_do = {
+			factor = 5
+		}
+	}
+
+}
+
+##### Versailles (14.5 C), after 13.1 D5b "The Policy of Fulfilment" #####
+sp_versailles = {
+
+	# The Locarno Treaty of 1925 guaranteed the borders between Germany, France and Belgium.
+	sp_new_locarno = {
+		icon = generic_political_address
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			if = {
+				limit = { country_exists = FRA }
+				FRA = { add_opinion_modifier = { target = ROOT modifier = sp_new_locarno } }
+			}
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = ROOT modifier = sp_new_locarno } }
+			}
+			if = {
+				limit = {
+					OR = {
+						is_neighbor_of = FRA
+						is_neighbor_of = BEL
+						is_neighbor_of = HOL
+					}
+				}
+				if = {
+					limit = { country_exists = FRA }
+					FRA = { give_guarantee = ROOT }
+				}
+				if = {
+					limit = { country_exists = ENG }
+					ENG = { give_guarantee = ROOT }
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# The Dawes Plan of 1924 and the Young Plan of 1929 lightened the bill. Heir of the Reich only.
+	sp_request_reparation_relief = {
+		icon = generic_consumer_goods
+		visible = {
+			OR = {
+				has_idea = sp_reparation_debt
+				has_idea = sp_reparation_debt_reduced
+			}
+		}
+		cost = 75
+		days_re_enable = 365
+		complete_effect = {
+			sp_reduce_reparation_debt = yes
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# The Geneva Disarmament Conference of 1932 to 1934. One step lighter each year: Shackles become
+	# Shadow, and Shadow goes.
+	sp_disarmament_conference = {
+		icon = generic_break_treaty
+		visible = {
+			sp_has_versailles_limits = yes
+		}
+		cost = 100
+		days_re_enable = 365
+		complete_effect = {
+			if = {
+				limit = {
+					OR = {
+						has_idea = sp_versailles_shackles
+						has_idea = sp_versailles_shackles_eased
+					}
+				}
+				sp_ease_shackles_to_shadow = yes
+			}
+			else = {
+				sp_remove_versailles = yes
+				custom_effect_tooltip = sp_conscription_unlocked_tt
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+}

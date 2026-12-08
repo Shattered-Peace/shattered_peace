@@ -17,3 +17,19 @@ sp_test_tools = {
 		sp_is_german_fragment = yes
 	}
 }
+
+# RANCANGAN.md 14.5 B, unlocked by 13.1 C6 "Projects Across the Borders".
+sp_cross_border_projects = {
+	icon = generic_construction
+	visible = {
+		has_completed_focus = SP_wpb_cross_border_projects
+	}
+}
+
+# RANCANGAN.md 14.5 C, unlocked by 13.1 D5b "The Policy of Fulfilment".
+sp_versailles = {
+	icon = generic_break_treaty
+	visible = {
+		has_completed_focus = SP_wpb_fulfilment_policy
+	}
+}

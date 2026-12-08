@@ -1,0 +1,208 @@
+# Shattered Peace: the cross-border projects (RANCANGAN.md 14.5 B, stage 3).
+
+sp_begin_project_mittelland = {
+	set_global_flag = sp_project_mittelland_begun
+	set_country_flag = sp_project_mittelland_accepted
+	custom_effect_tooltip = sp_project_mittelland_begin_tt
+	hidden_effect = {
+		every_country = {
+			limit = {
+				NOT = { tag = ROOT }
+				OR = {
+					owns_state = 57
+					owns_state = 59
+					owns_state = 64
+				}
+			}
+			set_country_flag = sp_project_mittelland_asked
+			country_event = { id = sp_ger.26 days = 1 }
+		}
+	}
+}
+
+sp_finish_project_mittelland = {
+	custom_effect_tooltip = sp_project_mittelland_finish_tt
+	hidden_effect = {
+		set_global_flag = sp_project_mittelland_built
+		every_country = {
+			limit = {
+				has_country_flag = sp_project_mittelland_accepted
+				sp_is_german_fragment = yes
+			}
+			every_owned_state = {
+				limit = {
+					OR = { state = 57 state = 59 state = 64 }
+					infrastructure < 5
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			if = {
+				limit = { NOT = { any_country = { has_country_flag = sp_project_mittelland_refused } } }
+				add_to_variable = { sp_ref_max_eff = 0.03 }
+				sp_ensure_postwar_reforms = yes
+				sp_lean_unity = yes
+				set_temp_variable = { sp_legit_change = 3 }
+				sp_add_legitimacy = yes
+			}
+			else = {
+				set_temp_variable = { sp_legit_change = 1 }
+				sp_add_legitimacy = yes
+			}
+		}
+		every_country = {
+			limit = {
+				OR = {
+					has_country_flag = sp_project_mittelland_accepted
+					has_country_flag = sp_project_mittelland_refused
+					has_country_flag = sp_project_mittelland_asked
+				}
+			}
+			clr_country_flag = sp_project_mittelland_accepted
+			clr_country_flag = sp_project_mittelland_refused
+			clr_country_flag = sp_project_mittelland_asked
+		}
+	}
+}
+
+sp_begin_project_hafraba = {
+	set_global_flag = sp_project_hafraba_begun
+	set_country_flag = sp_project_hafraba_accepted
+	custom_effect_tooltip = sp_project_hafraba_begin_tt
+	hidden_effect = {
+		every_country = {
+			limit = {
+				NOT = { tag = ROOT }
+				OR = {
+					owns_state = 58
+					owns_state = 59
+					owns_state = 55
+					owns_state = 978
+				}
+			}
+			set_country_flag = sp_project_hafraba_asked
+			country_event = { id = sp_ger.111 days = 1 }
+		}
+	}
+}
+
+sp_finish_project_hafraba = {
+	custom_effect_tooltip = sp_project_hafraba_finish_tt
+	hidden_effect = {
+		set_global_flag = sp_project_hafraba_built
+		every_country = {
+			limit = {
+				has_country_flag = sp_project_hafraba_accepted
+				sp_is_german_fragment = yes
+			}
+			every_owned_state = {
+				limit = {
+					OR = { state = 58 state = 59 state = 55 state = 978 }
+					infrastructure < 5
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			if = {
+				limit = { NOT = { any_country = { has_country_flag = sp_project_hafraba_refused } } }
+				sp_lean_unity = yes
+				set_temp_variable = { sp_legit_change = 3 }
+				sp_add_legitimacy = yes
+			}
+			else = {
+				set_temp_variable = { sp_legit_change = 1 }
+				sp_add_legitimacy = yes
+			}
+		}
+		every_country = {
+			limit = {
+				OR = {
+					has_country_flag = sp_project_hafraba_accepted
+					has_country_flag = sp_project_hafraba_refused
+					has_country_flag = sp_project_hafraba_asked
+				}
+			}
+			clr_country_flag = sp_project_hafraba_accepted
+			clr_country_flag = sp_project_hafraba_refused
+			clr_country_flag = sp_project_hafraba_asked
+		}
+	}
+}
+
+sp_begin_project_elbe = {
+	set_global_flag = sp_project_elbe_begun
+	set_country_flag = sp_project_elbe_accepted
+	custom_effect_tooltip = sp_project_elbe_begin_tt
+	hidden_effect = {
+		every_country = {
+			limit = {
+				NOT = { tag = ROOT }
+				OR = {
+					owns_state = 65
+					owns_state = 58
+				}
+			}
+			set_country_flag = sp_project_elbe_asked
+			country_event = { id = sp_ger.112 days = 1 }
+		}
+		CZE = {
+			set_country_flag = sp_project_elbe_asked
+			country_event = { id = sp_ger.112 days = 1 }
+		}
+	}
+}
+
+sp_finish_project_elbe = {
+	custom_effect_tooltip = sp_project_elbe_finish_tt
+	hidden_effect = {
+		set_global_flag = sp_project_elbe_built
+		every_country = {
+			limit = {
+				has_country_flag = sp_project_elbe_accepted
+				sp_is_german_fragment = yes
+			}
+			every_owned_state = {
+				limit = {
+					OR = { state = 65 state = 58 }
+					infrastructure < 5
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			if = {
+				limit = { NOT = { any_country = { has_country_flag = sp_project_elbe_refused } } }
+				add_to_variable = { sp_ref_trade = 0.10 }
+				sp_ensure_postwar_reforms = yes
+				if = {
+					limit = { country_exists = CZE }
+					CZE = { add_opinion_modifier = { target = PREV modifier = sp_elbe_partner } }
+				}
+			}
+			else = {
+				set_temp_variable = { sp_legit_change = 1 }
+				sp_add_legitimacy = yes
+			}
+		}
+		every_country = {
+			limit = {
+				OR = {
+					has_country_flag = sp_project_elbe_accepted
+					has_country_flag = sp_project_elbe_refused
+					has_country_flag = sp_project_elbe_asked
+				}
+			}
+			clr_country_flag = sp_project_elbe_accepted
+			clr_country_flag = sp_project_elbe_refused
+			clr_country_flag = sp_project_elbe_asked
+		}
+	}
+}

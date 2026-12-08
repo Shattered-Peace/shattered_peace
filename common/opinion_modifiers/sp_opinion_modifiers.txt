@@ -89,4 +89,12 @@ opinion_modifiers = {
 	sp_seeckt_mourned = {		# sp_ger.32, only after 13.2 L3b
 		value = -5
 	}
+
+	##### Stage 3: shared decisions (RANCANGAN.md 14.5 B and C) #####
+	sp_new_locarno = {			# a new Locarno conference
+		value = 20
+	}
+	sp_elbe_partner = {			# the Elbe waterway, Czechoslovakia's opinion of its German partners
+		value = 15
+	}
 }

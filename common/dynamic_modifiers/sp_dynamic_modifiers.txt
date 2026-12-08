@@ -40,7 +40,8 @@ sp_postwar_reforms = {
 	production_factory_start_efficiency_factor = sp_ref_start_eff	# C1 Counting What Is Left
 	industrial_capacity_factory = sp_ref_output					# C4 Electricity for All
 	planning_speed = sp_ref_planning							# D2 The Hidden General Staff
-	trade_opinion_factor = sp_ref_trade							# A6 Towards a Common Mark
+	trade_opinion_factor = sp_ref_trade							# A6 Towards a Common Mark, the Elbe waterway
+	production_factory_max_efficiency_factor = sp_ref_max_eff	# the Mittelland Canal (14.5 B)
 }
 
 # Shattered Peace: 13.1 A5 "Seek Foreign Credit". Stability follows how the lender (the United

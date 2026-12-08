@@ -675,3 +675,127 @@ country_event = {
 		}
 	}
 }
+
+##### sp_ger.26, .111, .112  Projects Across the Borders (14.5 B; FROM proposed the project) #####
+# The design has one event (sp_ger.26) for every project; .111 and .112 are the same event for the
+# HaFraBa motorway and the Elbe waterway, so that two projects can be asked at once.
+
+country_event = {
+	id = sp_ger.26
+	title = sp_ger.26.t
+	desc = sp_ger.26.desc
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.26.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				add = 20
+				has_opinion = { target = FROM value > 0 }
+			}
+			modifier = {
+				add = -40
+				has_opinion = { target = FROM value < -20 }
+			}
+			modifier = {
+				factor = 0.5
+				has_country_flag = sp_stays_independent
+			}
+		}
+		set_country_flag = sp_project_mittelland_accepted
+		custom_effect_tooltip = sp_ger.26.a_tt
+	}
+	option = {
+		name = sp_ger.26.b
+		ai_chance = { factor = 30 }
+		set_country_flag = sp_project_mittelland_refused
+		if = {
+			limit = { sp_is_german_fragment = yes }
+			set_temp_variable = { sp_legit_change = -2 }
+			sp_add_legitimacy = yes
+		}
+		custom_effect_tooltip = sp_ger.26.b_tt
+	}
+}
+
+country_event = {
+	id = sp_ger.111
+	title = sp_ger.111.t
+	desc = sp_ger.111.desc
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.26.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				add = 20
+				has_opinion = { target = FROM value > 0 }
+			}
+			modifier = {
+				add = -40
+				has_opinion = { target = FROM value < -20 }
+			}
+			modifier = {
+				factor = 0.5
+				has_country_flag = sp_stays_independent
+			}
+		}
+		set_country_flag = sp_project_hafraba_accepted
+		custom_effect_tooltip = sp_ger.26.a_tt
+	}
+	option = {
+		name = sp_ger.26.b
+		ai_chance = { factor = 30 }
+		set_country_flag = sp_project_hafraba_refused
+		if = {
+			limit = { sp_is_german_fragment = yes }
+			set_temp_variable = { sp_legit_change = -2 }
+			sp_add_legitimacy = yes
+		}
+		custom_effect_tooltip = sp_ger.26.b_tt
+	}
+}
+
+country_event = {
+	id = sp_ger.112
+	title = sp_ger.112.t
+	desc = sp_ger.112.desc
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.26.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				add = 20
+				has_opinion = { target = FROM value > 0 }
+			}
+			modifier = {
+				add = -40
+				has_opinion = { target = FROM value < -20 }
+			}
+			modifier = {
+				factor = 0.5
+				has_country_flag = sp_stays_independent
+			}
+		}
+		set_country_flag = sp_project_elbe_accepted
+		custom_effect_tooltip = sp_ger.26.a_tt
+	}
+	option = {
+		name = sp_ger.26.b
+		ai_chance = { factor = 30 }
+		set_country_flag = sp_project_elbe_refused
+		if = {
+			limit = { sp_is_german_fragment = yes }
+			set_temp_variable = { sp_legit_change = -2 }
+			sp_add_legitimacy = yes
+		}
+		custom_effect_tooltip = sp_ger.26.b_tt
+	}
+}
