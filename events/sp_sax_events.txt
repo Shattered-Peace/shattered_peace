@@ -196,6 +196,11 @@ country_event = {
 			limit = { has_idea = sp_fragile_throne }
 			remove_ideas = sp_fragile_throne
 		}
+		if = {
+			limit = { check_variable = { num_owned_states < 2 } }
+			if = { limit = { has_character = SAX_george_of_saxony } retire_character = SAX_george_of_saxony }
+			if = { limit = { has_character = SP_SAX_friedrich_christian } retire_character = SP_SAX_friedrich_christian }
+		}
 		custom_effect_tooltip = sp_ger.29.a_tt
 		hidden_effect = {
 			country_event = { id = sp_ger.29 days = 1 }
@@ -232,6 +237,11 @@ country_event = {
 			hidden_effect = {
 				SOV = { send_equipment = { equipment = infantry_equipment amount = 1500 target = ROOT } }
 			}
+		}
+		if = {
+			limit = { check_variable = { num_owned_states < 2 } }
+			if = { limit = { has_character = SAX_george_of_saxony } retire_character = SAX_george_of_saxony }
+			if = { limit = { has_character = SP_SAX_friedrich_christian } retire_character = SP_SAX_friedrich_christian }
 		}
 		custom_effect_tooltip = sp_ger.29.a_tt
 		hidden_effect = {
@@ -487,6 +497,7 @@ country_event = {
 		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_augustus_legacy } }
 		set_country_flag = sp_prefers_saxony
 		custom_effect_tooltip = sp_sax.13.a_tt
+		hidden_effect = { sp_update_german_translator = yes }
 		random = {
 			chance = 50
 			give_guarantee = FROM
@@ -651,7 +662,7 @@ country_event = {
 	immediate = {
 		if = {
 			limit = { has_country_leader = { character = SAX_george_of_saxony } }
-			country_event = { id = sp_ger.35 days = 1 }
+			country_event = { id = sp_ger.35 }
 		}
 	}
 }
@@ -667,9 +678,19 @@ country_event = {
 			limit = {
 				has_government = neutrality
 				NOT = { has_country_flag = sp_regime_changed }
-				has_civil_war = no
 			}
-			country_event = { id = sp_sax.6 }
+			if = {
+				limit = {
+					has_civil_war = no
+					has_war = no
+					is_subject = no
+					communism > 0.19
+				}
+				country_event = { id = sp_sax.6 }
+			}
+			else = {
+				country_event = { id = sp_sax.103 days = 90 }
+			}
 		}
 	}
 }
@@ -681,9 +702,44 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
-		random_other_country = {
-			limit = { has_country_flag = sp_south_league_leader }
-			country_event = { id = sp_sax.16 days = 3 }
+		if = {
+			limit = { is_subject = no }
+			random_other_country = {
+				limit = {
+					has_country_flag = sp_south_league_leader
+					NOT = { has_war_with = ROOT }
+				}
+				country_event = { id = sp_sax.16 days = 3 }
+			}
+		}
+	}
+}
+
+# A year after sp_ger.35 option 2 (the regency): if Saxony is still a monarchy, Friedrich Christian is
+# crowned and the monarchy path reopens (13.6 SM3a, SM3b).
+country_event = {
+	id = sp_sax.105
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_government = neutrality
+				NOT = { has_country_flag = sp_regime_changed }
+			}
+			set_country_flag = sp_sax_crown_settled
+			if = {
+				limit = { NOT = { has_completed_focus = SP_SAX_priest_king } }
+				unlock_national_focus = SP_SAX_priest_king
+			}
+			if = {
+				limit = {
+					NOT = { has_completed_focus = SP_SAX_georg_accepts_the_crown }
+					NOT = { has_completed_focus = SP_SAX_throne_for_friedrich_christian }
+				}
+				unlock_national_focus = SP_SAX_throne_for_friedrich_christian
+			}
 		}
 	}
 }

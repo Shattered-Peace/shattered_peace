@@ -58,9 +58,15 @@ sp_remember_old_regime = {
 }
 
 # sp_ger.29: the loyalists of the old regime rise. An uprising of the hard path (country flag
-# sp_large_uprising) splits the state more evenly than a coup.
+# sp_large_uprising) splits the state more evenly than a coup. A country that owns only one state cannot
+# be split: vanilla never starts a civil war there (common/decisions/political_decisions.txt,
+# ignite_the_fascist_civil_war_single_state), so the loyalists resist instead (sp_loyalist_resistance).
 sp_civil_war_of_old_regime = {
 	if = {
+		limit = { check_variable = { num_owned_states < 2 } }
+		add_timed_idea = { idea = sp_loyalist_resistance days = 180 }
+	}
+	else_if = {
 		limit = { has_country_flag = sp_old_regime_neutrality }
 		if = {
 			limit = { has_country_flag = sp_large_uprising }

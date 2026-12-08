@@ -13,6 +13,7 @@
  SP_SAX_regime_change_rules_tt: "Opens three paths: monarchy, democracy and communism. Changing the government takes §Y40%§! support for that ideology to happen peacefully; with §Y20–40%§! it is a §Rcoup§! and the old regime's loyalists rise in a civil war. Once one path has changed the government, the others close."
  SP_SAX_king_settled_tt: "The question of the crown is settled: Georg has accepted it, or Friedrich Christian has taken it"
  SP_SAX_georg_reigns_tt: "King Georg still reigns"
+ SP_SAX_red_path_open_tt: "Saxony is communist, or no other path has changed the government yet"
  SP_SAX_dresden_congress_tt: "German monarchies are §Gmore likely§! to attend a §YCongress of Princes§! hosted by Saxony."
  SP_SAX_leader_chosen_later_tt: "Heinrich Brandler leads for now. The councils choose their leader in §YBrandler or Ulbricht?§!."
  SP_SAX_opens_revolution_tt: "Prepares the road of the §YRevolution§! (The German Question), with Dresden as a candidate for the red capital."
@@ -152,4 +153,4 @@
  sp_ger.35.desc: "King Georg has drowned while swimming in a lake. The king who never wanted the throne leaves a grieving people and a country that is once more unsure of its way."
  sp_ger.35.a: "The throne passes to Friedrich Christian."
  sp_ger.35.b: "Perhaps this is a sign that the age of kings is over."
- sp_ger.35.b_tt: "Friedrich Christian governs as regent. For §Y365§! days, §YThe Saxon Constitution§! and §YThe Workers' Government§! need no §Y40%§! support."
+ sp_ger.35.b_tt: "Friedrich Christian governs as regent. For §Y365§! days, §YThe Saxon Constitution§! and §YThe Workers' Government§! need no §Y40%§! support. If neither has happened by then, Friedrich Christian is crowned and the monarchy path reopens."

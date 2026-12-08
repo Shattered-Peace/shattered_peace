@@ -817,7 +817,7 @@ country_event = {
 					has_country_flag = sp_bay_held_premier
 				}
 			}
-			country_event = { id = sp_bay.7 days = 1 }
+			country_event = { id = sp_bay.7 }
 		}
 	}
 }

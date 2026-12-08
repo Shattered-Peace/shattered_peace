@@ -860,6 +860,13 @@ focus_tree = {
 		prerequisite = { focus = SP_SAX_legacy_of_red_saxony }
 		available = {
 			country_exists = SOV
+			custom_trigger_tooltip = {
+				tooltip = SP_SAX_red_path_open_tt
+				OR = {
+					has_government = communism
+					NOT = { has_country_flag = sp_regime_changed }
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {

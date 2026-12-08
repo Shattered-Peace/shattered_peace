@@ -828,7 +828,14 @@ country_event = {
 country_event = {
 	id = sp_ger.29
 	title = sp_ger.29.t
-	desc = sp_ger.29.desc
+	desc = {
+		text = sp_ger.29.desc
+		trigger = { check_variable = { num_owned_states > 1 } }
+	}
+	desc = {
+		text = sp_ger.29.desc_small
+		trigger = { check_variable = { num_owned_states < 2 } }
+	}
 	picture = GFX_news_event_ger_civil_war
 	is_triggered_only = yes
 
@@ -1068,6 +1075,9 @@ country_event = {
 		retire_character = SAX_george_of_saxony
 		set_country_flag = { flag = sp_sax_throne_open days = 365 }
 		custom_effect_tooltip = sp_ger.35.b_tt
+		hidden_effect = {
+			country_event = { id = sp_sax.105 days = 365 }
+		}
 	}
 }
 

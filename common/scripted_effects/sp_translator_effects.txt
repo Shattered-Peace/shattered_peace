@@ -62,6 +62,19 @@ sp_update_german_translator = {
 			LIT = { set_variable = { sp_germany = PREV } }
 		}
 	}
+	# Saxony SL5 (sp_sax.13): a Poland that chose the old friends from Dresden looks to the owner of Sachsen.
+	if = {
+		limit = {
+			country_exists = POL
+			POL = { has_country_flag = sp_prefers_saxony }
+			65 = { owner = { sp_is_german_fragment = yes } }
+		}
+		65 = {
+			owner = {
+				POL = { set_variable = { sp_germany = PREV } }
+			}
+		}
+	}
 	every_country = {
 		limit = {
 			sp_is_german_fragment = yes
