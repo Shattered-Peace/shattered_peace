@@ -63,6 +63,14 @@ sp_add_democratic_legitimacy = {
 
 # Ranks the German states that still exist. Ties go to the lower sp_state_order.
 sp_update_legitimacy_standings = {
+	# A German state that appeared during the game (the side of a civil war) starts with low values.
+	every_country = {
+		limit = {
+			sp_is_german_fragment = yes
+			NOT = { has_variable = sp_state_order }
+		}
+		sp_init_new_german_state = yes
+	}
 	every_country = {
 		limit = { sp_is_german_fragment = yes }
 		set_variable = { sp_legitimacy_rank = 1 }
@@ -81,4 +89,20 @@ sp_update_legitimacy_standings = {
 		}
 	}
 	sp_update_german_translator = yes	# the leader of the standings may have changed (16.3)
+}
+
+# A German state that did not exist on 1 January 1936, such as the new side of a civil war: legitimacy 15,
+# last in ties, in the middle of the Particularism and Unity balance.
+sp_init_new_german_state = {
+	set_variable = { sp_legitimacy = 15 }
+	set_variable = { sp_state_order = 12 }
+	set_variable = { sp_legitimacy_rank = 12 }
+	set_power_balance = {
+		id = sp_unity_balance
+		left_side = sp_particularism_side
+		right_side = sp_unity_side
+		set_value = 0
+	}
+	set_variable = { sp_unity = 0 }
+	sp_start_unity_balance = yes
 }

@@ -660,7 +660,7 @@ shared_focus = {
 		factor = 1
 		modifier = {
 			factor = 3
-			num_owned_states < 3
+			check_variable = { num_owned_states < 3 }
 		}
 	}
 	completion_reward = {

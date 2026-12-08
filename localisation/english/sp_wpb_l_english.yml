@@ -106,3 +106,8 @@
  sp_disarmament_conference: "The Disarmament Conference"
  sp_disarmament_conference_desc: "The Geneva Disarmament Conference of 1932 to 1934 debated equal rights for Germany. Each conference loosens our Versailles limits by one step: the Shackles become the Shadow, and the Shadow goes."
  sp_elbe_partner: "Partner on the Elbe"
+
+ # Review fixes (stage 3)
+ sp_add_civilian_factory_tt: "§G+1§! Civilian Factory (with a building slot) in one of our states."
+ sp_add_dockyard_tt: "§G+1§! Dockyard (with a building slot) in one of our coastal states."
+ sp_autonomy_german_state: "Autonomous German State"

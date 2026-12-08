@@ -494,7 +494,7 @@ country_event = {
 			name = sp_ger.104.b
 			cost_reduction = 0.5
 			uses = 1
-			category = cat_trade_interdiction
+			category = naval_doctrine
 		}
 	}
 }

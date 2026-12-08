@@ -171,7 +171,7 @@ sp_crown_the_kaiser = {
 			puppet = PREV
 			set_autonomy = {
 				target = PREV
-				autonomy_state = autonomy_dominion
+				autonomy_state = sp_autonomy_german_state
 			}
 		}
 	}
@@ -208,7 +208,10 @@ sp_found_central_council = {
 		limit = { NOT = { has_global_flag = sp_council_exists } }
 		set_global_flag = sp_council_exists
 		set_country_flag = sp_council_founder
-		create_faction = sp_red_front
+		if = {
+			limit = { is_in_faction = no }
+			create_faction = sp_red_front
+		}
 		custom_effect_tooltip = sp_central_council_founded_tt
 	}
 	else = {
@@ -253,6 +256,7 @@ sp_simultaneous_uprising = {
 			start_civil_war = {
 				ideology = communism
 				size = 0.5
+				sp_init_new_german_state = yes	# runs on the new side
 			}
 		}
 	}
@@ -280,7 +284,7 @@ sp_join_unification_leader = {
 			puppet = ROOT
 			set_autonomy = {
 				target = ROOT
-				autonomy_state = autonomy_dominion
+				autonomy_state = sp_autonomy_german_state
 			}
 		}
 	}
