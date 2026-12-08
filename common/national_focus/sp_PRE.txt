@@ -38,7 +38,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_regency_council
 		icon = GFX_focus_generic_advisors
-		x = -50
+		x = -26
 		y = 0
 		cost = @sp_quick
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -54,9 +54,10 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_three_prussias
 		icon = GFX_focus_GER_prussian_legacy
-		x = -31
-		y = 0
+		x = -19
+		y = 1
 		cost = @sp_quick
+		prerequisite = { focus = SP_PRE_regency_council }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
 			factor = 4
@@ -69,9 +70,10 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_where_prussia_faces
 		icon = GFX_goal_generic_improve_relations
-		x = -16
-		y = 0
+		x = -8
+		y = 1
 		cost = @sp_quick
+		prerequisite = { focus = SP_PRE_regency_council }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 3
@@ -84,7 +86,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_berlin_olympics
 		icon = GFX_focus_generic_public_meetings
-		x = -39
+		x = -26
 		y = 1
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_regency_council }
@@ -108,9 +110,10 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_count_the_reichswehr
 		icon = GFX_goal_generic_allies_build_infantry
-		x = -4
-		y = 0
+		x = -14
+		y = 2
 		cost = @sp_quick
+		prerequisite = { focus = SP_PRE_three_prussias }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			factor = 4
@@ -124,7 +127,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_future_of_the_regency
 		icon = GFX_focus_generic_support_the_left_right
-		x = -50
+		x = -38
 		y = 1
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_regency_council }
@@ -140,7 +143,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_call_from_doorn
 		icon = GFX_focus_generic_phone
-		x = -57
+		x = -45
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_future_of_the_regency }
@@ -174,7 +177,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_return_of_wilhelm_ii
 		icon = GFX_focus_ger_return_of_the_kaiser
-		x = -58
+		x = -46
 		y = 3
 		cost = @sp_major
 		prerequisite = { focus = SP_PRE_call_from_doorn }
@@ -222,7 +225,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_crown_prince_takes_throne
 		icon = GFX_focus_generic_monarchy_1
-		x = -56
+		x = -42
 		y = 3
 		cost = @sp_major
 		prerequisite = { focus = SP_PRE_call_from_doorn }
@@ -269,7 +272,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_absolute_monarchy
 		icon = GFX_focus_generic_monarchy_2
-		x = -58
+		x = -47
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_return_of_wilhelm_ii focus = SP_PRE_crown_prince_takes_throne }
@@ -302,7 +305,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_constitutional_monarchy
 		icon = GFX_focus_generic_monarchist_sentiment
-		x = -56
+		x = -44
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_return_of_wilhelm_ii focus = SP_PRE_crown_prince_takes_throne }
@@ -353,7 +356,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_guard_restored
 		icon = GFX_goal_generic_special_forces
-		x = -57
+		x = -46
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_absolute_monarchy focus = SP_PRE_constitutional_monarchy }
@@ -381,7 +384,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_kaiser_for_all_germany
 		icon = GFX_focus_ger_revive_kaiserreich
-		x = -57
+		x = -46
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_guard_restored }
@@ -409,7 +412,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_trust_of_the_junkers
 		icon = GFX_focus_generic_farmland
-		x = -60
+		x = -48
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_absolute_monarchy }
@@ -426,7 +429,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_parties_may_campaign
 		icon = GFX_focus_generic_election
-		x = -52
+		x = -39
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_future_of_the_regency }
@@ -457,7 +460,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_return_of_otto_braun
 		icon = GFX_goal_support_democracy
-		x = -52
+		x = -39
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_parties_may_campaign }
@@ -488,7 +491,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_constitution_of_1920
 		icon = GFX_focus_generic_universal_suffrage
-		x = -53
+		x = -40
 		y = 4
 		cost = @sp_major
 		prerequisite = { focus = SP_PRE_return_of_otto_braun }
@@ -539,7 +542,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_general_strike
 		icon = GFX_focus_generic_workers
-		x = -51
+		x = -38
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_return_of_otto_braun }
@@ -576,7 +579,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_bulwark_of_democracy
 		icon = GFX_focus_generic_democratic_europe
-		x = -52
+		x = -40
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_constitution_of_1920 focus = SP_PRE_general_strike }
@@ -604,7 +607,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_republican_police
 		icon = GFX_focus_generic_national_security
-		x = -52
+		x = -40
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_bulwark_of_democracy }
@@ -620,7 +623,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_towards_federation
 		icon = GFX_goal_generic_national_unity
-		x = -52
+		x = -40
 		y = 7
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_republican_police }
@@ -638,7 +641,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_shadow_of_kapp
 		icon = GFX_focus_generic_conspiracy
-		x = -47
+		x = -33
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_future_of_the_regency }
@@ -669,7 +672,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_national_directorate
 		icon = GFX_focus_generic_military_dictatorship
-		x = -48
+		x = -34
 		y = 3
 		cost = @sp_major
 		prerequisite = { focus = SP_PRE_shadow_of_kapp }
@@ -726,7 +729,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_ehrhardt_brigade
 		icon = GFX_goal_support_fascism
-		x = -46
+		x = -30
 		y = 3
 		cost = @sp_major
 		prerequisite = { focus = SP_PRE_shadow_of_kapp }
@@ -784,7 +787,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_society_ready_for_war
 		icon = GFX_focus_generic_full_social_mobilization
-		x = -47
+		x = -34
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_national_directorate focus = SP_PRE_ehrhardt_brigade }
@@ -808,7 +811,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_stahlhelm_militia
 		icon = GFX_focus_generic_fascist_troops
-		x = -49
+		x = -36
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_society_ready_for_war }
@@ -828,7 +831,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_towards_blood_and_iron
 		icon = GFX_goal_generic_major_war
-		x = -47
+		x = -34
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_society_ready_for_war }
@@ -845,7 +848,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_eastern_command
 		icon = GFX_goal_generic_position_armies
-		x = -45
+		x = -32
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_society_ready_for_war }
@@ -865,7 +868,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_red_cells_in_berlin
 		icon = GFX_goal_support_communism
-		x = -42
+		x = -28
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_future_of_the_regency }
@@ -906,7 +909,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_ties_to_comintern
 		icon = GFX_focus_generic_join_comintern
-		x = -42
+		x = -28
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_red_cells_in_berlin }
@@ -940,7 +943,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_bloody_may
 		icon = GFX_focus_generic_red_flags
-		x = -42
+		x = -28
 		y = 4
 		cost = @sp_quick
 		prerequisite = { focus = SP_PRE_ties_to_comintern }
@@ -964,7 +967,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_red_berlin_rises
 		icon = GFX_focus_GER_legacy_of_the_spartacus_league
-		x = -42
+		x = -28
 		y = 5
 		cost = @sp_major
 		prerequisite = { focus = SP_PRE_bloody_may }
@@ -1000,7 +1003,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_prussian_council_republic
 		icon = GFX_focus_generic_worker_administration
-		x = -42
+		x = -28
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_red_berlin_rises }
@@ -1021,7 +1024,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_towards_central_council
 		icon = GFX_focus_generic_spur_communist_revolutions
-		x = -42
+		x = -28
 		y = 7
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_prussian_council_republic }
@@ -1038,8 +1041,8 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_old_transit_rights
 		icon = GFX_goal_generic_military_deal
-		x = -36
-		y = 1
+		x = -23
+		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_three_prussias }
 		available = {
@@ -1060,8 +1063,8 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_rails_to_westphalia
 		icon = GFX_focus_generic_railroad
-		x = -36
-		y = 2
+		x = -23
+		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_old_transit_rights }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -1097,8 +1100,8 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_east_ruhr
 		icon = GFX_focus_generic_steel_mill
-		x = -37
-		y = 3
+		x = -24
+		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_rails_to_westphalia }
 		available = {
@@ -1120,10 +1123,10 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_westphalian_fortress
 		icon = GFX_goal_generic_fortify_city
-		x = -35
-		y = 3
+		x = -24
+		y = 5
 		cost = @sp_normal
-		prerequisite = { focus = SP_PRE_rails_to_westphalia }
+		prerequisite = { focus = SP_PRE_east_ruhr }
 		available = {
 			owns_state = 57
 		}
@@ -1149,8 +1152,8 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_osthilfe
 		icon = GFX_focus_generic_workers_and_farmers_rise
-		x = -32
-		y = 1
+		x = -19
+		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_three_prussias }
 		search_filters = { FOCUS_FILTER_STABILITY }
@@ -1166,8 +1169,8 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_fortress_konigsberg
 		icon = GFX_focus_generic_coastal_fort
-		x = -32
-		y = 2
+		x = -20
+		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_osthilfe }
 		available = {
@@ -1204,10 +1207,10 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_port_of_stettin
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = -28
-		y = 1
+		x = -18
+		y = 3
 		cost = @sp_normal
-		prerequisite = { focus = SP_PRE_three_prussias }
+		prerequisite = { focus = SP_PRE_osthilfe }
 		available = {
 			owns_state = 63
 		}
@@ -1232,8 +1235,8 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_berlin_industry
 		icon = GFX_goal_generic_construct_civ_factory
-		x = -26
-		y = 1
+		x = -16
+		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_three_prussias }
 		available = {
@@ -1260,8 +1263,8 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_reich_ministries
 		icon = GFX_focus_generic_improve_the_administration
-		x = -26
-		y = 2
+		x = -16
+		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_berlin_industry }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
@@ -1282,7 +1285,7 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_one_state
 		icon = GFX_goal_generic_national_unity
-		x = -34
+		x = -22
 		y = 4
 		cost = @sp_major
 		prerequisite = { focus = SP_PRE_rails_to_westphalia }
@@ -1319,8 +1322,8 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_sealed_trains
 		icon = GFX_focus_generic_railroad
-		x = -22
-		y = 1
+		x = -10
+		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_PRE_where_prussia_faces }
 		available = {
@@ -1338,8 +1341,8 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_danzig_crisis
 		icon = GFX_focus_GER_danzig_or_war
-		x = -22
-		y = 2
+		x = -11
+		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_sealed_trains }
 		available = {
@@ -1370,8 +1373,8 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_plebiscite_under_league
 		icon = GFX_focus_generic_league_of_nations
-		x = -23
-		y = 3
+		x = -12
+		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_danzig_crisis }
 		available = {
@@ -1394,8 +1397,8 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_spirit_of_rapallo
 		icon = GFX_focus_GER_SOV_treaty
-		x = -21
-		y = 3
+		x = -10
+		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_danzig_crisis }
 		available = {
@@ -1420,8 +1423,8 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_memel
 		icon = GFX_goal_generic_political_pressure
-		x = -19
-		y = 1
+		x = -6
+		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_where_prussia_faces }
 		available = {
@@ -1440,8 +1443,8 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_corridor_and_poznan
 		icon = GFX_goal_generic_more_territorial_claims
-		x = -22
-		y = 4
+		x = -12
+		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_plebiscite_under_league focus = SP_PRE_spirit_of_rapallo }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
@@ -1458,8 +1461,8 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_corridor_war
 		icon = GFX_focus_generic_attack_poland
-		x = -22
-		y = 5
+		x = -12
+		y = 6
 		cost = @sp_major
 		prerequisite = { focus = SP_PRE_corridor_and_poznan }
 		available = {
@@ -1494,10 +1497,10 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_katowice_question
 		icon = GFX_goal_generic_demand_territory
-		x = -16
-		y = 1
+		x = -8
+		y = 3
 		cost = @sp_quick
-		prerequisite = { focus = SP_PRE_where_prussia_faces }
+		prerequisite = { focus = SP_PRE_sealed_trains }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_BALANCE_OF_POWER }
 		ai_will_do = {
 			factor = 2
@@ -1510,10 +1513,10 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_doorn_and_the_hague
 		icon = GFX_focus_generic_influence_benelux
-		x = -14
-		y = 1
+		x = -4
+		y = 3
 		cost = @sp_quick
-		prerequisite = { focus = SP_PRE_where_prussia_faces }
+		prerequisite = { focus = SP_PRE_facing_france }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 2
@@ -1537,10 +1540,10 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_hanovers_neighbour
 		icon = GFX_focus_generic_royal_wedding
-		x = -12
-		y = 1
+		x = -4
+		y = 4
 		cost = @sp_normal
-		prerequisite = { focus = SP_PRE_where_prussia_faces }
+		prerequisite = { focus = SP_PRE_doorn_and_the_hague }
 		available = {
 			country_exists = HAN
 		}
@@ -1556,8 +1559,8 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_baltic_german_nobility
 		icon = GFX_focus_generic_baltic_sea_empire
-		x = -19
-		y = 2
+		x = -6
+		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_memel }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1573,8 +1576,8 @@ focus_tree = {
 	focus = {
 		id = SP_PRE_facing_france
 		icon = GFX_goal_generic_defence
-		x = -10
-		y = 1
+		x = -4
+		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_where_prussia_faces }
 		search_filters = { FOCUS_FILTER_POLITICAL }

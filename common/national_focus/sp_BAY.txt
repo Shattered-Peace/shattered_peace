@@ -38,7 +38,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_wittelsbach_throne
 		icon = GFX_focus_generic_monarchy_1
-		x = -50
+		x = -22
 		y = 0
 		cost = @sp_quick
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -54,9 +54,10 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_bavaria_for_bavarians
 		icon = GFX_focus_generic_happy_cheer
-		x = -33
-		y = 0
+		x = -17
+		y = 1
 		cost = @sp_quick
+		prerequisite = { focus = SP_BAY_wittelsbach_throne }
 		search_filters = { FOCUS_FILTER_BALANCE_OF_POWER }
 		ai_will_do = {
 			factor = 4
@@ -70,9 +71,10 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_looking_north_and_south
 		icon = GFX_goal_generic_improve_relations
-		x = -17
-		y = 0
+		x = -7
+		y = 1
 		cost = @sp_quick
+		prerequisite = { focus = SP_BAY_wittelsbach_throne }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 3
@@ -85,9 +87,10 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_royal_bavarian_army
 		icon = GFX_goal_generic_allies_build_infantry
-		x = -4
-		y = 0
+		x = -12
+		y = 2
 		cost = @sp_quick
+		prerequisite = { focus = SP_BAY_bavaria_for_bavarians }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			factor = 4
@@ -101,8 +104,8 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_lost_palatinate
 		icon = GFX_goal_generic_demand_territory
-		x = -24
-		y = 1
+		x = -10
+		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_looking_north_and_south }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -117,7 +120,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_future_of_the_kingdom
 		icon = GFX_focus_generic_support_the_left_right
-		x = -50
+		x = -32
 		y = 1
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_wittelsbach_throne }
@@ -133,7 +136,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_king_rupprecht
 		icon = GFX_focus_generic_monarchy_1
-		x = -57
+		x = -38
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_future_of_the_kingdom }
@@ -165,7 +168,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_absolute_monarchy
 		icon = GFX_focus_generic_monarchy_2
-		x = -58
+		x = -39
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_king_rupprecht }
@@ -210,7 +213,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_king_and_peoples_party
 		icon = GFX_focus_generic_monarchist_sentiment
-		x = -56
+		x = -36
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_king_rupprecht }
@@ -253,7 +256,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_crown_prince_albrecht
 		icon = GFX_focus_generic_royal_wedding
-		x = -57
+		x = -38
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_absolute_monarchy focus = SP_BAY_king_and_peoples_party }
@@ -270,7 +273,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_wittelsbach_emperor
 		icon = GFX_focus_ger_revive_kaiserreich
-		x = -57
+		x = -38
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_crown_prince_albrecht }
@@ -288,7 +291,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_throne_and_altar
 		icon = GFX_focus_generic_catholic_dominion
-		x = -60
+		x = -40
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_absolute_monarchy }
@@ -307,7 +310,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_bavarian_peoples_party
 		icon = GFX_focus_generic_election
-		x = -52
+		x = -33
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_future_of_the_kingdom }
@@ -337,7 +340,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_heinrich_held
 		icon = GFX_goal_support_democracy
-		x = -52
+		x = -33
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_bavarian_peoples_party }
@@ -368,7 +371,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_free_state_of_bavaria
 		icon = GFX_focus_generic_universal_suffrage
-		x = -53
+		x = -34
 		y = 4
 		cost = @sp_major
 		prerequisite = { focus = SP_BAY_heinrich_held }
@@ -404,7 +407,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_munich_general_strike
 		icon = GFX_focus_generic_workers
-		x = -51
+		x = -32
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_heinrich_held }
@@ -441,7 +444,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_peasants_league
 		icon = GFX_focus_generic_workers_and_farmers_rise
-		x = -52
+		x = -34
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_free_state_of_bavaria focus = SP_BAY_munich_general_strike }
@@ -466,7 +469,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_bavarian_federalism
 		icon = GFX_focus_generic_democratic_europe
-		x = -52
+		x = -34
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_peasants_league }
@@ -482,7 +485,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_towards_federation
 		icon = GFX_goal_generic_national_unity
-		x = -52
+		x = -34
 		y = 7
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_bavarian_federalism }
@@ -500,7 +503,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_epp_freikorps_legacy
 		icon = GFX_focus_generic_fascist_troops
-		x = -47
+		x = -28
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_future_of_the_kingdom }
@@ -530,7 +533,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_general_epp
 		icon = GFX_focus_generic_military_dictatorship
-		x = -48
+		x = -29
 		y = 3
 		cost = @sp_major
 		prerequisite = { focus = SP_BAY_epp_freikorps_legacy }
@@ -572,7 +575,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_black_front
 		icon = GFX_focus_generic_fascist_propaganda
-		x = -46
+		x = -26
 		y = 3
 		cost = @sp_major
 		prerequisite = { focus = SP_BAY_epp_freikorps_legacy }
@@ -615,7 +618,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_armed_society
 		icon = GFX_focus_generic_full_social_mobilization
-		x = -47
+		x = -29
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_general_epp focus = SP_BAY_black_front }
@@ -634,7 +637,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_crush_the_reds
 		icon = GFX_goal_generic_war_with_comintern
-		x = -48
+		x = -30
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_armed_society }
@@ -651,7 +654,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_towards_blood_and_iron
 		icon = GFX_goal_generic_major_war
-		x = -46
+		x = -28
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_armed_society }
@@ -668,7 +671,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_southern_hegemony
 		icon = GFX_goal_generic_military_sphere
-		x = -46
+		x = -28
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_towards_blood_and_iron }
@@ -697,7 +700,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_memories_of_april_1919
 		icon = GFX_goal_support_communism
-		x = -42
+		x = -24
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_future_of_the_kingdom }
@@ -727,7 +730,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_poets_of_the_revolution
 		icon = GFX_focus_generic_printing_press
-		x = -42
+		x = -24
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_memories_of_april_1919 }
@@ -751,7 +754,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_ties_to_comintern
 		icon = GFX_focus_generic_join_comintern
-		x = -42
+		x = -24
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_poets_of_the_revolution }
@@ -785,7 +788,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_second_soviet_republic
 		icon = GFX_focus_generic_spur_communist_revolutions
-		x = -42
+		x = -24
 		y = 5
 		cost = @sp_major
 		prerequisite = { focus = SP_BAY_ties_to_comintern }
@@ -821,7 +824,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_munich_council
 		icon = GFX_focus_generic_worker_administration
-		x = -42
+		x = -24
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_second_soviet_republic }
@@ -841,7 +844,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_towards_central_council
 		icon = GFX_focus_generic_communist
-		x = -42
+		x = -24
 		y = 7
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_munich_council }
@@ -858,8 +861,8 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_concordat_1924
 		icon = GFX_focus_generic_pope
-		x = -37
-		y = 1
+		x = -22
+		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_bavaria_for_bavarians }
 		search_filters = { FOCUS_FILTER_STABILITY }
@@ -877,8 +880,8 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_cardinal_faulhaber
 		icon = GFX_focus_generic_catholic_dominion
-		x = -38
-		y = 2
+		x = -22
+		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_BAY_concordat_1924 }
 		search_filters = { FOCUS_FILTER_STABILITY }
@@ -893,8 +896,8 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_walchensee
 		icon = GFX_focus_generic_hydroelectric_energy
-		x = -34
-		y = 1
+		x = -19
+		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_bavaria_for_bavarians }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -913,8 +916,8 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_bmw_in_munich
 		icon = GFX_focus_generic_aircraft_production
-		x = -35
-		y = 2
+		x = -20
+		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_walchensee }
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -934,8 +937,8 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_aluminium_from_the_inn
 		icon = GFX_focus_generic_aluminum
-		x = -33
-		y = 2
+		x = -18
+		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_walchensee }
 		available = {
@@ -953,8 +956,8 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_nuremberg_and_augsburg
 		icon = GFX_goal_generic_construct_mil_factory
-		x = -35
-		y = 3
+		x = -20
+		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_bmw_in_munich }
 		available = {
@@ -975,10 +978,10 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_granary_of_the_south
 		icon = GFX_focus_generic_farmland
-		x = -31
-		y = 1
+		x = -22
+		y = 4
 		cost = @sp_normal
-		prerequisite = { focus = SP_BAY_bavaria_for_bavarians }
+		prerequisite = { focus = SP_BAY_cardinal_faulhaber }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		ai_will_do = {
 			factor = 2
@@ -996,8 +999,8 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_south_german_league
 		icon = GFX_goal_generic_alliance
-		x = -28
-		y = 1
+		x = -15
+		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_bavaria_for_bavarians }
 		available = {
@@ -1018,8 +1021,8 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_franconian_fortress
 		icon = GFX_goal_generic_fortify_city
-		x = -29
-		y = 2
+		x = -14
+		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_south_german_league }
 		available = {
@@ -1047,7 +1050,7 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_heart_of_the_south
 		icon = GFX_goal_generic_major_alliance
-		x = -31
+		x = -16
 		y = 3
 		cost = @sp_major
 		prerequisite = { focus = SP_BAY_south_german_league }
@@ -1076,8 +1079,8 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_envoy_to_holy_see
 		icon = GFX_focus_generic_vatican_state
-		x = -22
-		y = 1
+		x = -8
+		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_BAY_looking_north_and_south }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1098,8 +1101,8 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_brothers_in_vienna
 		icon = GFX_focus_generic_befriend_austria
-		x = -20
-		y = 1
+		x = -5
+		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_looking_north_and_south }
 		available = {
@@ -1118,8 +1121,8 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_tyrol_and_salzburg
 		icon = GFX_focus_generic_mountain_troops
-		x = -21
-		y = 2
+		x = -6
+		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_brothers_in_vienna }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1134,10 +1137,10 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_friend_in_rome
 		icon = GFX_focus_generic_italy_first
-		x = -18
-		y = 1
+		x = -8
+		y = 3
 		cost = @sp_normal
-		prerequisite = { focus = SP_BAY_looking_north_and_south }
+		prerequisite = { focus = SP_BAY_envoy_to_holy_see }
 		available = {
 			country_exists = ITA
 		}
@@ -1154,10 +1157,10 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_line_of_the_main
 		icon = GFX_goal_generic_defence
-		x = -27
-		y = 2
+		x = -14
+		y = 4
 		cost = @sp_normal
-		prerequisite = { focus = SP_BAY_south_german_league }
+		prerequisite = { focus = SP_BAY_franconian_fortress }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			factor = 2
@@ -1174,8 +1177,8 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_palatinate_demand_or_compromise
 		icon = GFX_goal_generic_demand_territory
-		x = -25
-		y = 2
+		x = -10
+		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_lost_palatinate }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_BALANCE_OF_POWER }
@@ -1190,10 +1193,10 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_egerland
 		icon = GFX_focus_generic_befriend_czechoslovakia
-		x = -16
-		y = 1
+		x = -4
+		y = 3
 		cost = @sp_quick
-		prerequisite = { focus = SP_BAY_looking_north_and_south }
+		prerequisite = { focus = SP_BAY_brothers_in_vienna }
 		available = {
 			country_exists = CZE
 		}
@@ -1209,10 +1212,10 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_france_and_palatinate
 		icon = GFX_focus_generic_treaty
-		x = -23
-		y = 2
+		x = -10
+		y = 4
 		cost = @sp_quick
-		prerequisite = { focus = SP_BAY_lost_palatinate }
+		prerequisite = { focus = SP_BAY_palatinate_demand_or_compromise }
 		available = {
 			country_exists = FRA
 		}
@@ -1229,9 +1232,9 @@ focus_tree = {
 		id = SP_BAY_facing_prussia
 		icon = GFX_goal_generic_political_pressure
 		x = -14
-		y = 1
+		y = 5
 		cost = @sp_normal
-		prerequisite = { focus = SP_BAY_looking_north_and_south }
+		prerequisite = { focus = SP_BAY_line_of_the_main }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 2
@@ -1244,10 +1247,10 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_danubian_federation
 		icon = GFX_focus_HABSBURG_part_of_something_bigger
-		x = -19
-		y = 2
+		x = -6
+		y = 4
 		cost = @sp_normal
-		prerequisite = { focus = SP_BAY_brothers_in_vienna }
+		prerequisite = { focus = SP_BAY_tyrol_and_salzburg }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 1
@@ -1261,10 +1264,10 @@ focus_tree = {
 	focus = {
 		id = SP_BAY_jacobite_heir
 		icon = GFX_focus_generic_british_trade
-		x = -12
-		y = 1
+		x = -8
+		y = 4
 		cost = @sp_quick
-		prerequisite = { focus = SP_BAY_looking_north_and_south }
+		prerequisite = { focus = SP_BAY_friend_in_rome }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 1
