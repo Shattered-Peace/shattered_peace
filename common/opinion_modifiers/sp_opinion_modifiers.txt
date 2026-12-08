@@ -12,4 +12,36 @@ opinion_modifiers = {
 	sp_prussia_bavaria_rivalry = {
 		value = -10
 	}
+
+	##### Stage 3: shared branch "Legacy of the Great War" and its events (RANCANGAN.md 13.1, 14.3) #####
+	sp_currency_backer = {		# A2b: the state whose money we borrowed to back our currency
+		value = 15
+	}
+	sp_american_loan = {		# A5: the United States as lender
+		value = 20
+	}
+	sp_rival_heir = {			# sp_ger.3: two states claiming the Reich's inheritance
+		value = -25
+	}
+	sp_fulfilment = {			# D5b: France and Britain welcome a state that keeps to Versailles
+		value = 15
+	}
+	sp_caught_rearming = {		# sp_ger.4: Allied inspectors found hidden weapons
+		value = -10
+	}
+	sp_versailles_protest = {	# sp_ger.37
+		value = -15
+	}
+	sp_versailles_sanctions = {	# sp_ger.37
+		value = -30
+	}
+	sp_versailles_ultimatum = {	# sp_ger.37
+		value = -50
+	}
+	sp_rhine_protest = {		# sp_ger.38
+		value = -20
+	}
+	sp_rhine_mobilisation = {	# sp_ger.38
+		value = -40
+	}
 }

@@ -1,0 +1,24 @@
+# Shattered Peace: the name of each state's own currency (RANCANGAN.md 13.1 A2a). Taler in the north,
+# Gulden in the south, the Hamburg Mark in Schleswig-Holstein. The design names only some states;
+# for the rest the currency they used before 1873 was chosen: Hesse and Frankfurt the Gulden,
+# the Prussian provinces (Rhineland, Silesia) and Thuringia the Taler.
+defined_text = {
+	name = SP_CURRENCY
+	text = {
+		trigger = {
+			OR = {
+				original_tag = BAY
+				original_tag = WUR
+				original_tag = HES
+			}
+		}
+		localization_key = sp_currency_gulden
+	}
+	text = {
+		trigger = { original_tag = SHL }
+		localization_key = sp_currency_hamburg_mark
+	}
+	text = {
+		localization_key = sp_currency_taler
+	}
+}

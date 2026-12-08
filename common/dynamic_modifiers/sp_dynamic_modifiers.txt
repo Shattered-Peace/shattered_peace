@@ -27,3 +27,27 @@ sp_unity_fallback = {
 
 	stability_factor = sp_unity_fallback_stability
 }
+
+# Shattered Peace: the lasting bonuses of the shared branch "Legacy of the Great War" (RANCANGAN.md
+# 13.1, stage 3), gathered in one spirit instead of many small ones. Each focus adds to a variable.
+sp_postwar_reforms = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_economic_recovery
+
+	political_power_factor = sp_ref_pp							# A3 State Central Bank
+	consumer_goods_factor = sp_ref_cg							# B4 Unemployment Insurance, A6 Towards a Common Mark
+	production_speed_buildings_factor = sp_ref_construction		# B5 Homes for the People
+	production_factory_start_efficiency_factor = sp_ref_start_eff	# C1 Counting What Is Left
+	industrial_capacity_factory = sp_ref_output					# C4 Electricity for All
+	planning_speed = sp_ref_planning							# D2 The Hidden General Staff
+	trade_opinion_factor = sp_ref_trade							# A6 Towards a Common Mark
+}
+
+# Shattered Peace: 13.1 A5 "Seek Foreign Credit". Stability follows how the lender (the United
+# States) feels about us, checked every month (common/on_actions/sp_on_actions.txt).
+sp_foreign_credit = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_foreign_capital
+
+	stability_factor = sp_credit_stability
+}

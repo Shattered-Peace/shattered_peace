@@ -1,0 +1,53 @@
+# Shattered Peace: advisors any German state can win (stage 3).
+# The vanilla GER versions are locked to original_tag = GER, which never exists in this mod.
+#
+# 13.1 A3 "State Central Bank": the architects of the 1923-1924 currency stabilisation. Each can serve
+# only one state: the first state to finish A3 recruits Schacht, the second recruits Luther
+# (global flags sp_schacht_claimed and sp_luther_claimed).
+characters = {
+	SP_hjalmar_schacht = {
+		name = SP_hjalmar_schacht
+		portraits = {
+			army = {
+				small = GFX_idea_hjalmar_schacht
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_hjalmar_schacht
+			allowed = {
+				sp_is_german_fragment = yes
+			}
+			traits = {
+				financial_expert
+			}
+			cost = 150
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	SP_hans_luther = {
+		name = SP_hans_luther
+		portraits = {
+			army = {
+				small = GFX_portrait_GER_hans_luther_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_hans_luther
+			allowed = {
+				sp_is_german_fragment = yes
+			}
+			traits = {
+				GER_former_reichsbank_president
+			}
+			cost = 150
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+}

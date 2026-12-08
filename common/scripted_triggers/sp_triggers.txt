@@ -29,3 +29,13 @@ sp_leans_particularism = {
 sp_strongly_particularist = {
 	check_variable = { var = sp_unity value = -0.4 compare = less_than_or_equals }
 }
+
+# Still bound by any Versailles spirit (RANCANGAN.md 7.5), in any of its four versions.
+sp_has_versailles_limits = {
+	OR = {
+		has_idea = sp_versailles_shackles
+		has_idea = sp_versailles_shackles_eased
+		has_idea = sp_versailles_shadow
+		has_idea = sp_versailles_shadow_eased
+	}
+}

@@ -1,13 +1,25 @@
-# Shattered Peace: on_actions (stage 2).
+# Shattered Peace: on_actions.
 on_actions = {
 	on_startup = {
 		effect = {
 			sp_update_legitimacy_standings = yes	# legitimacy standings (RANCANGAN.md 14.5 A), also runs the German translator
+			every_country = {						# opening news "A Germany Torn Apart" (sp_ger.1), for human players
+				limit = { is_ai = no }
+				news_event = { id = sp_ger.1 days = 1 }
+			}
 		}
 	}
 	on_annex = {
 		effect = {
 			sp_update_legitimacy_standings = yes	# a German state may be gone, and its neighbours with it (16.3)
+		}
+	}
+	on_monthly = {
+		effect = {
+			if = {									# 13.1 A5: stability follows the lender's opinion
+				limit = { has_dynamic_modifier = { modifier = sp_foreign_credit } }
+				sp_update_foreign_credit = yes
+			}
 		}
 	}
 }

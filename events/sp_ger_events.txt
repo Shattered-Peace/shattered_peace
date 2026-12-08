@@ -1,0 +1,409 @@
+# Shattered Peace: shared events of the German phase (namespace sp_ger).
+# Texts: RANCANGAN-EVENT.md wave 1. Events sp_ger.1 to .38 follow the design numbers; .101 and up are
+# technical events that the design does not list.
+
+add_namespace = sp_ger
+
+##### sp_ger.1  A Germany Torn Apart (opening news, on_startup) #####
+news_event = {
+	id = sp_ger.1
+	title = sp_ger.1.t
+	desc = sp_ger.1.desc
+	picture = GFX_news_event_german_reichstag_ruins
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.1.a
+	}
+}
+
+##### sp_ger.2  The Question of the Reich's Heir (focus 13.1 D1) #####
+country_event = {
+	id = sp_ger.2
+	title = sp_ger.2.t
+	desc = {
+		text = sp_ger.2.desc_heir
+		trigger = { has_country_flag = sp_reich_heir }
+	}
+	desc = {
+		text = sp_ger.2.desc
+		trigger = { NOT = { has_country_flag = sp_reich_heir } }
+	}
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	# The heir (Prussia at the start)
+	option = {
+		name = sp_ger.2.a
+		trigger = { has_country_flag = sp_reich_heir }
+		ai_chance = { factor = 70 }
+		custom_effect_tooltip = sp_ger.2.a_tt
+	}
+	option = {
+		name = sp_ger.2.b
+		trigger = { has_country_flag = sp_reich_heir }
+		ai_chance = { factor = 30 }
+		sp_give_up_reich_claim = yes
+		set_temp_variable = { sp_legit_change = -15 }
+		sp_add_legitimacy = yes
+	}
+
+	# Everyone else
+	option = {
+		name = sp_ger.2.c
+		trigger = { NOT = { has_country_flag = sp_reich_heir } }
+		ai_chance = { factor = 50 }
+		sp_remove_versailles = yes
+		set_temp_variable = { sp_legit_change = -5 }
+		sp_add_legitimacy = yes
+	}
+	option = {
+		name = sp_ger.2.e
+		trigger = { NOT = { has_country_flag = sp_reich_heir } }
+		ai_chance = {
+			factor = 15
+			modifier = {
+				add = 20
+				original_tag = BAY
+			}
+		}
+		set_temp_variable = { sp_legit_change = 15 }
+		sp_add_legitimacy = yes
+		sp_claim_reich_inheritance = yes
+	}
+	option = {
+		name = sp_ger.2.f
+		trigger = { NOT = { has_country_flag = sp_reich_heir } }
+		ai_chance = { factor = 35 }
+	}
+}
+
+##### sp_ger.3  Two Heirs (sent to every claimant when a second one appears) #####
+country_event = {
+	id = sp_ger.3
+	title = sp_ger.3.t
+	desc = sp_ger.3.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	trigger = { has_country_flag = sp_reich_heir }
+
+	option = {
+		name = sp_ger.3.a
+		ai_chance = { factor = 60 }
+		set_country_flag = sp_heir_stands
+		every_other_country = {
+			limit = { has_country_flag = sp_reich_heir }
+			ROOT = { add_opinion_modifier = { target = PREV modifier = sp_rival_heir } }
+		}
+		custom_effect_tooltip = sp_ger.3.a_tt
+	}
+	option = {
+		name = sp_ger.3.b
+		ai_chance = { factor = 25 }
+		sp_give_up_reich_claim = yes
+		set_temp_variable = { sp_legit_change = -5 }
+		sp_add_legitimacy = yes
+	}
+	option = {
+		name = sp_ger.3.c
+		ai_chance = { factor = 15 }
+		set_country_flag = sp_heir_share
+		custom_effect_tooltip = sp_ger.3.c_tt
+	}
+}
+
+##### sp_ger.4  Discovered! (secret rearmament focuses under Versailles limits) #####
+country_event = {
+	id = sp_ger.4
+	title = sp_ger.4.t
+	desc = sp_ger.4.desc
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.4.a
+		ai_chance = { factor = 50 }
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { add_opinion_modifier = { target = ROOT modifier = sp_caught_rearming } }
+		}
+		if = {
+			limit = { country_exists = ENG }
+			ENG = { add_opinion_modifier = { target = ROOT modifier = sp_caught_rearming } }
+		}
+	}
+	option = {
+		name = sp_ger.4.b
+		ai_chance = { factor = 30 }
+		add_political_power = -50
+	}
+	option = {
+		name = sp_ger.4.c
+		ai_chance = { factor = 20 }
+		if = {
+			limit = {
+				NOT = { has_completed_focus = SP_wpb_defy_versailles }
+				NOT = { has_completed_focus = SP_wpb_fulfilment_policy }
+			}
+			reduce_focus_completion_cost = {
+				focus = SP_wpb_defy_versailles
+				cost = 5
+			}
+		}
+		add_war_support = 0.05
+		add_named_threat = { threat = 1 name = sp_threat_open_rearmament }
+	}
+}
+
+##### sp_ger.37  Versailles Torn Up (France and Britain, after 13.1 D5a; FROM is the state) #####
+country_event = {
+	id = sp_ger.37
+	title = sp_ger.37.t
+	desc = sp_ger.37.desc
+	picture = GFX_report_event_french_british_officers
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.37.a
+		ai_chance = { factor = 70 }
+		add_opinion_modifier = { target = FROM modifier = sp_versailles_protest }
+		FROM = { add_named_threat = { threat = 1 name = sp_threat_versailles_protest } }
+	}
+	option = {
+		name = sp_ger.37.b
+		ai_chance = {
+			factor = 25
+			modifier = {
+				add = 15
+				FROM = { has_country_flag = sp_reich_heir }
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_versailles_sanctions }
+		add_political_power = -50
+		FROM = { add_timed_idea = { idea = sp_allied_sanctions days = 180 } }
+	}
+	# France only, and only against a state on its border or on the border of a Rhineland it protects
+	option = {
+		name = sp_ger.37.c
+		trigger = {
+			tag = FRA
+			FROM = {
+				OR = {
+					is_neighbor_of = FRA
+					AND = {
+						country_exists = RHI
+						is_neighbor_of = RHI
+						RHI = { has_idea = sp_french_protectorate }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_global_flag = sp_france_distracted
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_versailles_ultimatum }
+		create_wargoal = {
+			type = topple_government
+			target = FROM
+		}
+	}
+}
+
+##### sp_ger.38  Troops Return to the Rhine (France, after 13.1 D6; FROM is Rhineland or Wurttemberg) #####
+country_event = {
+	id = sp_ger.38
+	title = sp_ger.38.t
+	desc = {
+		text = sp_ger.38.desc_wur
+		trigger = { FROM = { original_tag = WUR } }
+	}
+	desc = {
+		text = sp_ger.38.desc
+		trigger = { FROM = { NOT = { original_tag = WUR } } }
+	}
+	picture = GFX_report_event_worried_french
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.38.a
+		ai_chance = {
+			factor = 75
+			modifier = {
+				add = 20
+				has_global_flag = sp_france_distracted
+			}
+		}
+		add_opinion_modifier = { target = FROM modifier = sp_rhine_protest }
+		FROM = { add_named_threat = { threat = 2 name = sp_threat_rhine_remilitarised } }
+	}
+	option = {
+		name = sp_ger.38.b
+		ai_chance = { factor = 20 }
+		add_political_power = -100
+		add_war_support = 0.05
+		add_opinion_modifier = { target = FROM modifier = sp_rhine_mobilisation }
+		FROM = {
+			add_stability = -0.05
+			set_temp_variable = { sp_legit_change = 5 }
+			sp_add_legitimacy = yes
+		}
+	}
+	option = {
+		name = sp_ger.38.c
+		ai_chance = {
+			factor = 5
+			modifier = {
+				add = 20
+				FROM = { has_idea = sp_french_protectorate }
+			}
+			modifier = {
+				factor = 0
+				has_global_flag = sp_france_distracted
+			}
+		}
+		create_wargoal = {
+			type = topple_government
+			target = FROM
+		}
+	}
+}
+
+##### Technical: settling the "Two Heirs" contest (sp_ger.3) #####
+
+# 30 days after sp_ger.3, from the state that claimed second. If every remaining heir chose to share,
+# they share; otherwise the contest is decided a year later (sp_ger.102).
+country_event = {
+	id = sp_ger.101
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				any_country = {
+					has_country_flag = sp_reich_heir
+					any_other_country = { has_country_flag = sp_reich_heir }
+				}
+				all_country = {
+					OR = {
+						NOT = { has_country_flag = sp_reich_heir }
+						has_country_flag = sp_heir_share
+					}
+				}
+			}
+			every_country = {
+				limit = { has_country_flag = sp_reich_heir }
+				set_country_flag = sp_heir_result_shared
+				country_event = { id = sp_ger.103 }
+			}
+		}
+		else_if = {
+			limit = {
+				any_country = {
+					has_country_flag = sp_reich_heir
+					any_other_country = { has_country_flag = sp_reich_heir }
+				}
+			}
+			country_event = { id = sp_ger.102 days = 334 }
+		}
+	}
+}
+
+# A year after the contest began: the heir highest in the legitimacy standings keeps the claim.
+country_event = {
+	id = sp_ger.102
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				any_country = {
+					has_country_flag = sp_reich_heir
+					any_other_country = { has_country_flag = sp_reich_heir }
+				}
+			}
+			every_country = {
+				limit = { has_country_flag = sp_reich_heir }
+				if = {
+					limit = {
+						NOT = {
+							any_other_country = {
+								has_country_flag = sp_reich_heir
+								check_variable = { sp_legitimacy_rank < PREV.sp_legitimacy_rank }
+							}
+						}
+					}
+					set_country_flag = sp_heir_result_won
+				}
+				else = {
+					set_country_flag = sp_heir_result_lost
+				}
+			}
+			every_country = {
+				limit = {
+					OR = {
+						has_country_flag = sp_heir_result_won
+						has_country_flag = sp_heir_result_lost
+					}
+				}
+				country_event = { id = sp_ger.103 }
+			}
+		}
+	}
+}
+
+# The outcome, shown to each heir.
+country_event = {
+	id = sp_ger.103
+	title = sp_ger.103.t
+	desc = {
+		text = sp_ger.103.desc_won
+		trigger = { has_country_flag = sp_heir_result_won }
+	}
+	desc = {
+		text = sp_ger.103.desc_lost
+		trigger = { has_country_flag = sp_heir_result_lost }
+	}
+	desc = {
+		text = sp_ger.103.desc_shared
+		trigger = { has_country_flag = sp_heir_result_shared }
+	}
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.103.a
+		trigger = { has_country_flag = sp_heir_result_won }
+		custom_effect_tooltip = sp_ger.103.a_tt
+	}
+	option = {
+		name = sp_ger.103.b
+		trigger = { has_country_flag = sp_heir_result_lost }
+		sp_give_up_reich_claim = yes
+		set_temp_variable = { sp_legit_change = -10 }
+		sp_add_legitimacy = yes
+	}
+	option = {
+		name = sp_ger.103.c
+		trigger = { has_country_flag = sp_heir_result_shared }
+		sp_reduce_reparation_debt = yes
+		set_temp_variable = { sp_legit_change = 3 }
+		sp_add_legitimacy = yes
+	}
+
+	after = {
+		hidden_effect = {
+			clr_country_flag = sp_heir_result_won
+			clr_country_flag = sp_heir_result_lost
+			clr_country_flag = sp_heir_result_shared
+			clr_country_flag = sp_heir_stands
+			clr_country_flag = sp_heir_share
+		}
+	}
+}

@@ -44,6 +44,42 @@ ideas = {
 			}
 		}
 
+		# After 13.1 D4 "Civil Aviation as Cover": the aircraft penalty is halved (stage 3).
+		# Swapped in and out only through common/scripted_effects/sp_wpb_effects.txt.
+		sp_versailles_shackles_eased = {
+			picture = disarmed_nation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				custom_modifier_tooltip = sp_versailles_shackles_tt
+			}
+			equipment_bonus = {
+				armor = { build_cost_ic = 0.5 instant = yes }
+				small_plane_airframe = { build_cost_ic = 0.25 instant = yes }
+				cv_small_plane_airframe = { build_cost_ic = 0.25 instant = yes }
+				medium_plane_airframe = { build_cost_ic = 0.25 instant = yes }
+				large_plane_airframe = { build_cost_ic = 0.25 instant = yes }
+			}
+		}
+
+		sp_versailles_shadow_eased = {
+			picture = disarmed_nation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				custom_modifier_tooltip = sp_versailles_shadow_tt
+			}
+			equipment_bonus = {
+				armor = { build_cost_ic = 0.25 instant = yes }
+				small_plane_airframe = { build_cost_ic = 0.125 instant = yes }
+				cv_small_plane_airframe = { build_cost_ic = 0.125 instant = yes }
+				medium_plane_airframe = { build_cost_ic = 0.125 instant = yes }
+				large_plane_airframe = { build_cost_ic = 0.125 instant = yes }
+			}
+		}
+
 		sp_reparation_debt = {
 			picture = gre_debt_to_the_ifc
 			allowed = { always = no }
@@ -51,6 +87,37 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = 0.10
+			}
+		}
+
+		# One level lighter: 13.1 D5b "Fulfilment Policy" and the 14.5 C relief decision (stage 3).
+		sp_reparation_debt_reduced = {
+			picture = gre_debt_to_the_ifc
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		# 13.1 A4a "Revalue the War Bonds": consumer goods +5% for one year (timed).
+		sp_revaluation_burden = {
+			picture = NOR_printing_money
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		# sp_ger.37 option 2: Allied sanctions after 13.1 D5a, for 180 days (timed).
+		sp_allied_sanctions = {
+			picture = isolation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.05
 			}
 		}
 
