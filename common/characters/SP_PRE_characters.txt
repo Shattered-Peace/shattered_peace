@@ -1,0 +1,162 @@
+# Shattered Peace: Prussian figures (RANCANGAN.md 13.2, stage 4). The regent Eitel Friedrich is the vanilla
+# PRE_eitel_friedrich. The vanilla GER versions of the others are locked to Germany or empty, so these
+# are new characters with the vanilla portraits. Otto Braun has no portrait yet (stage 9); until then the
+# game shows a generic face.
+characters = {
+
+	# Monarchy path, M2a: Wilhelm II returns from Doorn. He leads as an absolute monarch (M3a) or as the
+	# king of a constitutional monarchy (M3b).
+	SP_PRE_wilhelm_ii = {
+		name = SP_PRE_wilhelm_ii
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ger_wilhelm_ii
+			}
+		}
+		country_leader = {
+			ideology = sp_monarchism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# Monarchy path, M2b, or after Wilhelm II dies (sp_ger.33): Crown Prince Wilhelm.
+	SP_PRE_crown_prince_wilhelm = {
+		name = SP_PRE_crown_prince_wilhelm
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ger_wilhelm_iii
+				small = GFX_portrait_ger_wilhelm_iii_small
+			}
+		}
+		country_leader = {
+			ideology = sp_monarchism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# Democratic path, D2: Prime Minister of Prussia 1920-1932, back from exile in Switzerland.
+	SP_PRE_otto_braun = {
+		name = SP_PRE_otto_braun
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# Fascist path, F2a: the National Directorate, a military junta (sub-ideology Militarism).
+	SP_PRE_august_von_mackensen = {
+		name = SP_PRE_august_von_mackensen
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ger_august_von_mackensen
+				small = GFX_idea_GER_august_von_mackensen
+			}
+		}
+		country_leader = {
+			ideology = sp_militarism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# Fascist path, F2b: the Ehrhardt Brigade, the core of the Kapp Putsch.
+	SP_PRE_hermann_ehrhardt = {
+		name = SP_PRE_hermann_ehrhardt
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_hermann_ehrhardt
+				small = GFX_portrait_GER_hermann_ehrhardt_small
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# Communist path, K4 and K5.
+	SP_PRE_ernst_thalmann = {
+		name = SP_PRE_ernst_thalmann
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_ernst_thalmann
+			}
+		}
+		country_leader = {
+			ideology = leninism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# K5: born in Guben, Brandenburg.
+	SP_PRE_wilhelm_pieck = {
+		name = SP_PRE_wilhelm_pieck
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_wilhelm_pieck
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_PRE_wilhelm_pieck
+			allowed = { original_tag = PRE }
+			available = { has_government = communism }
+			traits = { communist_revolutionary }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# X9 "Remnants of the Reich Ministries": ministers of the last Reich cabinets of 1932.
+	SP_PRE_konstantin_von_neurath = {
+		name = SP_PRE_konstantin_von_neurath
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_konstantin_von_neurath
+				small = GFX_portrait_GER_konstantin_von_neurath_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_PRE_konstantin_von_neurath
+			allowed = { original_tag = PRE }
+			available = { NOT = { has_government = communism } }
+			traits = { smooth_talking_charmer }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SP_PRE_wilhelm_von_gayl = {
+		name = SP_PRE_wilhelm_von_gayl
+		portraits = {
+			civilian = {
+				small = GFX_portrait_GER_wilhelm_von_gayl_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_PRE_wilhelm_von_gayl
+			allowed = { original_tag = PRE }
+			available = { NOT = { has_government = communism } }
+			traits = { silent_workhorse }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+}

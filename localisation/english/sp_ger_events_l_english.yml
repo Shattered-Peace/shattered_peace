@@ -105,3 +105,11 @@
  sp_ger.26.a_tt: "We become a partner in the project and share its results."
  sp_ger.26.b: "Our land is no road for other people's interests."
  sp_ger.26.b_tt: "The project goes ahead with a smaller result for everyone."
+
+ sp_ger.28.t: "Coup!"
+ sp_ger.28.desc: "This morning troops loyal to [Root.GetRulingParty] occupied the government buildings. The radio repeats the same announcement over and over. In the streets people wait: will the army join them, or fight?"
+ sp_ger.28.a: "The fate of the state is decided today."
+ sp_ger.29.t: "Civil War Breaks Out"
+ sp_ger.29.desc: "Barricades stand at the crossroads, and machine guns chatter from the rooftops. Not for the first time since 1918, Germans are shooting at each other in the streets of their own towns."
+ sp_ger.29.a: "Let this be the last time."
+ sp_ger.29.a_tt: "Those still loyal to the old regime rise against us in a §Rcivil war§!."

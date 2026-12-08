@@ -175,7 +175,10 @@ sp_may_take_zollverein_road = {
 	}
 }
 sp_may_take_crown_road = {
-	has_government = neutrality
+	OR = {
+		has_government = neutrality
+		has_country_flag = sp_constitutional_monarchy	# 13.2 M3b and the other states' trees
+	}
 }
 sp_may_take_revolution_road = {
 	has_government = communism

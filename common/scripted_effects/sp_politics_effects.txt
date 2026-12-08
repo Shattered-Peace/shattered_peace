@@ -1,0 +1,140 @@
+# Shattered Peace: changing government (RANCANGAN.md 5.1 and 13.2 Q1, stage 4). Used by every state's tree.
+#
+# The rules, with the starting numbers of the design:
+#   peaceful   the new ideology has at least 40% support
+#   coup       20 to 40% support: the state takes the new government at once, and those loyal to the old
+#              regime rise in a small civil war
+#   hard path  always an uprising, at least 25% support to begin
+#
+# How a focus or event uses this:
+#   recruit_character = <new leader>          (if the leader is not there yet)
+#   sp_remember_old_regime = yes              (only for a coup or uprising)
+#   sp_take_power_<ideology> = yes
+#   promote_character = <new leader>
+#   country_event = { id = sp_ger.29 }        (only for a coup or uprising; it starts the civil war)
+
+sp_take_power_democratic = {
+	set_politics = {
+		ruling_party = democratic
+		elections_allowed = yes
+	}
+}
+sp_take_power_neutrality = {
+	set_politics = {
+		ruling_party = neutrality
+		elections_allowed = no
+	}
+}
+sp_take_power_fascism = {
+	set_politics = {
+		ruling_party = fascism
+		elections_allowed = no
+	}
+}
+sp_take_power_communism = {
+	set_politics = {
+		ruling_party = communism
+		elections_allowed = no
+	}
+}
+
+# Before the government changes: which side the loyalists of the old regime will fight for.
+sp_remember_old_regime = {
+	if = {
+		limit = { has_government = neutrality }
+		set_country_flag = sp_old_regime_neutrality
+	}
+	else_if = {
+		limit = { has_government = democratic }
+		set_country_flag = sp_old_regime_democratic
+	}
+	else_if = {
+		limit = { has_government = fascism }
+		set_country_flag = sp_old_regime_fascism
+	}
+	else = {
+		set_country_flag = sp_old_regime_communism
+	}
+}
+
+# sp_ger.29: the loyalists of the old regime rise. An uprising of the hard path (country flag
+# sp_large_uprising) splits the state more evenly than a coup.
+sp_civil_war_of_old_regime = {
+	if = {
+		limit = { has_country_flag = sp_old_regime_neutrality }
+		if = {
+			limit = { has_country_flag = sp_large_uprising }
+			start_civil_war = {
+				ideology = neutrality
+				size = 0.5
+				sp_init_new_german_state = yes
+			}
+		}
+		else = {
+			start_civil_war = {
+				ideology = neutrality
+				size = 0.3
+				sp_init_new_german_state = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = sp_old_regime_democratic }
+		if = {
+			limit = { has_country_flag = sp_large_uprising }
+			start_civil_war = {
+				ideology = democratic
+				size = 0.5
+				sp_init_new_german_state = yes
+			}
+		}
+		else = {
+			start_civil_war = {
+				ideology = democratic
+				size = 0.3
+				sp_init_new_german_state = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = sp_old_regime_fascism }
+		if = {
+			limit = { has_country_flag = sp_large_uprising }
+			start_civil_war = {
+				ideology = fascism
+				size = 0.5
+				sp_init_new_german_state = yes
+			}
+		}
+		else = {
+			start_civil_war = {
+				ideology = fascism
+				size = 0.3
+				sp_init_new_german_state = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = sp_old_regime_communism }
+		if = {
+			limit = { has_country_flag = sp_large_uprising }
+			start_civil_war = {
+				ideology = communism
+				size = 0.5
+				sp_init_new_german_state = yes
+			}
+		}
+		else = {
+			start_civil_war = {
+				ideology = communism
+				size = 0.3
+				sp_init_new_german_state = yes
+			}
+		}
+	}
+	clr_country_flag = sp_old_regime_neutrality
+	clr_country_flag = sp_old_regime_democratic
+	clr_country_flag = sp_old_regime_fascism
+	clr_country_flag = sp_old_regime_communism
+	clr_country_flag = sp_large_uprising
+}

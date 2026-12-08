@@ -799,3 +799,37 @@ country_event = {
 		custom_effect_tooltip = sp_ger.26.b_tt
 	}
 }
+
+##### sp_ger.28  Coup! (template for the states' coup focuses; the government has already changed) #####
+country_event = {
+	id = sp_ger.28
+	title = sp_ger.28.t
+	desc = sp_ger.28.desc
+	picture = GFX_news_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.28.a
+		custom_effect_tooltip = sp_ger.29.a_tt
+		hidden_effect = {
+			country_event = { id = sp_ger.29 days = 1 }
+		}
+	}
+}
+
+##### sp_ger.29  Civil War Breaks Out (after sp_ger.28 or a state's own coup or uprising event) #####
+country_event = {
+	id = sp_ger.29
+	title = sp_ger.29.t
+	desc = sp_ger.29.desc
+	picture = GFX_news_event_ger_civil_war
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.29.a
+		custom_effect_tooltip = sp_ger.29.a_tt
+		hidden_effect = {
+			sp_civil_war_of_old_regime = yes
+		}
+	}
+}
