@@ -374,6 +374,7 @@ sp_proclaim_united_germany = {
 		if = {
 			limit = { has_country_flag = sp_unified_by_zollverein }
 			set_cosmetic_tag = SP_german_federation
+			add_ideas = sp_federal_restraint	# 8.4, 13.9: the Federation goes to war only when it must
 		}
 		else_if = {
 			limit = { has_country_flag = sp_unified_by_crown }

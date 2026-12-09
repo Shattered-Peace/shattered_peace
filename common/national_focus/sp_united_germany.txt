@@ -314,6 +314,14 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 		ai_will_do = {
 			factor = 5
+			modifier = {
+				factor = 2
+				has_country_flag = sp_unified_by_zollverein
+			}
+			modifier = {
+				factor = 0.5
+				has_country_flag = sp_unified_by_revolution
+			}
 		}
 		completion_reward = {
 			country_event = { id = sp_jb.12 }
@@ -1314,9 +1322,26 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		ai_will_do = {
 			factor = 6
+			modifier = {
+				factor = 0.5
+				has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+			}
+			modifier = {
+				factor = 1.5
+				has_game_rule = { rule = sp_german_ai_behavior option = AGGRESSIVE }
+			}
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_jb_lost_lands_tt
+			if = {
+				limit = {
+					country_exists = FRA
+					NOT = { has_global_flag = sp_france_distracted }
+					NOT = { has_global_flag = sp_french_alliances_renewed }
+				}
+				custom_effect_tooltip = SP_jb_french_alliances_tt
+				hidden_effect = { FRA = { country_event = { id = sp_jb.25 days = 7 } } }
+			}
 		}
 	}
 
@@ -1529,8 +1554,29 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 4
+			modifier = {
+				factor = 2
+				has_country_flag = sp_unified_by_crown
+			}
+			modifier = {
+				factor = 0.3
+				has_country_flag = sp_unified_by_revolution
+			}
+			modifier = {
+				factor = 2
+				has_country_flag = sp_unified_by_reich
+			}
+			modifier = {
+				factor = 0.5
+				has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+			}
+			modifier = {
+				factor = 1.5
+				has_game_rule = { rule = sp_german_ai_behavior option = AGGRESSIVE }
+			}
 		}
 		completion_reward = {
+			add_named_threat = { threat = 2 name = sp_threat_september_programme }
 			custom_effect_tooltip = SP_jb_west_opens_tt
 			if = {
 				limit = { has_country_flag = sp_jb_chancellor_adenauer }
@@ -1701,8 +1747,33 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 4
+			modifier = {
+				factor = 0.5
+				has_country_flag = sp_unified_by_zollverein
+			}
+			modifier = {
+				factor = 2
+				has_country_flag = sp_unified_by_crown
+			}
+			modifier = {
+				factor = 0.3
+				has_country_flag = sp_unified_by_revolution
+			}
+			modifier = {
+				factor = 2
+				has_country_flag = sp_unified_by_reich
+			}
+			modifier = {
+				factor = 0.5
+				has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+			}
+			modifier = {
+				factor = 1.5
+				has_game_rule = { rule = sp_german_ai_behavior option = AGGRESSIVE }
+			}
 		}
 		completion_reward = {
+			add_named_threat = { threat = 3 name = sp_threat_brest_litovsk }
 			if = {
 				limit = { has_global_flag = sp_seed_united_baltic_duchy }
 				custom_effect_tooltip = SP_jb_baltic_seed_tt
@@ -1913,6 +1984,14 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INTERNATIONAL_TRADE }
 		ai_will_do = {
 			factor = 4
+			modifier = {
+				factor = 2
+				has_country_flag = sp_unified_by_zollverein
+			}
+			modifier = {
+				factor = 0.5
+				has_country_flag = sp_unified_by_revolution
+			}
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_jb_mitteleuropa_tt
@@ -2068,8 +2147,29 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 3
+			modifier = {
+				factor = 1.5
+				has_country_flag = sp_unified_by_crown
+			}
+			modifier = {
+				factor = 0.3
+				has_country_flag = sp_unified_by_revolution
+			}
+			modifier = {
+				factor = 1.5
+				has_country_flag = sp_unified_by_reich
+			}
+			modifier = {
+				factor = 0.5
+				has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+			}
+			modifier = {
+				factor = 1.5
+				has_game_rule = { rule = sp_german_ai_behavior option = AGGRESSIVE }
+			}
 		}
 		completion_reward = {
+			add_named_threat = { threat = 2 name = sp_threat_place_in_the_sun }
 			custom_effect_tooltip = SP_jb_colonies_open_tt
 		}
 	}

@@ -3,6 +3,20 @@ on_actions = {
 	on_startup = {
 		effect = {
 			sp_update_legitimacy_standings = yes	# legitimacy standings (RANCANGAN.md 14.5 A), also runs the German translator
+			every_country = {						# 7.9 custom rule "Unification Speed": the AI German states only
+				limit = {
+					sp_is_german_fragment = yes
+					is_ai = yes
+				}
+				if = {
+					limit = { has_game_rule = { rule = sp_unification_speed option = SLOW } }
+					add_ideas = sp_pace_slow
+				}
+				else_if = {
+					limit = { has_game_rule = { rule = sp_unification_speed option = FAST } }
+					add_ideas = sp_pace_fast
+				}
+			}
 			every_country = {						# opening news "A Germany Torn Apart" (sp_ger.1), for human players
 				limit = { is_ai = no }
 				news_event = { id = sp_ger.1 days = 1 }

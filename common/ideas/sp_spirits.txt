@@ -364,6 +364,50 @@ ideas = {
 			}
 		}
 
+		# 8.4, 13.9: the German Federation's people refuse wars of aggression without a reason.
+		sp_federal_restraint = {
+			picture = generic_democratic_drift_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				justify_war_goal_time = 0.5
+				war_support_factor = -0.05
+			}
+		}
+
+		# 7.9 custom rule "Unification Speed": the pace of the AI German states (political power for the
+		# decisions of the roads). Never given to a human player.
+		sp_pace_slow = {
+			picture = generic_political_support
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = {
+				OR = {
+					is_ai = no
+					has_global_flag = sp_germany_unified
+				}
+			}
+			modifier = {
+				political_power_factor = -0.15
+			}
+		}
+		sp_pace_fast = {
+			picture = generic_political_support
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = {
+				OR = {
+					is_ai = no
+					has_global_flag = sp_germany_unified
+				}
+			}
+			modifier = {
+				political_power_factor = 0.20
+			}
+		}
+
 		# DB4 "Swift Annexation".
 		sp_rapid_annexation = {
 			picture = generic_pp_unity_bonus

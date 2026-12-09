@@ -1362,3 +1362,68 @@ country_event = {
 		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_jb_councils_refused } }
 	}
 }
+
+##### sp_jb.25  The French Alliances (France, after JV1 "The Lost Lands" of United Germany; FROM is United Germany) #####
+# RANCANGAN.md 8.4: France's alliance system of 1921 (Poland) and 1924 (Czechoslovakia) comes back to life.
+country_event = {
+	id = sp_jb.25
+	title = sp_jb.25.t
+	desc = sp_jb.25.desc
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_global_flag = sp_france_distracted }
+		NOT = { has_global_flag = sp_french_alliances_renewed }
+	}
+
+	option = {
+		name = sp_jb.25.a
+		ai_chance = { factor = 80 }
+		set_global_flag = sp_french_alliances_renewed
+		if = {
+			limit = {
+				country_exists = POL
+				POL = {
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+				}
+				NOT = { has_guaranteed = POL }
+			}
+			give_guarantee = POL
+		}
+		if = {
+			limit = {
+				country_exists = CZE
+				CZE = {
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+				}
+				NOT = { has_guaranteed = CZE }
+			}
+			give_guarantee = CZE
+		}
+		hidden_effect = {
+			every_country = {
+				limit = { is_ai = no }
+				news_event = { id = sp_jb.26 days = 1 }
+			}
+		}
+	}
+	option = {
+		name = sp_jb.25.b
+		ai_chance = { factor = 20 }
+	}
+}
+
+##### sp_jb.26  France Rebuilds Its Alliances (news) #####
+news_event = {
+	id = sp_jb.26
+	title = sp_jb.26.t
+	desc = sp_jb.26.desc
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = sp_jb.26.a
+	}
+}
