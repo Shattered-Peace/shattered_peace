@@ -1,5 +1,5 @@
-# Shattered Peace: figures of United Germany (RANCANGAN.md 13.9, stage 7). Bruning has no portrait yet
-# (stage 9) and shows a generic face; Erhard uses the game's own small portrait. Hans Luther (sp_jb.6) is
+# Shattered Peace: figures of United Germany (RANCANGAN.md 13.9, stage 7). Bruning has an adviser icon
+# from a historical photo (stage 9, CREDITS.txt); Erhard uses the game's own small portrait. Hans Luther (sp_jb.6) is
 # the shared adviser SP_hans_luther (SP_shared_advisors.txt).
 characters = {
 
@@ -30,5 +30,10 @@ characters = {
 	# monarchy (some historians doubt it).
 	SP_JB_heinrich_bruning = {
 		name = SP_JB_heinrich_bruning
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/SP/SP_JB_heinrich_bruning.dds"
+			}
+		}
 	}
 }

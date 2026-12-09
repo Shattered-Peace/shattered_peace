@@ -1,6 +1,6 @@
 # Shattered Peace: Mecklenburg figures (RANCANGAN.md 13.13, stage 6). Grand Duke Christian Ludwig is the
-# vanilla MEK_christian_louis; his later roles are added with add_country_leader_role. Stelling has no
-# portrait yet (stage 9) and shows a generic face.
+# vanilla MEK_christian_louis; his later roles are added with add_country_leader_role. Stelling has a
+# portrait from a historical photo (stage 9, CREDITS.txt).
 characters = {
 
 	# MKP4: a general on every path; MKF2: head of the Militarism junta. East Africa 1914-1918.
@@ -52,6 +52,11 @@ characters = {
 	# Democratic path MKD2: Prime Minister of Mecklenburg-Schwerin 1921-1924 (Social Democrat).
 	SP_MEK_johannes_stelling = {
 		name = SP_MEK_johannes_stelling
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP_MEK_johannes_stelling.dds"
+			}
+		}
 		country_leader = {
 			ideology = socialism
 			expire = "1965.1.1.1"

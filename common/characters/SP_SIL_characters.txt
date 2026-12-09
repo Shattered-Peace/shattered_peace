@@ -1,11 +1,16 @@
 # Shattered Peace: Silesian figures (RANCANGAN.md 13.14, stage 6). Jozef Kozdon (starting leader) and
-# Alexander Hochberg (monarchy path) are vanilla characters. Ulitzka, Hoefer and Wieczorek have no
-# portrait yet (stage 9) and show a generic face.
+# Alexander Hochberg (monarchy path) are vanilla characters. Ulitzka, Hoefer and Wieczorek have
+# portraits from historical photos (stage 9, sources in CREDITS.txt).
 characters = {
 
 	# Democratic path, Catholic line (SLDU1): chairman of the Catholic People's Party of Upper Silesia.
 	SP_SIL_carl_ulitzka = {
 		name = SP_SIL_carl_ulitzka
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP_SIL_carl_ulitzka.dds"
+			}
+		}
 		country_leader = {
 			ideology = conservatism
 			expire = "1965.1.1.1"
@@ -16,6 +21,11 @@ characters = {
 	# Junta path (SLF2): commander of the German Self-Defence of Upper Silesia, 1921.
 	SP_SIL_karl_hoefer = {
 		name = SP_SIL_karl_hoefer
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP_SIL_karl_hoefer.dds"
+			}
+		}
 		country_leader = {
 			ideology = sp_militarism
 			expire = "1965.1.1.1"
@@ -26,6 +36,11 @@ characters = {
 	# Communist path (SLK3a or SLK3b): leader of Committee 21, 1923-1924; fought at Annaberg in 1921.
 	SP_SIL_jozef_wieczorek = {
 		name = SP_SIL_jozef_wieczorek
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP_SIL_jozef_wieczorek.dds"
+			}
+		}
 		country_leader = {
 			ideology = leninism
 			expire = "1965.1.1.1"

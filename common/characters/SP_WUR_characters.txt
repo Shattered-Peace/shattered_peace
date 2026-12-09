@@ -1,11 +1,16 @@
 # Shattered Peace: Wurttemberg figures (RANCANGAN.md 13.10, stage 6). King Philipp Albrecht is the vanilla
-# WUR_philipp_albrecht; his later roles are added with add_country_leader_role. Heuss, Ruck, Maier and
-# Wirth have no portrait yet (stage 9) and show a generic face.
+# WUR_philipp_albrecht; his later roles are added with add_country_leader_role. Heuss, Maier and Wirth
+# have portraits from historical photos (stage 9, sources in CREDITS.txt). No photo of Ruck was found: he keeps a generic face.
 characters = {
 
 	# Democratic path WD2: liberal deputy from Brackenheim.
 	SP_WUR_theodor_heuss = {
 		name = SP_WUR_theodor_heuss
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP_WUR_theodor_heuss.dds"
+			}
+		}
 		country_leader = {
 			ideology = liberalism
 			expire = "1965.1.1.1"
@@ -45,6 +50,11 @@ characters = {
 	# WD4: liberal lawyer from Schorndorf.
 	SP_WUR_reinhold_maier = {
 		name = SP_WUR_reinhold_maier
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/SP/SP_WUR_reinhold_maier.dds"
+			}
+		}
 		advisor = {
 			slot = political_advisor
 			idea_token = SP_WUR_reinhold_maier
@@ -59,6 +69,11 @@ characters = {
 	# WD5: Reich Chancellor 1921-1922, from Freiburg; the policy of fulfilment.
 	SP_WUR_joseph_wirth = {
 		name = SP_WUR_joseph_wirth
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/SP/SP_WUR_joseph_wirth.dds"
+			}
+		}
 		advisor = {
 			slot = political_advisor
 			idea_token = SP_WUR_joseph_wirth

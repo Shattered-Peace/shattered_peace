@@ -1,5 +1,5 @@
 # Shattered Peace: Rhenish figures (RANCANGAN.md 13.8, stage 5). Josef Matthes, the starting leader, is
-# the vanilla RHI_josef_friedrich_matthes. Zaisser has no portrait yet (stage 9) and shows a generic face.
+# the vanilla RHI_josef_friedrich_matthes. Zaisser has a portrait from a 1947 photo (stage 9).
 characters = {
 
 	# Democratic path, Adenauer line (RDA1): Mayor of Cologne since 1917 (Centre Party).
@@ -21,6 +21,11 @@ characters = {
 	# Comintern. He leads from the takeover; RK5 "Zaisser Leads" settles the council republic.
 	SP_RHI_wilhelm_zaisser = {
 		name = SP_RHI_wilhelm_zaisser
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP_RHI_wilhelm_zaisser.dds"
+			}
+		}
 		country_leader = {
 			ideology = leninism
 			expire = "1965.1.1.1"

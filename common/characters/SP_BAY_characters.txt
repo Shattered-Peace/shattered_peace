@@ -1,11 +1,16 @@
 # Shattered Peace: Bavarian figures (RANCANGAN.md 13.5, stage 5). King Rupprecht is the vanilla
 # BAY_rupprecht_of_bavaria; his monarchy roles are added with add_country_leader_role. Held, Schaffer,
-# Toller and Muhsam have no portrait yet (stage 9) and show a generic face.
+# Toller and Muhsam have portraits from historical photos (stage 9, sources in CREDITS.txt).
 characters = {
 
 	# Democratic path BD2: Prime Minister of Bavaria 1924-1933, Bavarian People's Party (Catholic, conservative).
 	SP_BAY_heinrich_held = {
 		name = SP_BAY_heinrich_held
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP_BAY_heinrich_held.dds"
+			}
+		}
 		country_leader = {
 			ideology = conservatism
 			expire = "1965.1.1.1"
@@ -16,6 +21,11 @@ characters = {
 	# Succeeds Held on 4 August 1938 (sp_bay.7). Chairman of the Bavarian People's Party since 1929.
 	SP_BAY_fritz_schaffer = {
 		name = SP_BAY_fritz_schaffer
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP_BAY_fritz_schaffer.dds"
+			}
+		}
 		country_leader = {
 			ideology = conservatism
 			expire = "1965.1.1.1"
@@ -59,6 +69,11 @@ characters = {
 	# this role for anarchist_communism (two roles in one ideology group do not coexist).
 	SP_BAY_ernst_toller = {
 		name = SP_BAY_ernst_toller
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP_BAY_ernst_toller.dds"
+			}
+		}
 		country_leader = {
 			ideology = marxism
 			expire = "1965.1.1.1"
@@ -69,6 +84,11 @@ characters = {
 	# sp_bay.10 option 2: the anarchist poet becomes an advisor.
 	SP_BAY_erich_muhsam = {
 		name = SP_BAY_erich_muhsam
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/SP/SP_BAY_erich_muhsam.dds"
+			}
+		}
 		advisor = {
 			slot = political_advisor
 			idea_token = SP_BAY_erich_muhsam

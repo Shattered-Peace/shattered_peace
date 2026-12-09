@@ -1,11 +1,16 @@
 # Shattered Peace: Hanoverian figures (RANCANGAN.md 13.7, stage 5). King Ernst August is the vanilla
 # HAN_ernest_august; his later roles are added with add_country_leader_role. Noske and Hugenberg have
-# no portrait yet (stage 9) and show a generic face. Queen Viktoria Luise appears in events only.
+# portraits from historical photos (stage 9, sources in CREDITS.txt). Queen Viktoria Luise appears in events only.
 characters = {
 
 	# Democratic path HD2: Governor of the Province of Hanover from 1920 (Social Democrat).
 	SP_HAN_gustav_noske = {
 		name = SP_HAN_gustav_noske
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP_HAN_gustav_noske.dds"
+			}
+		}
 		country_leader = {
 			ideology = socialism
 			expire = "1965.1.1.1"
@@ -17,6 +22,11 @@ characters = {
 	# Born in Hanover in 1865; owner of the Scherl press and, since 1927, of UFA.
 	SP_HAN_alfred_hugenberg = {
 		name = SP_HAN_alfred_hugenberg
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP_HAN_alfred_hugenberg.dds"
+			}
+		}
 		country_leader = {
 			ideology = fascism_ideology
 			expire = "1965.1.1.1"

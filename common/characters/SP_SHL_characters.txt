@@ -1,10 +1,15 @@
 # Shattered Peace: figures of Schleswig-Holstein (RANCANGAN.md 13.15, stage 6). Hermann Ludemann (starting
-# leader) is a vanilla character. Petersen and Urbahns have no portrait yet (stage 9) and show a generic face.
+# leader) is a vanilla character. Petersen and Urbahns have portraits from historical photos (stage 9, sources in CREDITS.txt).
 characters = {
 
 	# Democratic path, Hamburg line (SHDH1): First Mayor of Hamburg 1924-1929 and 1932-1933, a liberal.
 	SP_SHL_carl_petersen = {
 		name = SP_SHL_carl_petersen
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP_SHL_carl_petersen.dds"
+			}
+		}
 		country_leader = {
 			ideology = liberalism
 			expire = "1965.1.1.1"
@@ -16,6 +21,11 @@ characters = {
 	# from the party in 1926, founder of the Leninbund.
 	SP_SHL_hugo_urbahns = {
 		name = SP_SHL_hugo_urbahns
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP_SHL_hugo_urbahns.dds"
+			}
+		}
 		country_leader = {
 			ideology = leninism
 			expire = "1965.1.1.1"

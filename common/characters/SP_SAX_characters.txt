@@ -1,7 +1,7 @@
 # Shattered Peace: Saxon figures (RANCANGAN.md 13.6, stage 5). King Georg is the vanilla
-# SAX_george_of_saxony; his later roles are added with add_country_leader_role. The portraits of
-# Friedrich Christian (No Step Back) and of Goerdeler, Brandler and Ulbricht (Gotterdammerung) need a DLC;
-# without it they show a generic face.
+# SAX_george_of_saxony; his later roles are added with add_country_leader_role. Friedrich Christian
+# has a portrait from a 1915 photo (stage 9). The portraits of Goerdeler, Brandler and Ulbricht come from
+# Gotterdammerung; without that DLC they show a generic face.
 characters = {
 
 	# Monarchy path SM2b, or the succession after Georg's death (sp_ger.35). Head of the House of Wettin
@@ -10,7 +10,7 @@ characters = {
 		name = SP_SAX_friedrich_christian
 		portraits = {
 			civilian = {
-				large = GFX_portrait_POL_friedrich_christian
+				large = "gfx/leaders/SP/SP_SAX_friedrich_christian.dds"
 			}
 		}
 		country_leader = {

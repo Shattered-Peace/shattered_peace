@@ -1,7 +1,7 @@
 # Shattered Peace: Prussian figures (RANCANGAN.md 13.2, stage 4). The regent Eitel Friedrich is the vanilla
 # PRE_eitel_friedrich. The vanilla GER versions of the others are locked to Germany or empty, so these
-# are new characters with the vanilla portraits. Otto Braun has no portrait yet (stage 9); until then the
-# game shows a generic face.
+# are new characters with the vanilla portraits. Otto Braun has a portrait from a
+# historical photo (stage 9, CREDITS.txt).
 characters = {
 
 	# Monarchy path, M2a: Wilhelm II returns from Doorn. He leads as an absolute monarch (M3a) or as the
@@ -49,6 +49,11 @@ characters = {
 	# Democratic path, D2: Prime Minister of Prussia 1920-1932, back from exile in Switzerland.
 	SP_PRE_otto_braun = {
 		name = SP_PRE_otto_braun
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP_PRE_otto_braun.dds"
+			}
+		}
 		country_leader = {
 			ideology = socialism
 			expire = "1965.1.1.1"
