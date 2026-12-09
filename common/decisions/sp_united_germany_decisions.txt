@@ -19,6 +19,8 @@ sp_united_germany = {
 		visible = {
 			has_country_flag = sp_united_germany
 			has_completed_focus = SP_jb_overcoming_particularism
+			NOT = { has_country_flag = sp_reserved_rights }		# H4: the slower version below
+			NOT = { has_country_flag = sp_crown_mediatisation }	# H11: the faster version below
 		}
 		available = {
 			has_war = no
@@ -37,6 +39,90 @@ sp_united_germany = {
 					}
 				}
 				annex_country = { target = FROM transfer_troops = yes }
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	# Seed of 13.4 H11 "Mediatisation": the kingdoms are absorbed in half the time.
+	sp_jb_integrate_member_mediatised = {
+		icon = generic_political_discourse
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				is_subject_of = ROOT
+			}
+		}
+		visible = {
+			has_country_flag = sp_united_germany
+			has_completed_focus = SP_jb_overcoming_particularism
+			has_country_flag = sp_crown_mediatisation
+		}
+		available = {
+			has_war = no
+		}
+		cost = 100
+		days_remove = 45
+		complete_effect = {
+			custom_effect_tooltip = sp_jb_integrate_member_mediatised_tt
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					FROM = {
+						exists = yes
+						is_subject_of = ROOT
+					}
+				}
+				annex_country = { target = FROM transfer_troops = yes }
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	# Seed of 13.4 H4 "Reserved Rights": the kingdoms keep their rights longer, and their integration
+	# steadies the realm.
+	sp_jb_integrate_member_privileged = {
+		icon = generic_political_discourse
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				is_subject_of = ROOT
+			}
+		}
+		visible = {
+			has_country_flag = sp_united_germany
+			has_completed_focus = SP_jb_overcoming_particularism
+			has_country_flag = sp_reserved_rights
+		}
+		available = {
+			has_war = no
+		}
+		cost = 100
+		days_remove = 180
+		complete_effect = {
+			custom_effect_tooltip = sp_jb_integrate_member_privileged_tt
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					FROM = {
+						exists = yes
+						is_subject_of = ROOT
+					}
+				}
+				annex_country = { target = FROM transfer_troops = yes }
+				add_stability = 0.03
 			}
 		}
 		ai_will_do = {

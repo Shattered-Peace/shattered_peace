@@ -9,7 +9,7 @@
 shared_focus = {
 	id = SP_dq_german_question
 	icon = GFX_goal_generic_national_unity
-	x = 41
+	x = 42
 	y = 0
 	cost = @sp_quick
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -24,7 +24,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_particularism_or_unity
 	icon = GFX_focus_generic_support_the_left_right
-	x = 38
+	x = 39
 	y = 1
 	cost = @sp_quick
 	prerequisite = { focus = SP_dq_german_question }
@@ -40,7 +40,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_symbolic_cities
 	icon = GFX_focus_generic_public_meetings
-	x = 48
+	x = 50
 	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_german_question }
@@ -520,7 +520,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_princes_league
 	icon = GFX_focus_generic_monarchy_2
-	x = 37
+	x = 38
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_particularism_or_unity }
@@ -545,7 +545,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_dynastic_claims
 	icon = GFX_focus_generic_royal_wedding
-	x = 37
+	x = 38
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_princes_league }
@@ -576,7 +576,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_congress_of_princes
 	icon = GFX_focus_generic_monarchy_1
-	x = 37
+	x = 39
 	y = 4
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_dynastic_claims }
@@ -598,10 +598,11 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_reserved_rights
 	icon = GFX_focus_generic_court
-	x = 36
+	x = 38
 	y = 5
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_congress_of_princes }
+	mutually_exclusive = { focus = SP_dq_mediatisation }
 	available = {
 		sp_may_take_crown_road = yes
 		sp_germany_still_divided = yes
@@ -630,9 +631,9 @@ shared_focus = {
 	id = SP_dq_proclaim_empire
 	icon = GFX_focus_ger_revive_kaiserreich
 	x = 38
-	y = 5
+	y = 7
 	cost = @sp_major
-	prerequisite = { focus = SP_dq_congress_of_princes }
+	prerequisite = { focus = SP_dq_imperial_regalia }
 	available = {
 		sp_may_take_crown_road = yes
 		sp_germany_still_divided = yes
@@ -657,9 +658,246 @@ shared_focus = {
 }
 
 shared_focus = {
+	id = SP_dq_marriage_policy
+	icon = GFX_goal_generic_alliance
+	x = 36
+	y = 4
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_dynastic_claims }
+	available = {
+		sp_may_take_crown_road = yes
+		sp_germany_still_divided = yes
+		is_subject = no
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		factor = 3
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_marriage_policy_tt
+	}
+}
+
+shared_focus = {
+	id = SP_dq_august_alliance
+	icon = GFX_goal_generic_major_alliance
+	x = 36
+	y = 5
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_marriage_policy }
+	available = {
+		sp_may_take_crown_road = yes
+		sp_germany_still_divided = yes
+		is_subject = no
+	}
+	bypass = {
+		NOT = {
+			any_other_country = {
+				sp_crown_free_monarchy = yes
+				sp_crown_protectable = yes
+				sp_crown_neighbour = yes
+			}
+		}
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		factor = 3
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_august_alliance_tt
+		hidden_effect = {
+			sp_crown_compute_weight = yes
+			every_other_country = {
+				limit = {
+					sp_crown_free_monarchy = yes
+					sp_crown_protectable = yes
+					sp_crown_neighbour = yes
+				}
+				sp_crown_compute_weight = yes
+				if = {
+					limit = { check_variable = { sp_crown_weight < ROOT.sp_crown_weight } }
+					country_event = { id = sp_ger.48 days = 3 }
+				}
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = SP_dq_monarchists_call
+	icon = GFX_focus_generic_monarchist_sentiment
+	x = 36
+	y = 6
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_august_alliance }
+	available = {
+		sp_may_take_crown_road = yes
+		sp_germany_still_divided = yes
+		is_subject = no
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		factor = 2
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_monarchists_call_tt
+	}
+}
+
+shared_focus = {
+	id = SP_dq_punctation_of_olmutz
+	icon = GFX_focus_generic_treaty
+	x = 36
+	y = 7
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_monarchists_call }
+	available = {
+		sp_may_take_crown_road = yes
+		sp_germany_still_divided = yes
+		is_subject = no
+	}
+	bypass = {
+		NOT = {
+			any_other_country = { sp_crown_free_monarchy = yes }
+		}
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		factor = 3
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_olmutz_tt
+		hidden_effect = {
+			sp_crown_compute_weight = yes
+			every_other_country = {
+				limit = { sp_crown_free_monarchy = yes }
+				sp_crown_compute_weight = yes
+			}
+			random_other_country = {
+				limit = {
+					sp_crown_free_monarchy = yes
+					NOT = {
+						any_other_country = {
+							NOT = { tag = ROOT }
+							sp_crown_free_monarchy = yes
+							check_variable = { sp_crown_weight > PREV.sp_crown_weight }
+						}
+					}
+				}
+				country_event = { id = sp_ger.50 days = 3 }
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = SP_dq_war_of_succession
+	icon = GFX_focus_generic_annex_country
+	x = 36
+	y = 8
+	cost = @sp_major
+	prerequisite = { focus = SP_dq_punctation_of_olmutz }
+	available = {
+		sp_may_take_crown_road = yes
+		sp_germany_still_divided = yes
+		is_subject = no
+		custom_trigger_tooltip = {
+			tooltip = sp_dq_succession_rival_tt
+			any_other_country = { sp_crown_succession_target = yes }
+		}
+	}
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+	ai_will_do = {
+		factor = 2
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_war_of_succession_tt
+		hidden_effect = {
+			every_other_country = {
+				limit = { sp_crown_succession_target = yes }
+				ROOT = {
+					create_wargoal = {
+						type = puppet_wargoal_focus
+						target = PREV
+					}
+				}
+				set_country_flag = { flag = sp_succession_war_target days = 730 }
+			}
+			set_country_flag = { flag = sp_succession_war_claimant days = 730 }
+		}
+		set_rule = { can_declare_war_on_same_ideology = yes }
+		set_rule = { can_puppet = yes }
+	}
+}
+
+shared_focus = {
+	id = SP_dq_mediatisation
+	icon = GFX_focus_generic_annex_country_2
+	x = 40
+	y = 5
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_congress_of_princes }
+	mutually_exclusive = { focus = SP_dq_reserved_rights }
+	available = {
+		sp_may_take_crown_road = yes
+		sp_germany_still_divided = yes
+		custom_trigger_tooltip = {
+			tooltip = sp_kaiser_state_tt
+			has_country_flag = sp_kaiser_state
+		}
+	}
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+	ai_will_do = {
+		factor = 2
+	}
+	completion_reward = {
+		set_country_flag = sp_crown_mediatisation
+		custom_effect_tooltip = sp_dq_mediatisation_tt
+	}
+}
+
+shared_focus = {
+	id = SP_dq_imperial_regalia
+	icon = GFX_focus_generic_monarchy_1
+	x = 38
+	y = 6
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_reserved_rights focus = SP_dq_mediatisation }
+	available = {
+		sp_may_take_crown_road = yes
+		sp_germany_still_divided = yes
+		custom_trigger_tooltip = {
+			tooltip = sp_kaiser_state_tt
+			has_country_flag = sp_kaiser_state
+		}
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		factor = 3
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_imperial_regalia_tt
+		if = {
+			limit = {
+				country_exists = AUS
+				AUS = {
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			hidden_effect = { AUS = { country_event = { id = sp_ger.52 days = 3 } } }
+		}
+		else = {
+		set_temp_variable = { sp_legit_change = 5 }
+		sp_add_legitimacy = yes
+		}
+	}
+}
+
+shared_focus = {
 	id = SP_dq_central_council
 	icon = GFX_focus_generic_worker_administration
-	x = 41
+	x = 43
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_particularism_or_unity }
@@ -684,7 +922,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_fund_cells
 	icon = GFX_focus_generic_infiltration
-	x = 40
+	x = 42
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_central_council }
@@ -704,7 +942,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_congress_of_councils
 	icon = GFX_focus_generic_self_management
-	x = 42
+	x = 44
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_central_council }
@@ -730,7 +968,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_simultaneous_uprising
 	icon = GFX_focus_generic_spur_communist_revolutions
-	x = 40
+	x = 42
 	y = 4
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_fund_cells }
@@ -754,7 +992,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_moscow_or_berlin
 	icon = GFX_focus_generic_join_comintern
-	x = 42
+	x = 44
 	y = 4
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_congress_of_councils }
@@ -774,7 +1012,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_council_republic
 	icon = GFX_focus_generic_communist
-	x = 40
+	x = 42
 	y = 5
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_simultaneous_uprising focus = SP_dq_moscow_or_berlin }
@@ -810,7 +1048,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_blood_and_iron
 	icon = GFX_goal_generic_major_war
-	x = 45
+	x = 47
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_particularism_or_unity }
@@ -835,7 +1073,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_short_war
 	icon = GFX_goal_generic_occupy_start_war
-	x = 44
+	x = 46
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_blood_and_iron }
@@ -856,7 +1094,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_secret_alliances
 	icon = GFX_goal_generic_dangerous_deal
-	x = 46
+	x = 48
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_blood_and_iron }
@@ -876,7 +1114,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_swift_annexation
 	icon = GFX_focus_generic_annex_country
-	x = 44
+	x = 46
 	y = 4
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_short_war }
@@ -896,7 +1134,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_proclaim_reich
 	icon = GFX_goal_generic_national_unity
-	x = 44
+	x = 46
 	y = 5
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_swift_annexation focus = SP_dq_secret_alliances }
@@ -929,7 +1167,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_join_voluntarily
 	icon = GFX_goal_generic_improve_relations
-	x = 50
+	x = 52
 	y = 1
 	cost = @sp_quick
 	prerequisite = { focus = SP_dq_german_question }
@@ -966,7 +1204,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_remain_independent
 	icon = GFX_goal_generic_neutrality_focus
-	x = 52
+	x = 54
 	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_german_question }

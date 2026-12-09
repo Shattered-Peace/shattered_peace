@@ -341,3 +341,11 @@
  sp_jb_guarantors_tt: "Whoever guarantees its independence may come to its aid."
  SP_jb_european_councils_needed_tt: "The Council Republic took a German road of its own, and can lead a faction"
  sp_jb_comintern_rival: "A Rival Comintern"
+
+ # Seeds of the Crown road (13.4 H4 and H11) for the integration of the kingdoms
+ sp_jb_integrate_member_mediatised: "Integrate [FROM.GetName]"
+ sp_jb_integrate_member_mediatised_desc: "The princes of the smallest kingdoms have already been mediatised. The rest will follow quickly."
+ sp_jb_integrate_member_mediatised_tt: "After 45 days [FROM.GetNameDef] becomes part of [ROOT.GetNameDef]."
+ sp_jb_integrate_member_privileged: "Integrate [FROM.GetName]"
+ sp_jb_integrate_member_privileged_desc: "[FROM.GetNameDefCap] kept its reserved rights when it came under our crown. It will give them up slowly, and willingly."
+ sp_jb_integrate_member_privileged_tt: "After 180 days [FROM.GetNameDef] becomes part of [ROOT.GetNameDef], and the realm gains §G+3%§! stability."

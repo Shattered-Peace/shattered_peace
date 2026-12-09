@@ -63,6 +63,12 @@ opinion_modifiers = {
 	sp_zv_french_concession = {	# sp_ger.42: France let the Rhineland trade with the Zollverein
 		value = 15
 	}
+	sp_dynastic_alliance = {	# sp_ger.47: H6 "A Policy of Marriages"
+		value = 20
+	}
+	sp_refused_olmutz = {		# sp_ger.50: H9 "The Punctation of Olmuetz"
+		value = -15
+	}
 	sp_red_rival = {			# sp_ger.17
 		value = -25
 	}

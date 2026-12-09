@@ -147,6 +147,27 @@ sp_crown_the_kaiser = {
 		set_variable = { sp_vote = sp_legitimacy }
 		multiply_variable = { sp_vote = num_owned_states }
 	}
+	# H6, H9: a prince bound by marriage or by Olmuetz to another prince at the Congress gives that prince
+	# its vote. Only to a prince who is not bound to someone else, so that votes are never counted twice.
+	every_country = {
+		limit = {
+			OR = {
+				has_country_flag = sp_congress_host
+				has_country_flag = sp_congress_attends
+			}
+			has_variable = sp_crown_backs
+			var:sp_crown_backs = {
+				NOT = { tag = PREV }
+				OR = {
+					has_country_flag = sp_congress_host
+					has_country_flag = sp_congress_attends
+				}
+				NOT = { has_variable = sp_crown_backs }
+			}
+		}
+		var:sp_crown_backs = { add_to_variable = { sp_vote = PREV.sp_vote } }
+		set_variable = { sp_vote = 0 }
+	}
 	every_country = {
 		limit = {
 			OR = {
@@ -415,6 +436,24 @@ sp_proclaim_united_germany = {
 				}
 				# The autonomous kingdoms stay kingdoms inside the Empire (13.4 H4).
 			}
+			else_if = {
+				# 13.4 H9: the house that accepted Olmuetz takes its place of honour under the new crown.
+				limit = {
+					ROOT = { has_country_flag = sp_unified_by_crown }
+					has_country_flag = sp_olmutz_privileges
+					sp_crown_backs_root = yes
+				}
+				set_country_flag = sp_autonomous_kingdom
+				set_country_flag = sp_princes_league_member
+				add_stability = 0.05
+				ROOT = {
+					puppet = PREV
+					set_autonomy = {
+						target = PREV
+						autonomy_state = sp_autonomy_german_state
+					}
+				}
+			}
 			else = {
 				country_event = { id = sp_ger.24 days = 3 }
 			}
@@ -442,6 +481,19 @@ sp_on_german_war = {
 				clr_country_flag = sp_federal_execution_target
 				set_country_flag = sp_federal_execution_war
 			}
+		}
+		# H10: a war of succession against a house that refused us costs half the usual legitimacy.
+		else_if = {
+			limit = {
+				has_country_flag = sp_succession_war_claimant
+				FROM = { has_country_flag = sp_succession_war_target }
+			}
+			FROM = {
+				clr_country_flag = sp_succession_war_target
+				set_country_flag = sp_succession_war
+			}
+			set_temp_variable = { sp_legit_change = -5 }
+			sp_add_legitimacy = yes
 		}
 		else = {
 			set_temp_variable = { sp_legit_change = -10 }
@@ -504,4 +556,25 @@ sp_zv_record_refusal = {
 		set_country_flag = { flag = sp_zv_refused_recently days = 90 }
 	}
 	FROM = { add_opinion_modifier = { target = ROOT modifier = sp_refused_zollverein } }
+}
+
+##### The Crown, the expanded road (13.4 "Perluasan empat jalan", H6-H12) #####
+
+# Weight of a German monarchy: legitimacy times states, as for the votes of the Congress of Princes.
+sp_crown_compute_weight = {
+	set_variable = { sp_crown_weight = sp_legitimacy }
+	multiply_variable = { sp_crown_weight = num_owned_states }
+}
+
+# ROOT becomes an autonomous kingdom under the crown of FROM (H7, H8), and a member of the League of Princes.
+sp_crown_take_under_protection = {
+	set_country_flag = sp_autonomous_kingdom
+	set_country_flag = sp_princes_league_member
+	FROM = {
+		puppet = ROOT
+		set_autonomy = {
+			target = ROOT
+			autonomy_state = sp_autonomy_german_state
+		}
+	}
 }

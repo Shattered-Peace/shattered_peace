@@ -307,3 +307,78 @@ sp_zollverein_has_4_members = {
 		}
 	}
 }
+
+##### The Crown, the expanded road (13.4 "Perluasan empat jalan", H6-H12) #####
+
+# Country scope: a German monarchy (non-aligned, or a constitutional monarchy).
+sp_crown_monarchy = {
+	OR = {
+		has_government = neutrality
+		has_country_flag = sp_constitutional_monarchy
+	}
+}
+
+# Country scope: a free German monarchy that we (ROOT) can deal with.
+sp_crown_free_monarchy = {
+	exists = yes
+	sp_is_german_fragment = yes
+	sp_crown_monarchy = yes
+	is_subject = no
+	NOT = { has_war_with = ROOT }
+}
+
+# Country scope (H8): a free German republic with an elected government, at peace with us (ROOT).
+sp_crown_republic = {
+	exists = yes
+	sp_is_german_fragment = yes
+	has_government = democratic
+	NOT = { has_country_flag = sp_constitutional_monarchy }
+	is_subject = no
+	NOT = { has_war_with = ROOT }
+}
+
+# Country scope (H7, H8): may be taken under our crown. Not a state that leads a road, nor one that hosts or
+# attends a Congress of Princes, so that no road leader or prince at the vote becomes a subject.
+sp_crown_protectable = {
+	NOT = { sp_leads_a_road = yes }
+	NOT = { has_country_flag = sp_congress_host }
+	NOT = { has_country_flag = sp_congress_attends }
+}
+
+# Country scope (H7): borders us (ROOT) or one of our subjects.
+sp_crown_neighbour = {
+	OR = {
+		is_neighbor_of = ROOT
+		any_neighbor_country = { is_subject_of = ROOT }
+	}
+}
+
+# Country scope: bound by marriage (H6) or by Olmuetz (H9) to back us (ROOT) at the Congress of Princes.
+sp_crown_backs_root = {
+	has_variable = sp_crown_backs
+	var:sp_crown_backs = { tag = ROOT }
+}
+
+# Country scope (H10): a free German state that refused us at Olmuetz or let our Congress fail.
+sp_crown_succession_target = {
+	exists = yes
+	sp_is_german_fragment = yes
+	is_subject = no
+	NOT = { has_war_with = ROOT }
+	OR = {
+		AND = {
+			has_variable = sp_refused_olmutz_of
+			var:sp_refused_olmutz_of = { tag = ROOT }
+		}
+		AND = {
+			has_variable = sp_boycotted_congress_of
+			var:sp_boycotted_congress_of = { tag = ROOT }
+		}
+	}
+}
+
+# Country scope, in an event or a decision: bound to back FROM at the Congress.
+sp_crown_backs_from = {
+	has_variable = sp_crown_backs
+	var:sp_crown_backs = { tag = FROM }
+}

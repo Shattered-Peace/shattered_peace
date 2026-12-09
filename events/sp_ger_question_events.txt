@@ -559,6 +559,10 @@ country_event = {
 				factor = 2
 				FROM = { has_country_flag = sp_frankfurt_congress_hall }
 			}
+			modifier = {
+				factor = 3
+				sp_crown_backs_from = yes	# H6, H9: FROM is the host
+			}
 		}
 		set_country_flag = sp_congress_attends
 		custom_effect_tooltip = sp_ger.14.a_tt
@@ -570,6 +574,10 @@ country_event = {
 			modifier = {
 				factor = 3
 				check_variable = { sp_legitimacy > FROM.sp_legitimacy }
+			}
+			modifier = {
+				factor = 0.2
+				sp_crown_backs_from = yes	# H6, H9: FROM is the host
 			}
 		}
 		set_country_flag = sp_congress_boycott
@@ -894,6 +902,7 @@ country_event = {
 			random_country = {
 				limit = { has_country_flag = sp_congress_rival }
 				save_global_event_target_as = sp_congress_boycotter
+				set_variable = { sp_boycotted_congress_of = ROOT }	# H10 "A War of Succession"
 			}
 			set_country_flag = sp_congress_failed_host
 			set_country_flag = sp_congress_failed_once
@@ -957,5 +966,283 @@ country_event = {
 		ai_chance = { factor = 30 }
 		set_global_flag = sp_proclaimed_at_capital
 		sp_proclaim_the_empire = yes
+	}
+}
+
+##### sp_ger.47  A Dynastic Alliance (decision after H6; a German monarchy; FROM proposes) #####
+country_event = {
+	id = sp_ger.47
+	title = sp_ger.47.t
+	desc = sp_ger.47.desc
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+	trigger = {
+		sp_crown_monarchy = yes
+		is_subject = no
+		NOT = { has_variable = sp_crown_backs }
+		FROM = {
+			exists = yes
+			is_subject = no
+		}
+	}
+
+	option = {
+		name = sp_ger.47.a
+		ai_chance = {
+			factor = 40
+			modifier = {
+				add = 20
+				has_opinion = { target = FROM value > 24 }
+			}
+			modifier = {
+				add = -30
+				has_variable = sp_crown_backs
+			}
+			modifier = {
+				factor = 0.5
+				check_variable = { sp_legitimacy > FROM.sp_legitimacy }
+			}
+		}
+		set_variable = { sp_crown_backs = FROM }
+		custom_effect_tooltip = sp_ger.47.a_tt
+		add_opinion_modifier = { target = FROM modifier = sp_dynastic_alliance }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_dynastic_alliance } }
+	}
+	option = {
+		name = sp_ger.47.b
+		ai_chance = { factor = 60 }
+	}
+}
+
+##### sp_ger.48  The August Alliance (focus H7; a smaller neighbouring monarchy; FROM offers protection) #####
+country_event = {
+	id = sp_ger.48
+	title = sp_ger.48.t
+	desc = sp_ger.48.desc
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	trigger = {
+		sp_crown_monarchy = yes
+		is_subject = no
+		NOT = { has_war_with = FROM }
+		sp_crown_protectable = yes
+		FROM = {
+			exists = yes
+			is_subject = no
+		}
+	}
+
+	option = {
+		name = sp_ger.48.a
+		ai_chance = {
+			factor = 40
+			modifier = {
+				add = 30
+				sp_crown_backs_from = yes
+			}
+			modifier = {
+				add = 20
+				has_opinion = { target = FROM value > 24 }
+			}
+			modifier = {
+				add = -30
+				has_opinion = { target = FROM value < 0 }
+			}
+			modifier = {
+				factor = 0.3
+				has_country_flag = sp_stays_independent
+			}
+		}
+		custom_effect_tooltip = sp_ger.48.a_tt
+		hidden_effect = { sp_crown_take_under_protection = yes }
+	}
+	option = {
+		name = sp_ger.48.b
+		ai_chance = { factor = 60 }
+	}
+}
+
+##### sp_ger.49  The Crown Offered (decision after H8; a German republic whose monarchists are strong; FROM is the crown) #####
+country_event = {
+	id = sp_ger.49
+	title = sp_ger.49.t
+	desc = sp_ger.49.desc
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	trigger = {
+		has_government = democratic
+		NOT = { has_country_flag = sp_constitutional_monarchy }
+		is_subject = no
+		NOT = { has_war_with = FROM }
+		sp_crown_protectable = yes
+		FROM = {
+			exists = yes
+			is_subject = no
+		}
+	}
+
+	option = {
+		name = sp_ger.49.a
+		ai_chance = {
+			factor = 30
+			modifier = {
+				add = 30
+				neutrality > 0.39
+			}
+			modifier = {
+				factor = 0.5
+				has_country_flag = sp_stays_independent
+			}
+		}
+		set_country_flag = sp_constitutional_monarchy
+		set_country_flag = sp_regime_changed
+		custom_effect_tooltip = sp_ger.49.a_tt
+		hidden_effect = { sp_crown_take_under_protection = yes }
+		add_timed_idea = { idea = sp_loyalist_resistance days = 180 }
+	}
+	option = {
+		name = sp_ger.49.b
+		ai_chance = { factor = 70 }
+		add_stability = -0.05
+		add_popularity = { ideology = neutrality popularity = -0.05 }
+	}
+}
+
+##### sp_ger.50  The Punctation of Olmuetz (focus H9; the strongest rival monarchy; FROM asks) #####
+country_event = {
+	id = sp_ger.50
+	title = sp_ger.50.t
+	desc = sp_ger.50.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	trigger = {
+		sp_crown_monarchy = yes
+		is_subject = no
+		FROM = {
+			exists = yes
+			is_subject = no
+		}
+	}
+
+	option = {
+		name = sp_ger.50.a
+		ai_chance = {
+			factor = 30
+			modifier = {
+				add = 30
+				check_variable = { sp_crown_weight < FROM.sp_crown_weight }
+			}
+			modifier = {
+				add = 20
+				has_opinion = { target = FROM value > 24 }
+			}
+			modifier = {
+				add = -30
+				has_variable = sp_crown_backs
+				NOT = { sp_crown_backs_from = yes }
+			}
+		}
+		set_variable = { sp_crown_backs = FROM }
+		set_country_flag = sp_olmutz_privileges
+		custom_effect_tooltip = sp_ger.50.a_tt
+		hidden_effect = {
+			FROM = {
+				set_country_flag = { flag = sp_olmutz_answer_yes days = 30 }
+				country_event = { id = sp_ger.51 days = 1 }
+			}
+		}
+	}
+	option = {
+		name = sp_ger.50.b
+		ai_chance = { factor = 70 }
+		set_variable = { sp_refused_olmutz_of = FROM }
+		if = {								# an earlier marriage with FROM no longer binds us
+			limit = { sp_crown_backs_from = yes }
+			clear_variable = sp_crown_backs
+		}
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_refused_olmutz } }
+		custom_effect_tooltip = sp_ger.50.b_tt
+		hidden_effect = { FROM = { country_event = { id = sp_ger.51 days = 1 } } }
+	}
+}
+
+##### sp_ger.51  Olmuetz: The Answer (the house that asked; FROM is the rival) #####
+country_event = {
+	id = sp_ger.51
+	title = sp_ger.51.t
+	desc = {
+		trigger = { has_country_flag = sp_olmutz_answer_yes }
+		text = sp_ger.51.desc_yes
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = sp_olmutz_answer_yes } }
+		text = sp_ger.51.desc_no
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.51.a
+	}
+}
+
+##### sp_ger.52  The Imperial Regalia (focus H12; Austria; FROM is the Kaiser) #####
+country_event = {
+	id = sp_ger.52
+	title = sp_ger.52.t
+	desc = sp_ger.52.desc
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.52.a
+		ai_chance = {
+			factor = 20
+			modifier = {
+				add = 30
+				has_opinion = { target = FROM value > 49 }
+			}
+			modifier = {
+				add = -15
+				has_opinion = { target = FROM value < 0 }
+			}
+		}
+		custom_effect_tooltip = sp_ger.52.a_tt
+		hidden_effect = {
+			FROM = {
+				set_country_flag = sp_regalia_returned
+				country_event = { id = sp_ger.53 days = 1 }
+			}
+		}
+	}
+	option = {
+		name = sp_ger.52.b
+		ai_chance = { factor = 80 }
+		hidden_effect = { FROM = { country_event = { id = sp_ger.53 days = 1 } } }
+	}
+}
+
+##### sp_ger.53  The Regalia: Vienna Answers (the Kaiser; FROM is Austria) #####
+country_event = {
+	id = sp_ger.53
+	title = sp_ger.53.t
+	desc = {
+		trigger = { has_country_flag = sp_regalia_returned }
+		text = sp_ger.53.desc_yes
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = sp_regalia_returned } }
+		text = sp_ger.53.desc_no
+	}
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.53.a
+		if = {
+			limit = { has_country_flag = sp_regalia_returned }
+			set_temp_variable = { sp_legit_change = 10 }
+			sp_add_legitimacy = yes
+		}
 	}
 }

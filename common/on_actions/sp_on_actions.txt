@@ -89,6 +89,22 @@ on_actions = {
 				clr_country_flag = sp_federal_execution_war
 				sp_join_zollverein = yes
 			}
+			# H10: a house beaten in a war of succession becomes an autonomous kingdom under our crown.
+			if = {
+				limit = {
+					has_country_flag = sp_succession_war
+					FROM = { has_completed_focus = SP_dq_war_of_succession }
+				}
+				clr_country_flag = sp_succession_war
+				set_country_flag = sp_autonomous_kingdom
+				set_country_flag = sp_princes_league_member
+				FROM = {
+					set_autonomy = {
+						target = ROOT
+						autonomy_state = sp_autonomy_german_state
+					}
+				}
+			}
 		}
 	}
 
@@ -102,6 +118,14 @@ on_actions = {
 			if = {
 				limit = { FROM = { has_country_flag = sp_federal_execution_war } }
 				FROM = { clr_country_flag = sp_federal_execution_war }
+			}
+			if = {
+				limit = { has_country_flag = sp_succession_war }
+				clr_country_flag = sp_succession_war
+			}
+			if = {
+				limit = { FROM = { has_country_flag = sp_succession_war } }
+				FROM = { clr_country_flag = sp_succession_war }
 			}
 		}
 	}

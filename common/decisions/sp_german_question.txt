@@ -279,6 +279,94 @@ sp_german_question = {
 		ai_will_do = { factor = 5 }
 	}
 
+	# H6 "A Policy of Marriages": a German monarchy bound to us by marriage backs us at the Congress.
+	sp_crown_dynastic_alliance = {
+		icon = generic_monarchy
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				sp_crown_free_monarchy = yes
+				NOT = { has_variable = sp_crown_backs }		# a house backs one prince only
+			}
+		}
+		visible = {
+			has_completed_focus = SP_dq_marriage_policy
+			sp_may_take_crown_road = yes
+			sp_germany_still_divided = yes
+			is_subject = no
+			NOT = { has_global_flag = sp_crown_decided }	# the backing only counts at a Congress
+		}
+		cost = 50
+		days_re_enable = 365
+		complete_effect = {
+			FROM = { country_event = { id = sp_ger.47 days = 3 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# H8 "The Monarchists' Call": fund the monarchists of a German republic. At 30% support the republic
+	# may offer its crown to us (sp_ger.49).
+	sp_crown_fund_monarchists = {
+		icon = generic_monarchy
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				sp_crown_republic = yes
+				sp_crown_protectable = yes
+			}
+		}
+		visible = {
+			has_completed_focus = SP_dq_monarchists_call
+			sp_may_take_crown_road = yes
+			sp_germany_still_divided = yes
+			is_subject = no
+		}
+		cost = 50
+		days_re_enable = 90
+		complete_effect = {
+			FROM = {
+				add_popularity = { ideology = neutrality popularity = 0.05 }
+				if = {
+					limit = { neutrality > 0.29 }
+					hidden_effect = { country_event = { id = sp_ger.49 days = 7 } }
+				}
+			}
+			custom_effect_tooltip = sp_crown_fund_monarchists_tt
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	# H11 "Mediatisation": an autonomous kingdom of one state under our crown is absorbed.
+	sp_crown_mediatise = {
+		icon = generic_political_discourse
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				is_subject_of = ROOT
+				has_country_flag = sp_autonomous_kingdom
+				check_variable = { num_owned_states < 2 }
+			}
+		}
+		visible = {
+			has_completed_focus = SP_dq_mediatisation
+			sp_germany_still_divided = yes
+		}
+		cost = 50
+		complete_effect = {
+			custom_effect_tooltip = sp_crown_mediatise_tt
+			annex_country = { target = FROM transfer_troops = yes }
+			add_stability = -0.03
+		}
+		ai_will_do = { factor = 2 }
+	}
+
 	##### The Revolution (13.4 R) #####
 
 	sp_fund_communist_cells = {
