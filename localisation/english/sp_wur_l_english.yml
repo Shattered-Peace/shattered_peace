@@ -1,10 +1,9 @@
 ﻿l_english:
+ # Names of characters whose focus has the same id come from sp_focus_*_l_english.yml (generated).
  # Wurttemberg (RANCANGAN.md 13.10): characters
- SP_WUR_theodor_heuss: "Theodor Heuss"
  SP_WUR_fritz_ruck: "Fritz Rück"
  SP_WUR_erwin_rommel: "Erwin Rommel"
  SP_WUR_reinhold_maier: "Reinhold Maier"
- SP_WUR_joseph_wirth: "Joseph Wirth"
 
  # Focus tooltips
  SP_WUR_workshop_opens_tt: "Opens the §YSwabian Workshop§! branch."

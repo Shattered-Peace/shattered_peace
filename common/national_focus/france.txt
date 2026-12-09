@@ -2499,10 +2499,10 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_relation_modifier = {
-  				target = var:sp_germany
+			var:sp_germany = { PREV = { add_relation_modifier = {
+  				target = PREV
   				modifier = FRA_host_the_german_exiles
-  			}
+  			} } }
 		}
 	}
 

@@ -1,6 +1,6 @@
 ﻿l_english:
+ # Names of characters whose focus has the same id come from sp_focus_*_l_english.yml (generated).
  # Hesse (RANCANGAN.md 13.11): characters
- SP_HES_wilhelm_leuschner: "Wilhelm Leuschner"
 
  # Focus tooltips
  SP_HES_heart_opens_tt: "Opens the §YHeart of Germany§! branch."

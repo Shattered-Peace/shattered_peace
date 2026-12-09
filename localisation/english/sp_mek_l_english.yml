@@ -1,8 +1,8 @@
 ﻿l_english:
+ # Names of characters whose focus has the same id come from sp_focus_*_l_english.yml (generated).
  # Mecklenburg (RANCANGAN.md 13.13): characters
  SP_MEK_lettow_vorbeck: "Paul von Lettow-Vorbeck"
  SP_MEK_adolf_friedrich: "Adolf Friedrich of Mecklenburg"
- SP_MEK_johannes_stelling: "Johannes Stelling"
 
  # Focus tooltips
  SP_MEK_coast_opens_tt: "Opens the §YBaltic Coast§! branch."

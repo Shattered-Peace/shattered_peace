@@ -1,7 +1,7 @@
 ﻿l_english:
+ # Names of characters whose focus has the same id come from sp_focus_*_l_english.yml (generated).
  # Schleswig-Holstein (RANCANGAN.md 13.15): characters
  SP_SHL_carl_petersen: "Carl Petersen"
- SP_SHL_hugo_urbahns: "Hugo Urbahns"
 
  # Focus tooltips
  SP_SHL_gateway_opens_tt: "Opens the §YGateway to the World§! branch."

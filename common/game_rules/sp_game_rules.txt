@@ -4,7 +4,6 @@
 
 sp_german_ai_behavior = {
 	name = "SP_RULE_GERMAN_AI_BEHAVIOR"
-	desc = "SP_RULE_GERMAN_AI_BEHAVIOR_DESC"
 	group = "SP_RULE_GROUP_SHATTERED_PEACE"
 	option = {
 		name = PEACEFUL
@@ -25,7 +24,6 @@ sp_german_ai_behavior = {
 
 sp_unification_speed = {
 	name = "SP_RULE_UNIFICATION_SPEED"
-	desc = "SP_RULE_UNIFICATION_SPEED_DESC"
 	group = "SP_RULE_GROUP_SHATTERED_PEACE"
 	option = {
 		name = SLOW
@@ -48,7 +46,6 @@ sp_unification_speed = {
 # shows the "Shattered Peace Test Tools" decision category. Remove before release (stage 10).
 sp_test_tools = {
 	name = "SP_RULE_TEST_TOOLS"
-	desc = "SP_RULE_TEST_TOOLS_DESC"
 	group = "SP_RULE_GROUP_SHATTERED_PEACE"
 	default = {
 		name = OFF

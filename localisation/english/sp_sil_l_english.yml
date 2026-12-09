@@ -1,8 +1,8 @@
 ﻿l_english:
+ # Names of characters whose focus has the same id come from sp_focus_*_l_english.yml (generated).
  # Silesia (RANCANGAN.md 13.14): characters
  SP_SIL_carl_ulitzka: "Carl Ulitzka"
  SP_SIL_karl_hoefer: "Karl Hoefer"
- SP_SIL_jozef_wieczorek: "Józef Wieczorek"
 
  # Focus tooltips
  SP_SIL_industry_opens_tt: "Opens the §YMines and Looms§! branch."

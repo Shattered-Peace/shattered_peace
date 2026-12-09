@@ -1,7 +1,6 @@
 ﻿l_english:
+ # Names of characters whose focus has the same id come from sp_focus_*_l_english.yml (generated).
  # Thuringia (RANCANGAN.md 13.12): characters
- SP_THU_august_frolich: "August Frölich"
- SP_THU_theodor_neubauer: "Theodor Neubauer"
 
  # Focus tooltips
  SP_THU_culture_opens_tt: "Opens the §YCultural Heart of Germany§! branch."

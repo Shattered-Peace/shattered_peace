@@ -10527,7 +10527,7 @@ focus_tree = {
 				custom_effect_tooltip = embargo_relation_tt
 			}
 			else = {
-				add_opinion_modifier = { target = var:sp_germany modifier = embargo }
+				var:sp_germany = { PREV = { add_opinion_modifier = { target = PREV modifier = embargo } } }
 				var:sp_germany = {
 					add_opinion_modifier = { target = ENG modifier = sanctions_relations }
 				}

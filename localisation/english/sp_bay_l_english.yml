@@ -1,6 +1,6 @@
 ﻿l_english:
+ # Names of characters whose focus has the same id come from sp_focus_*_l_english.yml (generated).
  # Bavaria (RANCANGAN.md 13.5): characters
- SP_BAY_heinrich_held: "Heinrich Held"
  SP_BAY_fritz_schaffer: "Fritz Schäffer"
  SP_BAY_franz_von_epp: "Franz von Epp"
  SP_BAY_otto_strasser: "Otto Strasser"

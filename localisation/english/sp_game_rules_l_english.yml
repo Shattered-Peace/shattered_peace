@@ -2,7 +2,6 @@
  # Game rules (RANCANGAN.md 7.9 and 18.4)
  SP_RULE_GROUP_SHATTERED_PEACE: "Shattered Peace"
  SP_RULE_GERMAN_AI_BEHAVIOR: "German AI Behaviour"
- SP_RULE_GERMAN_AI_BEHAVIOR_DESC: "How the AI-controlled German states pursue unification."
  SP_RULE_OPTION_PEACEFUL: "Peaceful"
  SP_RULE_OPTION_BALANCED: "Balanced"
  SP_RULE_OPTION_AGGRESSIVE: "Aggressive"
@@ -10,7 +9,6 @@
  SP_RULE_GERMAN_AI_BALANCED_DESC: "Each German state chooses its road to unification by its ideology and strength. Germany usually unites between 1939 and 1942."
  SP_RULE_GERMAN_AI_AGGRESSIVE_DESC: "The German states favour Blood and Iron and turn on their neighbours early. Expect wars between German states."
  SP_RULE_UNIFICATION_SPEED: "Unification Speed"
- SP_RULE_UNIFICATION_SPEED_DESC: "How quickly any road to unification can be completed, by the player or the AI."
  SP_RULE_OPTION_SLOW: "Slow"
  SP_RULE_OPTION_NORMAL: "Normal"
  SP_RULE_OPTION_FAST: "Fast"
@@ -18,7 +16,6 @@
  SP_RULE_UNIFICATION_NORMAL_DESC: "The intended pace. With the Balanced AI, Germany usually unites between 1939 and 1942."
  SP_RULE_UNIFICATION_FAST_DESC: "Unification needs less legitimacy and its stages are shorter."
  SP_RULE_TEST_TOOLS: "Test Tools"
- SP_RULE_TEST_TOOLS_DESC: "Shows a decision category for testing the mod while it is being built. Leave it off for a normal game."
  SP_RULE_OPTION_OFF: "Off"
  SP_RULE_OPTION_ON: "On"
  SP_RULE_TEST_TOOLS_OFF_DESC: "No test decisions."
