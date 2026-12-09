@@ -68,13 +68,14 @@ news_event = {
 	}
 }
 
-##### sp_ger.8  Invitation to the Zollverein (decision, or focus Z3 for Luxembourg; FROM is the founder) #####
+##### sp_ger.8  Invitation to the Zollverein (decision, or focuses Z8, Z9, Z11; FROM is the founder) #####
 country_event = {
 	id = sp_ger.8
 	title = sp_ger.8.t
 	desc = sp_ger.8.desc
 	picture = GFX_report_event_generic_sign_treaty1
 	is_triggered_only = yes
+	trigger = { NOT = { has_country_flag = sp_zollverein_member } }
 
 	option = {
 		name = sp_ger.8.a
@@ -101,6 +102,22 @@ country_event = {
 				FROM = { has_idea = sp_hated_by_germany }
 			}
 			modifier = {
+				add = 15
+				FROM = { has_country_flag = sp_zv_railway_conventions }	# Z7
+			}
+			modifier = {
+				add = 25
+				has_country_flag = sp_zv_bonus_25	# Z8, Z11
+			}
+			modifier = {
+				add = 15
+				has_country_flag = sp_zv_bonus_15	# Z9
+			}
+			modifier = {
+				add = 20
+				has_country_flag = sp_zv_pressured	# Z12
+			}
+			modifier = {
 				factor = 0.3
 				has_country_flag = sp_stays_independent
 			}
@@ -110,7 +127,225 @@ country_event = {
 	option = {
 		name = sp_ger.8.b
 		ai_chance = { factor = 40 }
-		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_refused_zollverein } }
+		sp_zv_record_refusal = yes
+	}
+}
+
+##### sp_ger.40  The Praecipuum (focus Z10; the strongest German state outside the union; FROM is the founder) #####
+country_event = {
+	id = sp_ger.40
+	title = sp_ger.40.t
+	desc = sp_ger.40.desc
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	trigger = { NOT = { has_country_flag = sp_zollverein_member } }
+
+	option = {
+		name = sp_ger.40.a
+		ai_chance = {
+			factor = 70
+			modifier = {
+				add = -30
+				has_opinion = { target = FROM value < 0 }
+			}
+			modifier = {
+				add = -25
+				FROM = { has_idea = sp_hated_by_germany }
+			}
+			modifier = {
+				factor = 0.5
+				has_country_flag = sp_stays_independent
+			}
+		}
+		sp_join_zollverein = yes
+		add_stability = 0.05
+		add_timed_idea = { idea = sp_zv_praecipuum days = 730 }
+		FROM = { add_political_power = -50 }
+	}
+	option = {
+		name = sp_ger.40.b
+		ai_chance = { factor = 30 }
+		sp_zv_record_refusal = yes
+	}
+}
+
+##### sp_ger.41  The Rhineland and the Zollverein (focus Z11; France, which guarantees the Rhineland; FROM is the founder) #####
+# FROM is either another German state asking for the Rhineland, or the Rhineland itself asking to leave the
+# French customs area.
+country_event = {
+	id = sp_ger.41
+	title = sp_ger.41.t
+	desc = {
+		trigger = { FROM = { original_tag = RHI } }
+		text = sp_ger.41.desc_rhi
+	}
+	desc = {
+		trigger = { NOT = { FROM = { original_tag = RHI } } }
+		text = sp_ger.41.desc
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.41.a
+		ai_chance = {
+			factor = 40
+			modifier = {
+				add = 30
+				has_opinion = { target = FROM value > 24 }
+			}
+			modifier = {
+				add = 20
+				FROM = { has_government = democratic }
+			}
+			modifier = {
+				add = -30
+				has_opinion = { target = FROM value < 0 }
+			}
+		}
+		FROM = { country_event = { id = sp_ger.42 days = 1 } }
+	}
+	option = {
+		name = sp_ger.41.b
+		ai_chance = { factor = 50 }
+		FROM = { country_event = { id = sp_ger.43 days = 1 } }
+	}
+}
+
+##### sp_ger.42  Paris Agrees (the founder; FROM is France) #####
+country_event = {
+	id = sp_ger.42
+	title = sp_ger.42.t
+	desc = {
+		trigger = { original_tag = RHI }
+		text = sp_ger.42.desc_rhi
+	}
+	desc = {
+		trigger = { NOT = { original_tag = RHI } }
+		text = sp_ger.42.desc
+	}
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.42.a
+		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_zv_french_concession } }
+		add_political_power = -25
+		if = {
+			limit = { original_tag = RHI }
+			set_country_flag = sp_rhi_left_french_customs
+			set_temp_variable = { sp_legit_change = 5 }
+			sp_add_legitimacy = yes
+		}
+		else_if = {
+			limit = {
+				country_exists = RHI
+				RHI = { sp_zv_candidate = yes }
+			}
+			hidden_effect = {
+				RHI = {
+					set_country_flag = { flag = sp_zv_bonus_25 days = 30 }
+					country_event = { id = sp_ger.8 days = 3 }
+				}
+			}
+		}
+	}
+}
+
+##### sp_ger.43  Paris Refuses (the founder; FROM is France) #####
+country_event = {
+	id = sp_ger.43
+	title = sp_ger.43.t
+	desc = {
+		trigger = { original_tag = RHI }
+		text = sp_ger.43.desc_rhi
+	}
+	desc = {
+		trigger = { NOT = { original_tag = RHI } }
+		text = sp_ger.43.desc
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.43.a
+	}
+}
+
+##### sp_ger.44  Customs Pressure (decision after Z12; the state under pressure; FROM is the founder) #####
+country_event = {
+	id = sp_ger.44
+	title = sp_ger.44.t
+	desc = sp_ger.44.desc
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	trigger = { NOT = { has_country_flag = sp_zollverein_member } }
+
+	option = {
+		name = sp_ger.44.a
+		ai_chance = {
+			factor = 30
+			modifier = {
+				add = 20
+				has_stability < 0.4
+			}
+			modifier = {
+				factor = 0.5
+				has_country_flag = sp_stays_independent
+			}
+		}
+		remove_ideas = sp_zv_customs_barrier
+		sp_join_zollverein = yes
+	}
+	option = {
+		name = sp_ger.44.b
+		ai_chance = { factor = 70 }
+		sp_zv_record_refusal = yes
+	}
+}
+
+##### sp_ger.45  A Plebiscite (decision after Z13; the state asked; FROM is the founder) #####
+country_event = {
+	id = sp_ger.45
+	title = sp_ger.45.t
+	desc = sp_ger.45.desc
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	trigger = { NOT = { has_country_flag = sp_zollverein_member } }
+
+	option = {
+		name = sp_ger.45.a
+		ai_chance = {
+			factor = 60
+			modifier = {
+				add = 20
+				check_variable = { var = sp_unity value = 0.3 compare = greater_than_or_equals }
+			}
+			modifier = {
+				factor = 0.5
+				has_country_flag = sp_stays_independent
+			}
+		}
+		sp_join_zollverein = yes
+	}
+	option = {
+		name = sp_ger.45.b
+		ai_chance = { factor = 40 }
+		add_stability = -0.10
+		sp_zv_record_refusal = yes
+	}
+}
+
+##### sp_ger.46  The Federal Execution (news, decision after Z14; FROM is the founder, the target is a global event target) #####
+news_event = {
+	id = sp_ger.46
+	title = sp_ger.46.t
+	desc = sp_ger.46.desc
+	picture = GFX_news_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.46.a
 	}
 }
 

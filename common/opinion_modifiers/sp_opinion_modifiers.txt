@@ -57,8 +57,11 @@ opinion_modifiers = {
 	sp_league_of_princes = {	# H1
 		value = 15
 	}
-	sp_refused_zollverein = {	# sp_ger.8
+	sp_refused_zollverein = {	# sp_ger.8, .40, .44, .45
 		value = -5
+	}
+	sp_zv_french_concession = {	# sp_ger.42: France let the Rhineland trade with the Zollverein
+		value = 15
 	}
 	sp_red_rival = {			# sp_ger.17
 		value = -25

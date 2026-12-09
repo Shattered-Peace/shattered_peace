@@ -26,6 +26,11 @@ sp_join_zollverein = {
 			limit = { NOT = { has_dynamic_modifier = { modifier = sp_zollverein_membership } } }
 			add_dynamic_modifier = { modifier = sp_zollverein_membership }
 		}
+		if = {					# Z12: a member pays no customs barrier
+			limit = { has_idea = sp_zv_customs_barrier }
+			remove_ideas = sp_zv_customs_barrier
+		}
+		clr_country_flag = sp_zv_pressured
 	}
 	if = {
 		limit = { sp_is_german_fragment = yes }
@@ -426,8 +431,22 @@ sp_on_german_war = {
 			sp_is_german_fragment = yes
 			FROM = { sp_is_german_fragment = yes }
 		}
-		set_temp_variable = { sp_legit_change = -10 }
-		sp_add_legitimacy = yes
+		# Z14: a Federal Execution is the union acting together, so it costs no legitimacy. The exemption is
+		# used up by this war; sp_federal_execution_war lets on_puppet bring the beaten state into the union.
+		if = {
+			limit = {
+				has_country_flag = sp_zollverein_founder
+				FROM = { has_country_flag = sp_federal_execution_target }
+			}
+			FROM = {
+				clr_country_flag = sp_federal_execution_target
+				set_country_flag = sp_federal_execution_war
+			}
+		}
+		else = {
+			set_temp_variable = { sp_legit_change = -10 }
+			sp_add_legitimacy = yes
+		}
 		if = {
 			limit = { has_country_flag = sp_short_war_doctrine }	# DB2; a flag, so it lasts into United Germany
 			add_timed_idea = { idea = sp_short_war days = 90 }
@@ -471,4 +490,18 @@ sp_proclaim_the_empire = {
 			news_event = { id = sp_ger.21 days = 1 }
 		}
 	}
+}
+
+##### New Zollverein, the expanded road (13.4 "Perluasan empat jalan", Z7-Z14) #####
+
+# ROOT refused an offer of the founder FROM (sp_ger.8, .40, .44, .45). Two refusals open the Federal
+# Execution (Z14), one opens Customs Pressure (Z12).
+sp_zv_record_refusal = {
+	set_country_flag = sp_refused_zollverein_once
+	if = {						# two offers that arrive together count as one refusal
+		limit = { NOT = { has_country_flag = sp_zv_refused_recently } }
+		add_to_variable = { sp_zv_refusals = 1 }
+		set_country_flag = { flag = sp_zv_refused_recently days = 90 }
+	}
+	FROM = { add_opinion_modifier = { target = ROOT modifier = sp_refused_zollverein } }
 }

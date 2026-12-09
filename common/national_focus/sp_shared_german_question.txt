@@ -9,7 +9,7 @@
 shared_focus = {
 	id = SP_dq_german_question
 	icon = GFX_goal_generic_national_unity
-	x = 40
+	x = 41
 	y = 0
 	cost = @sp_quick
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -24,7 +24,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_particularism_or_unity
 	icon = GFX_focus_generic_support_the_left_right
-	x = 37
+	x = 38
 	y = 1
 	cost = @sp_quick
 	prerequisite = { focus = SP_dq_german_question }
@@ -40,7 +40,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_symbolic_cities
 	icon = GFX_focus_generic_public_meetings
-	x = 46
+	x = 48
 	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_german_question }
@@ -56,7 +56,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_customs_union_proposal
 	icon = GFX_goal_generic_positive_trade_relations
-	x = 31
+	x = 32
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_particularism_or_unity }
@@ -88,7 +88,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_common_tariff
 	icon = GFX_goal_generic_trade
-	x = 30
+	x = 32
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_customs_union_proposal }
@@ -110,35 +110,9 @@ shared_focus = {
 }
 
 shared_focus = {
-	id = SP_dq_invite_luxembourg
-	icon = GFX_focus_generic_influence_benelux
-	x = 32
-	y = 3
-	cost = @sp_quick
-	prerequisite = { focus = SP_dq_customs_union_proposal }
-	available = {
-		sp_may_take_zollverein_road = yes
-		sp_germany_still_divided = yes
-		custom_trigger_tooltip = {
-			tooltip = sp_zollverein_founder_tt
-			has_country_flag = sp_zollverein_founder
-		}
-		country_exists = LUX
-		LUX = { NOT = { has_country_flag = sp_zollverein_member } }
-	}
-	search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
-	ai_will_do = {
-		factor = 1
-	}
-	completion_reward = {
-		LUX = { country_event = { id = sp_ger.8 days = 3 } }
-	}
-}
-
-shared_focus = {
 	id = SP_dq_customs_parliament
 	icon = GFX_focus_generic_vote
-	x = 30
+	x = 32
 	y = 4
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_common_tariff }
@@ -170,7 +144,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_call_to_frankfurt
 	icon = GFX_focus_generic_conference
-	x = 30
+	x = 32
 	y = 5
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_customs_parliament }
@@ -199,7 +173,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_paulskirche_constitution
 	icon = GFX_focus_generic_universal_suffrage
-	x = 30
+	x = 32
 	y = 6
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_call_to_frankfurt }
@@ -237,9 +211,316 @@ shared_focus = {
 }
 
 shared_focus = {
+	id = SP_dq_railway_conventions
+	icon = GFX_focus_generic_railroad
+	x = 30
+	y = 4
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_common_tariff }
+	available = {
+		sp_may_take_zollverein_road = yes
+		sp_germany_still_divided = yes
+		custom_trigger_tooltip = {
+			tooltip = sp_zollverein_founder_tt
+			has_country_flag = sp_zollverein_founder
+		}
+	}
+	search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE FOCUS_FILTER_INDUSTRY }
+	ai_will_do = {
+		factor = 3
+	}
+	completion_reward = {
+		set_country_flag = sp_zv_railway_conventions
+		custom_effect_tooltip = sp_dq_railway_conventions_tt
+		capital_scope = {
+			if = {
+				limit = { infrastructure < 5 }
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = SP_dq_neighbour_treaties
+	icon = GFX_focus_generic_diplomatic_treaty
+	x = 30
+	y = 5
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_railway_conventions }
+	available = {
+		sp_may_take_zollverein_road = yes
+		sp_germany_still_divided = yes
+		custom_trigger_tooltip = {
+			tooltip = sp_zollverein_founder_tt
+			has_country_flag = sp_zollverein_founder
+		}
+	}
+	bypass = {
+		NOT = {
+			any_other_country = {
+				sp_zv_candidate = yes
+				sp_zv_neighbour = yes
+			}
+		}
+	}
+	search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+	ai_will_do = {
+		factor = 4
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_neighbour_treaties_tt
+		hidden_effect = {
+			every_other_country = {
+				limit = {
+					sp_zv_candidate = yes
+					sp_zv_neighbour = yes
+				}
+				set_country_flag = { flag = sp_zv_bonus_25 days = 30 }
+				country_event = { id = sp_ger.8 days = 3 }
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = SP_dq_great_union_1834
+	icon = GFX_focus_generic_german_trade
+	x = 30
+	y = 6
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_neighbour_treaties }
+	available = {
+		sp_may_take_zollverein_road = yes
+		sp_germany_still_divided = yes
+		custom_trigger_tooltip = {
+			tooltip = sp_zollverein_founder_tt
+			has_country_flag = sp_zollverein_founder
+		}
+	}
+	bypass = {
+		NOT = {
+			any_other_country = { sp_zv_candidate = yes }
+		}
+	}
+	search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+	ai_will_do = {
+		factor = 3
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_great_union_tt
+		hidden_effect = {
+			every_other_country = {
+				limit = { sp_zv_candidate = yes }
+				set_country_flag = { flag = sp_zv_bonus_15 days = 30 }
+				country_event = { id = sp_ger.8 days = 3 }
+			}
+		}
+		set_temp_variable = { sp_legit_change = 3 }
+		sp_add_legitimacy = yes
+	}
+}
+
+shared_focus = {
+	id = SP_dq_praecipuum
+	icon = GFX_focus_generic_monetary_union
+	x = 30
+	y = 7
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_great_union_1834 }
+	available = {
+		sp_may_take_zollverein_road = yes
+		sp_germany_still_divided = yes
+		custom_trigger_tooltip = {
+			tooltip = sp_zollverein_founder_tt
+			has_country_flag = sp_zollverein_founder
+		}
+	}
+	bypass = {
+		NOT = {
+			any_other_country = { sp_zv_candidate = yes }
+		}
+	}
+	search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		factor = 3
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_praecipuum_tt
+		hidden_effect = {
+			every_other_country = {
+				limit = { sp_zv_candidate = yes }
+				set_variable = { sp_zv_weight = sp_legitimacy }
+				multiply_variable = { sp_zv_weight = num_owned_states }
+			}
+			random_other_country = {
+				limit = {
+					sp_zv_candidate = yes
+					NOT = {
+						any_other_country = {
+							sp_zv_candidate = yes
+							check_variable = { sp_zv_weight > PREV.sp_zv_weight }
+						}
+					}
+				}
+				country_event = { id = sp_ger.40 days = 3 }
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = SP_dq_rhine_under_the_tricolour
+	icon = GFX_goal_rhineland
+	x = 30
+	y = 8
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_praecipuum }
+	available = {
+		sp_may_take_zollverein_road = yes
+		sp_germany_still_divided = yes
+		custom_trigger_tooltip = {
+			tooltip = sp_zollverein_founder_tt
+			has_country_flag = sp_zollverein_founder
+		}
+	}
+	bypass = {
+		NOT = { sp_zv_rhine_or_luxembourg_open = yes }
+	}
+	search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		factor = 2
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_rhine_tricolour_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					original_tag = RHI
+					country_exists = FRA
+					FRA = { has_guaranteed = ROOT }
+					NOT = { has_country_flag = sp_rhi_left_french_customs }
+				}
+				FRA = { country_event = { id = sp_ger.41 days = 3 } }
+			}
+			else_if = {
+				limit = {
+					NOT = { original_tag = RHI }
+					country_exists = RHI
+					RHI = { sp_zv_candidate = yes }
+				}
+				if = {
+					limit = {
+						country_exists = FRA
+						FRA = { has_guaranteed = RHI }
+					}
+					FRA = { country_event = { id = sp_ger.41 days = 3 } }
+				}
+				else = {
+					RHI = {
+						set_country_flag = { flag = sp_zv_bonus_25 days = 30 }
+						country_event = { id = sp_ger.8 days = 3 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					country_exists = LUX
+					LUX = {
+						NOT = { has_country_flag = sp_zollverein_member }
+						is_subject = no
+						NOT = { has_war_with = ROOT }
+					}
+				}
+				LUX = { country_event = { id = sp_ger.8 days = 3 } }
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = SP_dq_customs_crisis_1852
+	icon = GFX_focus_generic_trade_interdiction
+	x = 34
+	y = 4
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_common_tariff }
+	available = {
+		sp_may_take_zollverein_road = yes
+		sp_germany_still_divided = yes
+		custom_trigger_tooltip = {
+			tooltip = sp_zollverein_founder_tt
+			has_country_flag = sp_zollverein_founder
+		}
+	}
+	search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+	ai_will_do = {
+		factor = 2
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_customs_crisis_tt
+	}
+}
+
+shared_focus = {
+	id = SP_dq_let_the_people_decide
+	icon = GFX_focus_generic_election
+	x = 34
+	y = 5
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_customs_crisis_1852 }
+	available = {
+		sp_may_take_zollverein_road = yes
+		sp_germany_still_divided = yes
+		custom_trigger_tooltip = {
+			tooltip = sp_zollverein_founder_tt
+			has_country_flag = sp_zollverein_founder
+		}
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		factor = 2
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_plebiscite_tt
+	}
+}
+
+shared_focus = {
+	id = SP_dq_federal_execution
+	icon = GFX_goal_generic_occupy_states_ongoing_war
+	x = 34
+	y = 6
+	cost = @sp_major
+	prerequisite = { focus = SP_dq_let_the_people_decide }
+	available = {
+		sp_may_take_zollverein_road = yes
+		sp_germany_still_divided = yes
+		custom_trigger_tooltip = {
+			tooltip = sp_zollverein_founder_tt
+			has_country_flag = sp_zollverein_founder
+		}
+		sp_zollverein_has_4_members = yes
+	}
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+	ai_will_do = {
+		factor = 1
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_federal_execution_tt
+		set_rule = { can_declare_war_on_same_ideology = yes }
+		set_rule = { can_puppet = yes }
+	}
+}
+
+shared_focus = {
 	id = SP_dq_princes_league
 	icon = GFX_focus_generic_monarchy_2
-	x = 35
+	x = 37
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_particularism_or_unity }
@@ -264,7 +545,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_dynastic_claims
 	icon = GFX_focus_generic_royal_wedding
-	x = 35
+	x = 37
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_princes_league }
@@ -295,7 +576,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_congress_of_princes
 	icon = GFX_focus_generic_monarchy_1
-	x = 35
+	x = 37
 	y = 4
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_dynastic_claims }
@@ -317,7 +598,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_reserved_rights
 	icon = GFX_focus_generic_court
-	x = 34
+	x = 36
 	y = 5
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_congress_of_princes }
@@ -348,7 +629,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_proclaim_empire
 	icon = GFX_focus_ger_revive_kaiserreich
-	x = 36
+	x = 38
 	y = 5
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_congress_of_princes }
@@ -378,7 +659,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_central_council
 	icon = GFX_focus_generic_worker_administration
-	x = 39
+	x = 41
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_particularism_or_unity }
@@ -403,7 +684,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_fund_cells
 	icon = GFX_focus_generic_infiltration
-	x = 38
+	x = 40
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_central_council }
@@ -423,7 +704,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_congress_of_councils
 	icon = GFX_focus_generic_self_management
-	x = 40
+	x = 42
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_central_council }
@@ -449,7 +730,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_simultaneous_uprising
 	icon = GFX_focus_generic_spur_communist_revolutions
-	x = 38
+	x = 40
 	y = 4
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_fund_cells }
@@ -473,7 +754,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_moscow_or_berlin
 	icon = GFX_focus_generic_join_comintern
-	x = 40
+	x = 42
 	y = 4
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_congress_of_councils }
@@ -493,7 +774,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_council_republic
 	icon = GFX_focus_generic_communist
-	x = 38
+	x = 40
 	y = 5
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_simultaneous_uprising focus = SP_dq_moscow_or_berlin }
@@ -529,7 +810,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_blood_and_iron
 	icon = GFX_goal_generic_major_war
-	x = 43
+	x = 45
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_particularism_or_unity }
@@ -554,7 +835,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_short_war
 	icon = GFX_goal_generic_occupy_start_war
-	x = 42
+	x = 44
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_blood_and_iron }
@@ -575,7 +856,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_secret_alliances
 	icon = GFX_goal_generic_dangerous_deal
-	x = 44
+	x = 46
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_blood_and_iron }
@@ -595,7 +876,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_swift_annexation
 	icon = GFX_focus_generic_annex_country
-	x = 42
+	x = 44
 	y = 4
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_short_war }
@@ -615,7 +896,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_proclaim_reich
 	icon = GFX_goal_generic_national_unity
-	x = 42
+	x = 44
 	y = 5
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_swift_annexation focus = SP_dq_secret_alliances }
@@ -648,7 +929,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_join_voluntarily
 	icon = GFX_goal_generic_improve_relations
-	x = 48
+	x = 50
 	y = 1
 	cost = @sp_quick
 	prerequisite = { focus = SP_dq_german_question }
@@ -685,7 +966,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_remain_independent
 	icon = GFX_goal_generic_neutrality_focus
-	x = 50
+	x = 52
 	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_german_question }

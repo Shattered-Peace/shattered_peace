@@ -322,6 +322,26 @@ ideas = {
 			}
 		}
 
+		# Z12 "The Customs Crisis of 1852": a German state under customs pressure (timed, 180 days).
+		sp_zv_customs_barrier = {
+			picture = generic_economic_crisis
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		# Z10 "The Praecipuum": the larger share of the customs revenue (timed, 730 days).
+		sp_zv_praecipuum = {
+			picture = generic_economic_increase
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.03
+			}
+		}
+
 		# DB4 "Swift Annexation".
 		sp_rapid_annexation = {
 			picture = generic_pp_unity_bonus

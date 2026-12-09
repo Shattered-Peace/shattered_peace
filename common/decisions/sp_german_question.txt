@@ -118,6 +118,106 @@ sp_german_question = {
 		}
 	}
 
+	# Z12 "The Customs Crisis of 1852": squeeze a German state that refused the Zollverein.
+	sp_zollverein_customs_pressure = {
+		icon = generic_industry
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				sp_zv_candidate = yes
+				has_country_flag = sp_refused_zollverein_once
+			}
+		}
+		visible = {
+			has_completed_focus = SP_dq_customs_crisis_1852
+			has_country_flag = sp_zollverein_founder
+			sp_germany_still_divided = yes
+		}
+		cost = 50
+		days_re_enable = 180
+		complete_effect = {
+			FROM = {
+				add_stability = -0.03
+				add_timed_idea = { idea = sp_zv_customs_barrier days = 180 }
+				hidden_effect = {
+					set_country_flag = { flag = sp_zv_pressured days = 180 }
+					country_event = { id = sp_ger.44 days = 1 }
+				}
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	# Z13 "Let the People Decide": a plebiscite where the people lean towards Unity.
+	sp_zollverein_plebiscite = {
+		icon = generic_political_address
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				sp_zv_candidate = yes
+				sp_leans_unity = yes
+			}
+		}
+		visible = {
+			has_completed_focus = SP_dq_let_the_people_decide
+			has_country_flag = sp_zollverein_founder
+			sp_germany_still_divided = yes
+		}
+		cost = 75
+		days_re_enable = 365
+		complete_effect = {
+			FROM = { country_event = { id = sp_ger.45 days = 3 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# Z14 "The Federal Execution": a war goal against a state that refused twice and borders a member.
+	# The war costs no legitimacy (sp_on_german_war), and the beaten state joins the union (on_puppet).
+	sp_zollverein_federal_execution = {
+		icon = generic_military
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				sp_zv_candidate = yes
+				check_variable = { sp_zv_refusals > 1 }
+				any_neighbor_country = { has_country_flag = sp_zollverein_member }
+				NOT = { has_country_flag = sp_federal_execution_target }
+			}
+		}
+		visible = {
+			has_completed_focus = SP_dq_federal_execution
+			has_country_flag = sp_zollverein_founder
+			sp_germany_still_divided = yes
+		}
+		cost = 75
+		complete_effect = {
+			hidden_effect = {
+				FROM = {
+					set_country_flag = { flag = sp_federal_execution_target days = 730 }
+					save_global_event_target_as = sp_federal_execution_target
+				}
+			}
+			custom_effect_tooltip = sp_zollverein_federal_execution_tt
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = FROM
+			}
+			hidden_effect = {
+				every_country = {
+					limit = { is_ai = no }
+					news_event = { id = sp_ger.46 days = 1 }
+				}
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
 	sp_leave_zollverein = {
 		icon = generic_industry
 		visible = {

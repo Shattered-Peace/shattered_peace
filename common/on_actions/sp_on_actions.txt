@@ -77,6 +77,35 @@ on_actions = {
 			sp_update_legitimacy_standings = yes	# a German state may be gone, and its neighbours with it (16.3)
 		}
 	}
+	# Z14: a state beaten in a Federal Execution becomes the founder's subject and a member of the
+	# New Zollverein. ROOT is the new subject, FROM the overlord.
+	on_puppet = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = sp_federal_execution_war
+					FROM = { has_country_flag = sp_zollverein_founder }
+				}
+				clr_country_flag = sp_federal_execution_war
+				sp_join_zollverein = yes
+			}
+		}
+	}
+
+	# Z14: the Federal Execution war is over, whatever the result. ROOT is the winner, FROM the loser.
+	on_peaceconference_ended = {
+		effect = {
+			if = {
+				limit = { has_country_flag = sp_federal_execution_war }
+				clr_country_flag = sp_federal_execution_war
+			}
+			if = {
+				limit = { FROM = { has_country_flag = sp_federal_execution_war } }
+				FROM = { clr_country_flag = sp_federal_execution_war }
+			}
+		}
+	}
+
 	on_declare_war = {
 		effect = {
 			sp_on_german_war = yes				# ROOT attacks FROM: legitimacy loss, 13.4 DB2 "A Short War"

@@ -204,3 +204,106 @@ sp_leads_a_road = {
 		has_completed_focus = SP_dq_blood_and_iron
 	}
 }
+
+##### New Zollverein, the expanded road (13.4 "Perluasan empat jalan", Z7-Z14) #####
+
+# Country scope: a German state that the founder (ROOT) can still bring into the New Zollverein.
+sp_zv_candidate = {
+	exists = yes
+	sp_is_german_fragment = yes
+	NOT = { has_country_flag = sp_zollverein_member }
+	is_subject = no
+	NOT = { has_war_with = ROOT }
+}
+
+# Country scope: borders the founder (ROOT), one of its subjects, or any member (Z8).
+sp_zv_neighbour = {
+	OR = {
+		is_neighbor_of = ROOT
+		any_neighbor_country = { is_subject_of = ROOT }
+		any_neighbor_country = { has_country_flag = sp_zollverein_member }
+	}
+}
+
+# ROOT scope (Z11): the Rhineland or Luxembourg can still be asked.
+sp_zv_rhine_or_luxembourg_open = {
+	OR = {
+		AND = {
+			original_tag = RHI
+			country_exists = FRA
+			FRA = { has_guaranteed = ROOT }
+			NOT = { has_country_flag = sp_rhi_left_french_customs }
+		}
+		AND = {
+			NOT = { original_tag = RHI }
+			country_exists = RHI
+			RHI = { sp_zv_candidate = yes }
+		}
+		AND = {
+			country_exists = LUX
+			LUX = {
+				NOT = { has_country_flag = sp_zollverein_member }
+				is_subject = no
+				NOT = { has_war_with = ROOT }
+			}
+		}
+	}
+}
+
+# Z14: at least four members, the founder included.
+sp_zollverein_has_4_members = {
+	custom_trigger_tooltip = {
+		tooltip = sp_zollverein_4_members_tt
+		count_triggers = {
+			amount = 4
+			PRE = {
+				exists = yes
+				has_country_flag = sp_zollverein_member
+			}
+			BAY = {
+				exists = yes
+				has_country_flag = sp_zollverein_member
+			}
+			SAX = {
+				exists = yes
+				has_country_flag = sp_zollverein_member
+			}
+			HAN = {
+				exists = yes
+				has_country_flag = sp_zollverein_member
+			}
+			RHI = {
+				exists = yes
+				has_country_flag = sp_zollverein_member
+			}
+			WUR = {
+				exists = yes
+				has_country_flag = sp_zollverein_member
+			}
+			HES = {
+				exists = yes
+				has_country_flag = sp_zollverein_member
+			}
+			THU = {
+				exists = yes
+				has_country_flag = sp_zollverein_member
+			}
+			MEK = {
+				exists = yes
+				has_country_flag = sp_zollverein_member
+			}
+			SIL = {
+				exists = yes
+				has_country_flag = sp_zollverein_member
+			}
+			SHL = {
+				exists = yes
+				has_country_flag = sp_zollverein_member
+			}
+			LUX = {
+				exists = yes
+				has_country_flag = sp_zollverein_member
+			}
+		}
+	}
+}
