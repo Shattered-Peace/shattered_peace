@@ -1,0 +1,12 @@
+# Shattered Peace: sprites drawn for the mod (stage 9). The two sides of the Particularism-Unity balance of power
+# are drawn from the game map by tools/build_bop_icons.py.
+spriteTypes = {
+	spriteType = {
+		name = "GFX_SP_bop_particularism_side"
+		texturefile = "gfx/interface/bop/SP_bop_particularism_side.dds"
+	}
+	spriteType = {
+		name = "GFX_SP_bop_unity_side"
+		texturefile = "gfx/interface/bop/SP_bop_unity_side.dds"
+	}
+}

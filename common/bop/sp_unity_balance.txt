@@ -24,7 +24,7 @@ sp_unity_balance = {
 
 	side = {
 		id = sp_particularism_side
-		icon = GFX_bop_ETH_decentralisation_side
+		icon = GFX_SP_bop_particularism_side
 		range = {
 			id = sp_particularism_low_range
 			min = -0.4
@@ -53,7 +53,7 @@ sp_unity_balance = {
 
 	side = {
 		id = sp_unity_side
-		icon = GFX_bop_ETH_centralisation_side
+		icon = GFX_SP_bop_unity_side
 		range = {
 			id = sp_unity_low_range
 			min = 0.1
