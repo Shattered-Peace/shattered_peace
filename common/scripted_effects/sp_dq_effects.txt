@@ -289,16 +289,10 @@ sp_simultaneous_uprising = {
 	hidden_effect = {
 		every_other_country = {
 			limit = {
-				sp_is_german_fragment = yes
-				NOT = { has_government = communism }
+				sp_rv_candidate = yes			# not a subject, not at war with us, not in civil war
 				communism > 0.39
-				has_civil_war = no
 			}
-			start_civil_war = {
-				ideology = communism
-				size = 0.5
-				sp_init_new_german_state = yes	# runs on the new side
-			}
+			sp_council_uprising = yes		# also handles states that hold a single region
 		}
 	}
 }
@@ -576,5 +570,85 @@ sp_crown_take_under_protection = {
 			target = ROOT
 			autonomy_state = sp_autonomy_german_state
 		}
+	}
+}
+
+##### The Revolution, the expanded road (13.4 "Perluasan empat jalan", R7-R11) #####
+
+# THIS: a German state where the councils rise (R4, R9). A civil war cannot start in a state of one
+# state (17.6), so there the government changes at once and the loyalists resist, and the new council
+# republic is invited to the Red Front. Proletarian Hundreds armed there (R10) give the councils a larger
+# share of the army in a civil war.
+sp_council_uprising = {
+	if = {
+		limit = { sp_rv_rising_cannot_govern = yes }
+		# Hesse and Mecklenburg: no communist of their own could have led a council government, so the
+		# rising is put down. That opens a revolutionary war against them (R11).
+		add_stability = -0.10
+		add_popularity = { ideology = communism popularity = 0.05 }
+		set_country_flag = sp_crushed_councils
+	}
+	else_if = {
+		limit = { check_variable = { num_owned_states < 2 } }
+		# Saxony and Thuringia: the leaders of their workers' governments of October 1923 take power.
+		sp_remember_old_regime = yes
+		if = {
+			limit = { original_tag = SAX }
+			if = { limit = { NOT = { has_character = SP_SAX_heinrich_brandler } } recruit_character = SP_SAX_heinrich_brandler }
+		}
+		if = {
+			limit = { original_tag = THU }
+			if = { limit = { NOT = { has_character = SP_THU_theodor_neubauer } } recruit_character = SP_THU_theodor_neubauer }
+		}
+		sp_take_power_communism = yes
+		if = {
+			limit = { original_tag = SAX }
+			promote_character = SP_SAX_heinrich_brandler
+		}
+		if = {
+			limit = { original_tag = THU }
+			promote_character = SP_THU_theodor_neubauer
+		}
+		set_country_flag = sp_regime_changed
+		if = {
+			limit = { has_country_flag = sp_hundreds_armed }	# R10: the armed workers hold the streets
+			add_timed_idea = { idea = sp_loyalist_resistance days = 90 }
+		}
+		else = {
+			add_timed_idea = { idea = sp_loyalist_resistance days = 180 }
+		}
+		if = {
+			limit = { is_in_faction = yes }
+			leave_faction = yes
+		}
+		sp_invite_to_red_front_after_rising = yes
+	}
+	else_if = {
+		limit = { has_country_flag = sp_hundreds_armed }
+		start_civil_war = {
+			ideology = communism
+			size = 0.65
+			sp_init_new_german_state = yes	# runs on the new side
+		}
+	}
+	else = {
+		start_civil_war = {
+			ideology = communism
+			size = 0.5
+			sp_init_new_german_state = yes	# runs on the new side
+		}
+	}
+}
+
+# THIS: a German state that turned to the councils outside a civil war (sp_council_uprising, R11) is invited
+# to the Red Front of the first council (sp_ger.56, which checks again when it arrives).
+sp_invite_to_red_front_after_rising = {
+	if = {
+		limit = { any_country = { has_country_flag = sp_council_founder } }
+		random_country = {
+			limit = { has_country_flag = sp_council_founder }
+			save_global_event_target_as = sp_red_inviter
+		}
+		country_event = { id = sp_ger.56 days = 7 }
 	}
 }

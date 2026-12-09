@@ -127,6 +127,26 @@ on_actions = {
 				limit = { FROM = { has_country_flag = sp_succession_war } }
 				FROM = { clr_country_flag = sp_succession_war }
 			}
+			# R11: a state whose government a revolutionary war toppled is invited to the Red Front.
+			if = {
+				limit = {
+					has_government = communism
+					FROM = {
+						has_country_flag = sp_revolutionary_war_target
+						has_government = communism
+						is_in_faction = no
+					}
+				}
+				FROM = { sp_invite_to_red_front_after_rising = yes }
+			}
+			if = {
+				limit = { FROM = { has_country_flag = sp_revolutionary_war_target } }
+				FROM = { clr_country_flag = sp_revolutionary_war_target }
+			}
+			if = {
+				limit = { has_country_flag = sp_revolutionary_war_target }
+				clr_country_flag = sp_revolutionary_war_target
+			}
 		}
 	}
 
@@ -150,6 +170,16 @@ on_actions = {
 					save_global_event_target_as = sp_red_inviter
 				}
 				country_event = { id = sp_ger.17 days = 7 }
+			}
+			# R11: a German state whose old regime beat a council rising may be attacked in a revolutionary war.
+			# ROOT is the winner, FROM the loser.
+			if = {
+				limit = {
+					sp_is_german_fragment = yes
+					NOT = { has_government = communism }
+					FROM = { has_government = communism }
+				}
+				set_country_flag = sp_crushed_councils
 			}
 		}
 	}

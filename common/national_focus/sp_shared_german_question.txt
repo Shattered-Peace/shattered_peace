@@ -9,7 +9,7 @@
 shared_focus = {
 	id = SP_dq_german_question
 	icon = GFX_goal_generic_national_unity
-	x = 42
+	x = 43
 	y = 0
 	cost = @sp_quick
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -24,7 +24,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_particularism_or_unity
 	icon = GFX_focus_generic_support_the_left_right
-	x = 39
+	x = 40
 	y = 1
 	cost = @sp_quick
 	prerequisite = { focus = SP_dq_german_question }
@@ -40,7 +40,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_symbolic_cities
 	icon = GFX_focus_generic_public_meetings
-	x = 50
+	x = 52
 	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_german_question }
@@ -897,7 +897,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_central_council
 	icon = GFX_focus_generic_worker_administration
-	x = 43
+	x = 44
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_particularism_or_unity }
@@ -922,7 +922,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_fund_cells
 	icon = GFX_focus_generic_infiltration
-	x = 42
+	x = 43
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_central_council }
@@ -942,7 +942,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_congress_of_councils
 	icon = GFX_focus_generic_self_management
-	x = 44
+	x = 46
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_central_council }
@@ -968,10 +968,10 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_simultaneous_uprising
 	icon = GFX_focus_generic_spur_communist_revolutions
-	x = 42
-	y = 4
+	x = 44
+	y = 6
 	cost = @sp_major
-	prerequisite = { focus = SP_dq_fund_cells }
+	prerequisite = { focus = SP_dq_red_front_fighters }
 	available = {
 		sp_may_take_revolution_road = yes
 		sp_germany_still_divided = yes
@@ -992,7 +992,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_moscow_or_berlin
 	icon = GFX_focus_generic_join_comintern
-	x = 44
+	x = 46
 	y = 4
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_congress_of_councils }
@@ -1012,8 +1012,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_council_republic
 	icon = GFX_focus_generic_communist
-	x = 42
-	y = 5
+	x = 44
+	y = 7
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_simultaneous_uprising focus = SP_dq_moscow_or_berlin }
 	available = {
@@ -1046,9 +1046,162 @@ shared_focus = {
 }
 
 shared_focus = {
+	id = SP_dq_rote_hilfe
+	icon = GFX_focus_generic_workers
+	x = 42
+	y = 4
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_fund_cells }
+	available = {
+		sp_may_take_revolution_road = yes
+		sp_germany_still_divided = yes
+		is_subject = no
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		factor = 3
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_rote_hilfe_tt
+	}
+}
+
+shared_focus = {
+	id = SP_dq_red_cities
+	icon = GFX_focus_generic_red_flags
+	x = 42
+	y = 5
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_rote_hilfe }
+	available = {
+		sp_may_take_revolution_road = yes
+		sp_germany_still_divided = yes
+		is_subject = no
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		factor = 3
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_red_cities_tt
+		hidden_effect = {
+			every_other_country = {
+				limit = {
+					sp_is_german_fragment = yes
+					NOT = { has_government = communism }
+					communism > 0.14
+				}
+				add_popularity = { ideology = communism popularity = 0.05 }
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = SP_dq_first_council_republic
+	icon = GFX_focus_generic_workers_and_farmers_rise
+	x = 42
+	y = 6
+	cost = @sp_major
+	prerequisite = { focus = SP_dq_red_cities }
+	available = {
+		sp_may_take_revolution_road = yes
+		sp_germany_still_divided = yes
+		is_subject = no
+	}
+	bypass = {
+		NOT = {
+			any_other_country = { sp_rv_candidate = yes }
+		}
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		factor = 4
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_first_council_republic_tt
+		hidden_effect = {
+			every_other_country = {
+				limit = { sp_rv_candidate = yes }
+				set_variable = { var = sp_red_share value = party_popularity@communism }
+			}
+			random_other_country = {
+				limit = {
+					sp_rv_candidate = yes
+					NOT = {
+						any_other_country = {
+							sp_rv_candidate = yes
+							check_variable = { sp_red_share > PREV.sp_red_share }
+						}
+					}
+				}
+				if = {
+					limit = { communism > 0.29 }
+					if = {
+						limit = { NOT = { sp_rv_rising_cannot_govern = yes } }
+						save_global_event_target_as = sp_council_rising
+						every_country = {
+							limit = { is_ai = no }
+							news_event = { id = sp_ger.55 days = 1 }
+						}
+					}
+					sp_council_uprising = yes
+				}
+				else = {
+					add_popularity = { ideology = communism popularity = 0.10 }
+				}
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = SP_dq_proletarian_hundreds
+	icon = GFX_focus_generic_strike_at_democracy1
+	x = 44
+	y = 4
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_fund_cells }
+	available = {
+		sp_may_take_revolution_road = yes
+		sp_germany_still_divided = yes
+		is_subject = no
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+	ai_will_do = {
+		factor = 3
+	}
+	completion_reward = {
+		add_manpower = 5000
+		custom_effect_tooltip = sp_dq_proletarian_hundreds_tt
+	}
+}
+
+shared_focus = {
+	id = SP_dq_red_front_fighters
+	icon = GFX_focus_generic_strike_at_democracy3
+	x = 44
+	y = 5
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_proletarian_hundreds }
+	available = {
+		sp_may_take_revolution_road = yes
+		sp_germany_still_divided = yes
+		is_subject = no
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		factor = 3
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_red_front_fighters_tt
+	}
+}
+
+shared_focus = {
 	id = SP_dq_blood_and_iron
 	icon = GFX_goal_generic_major_war
-	x = 47
+	x = 49
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_particularism_or_unity }
@@ -1073,7 +1226,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_short_war
 	icon = GFX_goal_generic_occupy_start_war
-	x = 46
+	x = 48
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_blood_and_iron }
@@ -1094,7 +1247,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_secret_alliances
 	icon = GFX_goal_generic_dangerous_deal
-	x = 48
+	x = 50
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_blood_and_iron }
@@ -1114,7 +1267,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_swift_annexation
 	icon = GFX_focus_generic_annex_country
-	x = 46
+	x = 48
 	y = 4
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_short_war }
@@ -1134,7 +1287,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_proclaim_reich
 	icon = GFX_goal_generic_national_unity
-	x = 46
+	x = 48
 	y = 5
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_swift_annexation focus = SP_dq_secret_alliances }
@@ -1167,7 +1320,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_join_voluntarily
 	icon = GFX_goal_generic_improve_relations
-	x = 52
+	x = 54
 	y = 1
 	cost = @sp_quick
 	prerequisite = { focus = SP_dq_german_question }
@@ -1204,7 +1357,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_remain_independent
 	icon = GFX_goal_generic_neutrality_focus
-	x = 54
+	x = 56
 	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_german_question }

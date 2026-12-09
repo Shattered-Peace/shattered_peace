@@ -382,3 +382,23 @@ sp_crown_backs_from = {
 	has_variable = sp_crown_backs
 	var:sp_crown_backs = { tag = FROM }
 }
+
+##### The Revolution, the expanded road (13.4 "Perluasan empat jalan", R7-R11) #####
+
+# Country scope: a state of one region with no communist of its own who could lead a council government
+# (Hesse, Mecklenburg). A rising there is put down (sp_council_uprising).
+sp_rv_rising_cannot_govern = {
+	check_variable = { num_owned_states < 2 }
+	NOT = { original_tag = SAX }
+	NOT = { original_tag = THU }
+}
+
+# Country scope (R9): a German state where the councils could rise, for the council state ROOT.
+sp_rv_candidate = {
+	exists = yes
+	sp_is_german_fragment = yes
+	NOT = { has_government = communism }
+	is_subject = no
+	has_civil_war = no
+	NOT = { has_war_with = ROOT }
+}

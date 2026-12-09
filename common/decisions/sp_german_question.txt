@@ -406,6 +406,111 @@ sp_german_question = {
 		}
 	}
 
+	# R7 "Red Aid": a general strike in a German state where the communists are strong.
+	sp_council_general_strike = {
+		icon = generic_ignite_civil_war
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				sp_rv_candidate = yes
+				communism > 0.19
+			}
+		}
+		visible = {
+			has_completed_focus = SP_dq_rote_hilfe
+			sp_may_take_revolution_road = yes
+			sp_germany_still_divided = yes
+			is_subject = no
+		}
+		cost = 25
+		days_re_enable = 120
+		complete_effect = {
+			FROM = {
+				add_stability = -0.05
+				add_war_support = -0.05
+				hidden_effect = { country_event = { id = sp_ger.54 days = 1 } }
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	# R10 "The Proletarian Hundreds": arm the workers of a German state; if the councils rise there, they
+	# start with a larger share of the army (sp_council_uprising).
+	sp_council_arm_hundreds = {
+		icon = generic_ignite_civil_war
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				sp_rv_candidate = yes
+				communism > 0.29
+				NOT = { has_country_flag = sp_hundreds_armed }
+				NOT = { sp_rv_rising_cannot_govern = yes }
+			}
+		}
+		visible = {
+			has_completed_focus = SP_dq_proletarian_hundreds
+			sp_may_take_revolution_road = yes
+			sp_germany_still_divided = yes
+			is_subject = no
+		}
+		available = {
+			has_equipment = { infantry_equipment > 499 }
+		}
+		cost = 25
+		days_re_enable = 365
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -500
+			}
+			FROM = { set_country_flag = { flag = sp_hundreds_armed days = 365 } }
+			custom_effect_tooltip = sp_council_arm_hundreds_tt
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	# R11 "The Red Front Fighters' League": a war to topple the government of a German state that crushed a
+	# council rising, or that borders a council republic.
+	sp_council_revolutionary_war = {
+		icon = generic_military
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				sp_rv_candidate = yes
+				OR = {
+					has_country_flag = sp_crushed_councils
+					any_neighbor_country = {
+						sp_is_german_fragment = yes
+						has_government = communism
+					}
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = SP_dq_red_front_fighters
+			sp_may_take_revolution_road = yes
+			sp_germany_still_divided = yes
+			is_subject = no
+		}
+		cost = 75
+		days_re_enable = 365
+		complete_effect = {
+			create_wargoal = {
+				type = topple_government
+				target = FROM
+			}
+			hidden_effect = { FROM = { set_country_flag = { flag = sp_revolutionary_war_target days = 730 } } }
+			custom_effect_tooltip = sp_council_revolutionary_war_tt
+		}
+		ai_will_do = { factor = 1 }
+	}
+
 	##### Blood and Iron (13.4 DB) #####
 
 	# DB1: half the usual time and cost to justify a war on a German state.

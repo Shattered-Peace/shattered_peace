@@ -1246,3 +1246,100 @@ country_event = {
 		}
 	}
 }
+
+##### sp_ger.54  General Strike (decision after R7; the state on strike; FROM called it) #####
+country_event = {
+	id = sp_ger.54
+	title = sp_ger.54.t
+	desc = sp_ger.54.desc
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.54.a
+	}
+}
+
+##### sp_ger.55  A Council Republic (news, focus R9; the rising state is the global event target sp_council_rising) #####
+news_event = {
+	id = sp_ger.55
+	title = sp_ger.55.t
+	desc = {
+		trigger = { event_target:sp_council_rising = { original_tag = PRE } }
+		text = sp_ger.55.desc_prussia
+	}
+	desc = {
+		trigger = { event_target:sp_council_rising = { original_tag = HAN } }
+		text = sp_ger.55.desc_hanover
+	}
+	desc = {
+		trigger = { event_target:sp_council_rising = { original_tag = SHL } }
+		text = sp_ger.55.desc_shl
+	}
+	desc = {
+		trigger = { event_target:sp_council_rising = { original_tag = BAY } }
+		text = sp_ger.55.desc_bavaria
+	}
+	desc = {
+		trigger = { event_target:sp_council_rising = { original_tag = RHI } }
+		text = sp_ger.55.desc_rhineland
+	}
+	desc = {
+		trigger = { event_target:sp_council_rising = { original_tag = SAX } }
+		text = sp_ger.55.desc_saxony
+	}
+	desc = {
+		trigger = { event_target:sp_council_rising = { original_tag = THU } }
+		text = sp_ger.55.desc_thuringia
+	}
+	desc = {
+		trigger = { event_target:sp_council_rising = { original_tag = WUR } }
+		text = sp_ger.55.desc_wurttemberg
+	}
+	desc = {
+		trigger = { event_target:sp_council_rising = { original_tag = HES } }
+		text = sp_ger.55.desc_hesse
+	}
+	desc = {
+		trigger = { event_target:sp_council_rising = { original_tag = MEK } }
+		text = sp_ger.55.desc_mecklenburg
+	}
+	desc = {
+		trigger = { event_target:sp_council_rising = { original_tag = SIL } }
+		text = sp_ger.55.desc_silesia
+	}
+	picture = GFX_news_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.55.a
+	}
+}
+
+##### sp_ger.56  Invitation to the Red Front (a German state that just turned to the councils; the first council is sp_red_inviter) #####
+country_event = {
+	id = sp_ger.56
+	title = sp_ger.56.t
+	desc = sp_ger.56.desc
+	picture = GFX_report_event_generic_communist_congress
+	is_triggered_only = yes
+	trigger = {
+		has_government = communism
+		is_in_faction = no
+		event_target:sp_red_inviter = {
+			exists = yes
+			is_faction_leader = yes
+			NOT = { has_war_with = ROOT }
+		}
+	}
+
+	option = {
+		name = sp_ger.56.a
+		ai_chance = { factor = 85 }
+		event_target:sp_red_inviter = { add_to_faction = ROOT }
+	}
+	option = {
+		name = sp_ger.56.b
+		ai_chance = { factor = 15 }
+	}
+}
