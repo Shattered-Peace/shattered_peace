@@ -122,6 +122,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_future_of_hesse }
+		mutually_exclusive = { focus = SP_HES_peoples_state_of_hesse }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -297,6 +298,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_HES_future_of_hesse }
+		mutually_exclusive = { focus = SP_HES_king_philipp }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt

@@ -141,6 +141,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_future_of_the_welf_kingdom }
+		mutually_exclusive = { focus = SP_HAN_german_hanoverian_party focus = SP_HAN_hugenberg_media_empire }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -328,6 +329,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_future_of_the_welf_kingdom }
+		mutually_exclusive = { focus = SP_HAN_king_ernst_august focus = SP_HAN_hugenberg_media_empire }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -523,6 +525,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_HAN_future_of_the_welf_kingdom }
+		mutually_exclusive = { focus = SP_HAN_king_ernst_august focus = SP_HAN_german_hanoverian_party }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt

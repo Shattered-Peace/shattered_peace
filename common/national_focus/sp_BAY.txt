@@ -140,6 +140,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_future_of_the_kingdom }
+		mutually_exclusive = { focus = SP_BAY_bavarian_peoples_party focus = SP_BAY_epp_freikorps_legacy focus = SP_BAY_memories_of_april_1919 }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -314,6 +315,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_future_of_the_kingdom }
+		mutually_exclusive = { focus = SP_BAY_king_rupprecht focus = SP_BAY_epp_freikorps_legacy focus = SP_BAY_memories_of_april_1919 }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -507,6 +509,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_future_of_the_kingdom }
+		mutually_exclusive = { focus = SP_BAY_king_rupprecht focus = SP_BAY_bavarian_peoples_party focus = SP_BAY_memories_of_april_1919 }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -704,6 +707,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_future_of_the_kingdom }
+		mutually_exclusive = { focus = SP_BAY_king_rupprecht focus = SP_BAY_bavarian_peoples_party focus = SP_BAY_epp_freikorps_legacy }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt

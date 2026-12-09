@@ -964,10 +964,14 @@ country_event = {
 		remove_ideas = sp_hohenzollern_regency
 		retire_character = PRE_eitel_friedrich
 		# The monarchy path goes on from here: absolute or constitutional (13.2 M3a, M3b). Not after the
-		# proclamation: United Germany's tree no longer holds these focuses (13.9).
+		# proclamation: United Germany's tree no longer holds these focuses (13.9). Not when Prussia has
+		# already chosen another path: the four paths exclude each other (13.2).
 		if = {
 			limit = {
 				NOT = { has_country_flag = sp_united_germany }
+				NOT = { has_completed_focus = SP_PRE_parties_may_campaign }
+				NOT = { has_completed_focus = SP_PRE_shadow_of_kapp }
+				NOT = { has_completed_focus = SP_PRE_red_cells_in_berlin }
 				NOT = { has_completed_focus = SP_PRE_call_from_doorn }
 			}
 			unlock_national_focus = SP_PRE_call_from_doorn
@@ -975,6 +979,9 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_country_flag = sp_united_germany }
+				NOT = { has_completed_focus = SP_PRE_parties_may_campaign }
+				NOT = { has_completed_focus = SP_PRE_shadow_of_kapp }
+				NOT = { has_completed_focus = SP_PRE_red_cells_in_berlin }
 				NOT = { has_completed_focus = SP_PRE_crown_prince_takes_throne }
 				NOT = { has_completed_focus = SP_PRE_return_of_wilhelm_ii }
 			}
@@ -1051,10 +1058,13 @@ country_event = {
 		set_country_flag = sp_sax_crown_settled
 		retire_character = SAX_george_of_saxony
 		# The monarchy path goes on from here: absolute or constitutional (13.6 SM3a, SM3b). Not after the
-		# proclamation: United Germany's tree no longer holds these focuses (13.9).
+		# proclamation: United Germany's tree no longer holds these focuses (13.9). Not when Saxony has
+		# already chosen another path: the paths exclude each other (13.2).
 		if = {
 			limit = {
 				NOT = { has_country_flag = sp_united_germany }
+				NOT = { has_completed_focus = SP_SAX_free_cities }
+				NOT = { has_completed_focus = SP_SAX_legacy_of_red_saxony }
 				NOT = { has_completed_focus = SP_SAX_priest_king }
 			}
 			unlock_national_focus = SP_SAX_priest_king
@@ -1062,6 +1072,8 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_country_flag = sp_united_germany }
+				NOT = { has_completed_focus = SP_SAX_free_cities }
+				NOT = { has_completed_focus = SP_SAX_legacy_of_red_saxony }
 				NOT = { has_completed_focus = SP_SAX_georg_accepts_the_crown }
 				NOT = { has_completed_focus = SP_SAX_throne_for_friedrich_christian }
 			}

@@ -123,6 +123,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_future_of_the_grand_duchy }
+		mutually_exclusive = { focus = SP_MEK_schwerin_social_democrats focus = SP_MEK_memories_of_march_1920 }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -292,6 +293,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_future_of_the_grand_duchy }
+		mutually_exclusive = { focus = SP_MEK_grand_duke_christian_ludwig focus = SP_MEK_memories_of_march_1920 }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -485,6 +487,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_future_of_the_grand_duchy }
+		mutually_exclusive = { focus = SP_MEK_grand_duke_christian_ludwig focus = SP_MEK_schwerin_social_democrats }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt

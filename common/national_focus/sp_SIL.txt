@@ -122,6 +122,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_future_of_silesia }
+		mutually_exclusive = { focus = SP_SIL_prince_of_pless focus = SP_SIL_self_defence_1921 focus = SP_SIL_communist_party_of_upper_silesia }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -311,6 +312,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_future_of_silesia }
+		mutually_exclusive = { focus = SP_SIL_silesian_peoples_party focus = SP_SIL_self_defence_1921 focus = SP_SIL_communist_party_of_upper_silesia }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -462,6 +464,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_future_of_silesia }
+		mutually_exclusive = { focus = SP_SIL_silesian_peoples_party focus = SP_SIL_prince_of_pless focus = SP_SIL_communist_party_of_upper_silesia }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -566,6 +569,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_future_of_silesia }
+		mutually_exclusive = { focus = SP_SIL_silesian_peoples_party focus = SP_SIL_prince_of_pless focus = SP_SIL_self_defence_1921 }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt

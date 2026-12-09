@@ -140,6 +140,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_future_of_the_republic }
+		mutually_exclusive = { focus = SP_RHI_memories_of_march_1920 }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -517,6 +518,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_future_of_the_republic }
+		mutually_exclusive = { focus = SP_RHI_catholic_centre_party }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt

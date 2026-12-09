@@ -147,6 +147,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_future_of_the_regency }
+		mutually_exclusive = { focus = SP_PRE_parties_may_campaign focus = SP_PRE_shadow_of_kapp focus = SP_PRE_red_cells_in_berlin }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -433,6 +434,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_future_of_the_regency }
+		mutually_exclusive = { focus = SP_PRE_call_from_doorn focus = SP_PRE_shadow_of_kapp focus = SP_PRE_red_cells_in_berlin }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -645,6 +647,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_future_of_the_regency }
+		mutually_exclusive = { focus = SP_PRE_call_from_doorn focus = SP_PRE_parties_may_campaign focus = SP_PRE_red_cells_in_berlin }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -872,6 +875,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_PRE_future_of_the_regency }
+		mutually_exclusive = { focus = SP_PRE_call_from_doorn focus = SP_PRE_parties_may_campaign focus = SP_PRE_shadow_of_kapp }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt

@@ -124,6 +124,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_future_of_wurttemberg }
+		mutually_exclusive = { focus = SP_WUR_swabian_liberal_tradition focus = SP_WUR_stuttgart_councils_1918 }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -275,6 +276,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_future_of_wurttemberg }
+		mutually_exclusive = { focus = SP_WUR_king_philipp_albrecht focus = SP_WUR_stuttgart_councils_1918 }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -497,6 +499,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_future_of_wurttemberg }
+		mutually_exclusive = { focus = SP_WUR_king_philipp_albrecht focus = SP_WUR_swabian_liberal_tradition }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt

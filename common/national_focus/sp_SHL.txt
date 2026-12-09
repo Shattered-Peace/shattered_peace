@@ -124,6 +124,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_SHL_future_of_the_northern_republic }
+		mutually_exclusive = { focus = SP_SHL_kiel_sailors_council }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -330,6 +331,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_SHL_future_of_the_northern_republic }
+		mutually_exclusive = { focus = SP_SHL_republic_from_kiel }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt

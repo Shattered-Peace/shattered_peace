@@ -60,6 +60,7 @@ shared_focus = {
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_particularism_or_unity }
+	mutually_exclusive = { focus = SP_dq_princes_league focus = SP_dq_central_council focus = SP_dq_blood_and_iron }
 	available = {
 		sp_may_take_zollverein_road = yes
 		sp_germany_still_divided = yes
@@ -242,6 +243,7 @@ shared_focus = {
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_particularism_or_unity }
+	mutually_exclusive = { focus = SP_dq_customs_union_proposal focus = SP_dq_central_council focus = SP_dq_blood_and_iron }
 	available = {
 		sp_may_take_crown_road = yes
 		sp_germany_still_divided = yes
@@ -380,6 +382,7 @@ shared_focus = {
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_particularism_or_unity }
+	mutually_exclusive = { focus = SP_dq_customs_union_proposal focus = SP_dq_princes_league focus = SP_dq_blood_and_iron }
 	available = {
 		sp_may_take_revolution_road = yes
 		sp_germany_still_divided = yes
@@ -530,6 +533,7 @@ shared_focus = {
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_particularism_or_unity }
+	mutually_exclusive = { focus = SP_dq_customs_union_proposal focus = SP_dq_princes_league focus = SP_dq_central_council }
 	available = {
 		sp_may_take_blood_and_iron_road = yes
 		sp_germany_still_divided = yes

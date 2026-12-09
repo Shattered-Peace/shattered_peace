@@ -143,6 +143,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_SAX_future_of_saxony }
+		mutually_exclusive = { focus = SP_SAX_free_cities focus = SP_SAX_legacy_of_red_saxony }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -411,6 +412,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_SAX_future_of_saxony }
+		mutually_exclusive = { focus = SP_SAX_priest_king focus = SP_SAX_legacy_of_red_saxony }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt
@@ -628,6 +630,7 @@ focus_tree = {
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_SAX_future_of_saxony }
+		mutually_exclusive = { focus = SP_SAX_priest_king focus = SP_SAX_free_cities }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = sp_no_regime_change_yet_tt

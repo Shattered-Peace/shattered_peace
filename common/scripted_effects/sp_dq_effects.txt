@@ -117,6 +117,10 @@ sp_call_congress_of_princes = {
 					has_country_flag = sp_constitutional_monarchy
 				}
 				is_subject = no
+				# 13.4: one road per state, so not a state that already opened another road
+				NOT = { has_completed_focus = SP_dq_customs_union_proposal }
+				NOT = { has_completed_focus = SP_dq_central_council }
+				NOT = { has_completed_focus = SP_dq_blood_and_iron }
 			}
 			country_event = { id = sp_ger.14 days = 1 }
 		}
