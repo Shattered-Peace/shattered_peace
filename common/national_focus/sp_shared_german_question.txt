@@ -9,7 +9,7 @@
 shared_focus = {
 	id = SP_dq_german_question
 	icon = GFX_goal_generic_national_unity
-	x = 43
+	x = 44
 	y = 0
 	cost = @sp_quick
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -24,7 +24,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_particularism_or_unity
 	icon = GFX_focus_generic_support_the_left_right
-	x = 40
+	x = 41
 	y = 1
 	cost = @sp_quick
 	prerequisite = { focus = SP_dq_german_question }
@@ -40,7 +40,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_symbolic_cities
 	icon = GFX_focus_generic_public_meetings
-	x = 52
+	x = 54
 	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_german_question }
@@ -1201,7 +1201,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_blood_and_iron
 	icon = GFX_goal_generic_major_war
-	x = 49
+	x = 50
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_particularism_or_unity }
@@ -1247,7 +1247,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_secret_alliances
 	icon = GFX_goal_generic_dangerous_deal
-	x = 50
+	x = 51
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_blood_and_iron }
@@ -1267,13 +1267,15 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_swift_annexation
 	icon = GFX_focus_generic_annex_country
-	x = 48
-	y = 4
+	x = 50
+	y = 6
 	cost = @sp_normal
-	prerequisite = { focus = SP_dq_short_war }
+	prerequisite = { focus = SP_dq_ultimatum_of_15_june }
+	mutually_exclusive = { focus = SP_dq_peace_of_nikolsburg }
 	available = {
 		sp_may_take_blood_and_iron_road = yes
 		sp_germany_still_divided = yes
+		is_subject = no
 	}
 	search_filters = { FOCUS_FILTER_ANNEXATION }
 	ai_will_do = {
@@ -1281,16 +1283,17 @@ shared_focus = {
 	}
 	completion_reward = {
 		add_ideas = sp_rapid_annexation
+		custom_effect_tooltip = sp_dq_war_aim_annex_tt
 	}
 }
 
 shared_focus = {
 	id = SP_dq_proclaim_reich
 	icon = GFX_goal_generic_national_unity
-	x = 48
-	y = 5
+	x = 50
+	y = 10
 	cost = @sp_major
-	prerequisite = { focus = SP_dq_swift_annexation focus = SP_dq_secret_alliances }
+	prerequisite = { focus = SP_dq_main_campaign }
 	available = {
 		sp_may_take_blood_and_iron_road = yes
 		sp_germany_still_divided = yes
@@ -1318,9 +1321,248 @@ shared_focus = {
 }
 
 shared_focus = {
+	id = SP_dq_moltkes_railways
+	icon = GFX_focus_generic_railroad
+	x = 48
+	y = 4
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_short_war }
+	available = {
+		sp_may_take_blood_and_iron_road = yes
+		sp_germany_still_divided = yes
+		is_subject = no
+	}
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	ai_will_do = {
+		factor = 3
+	}
+	completion_reward = {
+		add_ideas = sp_moltkes_railways
+	}
+}
+
+shared_focus = {
+	id = SP_dq_biarritz
+	icon = GFX_focus_generic_diplomatic_treaty
+	x = 51
+	y = 4
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_secret_alliances }
+	available = {
+		sp_may_take_blood_and_iron_road = yes
+		sp_germany_still_divided = yes
+		is_subject = no
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		factor = 3
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_biarritz_tt
+	}
+}
+
+shared_focus = {
+	id = SP_dq_ultimatum_of_15_june
+	icon = GFX_goal_generic_forceful_treaty
+	x = 51
+	y = 5
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_biarritz }
+	available = {
+		sp_may_take_blood_and_iron_road = yes
+		sp_germany_still_divided = yes
+		is_subject = no
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		factor = 3
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_ultimatum_tt
+	}
+}
+
+shared_focus = {
+	id = SP_dq_peace_of_nikolsburg
+	icon = GFX_focus_generic_treaty
+	x = 52
+	y = 6
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_ultimatum_of_15_june }
+	mutually_exclusive = { focus = SP_dq_swift_annexation }
+	available = {
+		sp_may_take_blood_and_iron_road = yes
+		sp_germany_still_divided = yes
+		is_subject = no
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = {
+		factor = 2
+	}
+	completion_reward = {
+		set_temp_variable = { sp_legit_change = 5 }
+		sp_add_legitimacy = yes
+		custom_effect_tooltip = sp_dq_war_aim_subject_tt
+	}
+}
+
+shared_focus = {
+	id = SP_dq_simultaneous_invasion
+	icon = GFX_goal_generic_occupy_states_ongoing_war
+	x = 50
+	y = 7
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_swift_annexation focus = SP_dq_peace_of_nikolsburg }
+	prerequisite = { focus = SP_dq_moltkes_railways }
+	available = {
+		sp_may_take_blood_and_iron_road = yes
+		sp_germany_still_divided = yes
+		is_subject = no
+	}
+	bypass = {
+		NOT = {
+			any_other_country = {
+				sp_db_target = yes
+				sp_db_refused_root = yes
+			}
+		}
+	}
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+	ai_will_do = {
+		factor = 3
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_simultaneous_invasion_tt
+		hidden_effect = {
+			every_other_country = {
+				limit = {
+					sp_db_target = yes
+					sp_db_refused_root = yes
+				}
+				ROOT = {
+					if = {
+						limit = { has_completed_focus = SP_dq_peace_of_nikolsburg }
+						create_wargoal = {
+							type = puppet_wargoal_focus
+							target = PREV
+						}
+					}
+					else = {
+						create_wargoal = {
+							type = annex_everything
+							target = PREV
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = SP_dq_decisive_battle
+	icon = GFX_goal_generic_army_artillery
+	x = 50
+	y = 8
+	cost = @sp_major
+	prerequisite = { focus = SP_dq_simultaneous_invasion }
+	available = {
+		sp_may_take_blood_and_iron_road = yes
+		sp_germany_still_divided = yes
+		is_subject = no
+	}
+	bypass = {
+		NOT = {
+			any_other_country = { sp_db_target = yes }
+		}
+	}
+	search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_ARMY_XP }
+	ai_will_do = {
+		factor = 3
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_decisive_battle_tt
+		add_timed_idea = { idea = sp_decisive_battle days = 180 }
+		hidden_effect = {
+			every_other_country = {
+				limit = { sp_db_target = yes }
+				sp_crown_compute_weight = yes
+			}
+			random_other_country = {
+				limit = {
+					sp_db_target = yes
+					NOT = {
+						any_other_country = {
+							NOT = { tag = ROOT }
+							sp_db_target = yes
+							check_variable = { sp_crown_weight > PREV.sp_crown_weight }
+						}
+					}
+				}
+				ROOT = {
+					if = {
+						limit = { has_completed_focus = SP_dq_peace_of_nikolsburg }
+						create_wargoal = {
+							type = puppet_wargoal_focus
+							target = PREV
+						}
+					}
+					else = {
+						create_wargoal = {
+							type = annex_everything
+							target = PREV
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = SP_dq_main_campaign
+	icon = GFX_goal_generic_army_motorized
+	x = 50
+	y = 9
+	cost = @sp_normal
+	prerequisite = { focus = SP_dq_decisive_battle }
+	available = {
+		sp_may_take_blood_and_iron_road = yes
+		sp_germany_still_divided = yes
+		is_subject = no
+	}
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+	ai_will_do = {
+		factor = 3
+	}
+	completion_reward = {
+		custom_effect_tooltip = sp_dq_main_campaign_tt
+		hidden_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 909  state = 58  state = 61  state = 62  state = 64  state = 65
+						state = 60  state = 59  state = 56  state = 57  state = 55  state = 51
+						state = 42  state = 978  state = 50  state = 54  state = 53  state = 52
+					}
+					owner = {
+						NOT = { tag = ROOT }
+						sp_is_german_fragment = yes
+						is_subject = no
+						NOT = { is_in_faction_with = ROOT }
+					}
+				}
+				add_claim_by = ROOT
+			}
+		}
+	}
+}
+
+shared_focus = {
 	id = SP_dq_join_voluntarily
 	icon = GFX_goal_generic_improve_relations
-	x = 54
+	x = 56
 	y = 1
 	cost = @sp_quick
 	prerequisite = { focus = SP_dq_german_question }
@@ -1357,7 +1599,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_remain_independent
 	icon = GFX_goal_generic_neutrality_focus
-	x = 56
+	x = 58
 	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_german_question }

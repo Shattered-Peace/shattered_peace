@@ -489,6 +489,14 @@ sp_on_german_war = {
 			set_temp_variable = { sp_legit_change = -5 }
 			sp_add_legitimacy = yes
 		}
+		# DB7: a state that refused our ultimatum chose the war; half the usual loss.
+		else_if = {
+			limit = {
+				FROM = { is_in_array = { sp_refused_ultimatum_by = ROOT } }
+			}
+			set_temp_variable = { sp_legit_change = -5 }
+			sp_add_legitimacy = yes
+		}
 		else = {
 			set_temp_variable = { sp_legit_change = -10 }
 			sp_add_legitimacy = yes
@@ -650,5 +658,36 @@ sp_invite_to_red_front_after_rising = {
 			save_global_event_target_as = sp_red_inviter
 		}
 		country_event = { id = sp_ger.56 days = 7 }
+	}
+}
+
+##### Blood and Iron, the expanded road (13.4 "Perluasan empat jalan", DB6-DB12) #####
+
+# ROOT accepted the ultimatum of FROM (sp_ger.60): a protected state under FROM, its prince on his throne.
+sp_db_accept_ultimatum = {
+	FROM = {
+		puppet = ROOT
+		set_autonomy = {
+			target = ROOT
+			autonomy_state = sp_autonomy_german_state
+		}
+	}
+}
+
+# The war goal of the forge-a-war decisions: a protected state after DB12 "The Peace of Nikolsburg",
+# annexation otherwise. ROOT attacks FROM.
+sp_db_forge_wargoal = {
+	if = {
+		limit = { has_completed_focus = SP_dq_peace_of_nikolsburg }
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = FROM
+		}
+	}
+	else = {
+		create_wargoal = {
+			type = annex_everything
+			target = FROM
+		}
 	}
 }

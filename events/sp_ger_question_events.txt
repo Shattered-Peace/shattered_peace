@@ -1343,3 +1343,191 @@ country_event = {
 		ai_chance = { factor = 15 }
 	}
 }
+
+##### sp_ger.57  Biarritz (decision after DB8; France or Britain; FROM asks) #####
+country_event = {
+	id = sp_ger.57
+	title = sp_ger.57.t
+	desc = {
+		trigger = { tag = FRA }
+		text = sp_ger.57.desc_fra
+	}
+	desc = {
+		trigger = { NOT = { tag = FRA } }
+		text = sp_ger.57.desc_eng
+	}
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	trigger = {
+		FROM = {
+			exists = yes
+			is_subject = no
+		}
+		NOT = { has_war_with = FROM }
+	}
+
+	option = {
+		name = sp_ger.57.a
+		ai_chance = {
+			factor = 25
+			modifier = {
+				add = 30
+				has_opinion = { target = FROM value > 24 }
+			}
+			modifier = {
+				add = -20
+				has_opinion = { target = FROM value < 0 }
+			}
+		}
+		if = {
+			limit = {
+				tag = FRA
+				country_exists = RHI
+				has_guaranteed = RHI
+			}
+			diplomatic_relation = {
+				country = RHI
+				relation = guarantee
+				active = no
+			}
+			hidden_effect = { country_event = { id = sp_ger.59 days = 365 } }
+		}
+		if = {
+			limit = {
+				tag = ENG
+				country_exists = HAN
+			}
+			HAN = { set_country_flag = { flag = sp_british_aid_suspended days = 365 } }
+		}
+		hidden_effect = {
+			set_country_flag = { flag = sp_biarritz_said_yes days = 30 }
+			FROM = { country_event = { id = sp_ger.58 days = 1 } }
+		}
+	}
+	option = {
+		name = sp_ger.57.b
+		ai_chance = { factor = 60 }
+		hidden_effect = { FROM = { country_event = { id = sp_ger.58 days = 1 } } }
+	}
+}
+
+##### sp_ger.58  Biarritz: The Answer (the state that asked; FROM is France or Britain) #####
+country_event = {
+	id = sp_ger.58
+	title = sp_ger.58.t
+	desc = {
+		trigger = { FROM = { has_country_flag = sp_biarritz_said_yes } }
+		text = sp_ger.58.desc_yes
+	}
+	desc = {
+		trigger = { NOT = { FROM = { has_country_flag = sp_biarritz_said_yes } } }
+		text = sp_ger.58.desc_no
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.58.a
+	}
+}
+
+##### sp_ger.59  Technical: France guarantees the Rhineland again a year after Biarritz #####
+country_event = {
+	id = sp_ger.59
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				country_exists = RHI
+				RHI = {
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+					NOT = { has_country_flag = sp_united_germany }
+					has_idea = sp_french_protectorate	# not if the protection ended for good meanwhile
+					NOT = { has_government = fascism }
+				}
+				NOT = { has_global_flag = sp_germany_unified }
+				NOT = { has_guaranteed = RHI }
+			}
+			give_guarantee = RHI
+		}
+	}
+}
+
+##### sp_ger.60  The Ultimatum (decision after DB7; a neighbouring German state; FROM sends it) #####
+country_event = {
+	id = sp_ger.60
+	title = sp_ger.60.t
+	desc = sp_ger.60.desc
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = {
+		is_subject = no
+		has_war = no
+		FROM = {
+			exists = yes
+			is_subject = no
+		}
+	}
+
+	option = {
+		name = sp_ger.60.a
+		ai_chance = {
+			factor = 15
+			modifier = {
+				add = 25
+				check_variable = { sp_crown_weight < FROM.sp_crown_weight }
+			}
+			modifier = {
+				factor = 0.3
+				has_country_flag = sp_south_league_member
+			}
+			modifier = {
+				factor = 0.3
+				has_country_flag = sp_stays_independent
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					sp_leads_a_road = yes
+					num_subjects > 0
+				}
+			}
+		}
+		custom_effect_tooltip = sp_ger.60.a_tt
+		hidden_effect = {
+			sp_db_accept_ultimatum = yes
+			FROM = { country_event = { id = sp_ger.61 days = 1 } }
+		}
+	}
+	option = {
+		name = sp_ger.60.b
+		ai_chance = { factor = 85 }
+		add_to_array = { sp_refused_ultimatum_by = FROM }
+		add_war_support = 0.05
+		custom_effect_tooltip = sp_ger.60.b_tt
+		hidden_effect = { FROM = { country_event = { id = sp_ger.61 days = 1 } } }
+	}
+}
+
+##### sp_ger.61  The Ultimatum: The Answer (the state that sent it; FROM answered) #####
+country_event = {
+	id = sp_ger.61
+	title = sp_ger.61.t
+	desc = {
+		trigger = { FROM = { is_subject_of = ROOT } }
+		text = sp_ger.61.desc_yes
+	}
+	desc = {
+		trigger = { NOT = { FROM = { is_subject_of = ROOT } } }
+		text = sp_ger.61.desc_no
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.61.a
+	}
+}

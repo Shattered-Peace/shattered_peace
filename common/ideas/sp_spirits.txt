@@ -342,6 +342,28 @@ ideas = {
 			}
 		}
 
+		# DB6 "Moltke's Railways".
+		sp_moltkes_railways = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.05
+				supply_consumption_factor = -0.05
+			}
+		}
+
+		# DB10 "The Decisive Battle" (timed, 180 days).
+		sp_decisive_battle = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+			}
+		}
+
 		# DB4 "Swift Annexation".
 		sp_rapid_annexation = {
 			picture = generic_pp_unity_bonus

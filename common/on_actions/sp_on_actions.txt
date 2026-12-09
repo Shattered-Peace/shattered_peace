@@ -89,6 +89,24 @@ on_actions = {
 				clr_country_flag = sp_federal_execution_war
 				sp_join_zollverein = yes
 			}
+			# DB7: a state that became a protected state no longer stands refused.
+			if = {
+				limit = { is_in_array = { sp_refused_ultimatum_by = FROM } }
+				clear_array = sp_refused_ultimatum_by
+			}
+			# DB12: under the Peace of Nikolsburg a beaten German state keeps its prince as a protected state.
+			if = {
+				limit = {
+					sp_is_german_fragment = yes
+					FROM = { has_completed_focus = SP_dq_peace_of_nikolsburg }
+				}
+				FROM = {
+					set_autonomy = {
+						target = ROOT
+						autonomy_state = sp_autonomy_german_state
+					}
+				}
+			}
 			# H10: a house beaten in a war of succession becomes an autonomous kingdom under our crown.
 			if = {
 				limit = {

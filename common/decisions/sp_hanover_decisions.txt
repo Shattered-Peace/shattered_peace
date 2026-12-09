@@ -11,6 +11,10 @@ sp_hanover = {
 				NOT = { has_war_with = ROOT }
 				has_opinion = { target = ROOT value > 0 }
 			}
+			custom_trigger_tooltip = {			# 13.4 DB8 "Biarritz"
+				tooltip = sp_british_aid_suspended_tt
+				NOT = { has_country_flag = sp_british_aid_suspended }
+			}
 		}
 		cost = 50
 		days_re_enable = 180

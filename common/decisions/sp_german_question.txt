@@ -530,6 +530,7 @@ sp_german_question = {
 			has_completed_focus = SP_dq_blood_and_iron
 			sp_may_take_blood_and_iron_road = yes
 			sp_germany_still_divided = yes
+			NOT = { has_completed_focus = SP_dq_main_campaign }	# DB11: the cheaper version below
 		}
 		available = {
 			has_war = no
@@ -540,10 +541,7 @@ sp_german_question = {
 			custom_effect_tooltip = sp_forge_casus_belli_tt
 		}
 		remove_effect = {
-			create_wargoal = {
-				type = annex_everything
-				target = FROM
-			}
+			sp_db_forge_wargoal = yes
 		}
 		ai_will_do = {
 			factor = 1
@@ -551,6 +549,133 @@ sp_german_question = {
 				factor = 3
 				FROM = { is_neighbor_of = ROOT }
 			}
+			modifier = {
+				factor = 0
+				FROM = { has_country_flag = sp_joined_a_leader }
+			}
+		}
+	}
+
+	# DB11 "The Main Campaign": the same, at half the cost.
+	sp_forge_casus_belli_main = {
+		icon = generic_military
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				NOT = { has_war_with = ROOT }
+				NOT = { is_subject_of = ROOT }
+			}
+		}
+		visible = {
+			has_completed_focus = SP_dq_main_campaign
+			sp_may_take_blood_and_iron_road = yes
+			sp_germany_still_divided = yes
+			is_subject = no
+		}
+		available = {
+			has_war = no
+		}
+		cost = 25
+		days_remove = 30
+		complete_effect = {
+			custom_effect_tooltip = sp_forge_casus_belli_tt
+		}
+		remove_effect = {
+			sp_db_forge_wargoal = yes
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				FROM = { is_neighbor_of = ROOT }
+			}
+			modifier = {
+				factor = 0
+				FROM = { has_country_flag = sp_joined_a_leader }
+			}
+		}
+	}
+
+	# DB8 "Biarritz": ask France or Britain to stay out of a war between Germans for a year.
+	sp_db_secure_neutrality = {
+		icon = generic_political_discourse
+		targets = { FRA ENG }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+				OR = {
+					AND = {
+						tag = FRA
+						country_exists = RHI
+						has_guaranteed = RHI
+						NOT = { RHI = { tag = ROOT } }
+						NOT = { RHI = { is_in_faction_with = FRA } }
+					}
+					AND = {
+						tag = ENG
+						country_exists = HAN
+						HAN = {
+							NOT = { tag = ROOT }
+							has_completed_focus = SP_HAN_british_support
+							NOT = { has_country_flag = sp_british_aid_suspended }
+						}
+					}
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = SP_dq_biarritz
+			sp_may_take_blood_and_iron_road = yes
+			sp_germany_still_divided = yes
+			is_subject = no
+		}
+		cost = 50
+		days_re_enable = 365
+		complete_effect = {
+			FROM = { country_event = { id = sp_ger.57 days = 3 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	# DB7 "The Ultimatum of 15 June": submit as a protected state, or fight.
+	sp_db_ultimatum = {
+		icon = generic_military
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				sp_db_target = yes
+				sp_db_neighbour = yes
+				NOT = { sp_db_refused_root = yes }
+				has_war = no
+			}
+		}
+		visible = {
+			has_completed_focus = SP_dq_ultimatum_of_15_june
+			sp_may_take_blood_and_iron_road = yes
+			sp_germany_still_divided = yes
+			is_subject = no
+		}
+		cost = 50
+		days_re_enable = 180
+		complete_effect = {
+			hidden_effect = {
+				sp_crown_compute_weight = yes
+				FROM = {
+					sp_crown_compute_weight = yes
+					country_event = { id = sp_ger.60 days = 1 }
+				}
+			}
+			custom_effect_tooltip = sp_db_ultimatum_tt
+		}
+		ai_will_do = {
+			factor = 2
 			modifier = {
 				factor = 0
 				FROM = { has_country_flag = sp_joined_a_leader }

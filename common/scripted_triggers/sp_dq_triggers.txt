@@ -402,3 +402,29 @@ sp_rv_candidate = {
 	has_civil_war = no
 	NOT = { has_war_with = ROOT }
 }
+
+##### Blood and Iron, the expanded road (13.4 "Perluasan empat jalan", DB6-DB12) #####
+
+# Country scope: a free German state that we (ROOT) may still have to fight.
+sp_db_target = {
+	exists = yes
+	NOT = { tag = ROOT }
+	sp_is_german_fragment = yes
+	is_subject = no
+	NOT = { has_war_with = ROOT }
+	NOT = { is_in_faction_with = ROOT }
+}
+
+# Country scope (DB7): borders us (ROOT) or one of our subjects.
+sp_db_neighbour = {
+	OR = {
+		is_neighbor_of = ROOT
+		any_neighbor_country = { is_subject_of = ROOT }
+	}
+}
+
+# Country scope (DB7, DB9): refused our ultimatum. Kept in an array, so that refusals to several Blood and
+# Iron states are all remembered; cleared when the state becomes a protected state (on_puppet).
+sp_db_refused_root = {
+	is_in_array = { sp_refused_ultimatum_by = ROOT }
+}
