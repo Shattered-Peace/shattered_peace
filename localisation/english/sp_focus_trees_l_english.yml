@@ -1,0 +1,14 @@
+﻿l_english:
+ # Names of the focus trees (as vanilla's german_focus), found missing by CWTools in stage 8.
+ sp_prussia_focus:0 "Prussian National Focus"
+ sp_bavaria_focus:0 "Bavarian National Focus"
+ sp_saxony_focus:0 "Saxon National Focus"
+ sp_hanover_focus:0 "Hanoverian National Focus"
+ sp_rhineland_focus:0 "Rhenish National Focus"
+ sp_wurttemberg_focus:0 "Württemberg National Focus"
+ sp_hesse_focus:0 "Hessian National Focus"
+ sp_thuringia_focus:0 "Thuringian National Focus"
+ sp_mecklenburg_focus:0 "Mecklenburg National Focus"
+ sp_silesia_focus:0 "Silesian National Focus"
+ sp_schleswig_holstein_focus:0 "Schleswig-Holstein National Focus"
+ sp_united_germany_focus:0 "United German National Focus"
