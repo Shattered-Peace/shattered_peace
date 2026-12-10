@@ -912,7 +912,7 @@ focus_tree = {
 
 	focus = {
 		id = SP_MEK_olympic_committee
-		icon = GFX_focus_generic_public_meetings
+		icon = GFX_SP_focus_olympics
 		x = -4
 		y = 2
 		cost = @sp_quick

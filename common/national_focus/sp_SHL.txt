@@ -631,7 +631,7 @@ focus_tree = {
 
 	focus = {
 		id = SP_SHL_kiel_week_and_olympics
-		icon = GFX_focus_generic_public_meetings
+		icon = GFX_SP_focus_olympics
 		x = -14
 		y = 2
 		cost = @sp_quick

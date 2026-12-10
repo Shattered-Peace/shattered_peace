@@ -20,6 +20,9 @@
  SP_SIL_silesia_whole_tt: "§YPostwar Reforms§!: Maximum Factory Efficiency §G+10%§!"
  SP_SIL_katowice_core_tt: "Katowice is already a §Ycore§! of Silesia. If Prussia presses its own claim in §YThe Katowice Question§!, Silesia must answer."
  SP_SIL_greater_silesia_tt: "Silesia is whole. A united Germany, Poland and Czechoslovakia will all remember it."
+ SP_greater_silesia: "Greater Silesia"
+ SP_greater_silesia_DEF: "Greater Silesia"
+ SP_greater_silesia_ADJ: "Silesian"
 
  # Opinions
  sp_bilingual_silesia: "A Silesia of Two Languages"

@@ -85,7 +85,7 @@ focus_tree = {
 
 	focus = {
 		id = SP_PRE_berlin_olympics
-		icon = GFX_focus_generic_public_meetings
+		icon = GFX_SP_focus_olympics
 		x = -26
 		y = 1
 		cost = @sp_normal

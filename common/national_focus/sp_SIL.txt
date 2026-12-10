@@ -1119,6 +1119,7 @@ focus_tree = {
 			sp_add_legitimacy = yes
 			add_stability = 0.05
 			set_country_flag = sp_greater_silesia
+			set_cosmetic_tag = SP_greater_silesia
 			set_global_flag = sp_seed_greater_silesia
 			custom_effect_tooltip = SP_SIL_greater_silesia_tt
 		}

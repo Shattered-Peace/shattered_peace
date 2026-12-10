@@ -575,7 +575,7 @@ shared_focus = {
 
 shared_focus = {
 	id = SP_dq_congress_of_princes
-	icon = GFX_focus_generic_monarchy_1
+	icon = GFX_focus_GER_monarchy_compromise
 	x = 39
 	y = 4
 	cost = @sp_major
