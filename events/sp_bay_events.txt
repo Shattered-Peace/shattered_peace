@@ -113,7 +113,7 @@ country_event = {
 	id = sp_bay.5
 	title = sp_bay.5.t
 	desc = sp_bay.5.desc
-	picture = GFX_report_event_carol_abdicates
+	picture = GFX_report_event_royal_palace
 	is_triggered_only = yes
 
 	option = {

@@ -410,7 +410,7 @@ country_event = {
 	id = sp_jb.5
 	title = sp_jb.5.t
 	desc = sp_jb.5.desc
-	picture = GFX_report_event_NOR_storting
+	picture = GFX_report_event_german_reichstag_gathering
 	is_triggered_only = yes
 
 	option = {
@@ -599,7 +599,7 @@ country_event = {
 	id = sp_jb.6
 	title = sp_jb.6.t
 	desc = sp_jb.6.desc
-	picture = GFX_report_event_carol_speech
+	picture = GFX_report_event_generic_parliament
 	is_triggered_only = yes
 
 	option = {

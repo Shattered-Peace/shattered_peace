@@ -124,7 +124,7 @@ ideas = {
 		##### Prussia (RANCANGAN.md 13.2) #####
 
 		sp_hohenzollern_regency = {
-			picture = AUS_habsburg_monarchy_restored
+			picture = ger_revive_the_kaiserreich
 			allowed = { always = no }
 			allowed_civil_war = { has_government = neutrality }
 			removal_cost = -1
@@ -182,7 +182,7 @@ ideas = {
 		}
 
 		sp_fragile_throne = {
-			picture = gre_political_instability
+			picture = generic_king_handled
 			allowed = { always = no }
 			allowed_civil_war = { has_government = neutrality }
 			cancel = { NOT = { has_government = neutrality } }
@@ -590,7 +590,7 @@ ideas = {
 
 		# sp_ger.29 in a country that owns only one state: the old regime's loyalists resist (180 days).
 		sp_loyalist_resistance = {
-			picture = gre_political_instability
+			picture = generic_monarchist_uprising
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {

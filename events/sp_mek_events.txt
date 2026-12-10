@@ -8,7 +8,7 @@ country_event = {
 	id = sp_mek.1
 	title = sp_mek.1.t
 	desc = sp_mek.1.desc
-	picture = GFX_report_event_carol_meeting
+	picture = GFX_report_event_royal_parade
 	is_triggered_only = yes
 
 	option = {
