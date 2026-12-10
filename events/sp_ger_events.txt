@@ -9,7 +9,7 @@ news_event = {
 	id = sp_ger.1
 	title = sp_ger.1.t
 	desc = sp_ger.1.desc
-	picture = GFX_news_event_german_reichstag_ruins
+	picture = GFX_news_event_SP_shattered_germany
 	is_triggered_only = yes
 
 	option = {
@@ -857,7 +857,7 @@ country_event = {
 	id = sp_ger.30
 	title = sp_ger.30.t
 	desc = sp_ger.30.desc
-	picture = GFX_report_event_crowd_in_prague
+	picture = GFX_report_event_SP_berlin_olympics
 	is_triggered_only = yes
 
 	option = {
@@ -905,7 +905,7 @@ news_event = {
 		text = sp_ger.31.desc_joint
 		trigger = { PRE = { NOT = { has_country_flag = sp_team_prussia } } }
 	}
-	picture = GFX_report_event_crowd_in_prague
+	picture = GFX_report_event_SP_berlin_olympics
 	is_triggered_only = yes
 
 	option = {

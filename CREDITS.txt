@@ -1,8 +1,11 @@
 Shattered Peace: picture credits
 
-The leader portraits and adviser icons listed here were made from historical photos. Each photo was
-cropped, cleaned up, toned and resized for the game. A portrait made from a photo under a Creative
-Commons Attribution-ShareAlike licence (CC BY-SA) is shared under the same licence.
+The leader portraits, adviser icons and event pictures listed here were made from historical photos
+and paintings. Each was cropped, cleaned up, toned and resized for the game. A picture made from a
+source under a Creative Commons Attribution-ShareAlike licence (CC BY-SA) is shared under the same
+licence.
+
+PORTRAITS AND ADVISER ICONS
 
 Erich Mühsam (adviser icon)
   Source: https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1981-003-08,_Erich_M%C3%BChsam.jpg
@@ -157,3 +160,68 @@ Theodor Heuss (portrait)
   Credit: Deutsches Reich. Reichstag: Reichstags-Handbuch. 1924, [1 = 2. Wahlperiode. Page 617.]
   Date: 1924
   Licence: Public domain 
+
+EVENT PICTURES
+
+Event picture SP_berlin_olympics
+  Source: https://commons.wikimedia.org/wiki/File:Jesse_Owens_pictured_in_a_broad_jump_midair.jpg
+  Author: Los Angeles Daily News
+  Credit: https://digital.library.ucla.edu/catalog/ark:/21198/zz00254jw4
+  Date: 1930s
+  Licence: CC BY 4.0 https://creativecommons.org/licenses/by/4.0
+
+Event picture SP_council_republic
+  Source: https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-G1102-0003-001,_Kiel,_Novemberrevolution,_Matrosenaufmarsch.jpg
+  Author: Robert Sennecke
+  Credit: Bundesarchiv, Bild 183-G1102-0003-001
+  Date: 20 November 1918
+  Licence: Public domain 
+
+Event picture SP_empire_proclaimed
+  Source: https://commons.wikimedia.org/wiki/File:A_v_Werner_-_Kaiserproklamation_am_18_Januar_1871_(3._Fassung_1885).jpg
+  Author: Anton von Werner
+  Credit: Museen Nord / Bismarck Museum: Picture
+  Date: 1885
+  Licence: Public domain 
+
+Event picture SP_federation_proclaimed
+  Source: https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-00138,_Berlin,_Reichstag,_Verfassungsfeier.jpg
+  Author: Unknown author
+  Credit: Bundesarchiv, Bild 102-00138
+  Date: 11 August 1923
+  Licence: CC BY-SA 3.0 de https://creativecommons.org/licenses/by-sa/3.0/de/deed.en
+
+Event picture SP_garmisch_olympics
+  Source: https://commons.wikimedia.org/wiki/File:1936_Winter_Olympics_ski_jumping.jpg
+  Author: Unknown author
+  Credit: https://audiovis.nac.gov.pl/obraz/192498/150f8a7dd1debeacb9744d1f95c4428b/
+  Date: 1936-02
+  Licence: Public domain 
+
+Event picture SP_paulskirche
+  Source: https://commons.wikimedia.org/wiki/File:Diskussion_FRA_Paulskirche.jpg
+  Author: Paul Bürde
+  Credit: Self-scanned
+  Date: circa 1848
+  Licence: Public domain 
+
+Event picture SP_princes_congress
+  Source: https://commons.wikimedia.org/wiki/File:Frankfurter_F%C3%BCrstentag_1863_Theater.jpg
+  Author: unknown
+  Credit: -
+  Date: unknown
+  Licence: Public domain 
+
+Event picture SP_reich_parade
+  Source: https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-00798,_Berlin,_Parade_der_Reichswehr.jpg
+  Author: Unknown author
+  Credit: Bundesarchiv, Bild 102-00798
+  Date: 24 February 1934
+  Licence: CC BY-SA 3.0 de https://creativecommons.org/licenses/by-sa/3.0/de/deed.en
+
+Event picture SP_shattered_germany
+  Source: https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-09903,_Ruhrbesetzung,_Grenze_bei_Limburg.jpg
+  Author: Unknown
+  Credit: Bundesarchiv, Bild 102-09903
+  Date: April 1923
+  Licence: CC BY-SA 3.0 de https://creativecommons.org/licenses/by-sa/3.0/de/deed.en

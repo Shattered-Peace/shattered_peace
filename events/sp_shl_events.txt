@@ -127,7 +127,7 @@ country_event = {
 	id = sp_shl.4
 	title = sp_shl.4.t
 	desc = sp_shl.4.desc
-	picture = GFX_report_event_crowd_in_prague
+	picture = GFX_report_event_SP_berlin_olympics
 	is_triggered_only = yes
 
 	option = {

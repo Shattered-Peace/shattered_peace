@@ -1,0 +1,39 @@
+# Shattered Peace: event pictures made by tools/build_event_pictures.py (stage 9, sources in CREDITS.txt).
+spriteTypes = {
+	spriteType = {
+		name = "GFX_report_event_SP_berlin_olympics"
+		texturefile = "gfx/event_pictures/SP_berlin_olympics.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_SP_council_republic"
+		texturefile = "gfx/event_pictures/SP_council_republic.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_SP_empire_proclaimed"
+		texturefile = "gfx/event_pictures/SP_empire_proclaimed.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_SP_federation_proclaimed"
+		texturefile = "gfx/event_pictures/SP_federation_proclaimed.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_SP_garmisch_olympics"
+		texturefile = "gfx/event_pictures/SP_garmisch_olympics.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_SP_paulskirche"
+		texturefile = "gfx/event_pictures/SP_paulskirche.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_SP_princes_congress"
+		texturefile = "gfx/event_pictures/SP_princes_congress.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_SP_reich_parade"
+		texturefile = "gfx/event_pictures/SP_reich_parade.dds"
+	}
+	spriteType = {
+		name = "GFX_news_event_SP_shattered_germany"
+		texturefile = "gfx/event_pictures/SP_shattered_germany.dds"
+	}
+}

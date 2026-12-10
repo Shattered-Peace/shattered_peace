@@ -31,7 +31,7 @@ country_event = {
 	id = sp_bay.2
 	title = sp_bay.2.t
 	desc = sp_bay.2.desc
-	picture = GFX_report_event_FIN_three_country_cairn_flag_raising
+	picture = GFX_report_event_SP_garmisch_olympics
 	is_triggered_only = yes
 
 	option = {

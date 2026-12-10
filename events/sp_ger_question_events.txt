@@ -354,7 +354,7 @@ news_event = {
 	id = sp_ger.9
 	title = sp_ger.9.t
 	desc = sp_ger.9.desc
-	picture = GFX_report_event_generic_parliament
+	picture = GFX_report_event_SP_paulskirche
 	is_triggered_only = yes
 
 	option = {
@@ -518,7 +518,7 @@ country_event = {
 	id = sp_ger.14
 	title = sp_ger.14.t
 	desc = sp_ger.14.desc
-	picture = GFX_report_event_monarchy_question
+	picture = GFX_report_event_SP_princes_congress
 	is_triggered_only = yes
 
 	option = {
@@ -685,7 +685,7 @@ news_event = {
 	id = sp_ger.20
 	title = sp_ger.20.t
 	desc = sp_ger.20.desc
-	picture = GFX_report_event_generic_parliament
+	picture = GFX_report_event_SP_federation_proclaimed
 	is_triggered_only = yes
 
 	option = {
@@ -697,7 +697,7 @@ news_event = {
 	id = sp_ger.21
 	title = sp_ger.21.t
 	desc = sp_ger.21.desc
-	picture = GFX_report_event_monarchy_question
+	picture = GFX_report_event_SP_empire_proclaimed
 	is_triggered_only = yes
 
 	option = {
@@ -709,7 +709,7 @@ news_event = {
 	id = sp_ger.22
 	title = sp_ger.22.t
 	desc = sp_ger.22.desc
-	picture = GFX_report_event_communists_cheer
+	picture = GFX_report_event_SP_council_republic
 	is_triggered_only = yes
 
 	option = {
@@ -721,7 +721,7 @@ news_event = {
 	id = sp_ger.23
 	title = sp_ger.23.t
 	desc = sp_ger.23.desc
-	picture = GFX_report_event_generic_military_parade
+	picture = GFX_report_event_SP_reich_parade
 	is_triggered_only = yes
 
 	option = {
