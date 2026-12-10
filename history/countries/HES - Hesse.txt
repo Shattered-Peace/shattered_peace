@@ -105,5 +105,13 @@ sp_start_unity_balance = yes
 
 recruit_character = HES_philipp_of_hesse
 
+# Advisers and commanders from the state's own region (RANCANGAN.md 20, stage 9b; tools/roster.py)
+recruit_character = SP_HES_beck
+recruit_character = SP_HES_udet
+recruit_character = SP_HES_dornberger
+recruit_character = SP_HES_paulus
+recruit_character = SP_HES_kleist
+recruit_character = SP_HES_kuchler
+
 # Starting opinions (RANCANGAN.md 19.4)
 add_opinion_modifier = { target = PRE modifier = sp_hated_prussia }

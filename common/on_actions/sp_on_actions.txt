@@ -89,6 +89,15 @@ on_actions = {
 	on_annex = {
 		effect = {
 			sp_update_legitimacy_standings = yes	# a German state may be gone, and its neighbours with it (16.3)
+			# 20.2 point 7 (stage 9b): a German state that annexes another one takes over its officers and
+			# advisers. ROOT is the annexing state, FROM the annexed one. A foreign power gets none.
+			if = {
+				limit = {
+					sp_is_german_fragment = yes
+					FROM = { sp_is_german_fragment = yes }
+				}
+				sp_take_over_officers = yes
+			}
 		}
 	}
 	# Z14: a state beaten in a Federal Execution becomes the founder's subject and a member of the

@@ -105,6 +105,12 @@ sp_start_unity_balance = yes
 
 recruit_character = SAX_george_of_saxony
 
+# Advisers and commanders from the state's own region (RANCANGAN.md 20, stage 9b; tools/roster.py)
+recruit_character = SP_SAX_oster
+recruit_character = SP_SAX_ruhle
+recruit_character = SP_SAX_olbricht
+recruit_character = SP_SAX_reinhardt
+
 # Starting opinions (RANCANGAN.md 19.4)
 add_opinion_modifier = { target = PRE modifier = sp_hated_prussia }
 add_opinion_modifier = { target = PRE modifier = sp_grudge_1815 }

@@ -189,5 +189,30 @@ sp_start_unity_balance = yes
 
 recruit_character = PRE_eitel_friedrich
 
+# Advisers and commanders from the state's own region (RANCANGAN.md 20, stage 9b; tools/roster.py)
+recruit_character = SP_PRE_canaris
+recruit_character = SP_PRE_schumacher
+recruit_character = SP_PRE_seldte
+recruit_character = SP_PRE_brauchitsch
+recruit_character = SP_PRE_wilberg
+recruit_character = SP_PRE_donitz
+recruit_character = SP_PRE_rundstedt
+recruit_character = SP_PRE_student
+recruit_character = SP_PRE_wever
+recruit_character = SP_PRE_blomberg
+recruit_character = SP_PRE_manstein
+recruit_character = SP_PRE_guderian
+recruit_character = SP_PRE_bock
+recruit_character = SP_PRE_kluge
+recruit_character = SP_PRE_model
+recruit_character = SP_PRE_hoth
+recruit_character = SP_PRE_manteuffel
+recruit_character = SP_PRE_heinrici
+recruit_character = SP_PRE_blaskowitz
+recruit_character = SP_PRE_nehring
+recruit_character = SP_PRE_hell
+recruit_character = SP_PRE_kahle
+recruit_character = SP_PRE_lenski
+
 # Starting opinions (RANCANGAN.md 19.4)
 add_opinion_modifier = { target = BAY modifier = sp_prussia_bavaria_rivalry }

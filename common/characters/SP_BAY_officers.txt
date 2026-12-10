@@ -1,0 +1,178 @@
+# Shattered Peace: advisers and commanders of BAY (RANCANGAN.md 20.3, stage 9b).
+# Real figures by home region, copied from the vanilla German characters (portraits, traits, skills).
+# Written by tools/build_characters.py from tools/roster.py; do not edit by hand.
+characters = {
+	SP_BAY_halder = {
+		name = SP_BAY_halder
+		portraits = {
+			army = {
+				small = GFX_idea_franz_halder
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SP_BAY_halder
+			cost = 100
+			traits = { army_chief_offensive_2 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_BAY_greim = {
+		name = SP_BAY_greim
+		portraits = {
+			army = {
+				small = GFX_idea_ritter_von_greim
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = SP_BAY_greim
+			cost = 100
+			traits = { air_chief_all_weather_2 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_BAY_schorner = {
+		name = SP_BAY_schorner
+		portraits = {
+			army = {
+				small = GFX_idea_ferdinand_schorner
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SP_BAY_schorner
+			ledger = army
+			cost = 100
+			traits = { army_infantry_2 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_BAY_kammhuber = {
+		name = SP_BAY_kammhuber
+		portraits = {
+			army = {
+				small = GFX_portrait_GER_josef_kammhuber_small
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SP_BAY_kammhuber
+			ledger = air
+			cost = 100
+			traits = { air_bomber_interception_2 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_BAY_kesselring = {
+		name = SP_BAY_kesselring
+		portraits = {
+			army = {
+				small = GFX_idea_albert_kesselring
+			}
+			army = {
+				large = GFX_portrait_GER_albert_kesselring
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = SP_BAY_kesselring
+			cost = 100
+			traits = { air_chief_reform_2 }
+			ai_will_do = { factor = 1 }
+		}
+		corps_commander = {
+			traits = { inflexible_strategist trait_cautious war_hero }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+	SP_BAY_leeb = {
+		name = SP_BAY_leeb
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_wilhelm_ritter_von_leeb
+				small = GFX_portrait_GER_wilhelm_ritter_von_leeb_small
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	SP_BAY_weichs = {
+		name = SP_BAY_weichs
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_maximilian_von_weichs
+				small = GFX_portrait_GER_maximilian_von_weichs_small
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 4
+		}
+	}
+	SP_BAY_lutz = {
+		name = SP_BAY_lutz
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_oswald_lutz
+				small = GFX_portrait_GER_oswald_lutz_small
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_leader combined_arms_expert }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+	SP_BAY_jodl = {
+		name = SP_BAY_jodl
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_alfred_jodl
+				small = GFX_portrait_GER_alfred_jodl_small
+			}
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	SP_BAY_vincenz_muller = {
+		name = SP_BAY_vincenz_muller
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_vincenz_muller
+				small = GFX_portrait_GER_vincenz_muller_small
+			}
+		}
+		field_marshal = {
+			traits = { infantry_officer trait_reckless politically_connected }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+}

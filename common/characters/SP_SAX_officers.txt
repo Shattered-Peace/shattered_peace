@@ -1,0 +1,68 @@
+# Shattered Peace: advisers and commanders of SAX (RANCANGAN.md 20.3, stage 9b).
+# Real figures by home region, copied from the vanilla German characters (portraits, traits, skills).
+# Written by tools/build_characters.py from tools/roster.py; do not edit by hand.
+characters = {
+	SP_SAX_oster = {
+		name = SP_SAX_oster
+		portraits = {
+			army = {
+				small = GFX_idea_GER_hans_oster
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_SAX_oster
+			available = { NOT = { has_government = communism } }
+			traits = { anti_fascist_agent }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_SAX_ruhle = {
+		name = SP_SAX_ruhle
+		portraits = {
+			civilian = {
+				small = GFX_portrait_GER_otto_ruhle_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_SAX_ruhle
+			available = { has_government = communism }
+			traits = { marxist_philosopher }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_SAX_olbricht = {
+		name = SP_SAX_olbricht
+		portraits = {
+			army = {
+				large = "gfx/leaders/Europe/Portrait_Europe_Generic_land_1.dds"
+				small = "gfx/interface/ideas/idea_generic_army_europe_1.dds"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SP_SAX_olbricht
+			cost = 100
+			traits = { army_chief_planning_2 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_SAX_reinhardt = {
+		name = SP_SAX_reinhardt
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_georghans_reinhardt
+				small = GFX_portrait_GER_georghans_reinhardt_small
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer defensive_doctrine }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+}

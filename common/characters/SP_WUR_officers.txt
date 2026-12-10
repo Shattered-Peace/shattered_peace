@@ -1,0 +1,100 @@
+# Shattered Peace: advisers and commanders of WUR (RANCANGAN.md 20.3, stage 9b).
+# Real figures by home region, copied from the vanilla German characters (portraits, traits, skills).
+# Written by tools/build_characters.py from tools/roster.py; do not edit by hand.
+characters = {
+	SP_WUR_thalheimer = {
+		name = SP_WUR_thalheimer
+		portraits = {
+			civilian = {
+				small = GFX_portrait_GER_august_thalheimer_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_WUR_thalheimer
+			available = { has_government = communism }
+			traits = { marxist_philosopher }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_WUR_sperrle = {
+		name = SP_WUR_sperrle
+		portraits = {
+			army = {
+				small = GFX_idea_hugo_sperrle
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SP_WUR_sperrle
+			ledger = air
+			cost = 100
+			traits = { air_close_air_support_2 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_WUR_knauss = {
+		name = SP_WUR_knauss
+		portraits = {
+			army = {
+				small = GFX_portrait_GER_robert_knauss_small
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SP_WUR_knauss
+			ledger = air
+			cost = 100
+			traits = { air_strategic_bombing_2 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_WUR_speidel = {
+		name = SP_WUR_speidel
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_generic_army_europe_2.dds"
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SP_WUR_speidel
+			cost = 100
+			traits = { military_theorist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_WUR_list = {
+		name = SP_WUR_list
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_wilhelm_list
+				small = GFX_portrait_GER_wilhelm_list_small
+			}
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	SP_WUR_reichenau = {
+		name = SP_WUR_reichenau
+		portraits = {
+			army = {
+				large = "gfx/leaders/Europe/Portrait_Europe_Generic_land_3.dds"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer politically_connected }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+}

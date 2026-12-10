@@ -1,0 +1,436 @@
+# Shattered Peace: advisers and commanders of PRE (RANCANGAN.md 20.3, stage 9b).
+# Real figures by home region, copied from the vanilla German characters (portraits, traits, skills).
+# Written by tools/build_characters.py from tools/roster.py; do not edit by hand.
+characters = {
+	SP_PRE_canaris = {
+		name = SP_PRE_canaris
+		portraits = {
+			army = {
+				small = GFX_idea_ger_wilhelm_canaris
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_PRE_canaris
+			available = { NOT = { has_government = communism } }
+			traits = { head_of_the_abwehr }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_PRE_schumacher = {
+		name = SP_PRE_schumacher
+		portraits = {
+			army = {
+				small = GFX_idea_kurt_schumacher
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_PRE_schumacher
+			available = { has_government = democratic }
+			traits = { democratic_reformer }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_PRE_seldte = {
+		name = SP_PRE_seldte
+		portraits = {
+			army = {
+				small = GFX_portrait_GER_franz_seldte_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_PRE_seldte
+			available = { OR = { has_government = neutrality has_government = fascism } }
+			traits = { popular_figurehead }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_PRE_brauchitsch = {
+		name = SP_PRE_brauchitsch
+		portraits = {
+			army = {
+				small = GFX_idea_walther_von_brauchitsch
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SP_PRE_brauchitsch
+			cost = 100
+			traits = { army_chief_maneuver_2 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_PRE_wilberg = {
+		name = SP_PRE_wilberg
+		portraits = {
+			army = {
+				small = GFX_portrait_GER_helmuth_wilberg_small
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = SP_PRE_wilberg
+			cost = 100
+			traits = { air_chief_ground_support_3 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_PRE_donitz = {
+		name = SP_PRE_donitz
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_karl_donitz
+				small = GFX_portrait_GER_karl_donitz_small
+			}
+			army = {
+				small = GFX_idea_donitz
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = SP_PRE_donitz
+			cost = 200
+			traits = { navy_chief_commerce_raiding_3 }
+			ai_will_do = { factor = 1 }
+		}
+		navy_leader = {
+			traits = { navy_career_officer seawolf }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 3
+			maneuvering_skill = 3
+			coordination_skill = 5
+		}
+	}
+	SP_PRE_rundstedt = {
+		name = SP_PRE_rundstedt
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_gerd_von_rundstedt
+				small = GFX_idea_gerd_von_rundstedt
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SP_PRE_rundstedt
+			ledger = army
+			cost = 100
+			traits = { army_regrouping_2 }
+			ai_will_do = { factor = 1 }
+		}
+		corps_commander = {
+			traits = { trait_cautious brilliant_strategist old_guard }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 2
+		}
+	}
+	SP_PRE_student = {
+		name = SP_PRE_student
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_kurt_student
+				small = GFX_idea_kurt_student
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SP_PRE_student
+			ledger = air
+			cost = 100
+			traits = { air_airborne_2 }
+			ai_will_do = { factor = 1 }
+		}
+		corps_commander = {
+			traits = { trait_reckless commando }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+	SP_PRE_wever = {
+		name = SP_PRE_wever
+		portraits = {
+			army = {
+				small = GFX_idea_walther_wever
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SP_PRE_wever
+			ledger = air
+			cost = 100
+			traits = { air_warfare_theorist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_PRE_blomberg = {
+		name = SP_PRE_blomberg
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_werner_von_blomberg
+				small = GFX_portrait_GER_werner_von_blomberg_small
+			}
+		}
+		field_marshal = {
+			traits = { defensive_doctrine thorough_planner }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SP_PRE_blomberg
+			ledger = army
+			cost = 150
+			traits = { grand_battle_plan_expert }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_PRE_manstein = {
+		name = SP_PRE_manstein
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_erich_von_manstein
+				small = GFX_idea_manstein
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SP_PRE_manstein
+			ledger = army
+			cost = 150
+			traits = { mobile_warfare_expert }
+			ai_will_do = { factor = 1 }
+		}
+		corps_commander = {
+			traits = { brilliant_strategist armor_officer trickster trait_engineer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 2
+		}
+	}
+	SP_PRE_guderian = {
+		name = SP_PRE_guderian
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_heinz_guderian
+				small = GFX_idea_heinz_guderian
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SP_PRE_guderian
+			ledger = army
+			cost = 200
+			traits = { blitzkrieg_theorist }
+			ai_will_do = { factor = 1 }
+		}
+		corps_commander = {
+			traits = { brilliant_strategist career_officer armor_officer trickster panzer_leader }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	SP_PRE_bock = {
+		name = SP_PRE_bock
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_fedor_von_bock
+				small = GFX_portrait_GER_fedor_von_bock_small
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer harsh_leader brilliant_strategist }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+	SP_PRE_kluge = {
+		name = SP_PRE_kluge
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_gunther_von_kluge
+				small = GFX_portrait_GER_gunther_von_kluge_small
+			}
+		}
+		corps_commander = {
+			traits = { trait_cautious brilliant_strategist }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	SP_PRE_model = {
+		name = SP_PRE_model
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_walter_model
+				small = GFX_portrait_GER_walter_model_small
+			}
+		}
+		corps_commander = {
+			traits = { harsh_leader politically_connected inflexible_strategist }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	SP_PRE_hoth = {
+		name = SP_PRE_hoth
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_hermann_hoth
+				small = GFX_portrait_GER_hermann_hoth_small
+			}
+		}
+		corps_commander = {
+			traits = { trait_reckless armor_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	SP_PRE_manteuffel = {
+		name = SP_PRE_manteuffel
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_hasso_von_manteuffel
+				small = GFX_portrait_GER_hasso_von_manteuffel_small
+			}
+		}
+		corps_commander = {
+			traits = { career_officer trait_cautious armor_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	SP_PRE_heinrici = {
+		name = SP_PRE_heinrici
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_gotthard_heinrici
+				small = GFX_portrait_GER_gotthard_heinrici_small
+			}
+		}
+		corps_commander = {
+			traits = { old_guard infantry_officer inflexible_strategist }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 2
+		}
+	}
+	SP_PRE_blaskowitz = {
+		name = SP_PRE_blaskowitz
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_johannes_blaskowitz
+				small = GFX_portrait_GER_johannes_blaskowitz_small
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	SP_PRE_nehring = {
+		name = SP_PRE_nehring
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_walther_nehring
+				small = GFX_portrait_GER_walther_nehring_small
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer panzer_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	SP_PRE_hell = {
+		name = SP_PRE_hell
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_ernsteberhard_hell
+				small = GFX_portrait_GER_ernsteberhard_hell_small
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer inflexible_strategist }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	SP_PRE_kahle = {
+		name = SP_PRE_kahle
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_hans_kahle
+				small = GFX_portrait_GER_hans_kahle_small
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			visible = { has_government = communism }
+		}
+	}
+	SP_PRE_lenski = {
+		name = SP_PRE_lenski
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_arno_von_lenski
+				small = GFX_portrait_GER_arno_von_lenski_small
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected armor_officer cavalry_leader }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 1
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+}

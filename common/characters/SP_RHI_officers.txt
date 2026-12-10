@@ -1,0 +1,69 @@
+# Shattered Peace: advisers and commanders of RHI (RANCANGAN.md 20.3, stage 9b).
+# Real figures by home region, copied from the vanilla German characters (portraits, traits, skills).
+# Written by tools/build_characters.py from tools/roster.py; do not edit by hand.
+characters = {
+	SP_RHI_hermes = {
+		name = SP_RHI_hermes
+		portraits = {
+			civilian = {
+				small = GFX_portrait_GER_andreas_hermes_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_RHI_hermes
+			available = { NOT = { has_government = communism has_government = fascism } }
+			traits = { GER_minister_of_agriculture }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_RHI_fritsch = {
+		name = SP_RHI_fritsch
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_werner_von_fritsch
+				small = GFX_portrait_GER_werner_von_fritsch_small
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SP_RHI_fritsch_high_command
+			ledger = army
+			cost = 100
+			traits = { army_logistics_2 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SP_RHI_fritsch_army_chief
+			ledger = army
+			cost = 100
+			traits = { army_chief_army_high_command }
+			ai_will_do = { factor = 1 }
+		}
+		corps_commander = {
+			traits = { trait_cautious old_guard }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+	SP_RHI_busch = {
+		name = SP_RHI_busch
+		portraits = {
+			army = {
+				large = "gfx/leaders/Europe/Portrait_Europe_Generic_land_2.dds"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+}

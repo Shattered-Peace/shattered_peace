@@ -1,0 +1,61 @@
+# Shattered Peace: advisers and commanders of MEK (RANCANGAN.md 20.3, stage 9b).
+# Real figures by home region, copied from the vanilla German characters (portraits, traits, skills).
+# Written by tools/build_characters.py from tools/roster.py; do not edit by hand.
+characters = {
+	SP_MEK_hammerstein = {
+		name = SP_MEK_hammerstein
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_generic_army_europe_3.dds"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SP_MEK_hammerstein
+			cost = 100
+			traits = { army_chief_defensive_2 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_MEK_carls = {
+		name = SP_MEK_carls
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_rolf_carls
+				small = GFX_portrait_GER_rolf_carls_small
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = SP_MEK_carls
+			cost = 100
+			traits = { navy_chief_maneuver_2 }
+			ai_will_do = { factor = 1 }
+		}
+		navy_leader = {
+			traits = { ironside naval_lineage superior_tactician }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			maneuvering_skill = 3
+			coordination_skill = 4
+		}
+	}
+	SP_MEK_marschall = {
+		name = SP_MEK_marschall
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_wilhelm_marschall
+				small = GFX_portrait_GER_wilhelm_marschall_small
+			}
+		}
+		navy_leader = {
+			traits = { old_guard_navy bold }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 4
+		}
+	}
+}

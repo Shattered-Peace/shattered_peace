@@ -105,5 +105,12 @@ sp_start_unity_balance = yes
 
 recruit_character = SIL_jozsef_kozdon
 
+# Advisers and commanders from the state's own region (RANCANGAN.md 20, stage 9b; tools/roster.py)
+recruit_character = SP_SIL_bonhoeffer
+recruit_character = SP_SIL_falkenhorst
+recruit_character = SP_SIL_richthofen
+recruit_character = SP_SIL_witzleben
+recruit_character = SP_SIL_falkenhausen
+
 # Starting opinions (RANCANGAN.md 19.4)
 add_opinion_modifier = { target = PRE modifier = sp_hated_prussia }

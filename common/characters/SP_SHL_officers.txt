@@ -1,0 +1,169 @@
+# Shattered Peace: advisers and commanders of SHL (RANCANGAN.md 20.3, stage 9b).
+# Real figures by home region, copied from the vanilla German characters (portraits, traits, skills).
+# Written by tools/build_characters.py from tools/roster.py; do not edit by hand.
+characters = {
+	SP_SHL_leber = {
+		name = SP_SHL_leber
+		portraits = {
+			army = {
+				small = GFX_idea_GER_julius_leber
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_SHL_leber
+			available = { has_government = democratic }
+			traits = { connected_citizen }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_SHL_duncker = {
+		name = SP_SHL_duncker
+		portraits = {
+			civilian = {
+				small = GFX_portrait_GER_hermann_duncker_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_SHL_duncker
+			available = { has_government = communism }
+			traits = { GER_workers_educator }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_SHL_bastlein = {
+		name = SP_SHL_bastlein
+		portraits = {
+			civilian = {
+				small = GFX_portrait_GER_bernhard_bastlein_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_SHL_bastlein
+			available = { has_government = communism }
+			traits = { communist_revolutionary }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_SHL_raeder = {
+		name = SP_SHL_raeder
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_erich_raeder
+				small = GFX_portrait_GER_erich_raeder_small
+			}
+			army = {
+				small = GFX_idea_raeder
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = SP_SHL_raeder
+			cost = 100
+			traits = { navy_chief_decisive_battle_2 }
+			ai_will_do = { factor = 1 }
+		}
+		navy_leader = {
+			traits = { battleship_adherent naval_lineage }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			maneuvering_skill = 3
+			coordination_skill = 3
+		}
+	}
+	SP_SHL_bey = {
+		name = SP_SHL_bey
+		portraits = {
+			army = {
+				small = GFX_idea_erich_bey
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SP_SHL_bey
+			ledger = navy
+			cost = 100
+			traits = { navy_naval_air_defense_2 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_SHL_schutze = {
+		name = SP_SHL_schutze
+		portraits = {
+			army = {
+				small = GFX_idea_viktor_schutze
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SP_SHL_schutze
+			ledger = navy
+			cost = 50
+			traits = { navy_submarine_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_SHL_seeckt = {
+		name = SP_SHL_seeckt
+		portraits = {
+			army = {
+				small = "gfx/interface/ideas/idea_generic_army_europe_4.dds"
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SP_SHL_seeckt
+			cost = 100
+			available = { date < 1936.12.27 }
+			traits = { military_theorist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_SHL_seydlitz = {
+		name = SP_SHL_seydlitz
+		portraits = {
+			army = {
+				large = "gfx/leaders/Europe/Portrait_Europe_Generic_land_4.dds"
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	SP_SHL_saalwachter = {
+		name = SP_SHL_saalwachter
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_alfred_saalwachter
+				small = GFX_portrait_GER_alfred_saalwachter_small
+			}
+			army = {
+				small = GFX_idea_alfred_saalwachter
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SP_SHL_saalwachter
+			ledger = navy
+			cost = 150
+			traits = { submarine_specialist }
+			ai_will_do = { factor = 1 }
+		}
+		navy_leader = {
+			traits = { old_guard_navy bold }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 4
+		}
+	}
+}

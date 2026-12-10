@@ -1,0 +1,86 @@
+# Shattered Peace: advisers and commanders of SIL (RANCANGAN.md 20.3, stage 9b).
+# Real figures by home region, copied from the vanilla German characters (portraits, traits, skills).
+# Written by tools/build_characters.py from tools/roster.py; do not edit by hand.
+characters = {
+	SP_SIL_bonhoeffer = {
+		name = SP_SIL_bonhoeffer
+		portraits = {
+			civilian = {
+				small = GFX_portrait_GER_dietrich_bonhoffer_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_SIL_bonhoeffer
+			available = { NOT = { has_government = communism has_government = fascism } }
+			traits = { GER_influential_pastor }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_SIL_falkenhorst = {
+		name = SP_SIL_falkenhorst
+		portraits = {
+			army = {
+				small = GFX_portrait_GER_nikolaus_von_falkenhorst_small
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SP_SIL_falkenhorst
+			ledger = army
+			cost = 200
+			traits = { army_german_ground_commander }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_SIL_richthofen = {
+		name = SP_SIL_richthofen
+		portraits = {
+			army = {
+				small = GFX_idea_wolfram_von_richthofen
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SP_SIL_richthofen
+			ledger = air
+			cost = 150
+			traits = { close_air_support_proponent }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_SIL_witzleben = {
+		name = SP_SIL_witzleben
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_erwin_von_witzleben
+				small = GFX_portrait_GER_erwin_von_witzleben_small
+			}
+		}
+		corps_commander = {
+			traits = { career_officer infantry_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 4
+		}
+	}
+	SP_SIL_falkenhausen = {
+		name = SP_SIL_falkenhausen
+		portraits = {
+			army = {
+				large = GFX_portrait_chi_alexander_von_falkenhausen
+				small = GFX_idea_CHI_alexander_von_falkenhausen 
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+}

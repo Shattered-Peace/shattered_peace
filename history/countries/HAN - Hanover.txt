@@ -182,6 +182,13 @@ sp_start_unity_balance = yes
 
 recruit_character = HAN_ernest_august
 
+# Advisers and commanders from the state's own region (RANCANGAN.md 20, stage 9b; tools/roster.py)
+recruit_character = SP_HAN_keitel
+recruit_character = SP_HAN_milch
+recruit_character = SP_HAN_krebs
+recruit_character = SP_HAN_boehm
+recruit_character = SP_HAN_lutjens
+
 # Starting opinions (RANCANGAN.md 19.4)
 add_opinion_modifier = { target = PRE modifier = sp_hated_prussia }
 add_opinion_modifier = { target = PRE modifier = sp_grudge_1866 }

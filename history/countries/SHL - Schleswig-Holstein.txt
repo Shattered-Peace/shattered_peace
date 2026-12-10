@@ -182,5 +182,16 @@ sp_start_unity_balance = yes
 
 recruit_character = SHL_hermann_ludemann
 
+# Advisers and commanders from the state's own region (RANCANGAN.md 20, stage 9b; tools/roster.py)
+recruit_character = SP_SHL_leber
+recruit_character = SP_SHL_duncker
+recruit_character = SP_SHL_bastlein
+recruit_character = SP_SHL_raeder
+recruit_character = SP_SHL_bey
+recruit_character = SP_SHL_schutze
+recruit_character = SP_SHL_seeckt
+recruit_character = SP_SHL_seydlitz
+recruit_character = SP_SHL_saalwachter
+
 # Starting opinions (RANCANGAN.md 19.4)
 add_opinion_modifier = { target = PRE modifier = sp_hated_prussia }

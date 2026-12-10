@@ -1,0 +1,103 @@
+# Shattered Peace: advisers and commanders of HES (RANCANGAN.md 20.3, stage 9b).
+# Real figures by home region, copied from the vanilla German characters (portraits, traits, skills).
+# Written by tools/build_characters.py from tools/roster.py; do not edit by hand.
+characters = {
+	SP_HES_beck = {
+		name = SP_HES_beck
+		portraits = {
+			army = {
+				small = GFX_idea_ludwig_beck
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SP_HES_beck
+			cost = 100
+			traits = { army_chief_organizational_2 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_HES_udet = {
+		name = SP_HES_udet
+		portraits = {
+			army = {
+				small = GFX_idea_ernst_udet
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SP_HES_udet
+			ledger = air
+			cost = 100
+			traits = { dive_bomber }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_HES_dornberger = {
+		name = SP_HES_dornberger
+		portraits = {
+			army = {
+				small = GFX_portrait_GER_walter_dornberger_small
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SP_HES_dornberger
+			ledger = army
+			cost = 100
+			traits = { GER_head_of_the_missile_department }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_HES_paulus = {
+		name = SP_HES_paulus
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_friedrich_paulus
+				small = GFX_portrait_GER_friedrich_paulus_small
+			}
+		}
+		corps_commander = {
+			traits = {  }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	SP_HES_kleist = {
+		name = SP_HES_kleist
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_ewald_von_kleist
+				small = GFX_portrait_GER_ewald_von_kleist_small
+			}
+		}
+		corps_commander = {
+			traits = { harsh_leader armor_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+	SP_HES_kuchler = {
+		name = SP_HES_kuchler
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_georg_von_kuchler
+				small = GFX_portrait_GER_georg_von_kuchler_small
+			}
+		}
+		corps_commander = {
+			traits = {  }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 4
+		}
+	}
+}

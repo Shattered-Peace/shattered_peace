@@ -1,0 +1,38 @@
+# Shattered Peace: advisers and commanders of THU (RANCANGAN.md 20.3, stage 9b).
+# Real figures by home region, copied from the vanilla German characters (portraits, traits, skills).
+# Written by tools/build_characters.py from tools/roster.py; do not edit by hand.
+characters = {
+	SP_THU_ciliax = {
+		name = SP_THU_ciliax
+		portraits = {
+			army = {
+				small = GFX_idea_otto_ciliax
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SP_THU_ciliax
+			ledger = navy
+			cost = 100
+			traits = { naval_theorist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_THU_schulz = {
+		name = SP_THU_schulz
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_friedrich_schulz
+				small = GFX_portrait_GER_friedrich_schulz_small
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 3
+		}
+	}
+}

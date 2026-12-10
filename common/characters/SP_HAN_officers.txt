@@ -1,0 +1,98 @@
+# Shattered Peace: advisers and commanders of HAN (RANCANGAN.md 20.3, stage 9b).
+# Real figures by home region, copied from the vanilla German characters (portraits, traits, skills).
+# Written by tools/build_characters.py from tools/roster.py; do not edit by hand.
+characters = {
+	SP_HAN_keitel = {
+		name = SP_HAN_keitel
+		portraits = {
+			army = {
+				small = GFX_idea_wilhelm_keitel
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SP_HAN_keitel
+			cost = 100
+			traits = { army_chief_drill_2 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_HAN_milch = {
+		name = SP_HAN_milch
+		portraits = {
+			army = {
+				small = GFX_idea_erhard_milch
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SP_HAN_milch
+			ledger = air
+			cost = 100
+			traits = { air_tactical_bombing_2 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_HAN_krebs = {
+		name = SP_HAN_krebs
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_hans_krebs
+				small = GFX_portrait_GER_hans_krebs_small
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected winter_specialist }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	SP_HAN_boehm = {
+		name = SP_HAN_boehm
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_hermann_boehm
+				small = GFX_portrait_GER_hermann_boehm_small
+			}
+		}
+		navy_leader = {
+			traits = { craven superior_tactician }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			maneuvering_skill = 4
+			coordination_skill = 2
+		}
+	}
+	SP_HAN_lutjens = {
+		name = SP_HAN_lutjens
+		portraits = {
+			army = {
+				large = GFX_portrait_GER_gunther_lutjens
+				small = GFX_portrait_GER_gunther_lutjens_small
+			}
+			army = {
+				small = GFX_idea_gunther_lutjens
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SP_HAN_lutjens
+			ledger = navy
+			cost = 100
+			traits = { navy_fleet_logistics_2 }
+			ai_will_do = { factor = 1 }
+		}
+		navy_leader = {
+			traits = { gentlemanly navy_career_officer superior_tactician }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 1
+			maneuvering_skill = 1
+			coordination_skill = 4
+		}
+	}
+}
