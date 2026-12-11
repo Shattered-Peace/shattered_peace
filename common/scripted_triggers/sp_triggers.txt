@@ -18,16 +18,59 @@ sp_is_german_fragment = {
 	}
 }
 
-# Particularism and Unity (RANCANGAN.md 7.2), read from the variable sp_unity so they also work where
-# the balance of power is missing. "Leaning" means outside the balanced middle (-0.1 to 0.1).
+# Particularism and Unity (RANCANGAN.md 7.2). "Leaning" means outside the balanced middle (-0.1 to 0.1).
+# Read from the balance of power itself (power_balance_value), so the check always matches the bar the player
+# sees; the variable sp_unity is only the stand-in for a state without the balance. Before 12 December 2026 the
+# checks read only the variable, and a player found Proclaim the Reich blocked with the bar at full Unity.
+# power_balance_value knows only < and >, so the edges are moved by 0.0001 to keep "at least 0.1" inclusive.
 sp_leans_unity = {
-	check_variable = { var = sp_unity value = 0.1 compare = greater_than_or_equals }
+	OR = {
+		AND = {
+			has_power_balance = { id = sp_unity_balance }
+			power_balance_value = { id = sp_unity_balance value > 0.0999 }
+		}
+		AND = {
+			NOT = { has_power_balance = { id = sp_unity_balance } }
+			check_variable = { var = sp_unity value = 0.1 compare = greater_than_or_equals }
+		}
+	}
 }
 sp_leans_particularism = {
-	check_variable = { var = sp_unity value = -0.1 compare = less_than_or_equals }
+	OR = {
+		AND = {
+			has_power_balance = { id = sp_unity_balance }
+			power_balance_value = { id = sp_unity_balance value < -0.0999 }
+		}
+		AND = {
+			NOT = { has_power_balance = { id = sp_unity_balance } }
+			check_variable = { var = sp_unity value = -0.1 compare = less_than_or_equals }
+		}
+	}
 }
 sp_strongly_particularist = {
-	check_variable = { var = sp_unity value = -0.4 compare = less_than_or_equals }
+	OR = {
+		AND = {
+			has_power_balance = { id = sp_unity_balance }
+			power_balance_value = { id = sp_unity_balance value < -0.3999 }
+		}
+		AND = {
+			NOT = { has_power_balance = { id = sp_unity_balance } }
+			check_variable = { var = sp_unity value = -0.4 compare = less_than_or_equals }
+		}
+	}
+}
+# Unity of at least 30% (the Congress of Princes, sp_ger_question_events.txt).
+sp_unity_at_least_30 = {
+	OR = {
+		AND = {
+			has_power_balance = { id = sp_unity_balance }
+			power_balance_value = { id = sp_unity_balance value > 0.2999 }
+		}
+		AND = {
+			NOT = { has_power_balance = { id = sp_unity_balance } }
+			check_variable = { var = sp_unity value = 0.3 compare = greater_than_or_equals }
+		}
+	}
 }
 
 # Still bound by any Versailles spirit (RANCANGAN.md 7.5), in any of its four versions.

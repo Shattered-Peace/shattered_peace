@@ -319,7 +319,7 @@ country_event = {
 			factor = 60
 			modifier = {
 				add = 20
-				check_variable = { var = sp_unity value = 0.3 compare = greater_than_or_equals }
+				sp_unity_at_least_30 = yes
 			}
 			modifier = {
 				factor = 0.5
