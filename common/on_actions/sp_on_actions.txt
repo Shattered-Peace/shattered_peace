@@ -3,6 +3,11 @@ on_actions = {
 	on_startup = {
 		effect = {
 			sp_update_legitimacy_standings = yes	# legitimacy standings (RANCANGAN.md 14.5 A), also runs the German translator
+			# 21.9 Pressure from outside: France, Poland and Denmark first look at their German borders on 1 January
+			# 1938 (731 days after the start), then every half year (sp_fp_effects.txt).
+			if = { limit = { country_exists = FRA } FRA = { country_event = { id = sp_fp.1 days = 731 } } }
+			if = { limit = { country_exists = POL } POL = { country_event = { id = sp_fp.3 days = 731 } } }
+			if = { limit = { country_exists = DEN } DEN = { country_event = { id = sp_fp.5 days = 731 } } }
 			every_country = {						# 7.9 custom rule "Unification Speed": the AI German states only
 				limit = {
 					sp_is_german_fragment = yes
@@ -194,6 +199,28 @@ on_actions = {
 	on_declare_war = {
 		effect = {
 			sp_on_german_war = yes				# ROOT attacks FROM: legitimacy loss, 13.4 DB2 "A Short War"
+			# 21.9 A Common Front: a foreign power attacks a German state; every other German state is asked to help.
+			if = {
+				limit = {
+					NOT = { sp_is_german_fragment = yes }
+					FROM = { sp_is_german_fragment = yes }
+					NOT = { has_global_flag = sp_germany_unified }
+					NOT = { has_game_rule = { rule = sp_foreign_pressure option = OFF } }
+				}
+				save_event_target_as = sp_cf_attacker
+				FROM = { save_event_target_as = sp_cf_victim }
+				every_country = {
+					limit = {
+						sp_is_german_fragment = yes
+						NOT = { tag = FROM }
+						NOT = { has_war_with = FROM }
+						NOT = { has_war_with = ROOT }
+						NOT = { is_subject_of = ROOT }
+						NOT = { is_in_faction_with = ROOT }
+					}
+					country_event = { id = sp_fp.30 }	# at once, so the saved event targets are still there
+				}
+			}
 		}
 	}
 	on_civil_war_end = {

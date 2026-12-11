@@ -42,6 +42,27 @@ sp_unification_speed = {
 	}
 }
 
+# Stage 9c part d (RANCANGAN.md 21.9): the neighbours lose patience with a divided Germany from 1938.
+sp_foreign_pressure = {
+	name = "SP_RULE_FOREIGN_PRESSURE"
+	group = "SP_RULE_GROUP_SHATTERED_PEACE"
+	default = {
+		name = ON
+		text = "SP_RULE_OPTION_ON"
+		desc = "SP_RULE_FOREIGN_PRESSURE_ON_DESC"
+	}
+	option = {
+		name = WEAK
+		text = "SP_RULE_OPTION_WEAK"
+		desc = "SP_RULE_FOREIGN_PRESSURE_WEAK_DESC"
+	}
+	option = {
+		name = OFF
+		text = "SP_RULE_OPTION_OFF"
+		desc = "SP_RULE_FOREIGN_PRESSURE_OFF_DESC"
+	}
+}
+
 # Temporary testing aid while the mod is being built (stage 2 onwards). Off by default. Turning it on
 # shows the "Shattered Peace Test Tools" decision category. Remove before release (stage 10).
 sp_test_tools = {

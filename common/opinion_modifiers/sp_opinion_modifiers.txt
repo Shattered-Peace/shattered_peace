@@ -863,4 +863,11 @@ opinion_modifiers = {
 	sp_old_ties = {
 		value = 15
 	}
+	# Stage 9c part d (RANCANGAN.md 21.9): a neighbour presses a divided Germany.
+	sp_foreign_pressure = {
+		value = -15
+	}
+	sp_common_front = {
+		value = 20
+	}
 }

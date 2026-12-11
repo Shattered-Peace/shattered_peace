@@ -1,0 +1,286 @@
+# Shattered Peace: pressure from outside on a divided Germany (RANCANGAN.md 21.9, stage 9c part d).
+# From 1938, while no German state has proclaimed a united Germany, France, Poland and Denmark look at
+# the border state that matters to them every half year (every year with the rule set to Weak).
+# Grounded in the Ruhr occupation of 1923, the Polish talk of a preventive war in 1933 and the
+# Schleswig dispute; the timing and the Common Front are invented for the mod.
+# sp_fp.1-6 the three powers, sp_fp.20-21 answers to the German state, sp_fp.30 the Common Front.
+
+add_namespace = sp_fp
+
+##### sp_fp.1  (hidden) Does France press the German state that holds state 42? Then wait half a year #####
+country_event = {
+	id = sp_fp.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				sp_fp_active = yes
+				42 = {
+					owner = {
+						sp_is_german_fragment = yes
+						sp_fp_unprotected = yes
+						NOT = { has_war_with = ROOT }
+						NOT = { is_in_faction_with = ROOT }
+					}
+				}
+			}
+			country_event = { id = sp_fp.2 }
+		}
+		# the next look in half a year (a year with the rule set to Weak), until Germany is united or the rule is Off
+		if = {
+			limit = {
+				NOT = { has_global_flag = sp_germany_unified }
+				NOT = { has_game_rule = { rule = sp_foreign_pressure option = OFF } }
+			}
+			if = {
+				limit = { has_game_rule = { rule = sp_foreign_pressure option = WEAK } }
+				country_event = { id = sp_fp.1 days = 365 }
+			}
+			else = {
+				country_event = { id = sp_fp.1 days = 182 }
+			}
+		}
+	}
+}
+
+##### sp_fp.2  France: the Saar and the Palatinate #####
+country_event = {
+	id = sp_fp.2
+	title = sp_fp.2.t
+	desc = sp_fp.2.desc
+	picture = GFX_report_event_worried_french
+	is_triggered_only = yes
+	immediate = { hidden_effect = { 42 = { owner = { save_event_target_as = sp_fp_target } } } }
+	option = {
+		name = sp_fp.2.a
+		ai_chance = { base = 60 }
+		event_target:sp_fp_target = {
+			add_opinion_modifier = { target = ROOT modifier = sp_foreign_pressure }
+			country_event = { id = sp_fp.20 days = 1 }
+		}
+	}
+	option = {
+		name = sp_fp.2.b
+		trigger = { sp_fp_war_allowed = yes }
+		ai_chance = {
+			base = 15
+			modifier = { factor = 0 has_war = yes }
+		}
+		create_wargoal = {
+			type = take_state_focus
+			target = event_target:sp_fp_target
+			generator = { 42 }
+			expire = 365
+		}
+		event_target:sp_fp_target = { country_event = { id = sp_fp.21 days = 1 } }
+	}
+	option = {
+		name = sp_fp.2.c
+		ai_chance = { base = 25 }
+	}
+}
+
+##### sp_fp.3  (hidden) Does Poland press the German state that holds state 763? Then wait half a year #####
+country_event = {
+	id = sp_fp.3
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				sp_fp_active = yes
+				763 = {
+					owner = {
+						sp_is_german_fragment = yes
+						sp_fp_unprotected = yes
+						NOT = { has_war_with = ROOT }
+						NOT = { is_in_faction_with = ROOT }
+					}
+				}
+			}
+			country_event = { id = sp_fp.4 }
+		}
+		# the next look in half a year (a year with the rule set to Weak), until Germany is united or the rule is Off
+		if = {
+			limit = {
+				NOT = { has_global_flag = sp_germany_unified }
+				NOT = { has_game_rule = { rule = sp_foreign_pressure option = OFF } }
+			}
+			if = {
+				limit = { has_game_rule = { rule = sp_foreign_pressure option = WEAK } }
+				country_event = { id = sp_fp.3 days = 365 }
+			}
+			else = {
+				country_event = { id = sp_fp.3 days = 182 }
+			}
+		}
+	}
+}
+
+##### sp_fp.4  Poland: East Prussia #####
+country_event = {
+	id = sp_fp.4
+	title = sp_fp.4.t
+	desc = sp_fp.4.desc
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	immediate = { hidden_effect = { 763 = { owner = { save_event_target_as = sp_fp_target } } } }
+	option = {
+		name = sp_fp.4.a
+		ai_chance = { base = 60 }
+		event_target:sp_fp_target = {
+			add_opinion_modifier = { target = ROOT modifier = sp_foreign_pressure }
+			country_event = { id = sp_fp.20 days = 1 }
+		}
+	}
+	option = {
+		name = sp_fp.4.b
+		trigger = { sp_fp_war_allowed = yes }
+		ai_chance = {
+			base = 15
+			modifier = { factor = 0 has_war = yes }
+		}
+		create_wargoal = {
+			type = take_state_focus
+			target = event_target:sp_fp_target
+			generator = { 763 }
+			expire = 365
+		}
+		event_target:sp_fp_target = { country_event = { id = sp_fp.21 days = 1 } }
+	}
+	option = {
+		name = sp_fp.4.c
+		ai_chance = { base = 25 }
+	}
+}
+
+##### sp_fp.5  (hidden) Does Denmark press the German state that holds state 909? Then wait half a year #####
+country_event = {
+	id = sp_fp.5
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				sp_fp_active = yes
+				909 = {
+					owner = {
+						sp_is_german_fragment = yes
+						sp_fp_unprotected = yes
+						NOT = { has_war_with = ROOT }
+						NOT = { is_in_faction_with = ROOT }
+					}
+				}
+				has_global_flag = sp_seed_north_schleswig
+			}
+			country_event = { id = sp_fp.6 }
+		}
+		# the next look in half a year (a year with the rule set to Weak), until Germany is united or the rule is Off
+		if = {
+			limit = {
+				NOT = { has_global_flag = sp_germany_unified }
+				NOT = { has_game_rule = { rule = sp_foreign_pressure option = OFF } }
+			}
+			if = {
+				limit = { has_game_rule = { rule = sp_foreign_pressure option = WEAK } }
+				country_event = { id = sp_fp.5 days = 365 }
+			}
+			else = {
+				country_event = { id = sp_fp.5 days = 182 }
+			}
+		}
+	}
+}
+
+##### sp_fp.6  Denmark: North Schleswig (diplomatic pressure only) #####
+country_event = {
+	id = sp_fp.6
+	title = sp_fp.6.t
+	desc = sp_fp.6.desc
+	picture = GFX_report_event_DEN_christian_x
+	is_triggered_only = yes
+	immediate = { hidden_effect = { 909 = { owner = { save_event_target_as = sp_fp_target } } } }
+	option = {
+		name = sp_fp.6.a
+		ai_chance = { base = 60 }
+		event_target:sp_fp_target = {
+			add_opinion_modifier = { target = ROOT modifier = sp_foreign_pressure }
+			country_event = { id = sp_fp.20 days = 1 }
+		}
+	}
+	option = {
+		name = sp_fp.6.b
+		ai_chance = { base = 40 }
+	}
+}
+
+##### sp_fp.20  To the German state: a neighbour presses us. FROM is the foreign power #####
+country_event = {
+	id = sp_fp.20
+	title = sp_fp.20.t
+	desc = sp_fp.20.desc
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = sp_fp.20.a
+		set_temp_variable = { sp_legit_change = -3 }
+		sp_add_legitimacy = yes
+	}
+}
+
+##### sp_fp.21  To the German state: a neighbour prepares for war over our border. FROM is the foreign power #####
+country_event = {
+	id = sp_fp.21
+	title = sp_fp.21.t
+	desc = sp_fp.21.desc
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	option = {
+		name = sp_fp.21.a
+		add_war_support = 0.03
+		custom_effect_tooltip = sp_fp.21.tt
+	}
+}
+
+##### sp_fp.30  A Common Front: a foreign power has attacked a German state (on_declare_war) #####
+# event_target:sp_cf_victim is the German state attacked, event_target:sp_cf_attacker the foreign power.
+country_event = {
+	id = sp_fp.30
+	title = sp_fp.30.t
+	desc = sp_fp.30.desc
+	picture = GFX_report_event_SP_reich_parade
+	is_triggered_only = yes
+	trigger = {
+		event_target:sp_cf_victim = {
+			exists = yes
+			has_war_with = event_target:sp_cf_attacker
+		}
+		NOT = { has_war_with = event_target:sp_cf_victim }
+		NOT = { has_war_with = event_target:sp_cf_attacker }
+	}
+	option = {
+		name = sp_fp.30.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 2 is_neighbor_of = event_target:sp_cf_victim }
+			modifier = { factor = 0.3 has_war = yes }
+			modifier = { factor = 0.5 has_opinion = { target = event_target:sp_cf_victim value < -20 } }
+		}
+		add_to_war = {
+			targeted_alliance = event_target:sp_cf_victim
+			enemy = event_target:sp_cf_attacker
+			hostility_reason = asked_to_join
+		}
+		event_target:sp_cf_victim = { add_opinion_modifier = { target = ROOT modifier = sp_common_front } }
+		set_temp_variable = { sp_legit_change = 3 }
+		sp_add_legitimacy = yes
+		sp_lean_unity = yes
+	}
+	option = {
+		name = sp_fp.30.b
+		ai_chance = { base = 50 }
+		set_temp_variable = { sp_legit_change = -2 }
+		sp_add_legitimacy = yes
+	}
+}

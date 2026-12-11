@@ -1,0 +1,21 @@
+# Shattered Peace: pressure from outside (RANCANGAN.md 21.9, stage 9c part d).
+
+# The pressure runs from 1938 while Germany is still divided and the rule is not Off.
+sp_fp_active = {
+	date > 1938.1.1
+	NOT = { has_global_flag = sp_germany_unified }
+	NOT = { has_game_rule = { rule = sp_foreign_pressure option = OFF } }
+}
+
+# From 1939, and only with the rule On, a power may also prepare a war over the border state.
+sp_fp_war_allowed = {
+	date > 1939.1.1
+	has_game_rule = { rule = sp_foreign_pressure option = ON }
+}
+
+# A German state protected by a great power is left alone: the Rhineland under the French protectorate,
+# Hanover once it has taken British Support (13.7 HL2).
+sp_fp_unprotected = {
+	NOT = { has_idea = sp_french_protectorate }
+	NOT = { has_completed_focus = SP_HAN_british_support }
+}
