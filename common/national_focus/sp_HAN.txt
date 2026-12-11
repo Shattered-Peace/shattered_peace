@@ -828,6 +828,7 @@ focus_tree = {
 				uses = 1
 				category = motorized_equipment
 			}
+			sp_add_civilian_factory = yes
 		}
 	}
 

@@ -457,6 +457,7 @@ shared_focus = {
 	}
 	completion_reward = {
 		sp_halve_ruined_industry = yes
+		sp_add_civilian_factory = yes
 	}
 }
 
@@ -501,6 +502,7 @@ shared_focus = {
 			add_to_variable = { sp_ref_output = 0.05 }
 			sp_ensure_postwar_reforms = yes
 		}
+		sp_add_civilian_factory = yes
 	}
 }
 
@@ -570,6 +572,7 @@ shared_focus = {
 	completion_reward = {
 		sp_heal_ruined_industry = yes
 		sp_add_civilian_factory = yes
+		add_research_slot = 1
 	}
 }
 

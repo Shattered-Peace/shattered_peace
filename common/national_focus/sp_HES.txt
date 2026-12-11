@@ -662,6 +662,7 @@ focus_tree = {
 				limit = { country_exists = USA }
 				USA = { add_opinion_modifier = { target = ROOT modifier = sp_opel_gm } }
 			}
+			sp_add_civilian_factory = yes
 		}
 	}
 

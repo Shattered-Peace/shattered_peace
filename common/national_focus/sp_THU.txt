@@ -581,6 +581,7 @@ focus_tree = {
 				uses = 1
 				category = infantry_weapons
 			}
+			sp_add_military_factory = yes
 		}
 	}
 

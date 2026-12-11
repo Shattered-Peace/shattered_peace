@@ -175,6 +175,7 @@ focus_tree = {
 				add_to_variable = { sp_ref_start_eff = 0.05 }
 				sp_ensure_postwar_reforms = yes
 			}
+			add_research_slot = 1
 		}
 	}
 

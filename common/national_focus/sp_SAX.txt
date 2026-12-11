@@ -947,6 +947,7 @@ focus_tree = {
 				category = motorized_equipment
 			}
 			add_ideas = sp_auto_union
+			sp_add_military_factory = yes
 		}
 	}
 

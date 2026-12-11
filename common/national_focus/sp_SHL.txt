@@ -586,6 +586,7 @@ focus_tree = {
 				uses = 1
 				category = ca_tech
 			}
+			sp_add_military_factory = yes
 		}
 	}
 

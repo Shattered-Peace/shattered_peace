@@ -227,6 +227,17 @@ shared_focus = {
 			category = infantry_weapons
 			category = artillery
 		}
+		sp_add_military_factory = yes
+		if = {
+			limit = { sp_has_versailles_limits = yes }
+			custom_effect_tooltip = sp_discovery_risk_tt
+			hidden_effect = {
+				random = {
+					chance = 25
+					country_event = { id = sp_ger.4 days = 10 random_days = 20 }
+				}
+			}
+		}
 	}
 }
 
@@ -308,6 +319,7 @@ shared_focus = {
 				category = armor
 			}
 		}
+		sp_add_military_factory = yes
 	}
 }
 
@@ -460,6 +472,7 @@ shared_focus = {
 			add_to_variable = { sp_mil_training = -0.1 }
 			sp_ensure_army_reforms = yes
 		}
+		sp_add_military_factory = yes
 	}
 }
 

@@ -707,6 +707,7 @@ focus_tree = {
 				uses = 1
 				category = armor
 			}
+			sp_add_military_factory = yes
 		}
 	}
 
