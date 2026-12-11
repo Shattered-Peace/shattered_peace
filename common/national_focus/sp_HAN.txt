@@ -63,6 +63,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_HAN_north_sea_opens_tt
+			capital_scope = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 		}
 	}
 
@@ -79,6 +80,12 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_HAN_foreign_opens_tt
+			add_political_power = 25
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = ROOT modifier = sp_old_ties } }
+				add_opinion_modifier = { target = ENG modifier = sp_old_ties }
+			}
 		}
 	}
 
@@ -131,6 +138,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_HAN_regime_change_rules_tt
+			add_political_power = 50
 		}
 	}
 

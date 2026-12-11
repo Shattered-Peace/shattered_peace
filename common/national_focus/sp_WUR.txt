@@ -64,6 +64,12 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_WUR_workshop_opens_tt
+			add_tech_bonus = {
+				name = SP_WUR_swabian_diligence
+				bonus = 0.25
+				uses = 1
+				category = industry
+			}
 		}
 	}
 
@@ -80,6 +86,12 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_WUR_foreign_opens_tt
+			add_political_power = 25
+			if = {
+				limit = { country_exists = SWI }
+				SWI = { add_opinion_modifier = { target = ROOT modifier = sp_old_ties } }
+				add_opinion_modifier = { target = SWI modifier = sp_old_ties }
+			}
 		}
 	}
 
@@ -114,6 +126,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_WUR_regime_change_rules_tt
+			add_political_power = 50
 		}
 	}
 

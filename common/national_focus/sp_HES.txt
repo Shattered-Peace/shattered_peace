@@ -63,6 +63,10 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_HES_heart_opens_tt
+			if = {
+				limit = { owns_state = 55 }
+				55 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
 		}
 	}
 
@@ -79,6 +83,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_HES_foreign_opens_tt
+			add_political_power = 25
 		}
 	}
 
@@ -112,6 +117,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_HES_regime_change_rules_tt
+			add_political_power = 50
 		}
 	}
 

@@ -81,6 +81,12 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_BAY_foreign_opens_tt
+			add_political_power = 25
+			if = {
+				limit = { country_exists = AUS }
+				AUS = { add_opinion_modifier = { target = ROOT modifier = sp_old_ties } }
+				add_opinion_modifier = { target = AUS modifier = sp_old_ties }
+			}
 		}
 	}
 
@@ -130,6 +136,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = sp_regime_change_rules_tt
+			add_political_power = 50
 		}
 	}
 

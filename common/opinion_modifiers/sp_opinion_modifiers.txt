@@ -859,4 +859,8 @@ opinion_modifiers = {
 	sp_jb_comintern_rival = {		# JRV3
 		value = -20
 	}
+	# Stage 9c (RANCANGAN.md 21.3): the foreign gateways of the German states, both ways.
+	sp_old_ties = {
+		value = 15
+	}
 }

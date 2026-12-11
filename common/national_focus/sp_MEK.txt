@@ -63,6 +63,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_MEK_coast_opens_tt
+			sp_add_civilian_factory = yes
 		}
 	}
 
@@ -79,6 +80,12 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_MEK_foreign_opens_tt
+			add_political_power = 25
+			if = {
+				limit = { country_exists = SWE }
+				SWE = { add_opinion_modifier = { target = ROOT modifier = sp_old_ties } }
+				add_opinion_modifier = { target = SWE modifier = sp_old_ties }
+			}
 		}
 	}
 
@@ -113,6 +120,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_MEK_regime_change_rules_tt
+			add_political_power = 50
 		}
 	}
 

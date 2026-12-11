@@ -63,6 +63,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_THU_culture_opens_tt
+			add_popularity = { ideology = democratic popularity = 0.03 }
 		}
 	}
 
@@ -79,6 +80,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_THU_foreign_opens_tt
+			add_political_power = 25
 		}
 	}
 
@@ -112,6 +114,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_THU_regime_change_rules_tt
+			add_political_power = 50
 		}
 	}
 

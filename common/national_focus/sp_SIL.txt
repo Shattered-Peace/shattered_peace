@@ -63,6 +63,10 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_SIL_industry_opens_tt
+			if = {
+				limit = { owns_state = 67 }
+				67 = { add_resource = { type = steel amount = 3 } }
+			}
 		}
 	}
 
@@ -79,6 +83,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_SIL_foreign_opens_tt
+			add_political_power = 25
 		}
 	}
 
@@ -112,6 +117,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_SIL_regime_change_rules_tt
+			add_political_power = 50
 		}
 	}
 

@@ -18,6 +18,8 @@ shared_focus = {
 	}
 	completion_reward = {
 		custom_effect_tooltip = sp_dq_opens_tt
+		set_temp_variable = { sp_legit_change = 3 }
+		sp_add_legitimacy = yes
 	}
 }
 

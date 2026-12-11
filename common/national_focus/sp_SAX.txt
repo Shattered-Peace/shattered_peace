@@ -64,6 +64,11 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_SAX_workshop_opens_tt
+			custom_effect_tooltip = SP_SAX_workshop_cg_tt
+			hidden_effect = {
+				add_to_variable = { sp_ref_cg = -0.02 }
+				sp_ensure_postwar_reforms = yes
+			}
 		}
 	}
 
@@ -80,6 +85,12 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_SAX_foreign_opens_tt
+			add_political_power = 25
+			if = {
+				limit = { country_exists = CZE }
+				CZE = { add_opinion_modifier = { target = ROOT modifier = sp_old_ties } }
+				add_opinion_modifier = { target = CZE modifier = sp_old_ties }
+			}
 		}
 	}
 
@@ -133,6 +144,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_SAX_regime_change_rules_tt
+			add_political_power = 50
 		}
 	}
 

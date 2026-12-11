@@ -402,3 +402,4 @@
  sp_ger.61.desc_yes: "[From.GetNameDefCap] has accepted our terms. Its army will be placed under our command, and its prince keeps his throne by our leave."
  sp_ger.61.desc_no: "[From.GetNameDefCap] has rejected our ultimatum. It has chosen war."
  sp_ger.61.a: "So be it."
+ sp_old_ties: "Old Ties"
