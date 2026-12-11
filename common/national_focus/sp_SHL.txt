@@ -538,6 +538,7 @@ focus_tree = {
 				sp_ensure_postwar_reforms = yes
 			}
 			add_equipment_to_stockpile = { type = convoy_1 amount = 20 }
+			sp_signature_step = yes
 		}
 	}
 
@@ -558,6 +559,7 @@ focus_tree = {
 				limit = { country_exists = USA }
 				USA = { add_opinion_modifier = { target = ROOT modifier = sp_hapag } }
 			}
+			sp_signature_step = yes
 		}
 	}
 
@@ -773,6 +775,7 @@ focus_tree = {
 				add_to_variable = { sp_ref_trade = 0.1 }
 				sp_ensure_postwar_reforms = yes
 			}
+			sp_signature_step = yes
 		}
 	}
 

@@ -514,6 +514,7 @@ focus_tree = {
 			set_temp_variable = { sp_legit_change = 5 }
 			sp_add_legitimacy = yes
 			custom_effect_tooltip = SP_HES_frankfurt_key_tt
+			sp_signature_step = yes
 		}
 	}
 
@@ -535,6 +536,7 @@ focus_tree = {
 				add_to_variable = { sp_ref_trade = 0.05 }
 				sp_ensure_postwar_reforms = yes
 			}
+			sp_signature_step = yes
 		}
 	}
 
@@ -734,6 +736,7 @@ focus_tree = {
 					ROOT = { add_opinion_modifier = { target = PREV modifier = sp_heart_of_germany_trade } }
 				}
 			}
+			sp_signature_step = yes
 		}
 	}
 

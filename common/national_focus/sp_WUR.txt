@@ -663,6 +663,7 @@ focus_tree = {
 				uses = 1
 				category = electronics
 			}
+			sp_signature_step = yes
 		}
 	}
 
@@ -728,6 +729,7 @@ focus_tree = {
 				add_to_variable = { sp_ref_max_eff = 0.03 }
 				sp_ensure_postwar_reforms = yes
 			}
+			sp_signature_step = yes
 		}
 	}
 
@@ -835,6 +837,7 @@ focus_tree = {
 				add_to_variable = { sp_ref_max_eff = 0.1 }
 				sp_ensure_postwar_reforms = yes
 			}
+			sp_signature_step = yes
 		}
 	}
 

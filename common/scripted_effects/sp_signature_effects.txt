@@ -1,0 +1,131 @@
+# Shattered Peace: raises the state's signature spirit one stage (RANCANGAN.md 21.8, stage 9c part c).
+# Called by three focuses of each of nine states; the order they are taken in does not matter.
+sp_signature_step = {
+	add_to_variable = { sp_signature_level = 1 }
+	if = {
+		limit = { original_tag = SAX }
+		if = {
+			limit = { check_variable = { sp_signature_level < 1.5 } }
+			add_ideas = sp_sig_SAX_1
+		}
+		else_if = {
+			limit = { check_variable = { sp_signature_level < 2.5 } }
+			swap_ideas = { remove_idea = sp_sig_SAX_1 add_idea = sp_sig_SAX_2 }
+		}
+		else = {
+			swap_ideas = { remove_idea = sp_sig_SAX_2 add_idea = sp_sig_SAX_3 }
+		}
+	}
+	if = {
+		limit = { original_tag = HAN }
+		if = {
+			limit = { check_variable = { sp_signature_level < 1.5 } }
+			add_ideas = sp_sig_HAN_1
+		}
+		else_if = {
+			limit = { check_variable = { sp_signature_level < 2.5 } }
+			swap_ideas = { remove_idea = sp_sig_HAN_1 add_idea = sp_sig_HAN_2 }
+		}
+		else = {
+			swap_ideas = { remove_idea = sp_sig_HAN_2 add_idea = sp_sig_HAN_3 }
+		}
+	}
+	if = {
+		limit = { original_tag = RHI }
+		if = {
+			limit = { check_variable = { sp_signature_level < 1.5 } }
+			add_ideas = sp_sig_RHI_1
+		}
+		else_if = {
+			limit = { check_variable = { sp_signature_level < 2.5 } }
+			swap_ideas = { remove_idea = sp_sig_RHI_1 add_idea = sp_sig_RHI_2 }
+		}
+		else = {
+			swap_ideas = { remove_idea = sp_sig_RHI_2 add_idea = sp_sig_RHI_3 }
+		}
+	}
+	if = {
+		limit = { original_tag = WUR }
+		if = {
+			limit = { check_variable = { sp_signature_level < 1.5 } }
+			add_ideas = sp_sig_WUR_1
+		}
+		else_if = {
+			limit = { check_variable = { sp_signature_level < 2.5 } }
+			swap_ideas = { remove_idea = sp_sig_WUR_1 add_idea = sp_sig_WUR_2 }
+		}
+		else = {
+			swap_ideas = { remove_idea = sp_sig_WUR_2 add_idea = sp_sig_WUR_3 }
+		}
+	}
+	if = {
+		limit = { original_tag = HES }
+		if = {
+			limit = { check_variable = { sp_signature_level < 1.5 } }
+			add_ideas = sp_sig_HES_1
+		}
+		else_if = {
+			limit = { check_variable = { sp_signature_level < 2.5 } }
+			swap_ideas = { remove_idea = sp_sig_HES_1 add_idea = sp_sig_HES_2 }
+		}
+		else = {
+			swap_ideas = { remove_idea = sp_sig_HES_2 add_idea = sp_sig_HES_3 }
+		}
+	}
+	if = {
+		limit = { original_tag = THU }
+		if = {
+			limit = { check_variable = { sp_signature_level < 1.5 } }
+			add_ideas = sp_sig_THU_1
+		}
+		else_if = {
+			limit = { check_variable = { sp_signature_level < 2.5 } }
+			swap_ideas = { remove_idea = sp_sig_THU_1 add_idea = sp_sig_THU_2 }
+		}
+		else = {
+			swap_ideas = { remove_idea = sp_sig_THU_2 add_idea = sp_sig_THU_3 }
+		}
+	}
+	if = {
+		limit = { original_tag = MEK }
+		if = {
+			limit = { check_variable = { sp_signature_level < 1.5 } }
+			add_ideas = sp_sig_MEK_1
+		}
+		else_if = {
+			limit = { check_variable = { sp_signature_level < 2.5 } }
+			swap_ideas = { remove_idea = sp_sig_MEK_1 add_idea = sp_sig_MEK_2 }
+		}
+		else = {
+			swap_ideas = { remove_idea = sp_sig_MEK_2 add_idea = sp_sig_MEK_3 }
+		}
+	}
+	if = {
+		limit = { original_tag = SIL }
+		if = {
+			limit = { check_variable = { sp_signature_level < 1.5 } }
+			add_ideas = sp_sig_SIL_1
+		}
+		else_if = {
+			limit = { check_variable = { sp_signature_level < 2.5 } }
+			swap_ideas = { remove_idea = sp_sig_SIL_1 add_idea = sp_sig_SIL_2 }
+		}
+		else = {
+			swap_ideas = { remove_idea = sp_sig_SIL_2 add_idea = sp_sig_SIL_3 }
+		}
+	}
+	if = {
+		limit = { original_tag = SHL }
+		if = {
+			limit = { check_variable = { sp_signature_level < 1.5 } }
+			add_ideas = sp_sig_SHL_1
+		}
+		else_if = {
+			limit = { check_variable = { sp_signature_level < 2.5 } }
+			swap_ideas = { remove_idea = sp_sig_SHL_1 add_idea = sp_sig_SHL_2 }
+		}
+		else = {
+			swap_ideas = { remove_idea = sp_sig_SHL_2 add_idea = sp_sig_SHL_3 }
+		}
+	}
+}

@@ -925,6 +925,7 @@ focus_tree = {
 			set_temp_variable = { sp_legit_change = 2 }
 			sp_add_legitimacy = yes
 			custom_effect_tooltip = SP_SAX_fair_decision_tt
+			sp_signature_step = yes
 		}
 	}
 
@@ -964,6 +965,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			sp_add_civilian_factory = yes
+			sp_signature_step = yes
 		}
 	}
 
@@ -1116,6 +1118,7 @@ focus_tree = {
 					}
 				}
 			}
+			sp_signature_step = yes
 		}
 	}
 

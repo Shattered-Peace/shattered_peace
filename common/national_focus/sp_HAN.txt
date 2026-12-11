@@ -724,6 +724,7 @@ focus_tree = {
 				sp_ensure_postwar_reforms = yes
 			}
 			country_event = { id = sp_han.9 }
+			sp_signature_step = yes
 		}
 	}
 
@@ -855,6 +856,7 @@ focus_tree = {
 					province = 241
 				}
 			}
+			sp_signature_step = yes
 		}
 	}
 
@@ -893,6 +895,7 @@ focus_tree = {
 			navy_experience = 25
 			set_temp_variable = { sp_legit_change = 5 }
 			sp_add_legitimacy = yes
+			sp_signature_step = yes
 		}
 	}
 

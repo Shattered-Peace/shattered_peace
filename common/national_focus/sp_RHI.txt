@@ -818,6 +818,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			51 = { add_resource = { type = steel amount = 8 } }
+			sp_signature_step = yes
 		}
 	}
 
@@ -862,6 +863,7 @@ focus_tree = {
 				add_to_variable = { sp_ref_trade = 0.05 }
 				sp_ensure_postwar_reforms = yes
 			}
+			sp_signature_step = yes
 		}
 	}
 
@@ -992,6 +994,7 @@ focus_tree = {
 			sp_add_civilian_factory = yes
 			set_temp_variable = { sp_legit_change = 5 }
 			sp_add_legitimacy = yes
+			sp_signature_step = yes
 		}
 	}
 

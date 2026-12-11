@@ -1,0 +1,268 @@
+# Shattered Peace: the signature spirits of nine German states (RANCANGAN.md 21.8, stage 9c part c).
+# Each rises one stage with every one of three focuses of its own branch, in any order (sp_signature_step).
+ideas = {
+	country = {
+		sp_sig_SAX_1 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.03
+			}
+		}
+		sp_sig_SAX_2 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.06
+				production_speed_industrial_complex_factor = 0.05
+			}
+		}
+		sp_sig_SAX_3 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.1
+				production_speed_industrial_complex_factor = 0.1
+			}
+		}
+		sp_sig_HAN_1 = {
+			picture = generic_naval_manufacturer_2
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_dockyard_factor = 0.05
+			}
+		}
+		sp_sig_HAN_2 = {
+			picture = generic_naval_manufacturer_2
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_dockyard_factor = 0.1
+				experience_gain_navy_factor = 0.05
+			}
+		}
+		sp_sig_HAN_3 = {
+			picture = generic_naval_manufacturer_2
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_dockyard_factor = 0.15
+				experience_gain_navy_factor = 0.1
+			}
+		}
+		sp_sig_RHI_1 = {
+			picture = generic_industrial_concern_2
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				local_resources_factor = 0.05
+			}
+		}
+		sp_sig_RHI_2 = {
+			picture = generic_industrial_concern_2
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				local_resources_factor = 0.1
+				production_speed_arms_factory_factor = 0.05
+			}
+		}
+		sp_sig_RHI_3 = {
+			picture = generic_industrial_concern_2
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				local_resources_factor = 0.15
+				production_speed_arms_factory_factor = 0.1
+			}
+		}
+		sp_sig_WUR_1 = {
+			picture = generic_improved_industries
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.02
+			}
+		}
+		sp_sig_WUR_2 = {
+			picture = generic_improved_industries
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.03
+				production_factory_efficiency_gain_factor = 0.03
+			}
+		}
+		sp_sig_WUR_3 = {
+			picture = generic_improved_industries
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+		sp_sig_HES_1 = {
+			picture = generic_railroads
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_infrastructure_factor = 0.1
+			}
+		}
+		sp_sig_HES_2 = {
+			picture = generic_railroads
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_infrastructure_factor = 0.15
+				stability_factor = 0.02
+			}
+		}
+		sp_sig_HES_3 = {
+			picture = generic_railroads
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_infrastructure_factor = 0.2
+				stability_factor = 0.03
+			}
+		}
+		sp_sig_THU_1 = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.02
+			}
+		}
+		sp_sig_THU_2 = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.03
+				stability_factor = 0.01
+			}
+		}
+		sp_sig_THU_3 = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.05
+				stability_factor = 0.02
+			}
+		}
+		sp_sig_MEK_1 = {
+			picture = generic_naval_manufacturer_1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.02
+			}
+		}
+		sp_sig_MEK_2 = {
+			picture = generic_naval_manufacturer_1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+				production_speed_dockyard_factor = 0.05
+			}
+		}
+		sp_sig_MEK_3 = {
+			picture = generic_naval_manufacturer_1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				production_speed_dockyard_factor = 0.1
+			}
+		}
+		sp_sig_SIL_1 = {
+			picture = generic_exploit_mines
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				local_resources_factor = 0.05
+			}
+		}
+		sp_sig_SIL_2 = {
+			picture = generic_exploit_mines
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				local_resources_factor = 0.1
+				production_speed_arms_factory_factor = 0.05
+			}
+		}
+		sp_sig_SIL_3 = {
+			picture = generic_exploit_mines
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				local_resources_factor = 0.15
+				production_speed_arms_factory_factor = 0.1
+			}
+		}
+		sp_sig_SHL_1 = {
+			picture = generic_naval_manufacturer_3
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_dockyard_factor = 0.05
+				production_speed_naval_base_factor = 0.1
+			}
+		}
+		sp_sig_SHL_2 = {
+			picture = generic_naval_manufacturer_3
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_dockyard_factor = 0.1
+				production_speed_naval_base_factor = 0.15
+			}
+		}
+		sp_sig_SHL_3 = {
+			picture = generic_naval_manufacturer_3
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_dockyard_factor = 0.15
+				production_speed_naval_base_factor = 0.2
+			}
+		}
+	}
+}
