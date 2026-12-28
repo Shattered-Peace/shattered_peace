@@ -121,6 +121,13 @@ country_event = {
 				factor = 0.3
 				has_country_flag = sp_stays_independent
 			}
+			modifier = {							# RANCANGAN.md 24.2 ZB2: a union of traders is not what they fight for
+				factor = 0.1
+				OR = {
+					has_government = communism
+					has_government = fascism
+				}
+			}
 		}
 		sp_join_zollverein = yes
 	}
@@ -377,7 +384,7 @@ country_event = {
 		custom_effect_tooltip = sp_assembly_hurries_tt
 		hidden_effect = {
 			set_country_flag = sp_assembly_hurries
-			country_event = { id = sp_ger.11 days = 45 }
+			country_event = { id = sp_ger.11 days = 90 }
 		}
 	}
 	option = {
@@ -386,7 +393,7 @@ country_event = {
 		set_global_flag = sp_greater_germany_seat
 		custom_effect_tooltip = sp_greater_germany_seat_tt
 		hidden_effect = {
-			country_event = { id = sp_ger.11 days = 60 }
+			country_event = { id = sp_ger.11 days = 120 }
 		}
 	}
 }
@@ -403,10 +410,10 @@ country_event = {
 		hidden_effect = {
 			if = {
 				limit = { has_country_flag = sp_assembly_hurries }
-				country_event = { id = sp_ger.12 days = 45 }
+				country_event = { id = sp_ger.12 days = 90 }
 			}
 			else = {
-				country_event = { id = sp_ger.12 days = 60 }
+				country_event = { id = sp_ger.12 days = 120 }
 			}
 		}
 	}

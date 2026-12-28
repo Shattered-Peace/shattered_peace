@@ -71,7 +71,8 @@ sp_zollverein_common_tariff = {
 	}
 }
 
-# The Constitutional Assembly (decision after Z5): 180 days of debate, 150 if it hurries (sp_ger.10).
+# The Constitutional Assembly (decision after Z5): a year of debate, as in Frankfurt from May 1848 to May 1849,
+# or 305 days if it hurries (sp_ger.10). Until 28 December 2026 it was 180 and 150 days (RANCANGAN.md 24.2 ZB1).
 sp_convene_constitutional_assembly = {
 	set_global_flag = sp_assembly_sitting
 	custom_effect_tooltip = sp_assembly_convenes_tt
@@ -87,7 +88,7 @@ sp_convene_constitutional_assembly = {
 			limit = { is_ai = no }
 			news_event = { id = sp_ger.9 days = 1 }
 		}
-		country_event = { id = sp_ger.10 days = 60 }
+		country_event = { id = sp_ger.10 days = 125 }
 	}
 }
 

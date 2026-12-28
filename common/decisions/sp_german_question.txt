@@ -238,7 +238,7 @@ sp_german_question = {
 		}
 	}
 
-	# After Z5 "The Call to Frankfurt": 180 days of debate (150 if the Assembly hurries).
+	# After Z5 "The Call to Frankfurt": a year of debate (305 days if the Assembly hurries).
 	sp_convene_constitutional_assembly = {
 		icon = generic_political_address
 		visible = {
