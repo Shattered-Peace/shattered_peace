@@ -63,6 +63,30 @@ sp_check_zollverein_leader = {
 }
 
 sp_check_council_leader = {
+	# Who is no longer a council republic does not stay in the Red Front, and no council republic stays in the
+	# South German League, however it got there (RANCANGAN.md 24.3 RB7, RB8).
+	every_country = {
+		limit = {
+			sp_is_german_fragment = yes
+			is_in_faction = yes
+			is_faction_leader = no
+			NOT = { has_government = communism }
+			any_other_country = {
+				sp_rv_leader = yes
+				is_in_faction_with = PREV
+			}
+		}
+		leave_faction = yes
+	}
+	every_country = {
+		limit = {
+			sp_is_german_fragment = yes
+			has_government = communism
+			has_country_flag = sp_south_league_member
+		}
+		sp_leave_old_faction = yes
+		clr_country_flag = sp_south_league_member
+	}
 	every_country = {
 		limit = {
 			has_country_flag = sp_council_founder
@@ -260,4 +284,70 @@ sp_join_red_front = {
 		leave_faction = yes
 	}
 	event_target:sp_red_inviter = { add_to_faction = ROOT }
+}
+
+# THIS: a new council republic. News of it lifts communist support by 5% in every German state that is not one yet, as
+# the revolt of Kiel spread through Germany within days in November 1918. Once per state, and only when a Central
+# Council exists that can use it.
+sp_spark_of_revolution = {
+	if = {
+		limit = {
+			sp_is_german_fragment = yes
+			sp_germany_still_divided = yes
+			NOT = { has_country_flag = sp_spark_given }
+			any_country = { has_country_flag = sp_council_founder }
+		}
+		set_country_flag = sp_spark_given
+		every_other_country = {
+			limit = {
+				sp_is_german_fragment = yes
+				NOT = { has_government = communism }
+			}
+			add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+}
+
+# THIS: the communist who leads the council republic of this state (states of sp_rv_has_council_leader).
+sp_install_council_leader = {
+	if = {
+		limit = { original_tag = PRE }
+		if = { limit = { NOT = { has_character = SP_PRE_ernst_thalmann } } recruit_character = SP_PRE_ernst_thalmann }
+		promote_character = SP_PRE_ernst_thalmann
+	}
+	else_if = {
+		limit = { original_tag = BAY }
+		if = { limit = { NOT = { has_character = SP_BAY_ernst_toller } } recruit_character = SP_BAY_ernst_toller }
+		promote_character = SP_BAY_ernst_toller
+	}
+	else_if = {
+		limit = { original_tag = SAX }
+		if = { limit = { NOT = { has_character = SP_SAX_heinrich_brandler } } recruit_character = SP_SAX_heinrich_brandler }
+		promote_character = SP_SAX_heinrich_brandler
+	}
+	else_if = {
+		limit = { original_tag = RHI }
+		if = { limit = { NOT = { has_character = SP_RHI_wilhelm_zaisser } } recruit_character = SP_RHI_wilhelm_zaisser }
+		promote_character = SP_RHI_wilhelm_zaisser
+	}
+	else_if = {
+		limit = { original_tag = WUR }
+		if = { limit = { NOT = { has_character = SP_WUR_fritz_ruck } } recruit_character = SP_WUR_fritz_ruck }
+		promote_character = SP_WUR_fritz_ruck
+	}
+	else_if = {
+		limit = { original_tag = THU }
+		if = { limit = { NOT = { has_character = SP_THU_theodor_neubauer } } recruit_character = SP_THU_theodor_neubauer }
+		promote_character = SP_THU_theodor_neubauer
+	}
+	else_if = {
+		limit = { original_tag = SIL }
+		if = { limit = { NOT = { has_character = SP_SIL_jozef_wieczorek } } recruit_character = SP_SIL_jozef_wieczorek }
+		promote_character = SP_SIL_jozef_wieczorek
+	}
+	else_if = {
+		limit = { original_tag = SHL }
+		if = { limit = { NOT = { has_character = SP_SHL_hugo_urbahns } } recruit_character = SP_SHL_hugo_urbahns }
+		promote_character = SP_SHL_hugo_urbahns
+	}
 }

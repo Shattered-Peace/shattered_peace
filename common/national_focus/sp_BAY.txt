@@ -1016,6 +1016,7 @@ focus_tree = {
 		cost = @sp_normal
 		prerequisite = { focus = SP_BAY_bavaria_for_bavarians }
 		available = {
+			NOT = { has_government = communism }
 			OR = {
 				NOT = { has_global_flag = sp_south_league_exists }
 				has_country_flag = sp_south_league_leader

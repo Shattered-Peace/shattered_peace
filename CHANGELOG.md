@@ -4,6 +4,18 @@ All notable changes to Shattered Peace. The newest come first.
 
 ## Unreleased (0.1.0)
 
+### 28 December 2026: a slower Zollverein, a Revolution that can win
+
+- **The Constitutional Assembly sits for a year,** as in Frankfurt from May 1848 to May 1849 (305 days if it hurries), no longer 180 days.
+- **Communist and fascist AI governments nearly always refuse** the invitation to the New Zollverein.
+- **New decision "Call the Rising in …".** After the Simultaneous Uprising the councils can rise again, one state at a time, from 30% communist support. The Uprising itself also needs 30% instead of 40%.
+- **The old order can fall without a civil war.** With 60% support for the councils the government falls at once, as the German thrones did in November 1918. Not in Hanover, Hesse and Mecklenburg, which have no communist leader of their own.
+- **The spark.** Every new council republic lifts communist support by 5% in the other German states, once a Central Council exists.
+- The All-German Congress of Councils adds 5% communist support everywhere and moves its host towards Unity.
+- The German Council Republic needs 13 of the 18 core regions, no longer 15.
+- Council republics can no longer found or join the South German League, and a state that is no longer a council republic leaves the Red Front.
+- New event "The Government Falls" for the state whose councils take power.
+
 ### 28 December 2026: roads to unity that cannot die
 
 - **Leaders are replaced.** When the founder of the New Zollverein or of a Central Council is annexed, becomes a subject or changes to a government that may not lead the road, the most legitimate state that can go on takes over. If there is none, the road can be started again.
@@ -16,6 +28,7 @@ All notable changes to Shattered Peace. The newest come first.
 - **No more stuck events.** A Congress whose host was annexed, or an Assembly whose founder fell, no longer blocks the next one.
 - Three news events: "A New Leader for the Zollverein", "The Red Front Finds a New Leader" and "The Throne Is Vacant".
 - README and changelog.
+- Tooltips of the August Alliance, Olmütz and the Decisive Battle name the new weight of a monarchy.
 
 ### 12 December 2026
 

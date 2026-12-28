@@ -1592,3 +1592,16 @@ news_event = {
 		name = sp_ger.64.a
 	}
 }
+
+##### sp_ger.65  The Government Falls (a German state whose councils took power without a civil war, 24.3 RB4) #####
+country_event = {
+	id = sp_ger.65
+	title = sp_ger.65.t
+	desc = sp_ger.65.desc
+	picture = GFX_report_event_communists_cheer
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.65.a
+	}
+}

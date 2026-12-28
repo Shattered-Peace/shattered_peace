@@ -36,7 +36,10 @@ sp_take_power_communism = {
 		ruling_party = communism
 		elections_allowed = no
 	}
-	hidden_effect = { sp_leave_old_faction = yes }	# a council republic does not stay in the South German League
+	hidden_effect = {
+		sp_leave_old_faction = yes			# a council republic does not stay in the South German League
+		sp_spark_of_revolution = yes		# and the councils elsewhere take heart (RANCANGAN.md 24.3 RB3)
+	}
 }
 
 # Before the government changes: which side the loyalists of the old regime will fight for.

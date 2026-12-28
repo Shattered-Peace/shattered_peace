@@ -964,6 +964,17 @@ shared_focus = {
 		set_temp_variable = { sp_legit_change = 10 }
 		sp_add_legitimacy = yes
 		sp_invite_to_red_front = yes
+		sp_lean_unity = yes
+		custom_effect_tooltip = sp_dq_congress_of_councils_tt
+		hidden_effect = {
+			every_other_country = {
+				limit = {
+					sp_is_german_fragment = yes
+					NOT = { has_government = communism }
+				}
+				add_popularity = { ideology = communism popularity = 0.05 }
+			}
+		}
 	}
 }
 
@@ -1029,7 +1040,7 @@ shared_focus = {
 			tooltip = sp_not_particularist_tt
 			NOT = { sp_leans_particularism = yes }
 		}
-		sp_revolution_union_holds_15_core_states = yes
+		sp_revolution_union_holds_13_core_states = yes
 	}
 	search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_POLITICAL }
 	ai_will_do = {

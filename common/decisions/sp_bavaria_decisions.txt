@@ -8,6 +8,7 @@ sp_bavaria = {
 		visible = {
 			NOT = { has_global_flag = sp_south_league_exists }
 			NOT = { has_completed_focus = SP_BAY_south_german_league }
+			NOT = { has_government = communism }	# RANCANGAN.md 24.3 RB7
 		}
 		available = {
 			custom_trigger_tooltip = {
@@ -70,6 +71,7 @@ sp_german_question = {
 				NOT = { tag = ROOT }
 				is_subject = no
 				NOT = { has_country_flag = sp_south_league_member }
+				NOT = { has_government = communism }
 				OR = {
 					NOT = { original_tag = AUS }
 					has_country_flag = sp_austria_brotherhood

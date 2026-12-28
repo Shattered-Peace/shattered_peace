@@ -91,11 +91,12 @@ sp_crown_union_holds_14_core_states = {
 	}
 }
 
-sp_revolution_union_holds_15_core_states = {
+# 13, not 15: Hesse and Mecklenburg have no communist who could govern, so no rising can win there (RANCANGAN.md 24.3 RB6).
+sp_revolution_union_holds_13_core_states = {
 	custom_trigger_tooltip = {
-		tooltip = sp_revolution_union_15_tt
+		tooltip = sp_revolution_union_13_tt
 		count_triggers = {
-			amount = 15
+			amount = 13
 			909 = { sp_state_in_revolution_union = yes }
 			58 = { sp_state_in_revolution_union = yes }
 			61 = { sp_state_in_revolution_union = yes }
@@ -393,6 +394,21 @@ sp_rv_rising_cannot_govern = {
 	check_variable = { num_owned_states < 2 }
 	NOT = { original_tag = SAX }
 	NOT = { original_tag = THU }
+}
+
+# Country scope: has a communist of its own who can lead a council republic (sp_install_council_leader). Not
+# Hanover, Hesse and Mecklenburg.
+sp_rv_has_council_leader = {
+	OR = {
+		original_tag = PRE
+		original_tag = BAY
+		original_tag = SAX
+		original_tag = RHI
+		original_tag = WUR
+		original_tag = THU
+		original_tag = SIL
+		original_tag = SHL
+	}
 }
 
 # Country scope (R9): a German state where the councils could rise, for the council state ROOT.

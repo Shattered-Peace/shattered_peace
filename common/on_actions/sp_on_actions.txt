@@ -185,6 +185,7 @@ on_actions = {
 				}
 				FROM = {
 					sp_leave_old_faction = yes
+					sp_spark_of_revolution = yes
 					sp_invite_to_red_front_after_rising = yes
 				}
 			}
@@ -240,6 +241,10 @@ on_actions = {
 					save_global_event_target_as = sp_red_inviter
 				}
 				country_event = { id = sp_ger.17 days = 7 }
+			}
+			if = {								# 24.3 RB3: the councils won here, and the others hear of it
+				limit = { has_government = communism }
+				sp_spark_of_revolution = yes
 			}
 			# R11: a German state whose old regime beat a council rising may be attacked in a revolutionary war.
 			# ROOT is the winner, FROM the loser.

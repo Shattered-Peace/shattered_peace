@@ -251,6 +251,7 @@ sp_found_central_council = {
 		set_global_flag = sp_council_exists
 		hidden_effect = { sp_lead_red_front = yes }
 		custom_effect_tooltip = sp_central_council_founded_tt
+		custom_effect_tooltip = sp_central_council_spark_tt
 	}
 	else = {
 		custom_effect_tooltip = sp_central_council_exists_tt
@@ -287,7 +288,7 @@ sp_simultaneous_uprising = {
 		every_other_country = {
 			limit = {
 				sp_rv_candidate = yes			# not a subject, not at war with us, not in civil war
-				communism > 0.39
+				communism > 0.29
 			}
 			sp_council_uprising = yes		# also handles states that hold a single region
 		}
@@ -587,7 +588,8 @@ sp_crown_take_under_protection = {
 # THIS: a German state where the councils rise (R4, R9). A civil war cannot start in a state of one
 # state (17.6), so there the government changes at once and the loyalists resist, and the new council
 # republic is invited to the Red Front. Proletarian Hundreds armed there (R10) give the councils a larger
-# share of the army in a civil war.
+# share of the army in a civil war. Where at least 60% support the councils, the old government falls without a
+# civil war (RANCANGAN.md 24.3 RB4), as the German thrones did in November 1918.
 sp_council_uprising = {
 	if = {
 		limit = { sp_rv_rising_cannot_govern = yes }
@@ -596,6 +598,23 @@ sp_council_uprising = {
 		add_stability = -0.10
 		add_popularity = { ideology = communism popularity = 0.05 }
 		set_country_flag = sp_crushed_councils
+	}
+	else_if = {
+		limit = {
+			communism > 0.59
+			sp_rv_has_council_leader = yes
+		}
+		sp_take_power_communism = yes
+		sp_install_council_leader = yes
+		set_country_flag = sp_regime_changed
+		clr_country_flag = sp_crushed_councils
+		add_timed_idea = { idea = sp_loyalist_resistance days = 180 }
+		if = {
+			limit = { is_in_faction = yes }
+			leave_faction = yes
+		}
+		sp_invite_to_red_front_after_rising = yes
+		hidden_effect = { country_event = { id = sp_ger.65 days = 1 } }
 	}
 	else_if = {
 		limit = { check_variable = { num_owned_states < 2 } }
@@ -631,6 +650,7 @@ sp_council_uprising = {
 			leave_faction = yes
 		}
 		sp_invite_to_red_front_after_rising = yes
+		hidden_effect = { country_event = { id = sp_ger.65 days = 1 } }
 	}
 	else_if = {
 		limit = { has_country_flag = sp_hundreds_armed }

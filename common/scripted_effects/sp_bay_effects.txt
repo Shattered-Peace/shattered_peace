@@ -46,6 +46,7 @@ sp_invite_to_south_league = {
 				exists = yes
 				is_subject = no
 				NOT = { has_country_flag = sp_south_league_member }
+				NOT = { has_government = communism }		# RANCANGAN.md 24.3 RB7
 			}
 			country_event = { id = sp_bay.13 days = 3 }
 		}

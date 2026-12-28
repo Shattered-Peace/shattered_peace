@@ -8,6 +8,7 @@ sp_german_question = {
 			original_tag = WUR
 			has_country_flag = sp_wur_awaits_league
 			NOT = { has_global_flag = sp_south_league_exists }
+			NOT = { has_government = communism }	# RANCANGAN.md 24.3 RB7
 		}
 		available = {
 			custom_trigger_tooltip = {

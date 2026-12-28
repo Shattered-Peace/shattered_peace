@@ -473,6 +473,38 @@ sp_german_question = {
 		}
 	}
 
+	# 24.3 RB1: after the Simultaneous Uprising (R4) the councils can rise again, one state at a time.
+	sp_council_call_rising = {
+		icon = generic_ignite_civil_war
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				sp_rv_candidate = yes
+				communism > 0.29
+			}
+		}
+		visible = {
+			has_completed_focus = SP_dq_simultaneous_uprising
+			sp_rv_leader = yes
+			sp_germany_still_divided = yes
+		}
+		cost = 50
+		days_re_enable = 180
+		complete_effect = {
+			custom_effect_tooltip = sp_council_call_rising_tt
+			hidden_effect = { FROM = { sp_council_uprising = yes } }
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 2
+				FROM = { communism > 0.59 }
+			}
+		}
+	}
+
 	# R7 "Red Aid": a general strike in a German state where the communists are strong.
 	sp_council_general_strike = {
 		icon = generic_ignite_civil_war
