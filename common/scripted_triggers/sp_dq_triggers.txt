@@ -62,11 +62,13 @@ sp_zollverein_union_holds_15_core_states = {
 	}
 }
 
-sp_crown_union_holds_15_core_states = {
+# 14, not 15: in 1936 all seven monarchies together own 13 of the 18, so every Kaiser still has to win over one
+# republic (RANCANGAN.md 23.2, fix 3). With 13 Prussia could proclaim the Empire in January 1937.
+sp_crown_union_holds_14_core_states = {
 	custom_trigger_tooltip = {
-		tooltip = sp_crown_union_15_tt
+		tooltip = sp_crown_union_14_tt
 		count_triggers = {
-			amount = 15
+			amount = 14
 			909 = { sp_state_in_crown_union = yes }
 			58 = { sp_state_in_crown_union = yes }
 			61 = { sp_state_in_crown_union = yes }
@@ -427,4 +429,61 @@ sp_db_neighbour = {
 # Iron states are all remembered; cleared when the state becomes a protected state (on_puppet).
 sp_db_refused_root = {
 	is_in_array = { sp_refused_ultimatum_by = ROOT }
+}
+
+##### Who can lead a road (RANCANGAN.md 23.2, sp_road_effects.txt) #####
+
+# Country scope: may lead the New Zollverein.
+sp_zv_can_lead = {
+	exists = yes
+	sp_is_german_fragment = yes
+	is_subject = no
+	sp_may_take_zollverein_road = yes
+}
+
+# Country scope: takes over the New Zollverein when it has no leader. Not a state that opened another road.
+sp_zv_successor = {
+	sp_zv_can_lead = yes
+	OR = {
+		has_country_flag = sp_zollverein_member
+		has_completed_focus = SP_dq_customs_union_proposal
+	}
+	NOT = { has_completed_focus = SP_dq_princes_league }
+	NOT = { has_completed_focus = SP_dq_central_council }
+	NOT = { has_completed_focus = SP_dq_blood_and_iron }
+}
+
+# Country scope: may lead a Central Council.
+sp_rv_can_lead = {
+	exists = yes
+	sp_is_german_fragment = yes
+	is_subject = no
+	sp_may_take_revolution_road = yes
+}
+
+# Country scope: takes over the Red Front when it has no leader.
+sp_rv_successor = {
+	sp_rv_can_lead = yes
+	NOT = { has_completed_focus = SP_dq_customs_union_proposal }
+	NOT = { has_completed_focus = SP_dq_princes_league }
+	NOT = { has_completed_focus = SP_dq_blood_and_iron }
+	OR = {
+		has_completed_focus = SP_dq_central_council
+		has_global_flag = sp_council_exists
+	}
+}
+
+# Country scope: leads a Central Council and its Red Front, so it can invite others.
+sp_rv_leader = {
+	sp_rv_can_lead = yes
+	has_country_flag = sp_council_founder
+	is_faction_leader = yes
+}
+
+# Country scope: may be Kaiser.
+sp_crown_can_lead = {
+	exists = yes
+	sp_is_german_fragment = yes
+	is_subject = no
+	sp_may_take_crown_road = yes
 }

@@ -628,11 +628,27 @@ country_event = {
 	desc = sp_ger.17.desc
 	picture = GFX_report_event_generic_communist_congress
 	is_triggered_only = yes
+	trigger = {
+		has_government = communism
+		event_target:sp_red_inviter = {
+			sp_rv_leader = yes
+			NOT = { tag = ROOT }
+			NOT = { is_in_faction_with = ROOT }
+			NOT = { has_war_with = ROOT }
+		}
+	}
 
 	option = {
 		name = sp_ger.17.a
-		ai_chance = { factor = 60 }
-		event_target:sp_red_inviter = { add_to_faction = ROOT }
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 2
+				event_target:sp_red_inviter = { check_variable = { sp_legitimacy > ROOT.sp_legitimacy } }
+			}
+		}
+		custom_effect_tooltip = sp_ger.17.a_tt
+		hidden_effect = { sp_join_red_front = yes }
 	}
 	option = {
 		name = sp_ger.17.b
@@ -645,12 +661,11 @@ country_event = {
 			ROOT = { add_opinion_modifier = { target = PREV modifier = sp_red_rival } }
 		}
 		if = {
-			limit = { NOT = { has_country_flag = sp_council_founder } }
-			set_country_flag = sp_council_founder
-			if = {
-				limit = { is_in_faction = no }
-				create_faction = sp_red_front
+			limit = {
+				NOT = { has_country_flag = sp_council_founder }
+				has_completed_focus = SP_dq_central_council		# only a council of our own can be a rival
 			}
+			hidden_effect = { sp_lead_red_front = yes }
 		}
 	}
 }
@@ -1529,5 +1544,44 @@ country_event = {
 
 	option = {
 		name = sp_ger.61.a
+	}
+}
+
+##### sp_ger.62  A New Leader for the Zollverein (news; the state is sp_new_road_leader, RANCANGAN.md 23.2) #####
+news_event = {
+	id = sp_ger.62
+	title = sp_ger.62.t
+	desc = sp_ger.62.desc
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.62.a
+	}
+}
+
+##### sp_ger.63  The Red Front Finds a New Leader (news; the state is sp_new_road_leader) #####
+news_event = {
+	id = sp_ger.63
+	title = sp_ger.63.t
+	desc = sp_ger.63.desc
+	picture = GFX_report_event_generic_communist_congress
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.63.a
+	}
+}
+
+##### sp_ger.64  The Throne Is Vacant (news) #####
+news_event = {
+	id = sp_ger.64
+	title = sp_ger.64.t
+	desc = sp_ger.64.desc
+	picture = GFX_report_event_monarchy_question
+	is_triggered_only = yes
+
+	option = {
+		name = sp_ger.64.a
 	}
 }

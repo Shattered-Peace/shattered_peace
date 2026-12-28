@@ -647,7 +647,7 @@ shared_focus = {
 			tooltip = sp_not_particularist_tt
 			NOT = { sp_leans_particularism = yes }
 		}
-		sp_crown_union_holds_15_core_states = yes
+		sp_crown_union_holds_14_core_states = yes
 	}
 	search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_POLITICAL }
 	ai_will_do = {

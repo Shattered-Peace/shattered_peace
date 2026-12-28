@@ -279,6 +279,44 @@ sp_german_question = {
 		ai_will_do = { factor = 5 }
 	}
 
+	# 23.2: a kingdom under the Kaiser's crown that has become more legitimate than he is asks the princes to choose
+	# again. The Kaiser's crown falls, every kingdom is free, and we call the Congress. For players only: an AI
+	# kingdom that did this would break up every Empire before it is proclaimed.
+	sp_challenge_the_kaiser = {
+		icon = generic_monarchy
+		visible = {
+			has_country_flag = sp_autonomous_kingdom
+			is_subject = yes
+			sp_may_take_crown_road = yes
+			sp_germany_still_divided = yes
+			any_other_country = { has_country_flag = sp_kaiser_state }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = sp_more_legitimate_than_kaiser_tt
+				any_other_country = {
+					has_country_flag = sp_kaiser_state
+					check_variable = { sp_legitimacy < ROOT.sp_legitimacy }
+				}
+			}
+			NOT = { has_global_flag = sp_congress_in_session }
+		}
+		cost = 100
+		days_re_enable = 730
+		complete_effect = {
+			custom_effect_tooltip = sp_challenge_the_kaiser_tt
+			hidden_effect = {
+				random_other_country = {
+					limit = { has_country_flag = sp_kaiser_state }
+					sp_vacate_throne = yes
+				}
+				sp_reopen_the_crown = yes
+			}
+			sp_call_congress_of_princes = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
 	# H6 "A Policy of Marriages": a German monarchy bound to us by marriage backs us at the Congress.
 	sp_crown_dynastic_alliance = {
 		icon = generic_monarchy
@@ -368,6 +406,35 @@ sp_german_question = {
 	}
 
 	##### The Revolution (13.4 R) #####
+
+	# 23.2: ask a council republic outside our Red Front, a rival council too, to join it (sp_ger.17).
+	sp_call_for_red_unity = {
+		icon = generic_political_discourse
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				sp_rv_can_lead = yes
+				NOT = { is_in_faction_with = ROOT }
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		visible = {
+			sp_rv_leader = yes
+			sp_germany_still_divided = yes
+		}
+		cost = 50
+		days_re_enable = 365
+		complete_effect = {
+			custom_effect_tooltip = sp_call_for_red_unity_tt
+			hidden_effect = {
+				save_global_event_target_as = sp_red_inviter
+				FROM = { country_event = { id = sp_ger.17 days = 1 } }
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
 
 	sp_fund_communist_cells = {
 		icon = generic_ignite_civil_war

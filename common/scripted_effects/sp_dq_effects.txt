@@ -144,8 +144,8 @@ sp_crown_the_kaiser = {
 				has_country_flag = sp_congress_attends
 			}
 		}
-		set_variable = { sp_vote = sp_legitimacy }
-		multiply_variable = { sp_vote = num_owned_states }
+		sp_crown_compute_weight = yes
+		set_variable = { sp_vote = sp_crown_weight }
 	}
 	# H6, H9: a prince bound by marriage or by Olmuetz to another prince at the Congress gives that prince
 	# its vote. Only to a prince who is not bound to someone else, so that votes are never counted twice.
@@ -246,20 +246,16 @@ sp_close_congress = {
 # R1: the first council founds the Central Council and the Red Front; a second one must choose (sp_ger.17).
 sp_found_central_council = {
 	if = {
-		limit = { NOT = { has_global_flag = sp_council_exists } }
+		limit = { NOT = { any_other_country = { sp_rv_leader = yes } } }
 		set_global_flag = sp_council_exists
-		set_country_flag = sp_council_founder
-		if = {
-			limit = { is_in_faction = no }
-			create_faction = sp_red_front
-		}
+		hidden_effect = { sp_lead_red_front = yes }
 		custom_effect_tooltip = sp_central_council_founded_tt
 	}
 	else = {
 		custom_effect_tooltip = sp_central_council_exists_tt
 		hidden_effect = {
-			random_country = {
-				limit = { has_country_flag = sp_council_founder }
+			random_other_country = {
+				limit = { sp_rv_leader = yes }
 				save_global_event_target_as = sp_red_inviter
 			}
 			country_event = { id = sp_ger.17 days = 1 }
@@ -563,10 +559,13 @@ sp_zv_record_refusal = {
 
 ##### The Crown, the expanded road (13.4 "Perluasan empat jalan", H6-H12) #####
 
-# Weight of a German monarchy: legitimacy times states, as for the votes of the Congress of Princes.
+# Weight of a German monarchy, also its vote at the Congress of Princes: its legitimacy, plus 5 for every state.
+# Until 28 December 2026 it was legitimacy times states: Prussia alone (420) outweighed the six other monarchies
+# together (395), so no one else could ever be chosen (RANCANGAN.md 23.2, fix 2).
 sp_crown_compute_weight = {
-	set_variable = { sp_crown_weight = sp_legitimacy }
-	multiply_variable = { sp_crown_weight = num_owned_states }
+	set_variable = { sp_crown_weight = num_owned_states }
+	multiply_variable = { sp_crown_weight = 5 }
+	add_to_variable = { sp_crown_weight = sp_legitimacy }
 }
 
 # ROOT becomes an autonomous kingdom under the crown of FROM (H7, H8), and a member of the League of Princes.
@@ -653,9 +652,9 @@ sp_council_uprising = {
 # to the Red Front of the first council (sp_ger.56, which checks again when it arrives).
 sp_invite_to_red_front_after_rising = {
 	if = {
-		limit = { any_country = { has_country_flag = sp_council_founder } }
-		random_country = {
-			limit = { has_country_flag = sp_council_founder }
+		limit = { any_other_country = { sp_rv_leader = yes } }
+		random_other_country = {
+			limit = { sp_rv_leader = yes }
 			save_global_event_target_as = sp_red_inviter
 		}
 		country_event = { id = sp_ger.56 days = 7 }
