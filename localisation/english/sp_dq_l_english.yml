@@ -265,9 +265,9 @@
 
  # The Crown, the expanded road (13.4 "Perluasan empat jalan", H6-H12)
  sp_dq_marriage_policy_tt: "Unlocks the decision §YA Dynastic Alliance§! with other German monarchies. A house bound to us by marriage is more likely to come to the §YCongress of Princes§!, and gives us its vote there."
- sp_dq_august_alliance_tt: "Every German monarchy that borders us or our subjects and is smaller than us (legitimacy × states) is offered our protection: it would become an §Yautonomous kingdom§! under our crown and keep its king. States that lead a road or sit at a Congress of Princes are not asked. If no neighbour is smaller than us, nobody is asked."
+ sp_dq_august_alliance_tt: "Every German monarchy that borders us or our subjects and is smaller than us (legitimacy plus 5 for every state) is offered our protection: it would become an §Yautonomous kingdom§! under our crown and keep its king. States that lead a road or sit at a Congress of Princes are not asked. If no neighbour is smaller than us, nobody is asked."
  sp_dq_monarchists_call_tt: "Unlocks the decision §YFund the Monarchists§! in German republics. Where monarchist support reaches §Y30%§!, the republic may offer us its crown and become a constitutional kingdom under us."
- sp_dq_olmutz_tt: "The strongest other German monarchy (legitimacy × states) is asked to accept our lead: it would back us at the §YCongress of Princes§! and keep a place of honour. A refusal opens §YA War of Succession§!."
+ sp_dq_olmutz_tt: "The strongest other German monarchy (legitimacy plus 5 for every state) is asked to accept our lead: it would back us at the §YCongress of Princes§! and keep a place of honour. A refusal opens §YA War of Succession§!."
  sp_dq_succession_rival_tt: "A German house refused us at Olmütz, or made our Congress of Princes fail"
  sp_dq_war_of_succession_tt: "We gain a war goal to make that house an autonomous kingdom under our crown. Such a war costs only half the usual legitimacy. So that a constitutional monarchy can act, we may now declare war on states of our own ideology and make subjects."
  sp_dq_mediatisation_tt: "Unlocks the decision §YMediatise§! for autonomous kingdoms of one state under our crown. In §YUnited Germany§! the remaining kingdoms are integrated in half the time."
@@ -368,7 +368,7 @@
  sp_dq_biarritz_tt: "Unlocks the decision §YSecure Neutrality§!: France may stop guaranteeing the Rhineland for a year, or Britain stop its aid to Hanover for a year."
  sp_dq_ultimatum_tt: "Unlocks the decision §YUltimatum§! to German states that border us or our subjects: submit as a protected state, or refuse. A war against a state that refused costs only half the usual legitimacy."
  sp_dq_simultaneous_invasion_tt: "We gain a war goal against every German state that refused our ultimatum."
- sp_dq_decisive_battle_tt: "We gain a war goal against our strongest German rival (legitimacy × states), and §G+10%§! attack for 180 days."
+ sp_dq_decisive_battle_tt: "We gain a war goal against our strongest German rival (legitimacy plus 5 for every state), and §G+10%§! attack for 180 days."
  sp_dq_main_campaign_tt: "We claim every German core state still held by a free German state outside our alliance, and §YPrepare a War§! costs half as much."
  sp_db_secure_neutrality: "Secure the Neutrality of [From.GetNameDef]"
  sp_db_secure_neutrality_desc: "A conversation on a beach, a hint about the left bank of the Rhine, a promise about the balance of Europe: [From.GetNameDef] may be persuaded that a war between Germans is no business of theirs."
