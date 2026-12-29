@@ -1,0 +1,13 @@
+# Shattered Peace: the picture behind the main menu (RANCANGAN.md 26.3).
+# Same content as the file of the game. It is repeated here because several DLCs bring their own version, which points
+# to their own picture.
+spriteTypes = {
+	corneredTileSpriteType = {
+		name = "GFX_frontend_bg"
+		texturefile = "gfx/loadingscreens/load_5.dds"
+		borderSize = { x=0 y=0 }
+		size = { x=1920 y=1440 }
+		tilingCenter = no
+		effectFile = "gfx/FX/buttonstate.shader"
+	}
+}

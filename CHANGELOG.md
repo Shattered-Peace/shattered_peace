@@ -4,6 +4,13 @@ All notable changes to Shattered Peace. The newest come first.
 
 ## Unreleased (0.1.0)
 
+### 29 December 2026: main menu and loading screens
+
+- **Main menu.** Germany in eleven pieces of stone, gold in the cracks, and a logo of our own. The start of 1936 has a new picture too.
+- **Nine loading screens.** The emblem, one map for each of the four roads to unity, and four historical pictures, broken and mended with gold: the Frankfurt Assembly, the Congress of Princes of 1863, Versailles 1871 and the sailors of Kiel. All nine can be chosen as the background of the main menu.
+- **54 loading texts.** Quotations with a known source, facts from German history and hints for playing the mod.
+- The loading pictures of the game and its DLCs no longer appear while the mod is active.
+
 ### 29 December 2026: a look of its own
 
 - **"Kanzlei".** The panels, frames and buttons of the whole interface wear Prussian blue and brass, like the ministries of the 1920s. Events come in a folder with a ribbon in black, red and gold, and fine gold seams run across the political view.

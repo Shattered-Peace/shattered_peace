@@ -7,3 +7,4 @@ tags={
 }
 name="Shattered Peace"
 supported_version="1.20.*"
+replace_path="gfx/loadingscreens"

@@ -225,3 +225,18 @@ Event picture SP_shattered_germany
   Credit: Bundesarchiv, Bild 102-09903
   Date: April 1923
   Licence: CC BY-SA 3.0 de https://creativecommons.org/licenses/by-sa/3.0/de/deed.en
+
+LOADING SCREENS AND MAIN MENU
+
+The maps were drawn by a script from the map of the game. Four loading screens use historical pictures that
+are also listed above; all four are in the public domain:
+  load_6: Diskussion FRA Paulskirche.jpg (the Frankfurt Assembly, about 1848)
+  load_7: Frankfurter Fürstentag 1863 Theater.jpg (the Congress of Princes, 1863)
+  load_8: A v Werner - Kaiserproklamation am 18 Januar 1871 (3. Fassung 1885).jpg (Anton von Werner, 1885)
+  load_9: Bundesarchiv Bild 183-G1102-0003-001, Kiel, Novemberrevolution, Matrosenaufmarsch.jpg (Robert Sennecke, 1918)
+They were toned, and the golden cracks were added.
+
+LOGO
+
+The logo is set in Cinzel. Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel),
+SIL Open Font License 1.1. The font file itself is not part of the mod.

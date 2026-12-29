@@ -55,9 +55,13 @@ Every tree begins with one focus. It opens the shared branches, which stand side
 - **A look of its own.** The whole interface in Prussian blue and brass. It applies to every country, and it may clash with other mods that restyle the interface.
 - **Compatible neighbours.** The trees of Czechoslovakia, Denmark, France, the Netherlands, Romania, Switzerland, Turkey, the United Kingdom and Yugoslavia were adapted to a world without a German Reich.
 
+![The main menu](docs/main_menu.jpg)
+
+![The loading screens](docs/loading_screens.jpg)
+
 ![The interface in Prussian blue and brass](docs/interface.jpg)
 
-*Composed from the mod's own textures; the arrangement is only an illustration, not a screenshot.*
+*The menu and the interface are composed from the mod's own textures; the arrangement is only an illustration, not a screenshot.*
 
 ![Portraits](docs/portraits.jpg)
 
@@ -90,7 +94,10 @@ No DLC is required. Features that use a DLC have a fallback, for example researc
    name="Shattered Peace"
    path="mod/shattered_peace"
    supported_version="1.20.*"
+   replace_path="gfx/loadingscreens"
    ```
+
+   Without the last line everything works, but the loading pictures of the game appear among ours.
 3. Start the launcher, add **Shattered Peace** to your playset and start the game.
 
 Start a new game after an update that changes focus trees or the starting setup.
@@ -129,4 +136,4 @@ The mod is alternate history built on real people, movements and claims. Its fas
 
 ## Credits
 
-Sources, authors and licences of all historical photos and paintings are listed in [CREDITS.txt](CREDITS.txt). Pictures made from sources under CC BY-SA are shared under the same licence. The interface textures are restyled from those of the game. Hearts of Iron IV belongs to Paradox Interactive; this is an unofficial fan project.
+Sources, authors and licences of all historical photos and paintings are listed in [CREDITS.txt](CREDITS.txt). Pictures made from sources under CC BY-SA are shared under the same licence. The interface textures are restyled from those of the game. The logo is set in Cinzel by Natanael Gama (SIL Open Font License). Hearts of Iron IV belongs to Paradox Interactive; this is an unofficial fan project.
