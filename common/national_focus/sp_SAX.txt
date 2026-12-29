@@ -46,7 +46,7 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 100
 			country_event = { id = sp_sax.1 }
 			custom_effect_tooltip = sp_tree_opens_tt
 		}
@@ -86,7 +86,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_SAX_foreign_opens_tt
-			add_political_power = 25
+			add_political_power = 50
 			if = {
 				limit = { country_exists = CZE }
 				CZE = { add_opinion_modifier = { target = ROOT modifier = sp_old_ties } }
@@ -109,6 +109,7 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 10
 			custom_effect_tooltip = SP_SAX_saxon_army_tt
+			add_war_support = 0.05
 		}
 	}
 
@@ -145,7 +146,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SP_SAX_regime_change_rules_tt
-			add_political_power = 50
+			add_political_power = 100
 		}
 	}
 
@@ -615,7 +616,7 @@ focus_tree = {
 				add_to_variable = { sp_ref_cg = -0.05 }
 				sp_ensure_postwar_reforms = yes
 			}
-			add_stability = 0.03
+			add_stability = 0.05
 		}
 	}
 
@@ -1003,7 +1004,7 @@ focus_tree = {
 			factor = 3
 		}
 		completion_reward = {
-			add_political_power = 25
+			add_political_power = 50
 			custom_effect_tooltip = SP_SAX_meissen_tt
 			hidden_effect = {
 				add_to_variable = { sp_ref_trade = 0.05 }

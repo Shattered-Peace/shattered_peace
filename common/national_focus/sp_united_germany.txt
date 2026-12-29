@@ -68,7 +68,7 @@ focus_tree = {
 			}
 			else = {
 				custom_effect_tooltip = SP_jb_union_complete_tt
-				add_political_power = 50
+				add_political_power = 100
 			}
 		}
 	}
@@ -130,7 +130,7 @@ focus_tree = {
 			if = {
 				limit = { owns_state = 65 }
 				custom_effect_tooltip = SP_jb_leipzig_court_tt
-				add_political_power = 50
+				add_political_power = 100
 			}
 		}
 	}
@@ -212,7 +212,7 @@ focus_tree = {
 			factor = 4
 		}
 		completion_reward = {
-			add_stability = 0.03
+			add_stability = 0.05
 			if = {
 				limit = { has_country_flag = sp_unified_by_zollverein }
 				custom_effect_tooltip = SP_jb_anthem_federation_tt
@@ -268,7 +268,7 @@ focus_tree = {
 			}
 			else = {
 				custom_effect_tooltip = SP_jb_versailles_already_gone_tt
-				add_stability = 0.03
+				add_stability = 0.05
 			}
 		}
 	}
@@ -721,7 +721,7 @@ focus_tree = {
 			else_if = {
 				limit = { has_country_flag = sp_council_path_independent }
 				custom_effect_tooltip = SP_jb_berlin_line_tt
-				add_political_power = 50
+				add_political_power = 100
 				if = {
 					limit = { country_exists = SOV }
 					SOV = { add_opinion_modifier = { target = ROOT modifier = sp_jb_berlin_line } }
@@ -1911,7 +1911,7 @@ focus_tree = {
 			else_if = {
 				limit = { has_country_flag = sp_jb_east_friendly }
 				custom_effect_tooltip = SP_jb_ukraine_shelved_tt
-				add_political_power = 50
+				add_political_power = 100
 			}
 			else = {
 				if = {
@@ -1953,7 +1953,7 @@ focus_tree = {
 			else_if = {
 				limit = { has_country_flag = sp_jb_east_friendly }
 				custom_effect_tooltip = SP_jb_ukraine_shelved_tt
-				add_political_power = 25
+				add_political_power = 50
 			}
 			else = {
 				if = {
@@ -2031,7 +2031,7 @@ focus_tree = {
 			if = {
 				limit = { has_global_flag = sp_seed_mitteleuropa }
 				custom_effect_tooltip = SP_jb_mitteleuropa_seed_tt
-				add_political_power = 50
+				add_political_power = 100
 				reduce_focus_completion_cost = { focus = SP_jb_central_european_market cost = 35 }
 			}
 		}
@@ -2375,7 +2375,7 @@ focus_tree = {
 			else_if = {
 				limit = { has_country_flag = sp_unified_by_revolution }
 				custom_effect_tooltip = SP_jb_colonies_free_tt
-				add_stability = 0.03
+				add_stability = 0.05
 				set_country_flag = sp_jb_free_colonies
 				hidden_effect = {
 					every_state = {

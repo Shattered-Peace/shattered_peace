@@ -4,6 +4,14 @@ All notable changes to Shattered Peace. The newest come first.
 
 ## Unreleased (0.1.0)
 
+### 29 December 2026: rewards you can feel
+
+Measured against 54,000 focuses of the base game, Kaiserreich and The Road to 56.
+
+- **Stability starts lower:** between 45% in Silesia and 65% in Bavaria, depending on how settled a state is, instead of 75% everywhere. Most German states used to stand at 100% within two years, so more stability meant nothing.
+- **Larger rewards.** 30 focuses that gave 2 or 3% stability now give 5%. 23 focuses with 25 political power now give 50, and 28 with 50 give 100. Four shared focuses give 50 more. A state can now collect 450 to 650 political power from its tree instead of 125 to 225.
+- **War support** of 5% from the army focus of every state and from five focuses of the Military branch.
+
 ### 29 December 2026: promises kept, and advisers for every state
 
 - **"Unification Speed" does what it says.** On Slow and Fast the Call to Frankfurt needs 65 or 35 legitimacy instead of 50, the Constitutional Assembly sits for 16 or nine months instead of a year, and the focuses of the four roads take about a third longer or shorter. It holds for players too.

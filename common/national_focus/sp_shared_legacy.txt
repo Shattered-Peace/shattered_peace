@@ -23,7 +23,7 @@ shared_focus = {
 		factor = 2
 	}
 	completion_reward = {
-		add_stability = 0.03
+		add_stability = 0.05
 	}
 }
 
@@ -127,6 +127,7 @@ shared_focus = {
 		else = {
 			custom_effect_tooltip = sp_bankers_taken_tt
 		}
+		add_political_power = 50
 	}
 }
 
@@ -374,7 +375,7 @@ shared_focus = {
 	}
 	completion_reward = {
 		sp_halve_lost_generation = yes
-		add_stability = 0.03
+		add_stability = 0.05
 	}
 }
 
@@ -411,12 +412,13 @@ shared_focus = {
 		factor = 1
 	}
 	completion_reward = {
-		add_stability = 0.03
+		add_stability = 0.05
 		custom_effect_tooltip = sp_ref_construction_tt
 		hidden_effect = {
 			add_to_variable = { sp_ref_construction = 0.05 }
 			sp_ensure_postwar_reforms = yes
 		}
+		add_political_power = 50
 	}
 }
 
@@ -499,7 +501,7 @@ shared_focus = {
 				instant_build = yes
 			}
 		}
-		add_stability = 0.03
+		add_stability = 0.05
 	}
 }
 
@@ -612,6 +614,7 @@ shared_focus = {
 	}
 	completion_reward = {
 		country_event = { id = sp_ger.2 }
+		add_political_power = 50
 	}
 }
 

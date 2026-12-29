@@ -110,7 +110,6 @@ The content for the eleven states and for United Germany is in place. Still to c
 
 Known issues:
 
-- Stability starts high and soon reaches 100% in most German states.
 - `error.log` contains warnings about `recruit_character`. They are harmless.
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed and when.
