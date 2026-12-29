@@ -29,6 +29,7 @@ From a player's report: a decision called itself reunification, the focus tree d
 - Other countries learn what they can do about divided Germany, and united Germany has a page of its own.
 - The emblem in the top bar opens the window again. The game rule "Introduction" keeps it closed.
 - The King of Hanover is called Ernst August, as in his focuses, and Silesia's lands have their German names.
+- Hesse is a kingdom on the map too, as its story says, and its ruler is Philipp of Hesse. Mecklenburg's is Christian Ludwig.
 
 ### 29 December 2026: a first full check inside the running game
 
