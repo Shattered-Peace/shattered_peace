@@ -95,9 +95,9 @@ set_variable = { sp_state_order = 9 }
 
 # Particularism and Unity (stage 2, part 4: RANCANGAN.md 7.2). The variable mirrors the balance.
 set_power_balance = {
-	id = sp_unity_balance
-	left_side = sp_particularism_side
-	right_side = sp_unity_side
+	id = sp_unity_balance_MEK
+	left_side = sp_particularism_side_MEK
+	right_side = sp_unity_side_MEK
 	set_value = 0
 }
 set_variable = { sp_unity = 0 }

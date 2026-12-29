@@ -1,0 +1,284 @@
+# Shattered Peace: moves the bar of the state in scope, and only that one. Written by tools/build_balance.py, do not edit by hand.
+# Internal: called from sp_unity_effects.txt, together with the same change of the variable sp_unity.
+
+sp_unity_bar_unity_5 = {
+	if = {
+		limit = { tag = PRE has_power_balance = { id = sp_unity_balance_PRE } }
+		add_power_balance_value = { id = sp_unity_balance_PRE value = 0.05 }
+	}
+	else_if = {
+		limit = { tag = BAY has_power_balance = { id = sp_unity_balance_BAY } }
+		add_power_balance_value = { id = sp_unity_balance_BAY value = 0.05 }
+	}
+	else_if = {
+		limit = { tag = SAX has_power_balance = { id = sp_unity_balance_SAX } }
+		add_power_balance_value = { id = sp_unity_balance_SAX value = 0.05 }
+	}
+	else_if = {
+		limit = { tag = HAN has_power_balance = { id = sp_unity_balance_HAN } }
+		add_power_balance_value = { id = sp_unity_balance_HAN value = 0.05 }
+	}
+	else_if = {
+		limit = { tag = RHI has_power_balance = { id = sp_unity_balance_RHI } }
+		add_power_balance_value = { id = sp_unity_balance_RHI value = 0.05 }
+	}
+	else_if = {
+		limit = { tag = WUR has_power_balance = { id = sp_unity_balance_WUR } }
+		add_power_balance_value = { id = sp_unity_balance_WUR value = 0.05 }
+	}
+	else_if = {
+		limit = { tag = HES has_power_balance = { id = sp_unity_balance_HES } }
+		add_power_balance_value = { id = sp_unity_balance_HES value = 0.05 }
+	}
+	else_if = {
+		limit = { tag = THU has_power_balance = { id = sp_unity_balance_THU } }
+		add_power_balance_value = { id = sp_unity_balance_THU value = 0.05 }
+	}
+	else_if = {
+		limit = { tag = MEK has_power_balance = { id = sp_unity_balance_MEK } }
+		add_power_balance_value = { id = sp_unity_balance_MEK value = 0.05 }
+	}
+	else_if = {
+		limit = { tag = SIL has_power_balance = { id = sp_unity_balance_SIL } }
+		add_power_balance_value = { id = sp_unity_balance_SIL value = 0.05 }
+	}
+	else_if = {
+		limit = { tag = SHL has_power_balance = { id = sp_unity_balance_SHL } }
+		add_power_balance_value = { id = sp_unity_balance_SHL value = 0.05 }
+	}
+}
+
+sp_unity_bar_unity_10 = {
+	if = {
+		limit = { tag = PRE has_power_balance = { id = sp_unity_balance_PRE } }
+		add_power_balance_value = { id = sp_unity_balance_PRE value = 0.1 }
+	}
+	else_if = {
+		limit = { tag = BAY has_power_balance = { id = sp_unity_balance_BAY } }
+		add_power_balance_value = { id = sp_unity_balance_BAY value = 0.1 }
+	}
+	else_if = {
+		limit = { tag = SAX has_power_balance = { id = sp_unity_balance_SAX } }
+		add_power_balance_value = { id = sp_unity_balance_SAX value = 0.1 }
+	}
+	else_if = {
+		limit = { tag = HAN has_power_balance = { id = sp_unity_balance_HAN } }
+		add_power_balance_value = { id = sp_unity_balance_HAN value = 0.1 }
+	}
+	else_if = {
+		limit = { tag = RHI has_power_balance = { id = sp_unity_balance_RHI } }
+		add_power_balance_value = { id = sp_unity_balance_RHI value = 0.1 }
+	}
+	else_if = {
+		limit = { tag = WUR has_power_balance = { id = sp_unity_balance_WUR } }
+		add_power_balance_value = { id = sp_unity_balance_WUR value = 0.1 }
+	}
+	else_if = {
+		limit = { tag = HES has_power_balance = { id = sp_unity_balance_HES } }
+		add_power_balance_value = { id = sp_unity_balance_HES value = 0.1 }
+	}
+	else_if = {
+		limit = { tag = THU has_power_balance = { id = sp_unity_balance_THU } }
+		add_power_balance_value = { id = sp_unity_balance_THU value = 0.1 }
+	}
+	else_if = {
+		limit = { tag = MEK has_power_balance = { id = sp_unity_balance_MEK } }
+		add_power_balance_value = { id = sp_unity_balance_MEK value = 0.1 }
+	}
+	else_if = {
+		limit = { tag = SIL has_power_balance = { id = sp_unity_balance_SIL } }
+		add_power_balance_value = { id = sp_unity_balance_SIL value = 0.1 }
+	}
+	else_if = {
+		limit = { tag = SHL has_power_balance = { id = sp_unity_balance_SHL } }
+		add_power_balance_value = { id = sp_unity_balance_SHL value = 0.1 }
+	}
+}
+
+sp_unity_bar_unity_20 = {
+	if = {
+		limit = { tag = PRE has_power_balance = { id = sp_unity_balance_PRE } }
+		add_power_balance_value = { id = sp_unity_balance_PRE value = 0.2 }
+	}
+	else_if = {
+		limit = { tag = BAY has_power_balance = { id = sp_unity_balance_BAY } }
+		add_power_balance_value = { id = sp_unity_balance_BAY value = 0.2 }
+	}
+	else_if = {
+		limit = { tag = SAX has_power_balance = { id = sp_unity_balance_SAX } }
+		add_power_balance_value = { id = sp_unity_balance_SAX value = 0.2 }
+	}
+	else_if = {
+		limit = { tag = HAN has_power_balance = { id = sp_unity_balance_HAN } }
+		add_power_balance_value = { id = sp_unity_balance_HAN value = 0.2 }
+	}
+	else_if = {
+		limit = { tag = RHI has_power_balance = { id = sp_unity_balance_RHI } }
+		add_power_balance_value = { id = sp_unity_balance_RHI value = 0.2 }
+	}
+	else_if = {
+		limit = { tag = WUR has_power_balance = { id = sp_unity_balance_WUR } }
+		add_power_balance_value = { id = sp_unity_balance_WUR value = 0.2 }
+	}
+	else_if = {
+		limit = { tag = HES has_power_balance = { id = sp_unity_balance_HES } }
+		add_power_balance_value = { id = sp_unity_balance_HES value = 0.2 }
+	}
+	else_if = {
+		limit = { tag = THU has_power_balance = { id = sp_unity_balance_THU } }
+		add_power_balance_value = { id = sp_unity_balance_THU value = 0.2 }
+	}
+	else_if = {
+		limit = { tag = MEK has_power_balance = { id = sp_unity_balance_MEK } }
+		add_power_balance_value = { id = sp_unity_balance_MEK value = 0.2 }
+	}
+	else_if = {
+		limit = { tag = SIL has_power_balance = { id = sp_unity_balance_SIL } }
+		add_power_balance_value = { id = sp_unity_balance_SIL value = 0.2 }
+	}
+	else_if = {
+		limit = { tag = SHL has_power_balance = { id = sp_unity_balance_SHL } }
+		add_power_balance_value = { id = sp_unity_balance_SHL value = 0.2 }
+	}
+}
+
+sp_unity_bar_particularism_10 = {
+	if = {
+		limit = { tag = PRE has_power_balance = { id = sp_unity_balance_PRE } }
+		add_power_balance_value = { id = sp_unity_balance_PRE value = -0.1 }
+	}
+	else_if = {
+		limit = { tag = BAY has_power_balance = { id = sp_unity_balance_BAY } }
+		add_power_balance_value = { id = sp_unity_balance_BAY value = -0.1 }
+	}
+	else_if = {
+		limit = { tag = SAX has_power_balance = { id = sp_unity_balance_SAX } }
+		add_power_balance_value = { id = sp_unity_balance_SAX value = -0.1 }
+	}
+	else_if = {
+		limit = { tag = HAN has_power_balance = { id = sp_unity_balance_HAN } }
+		add_power_balance_value = { id = sp_unity_balance_HAN value = -0.1 }
+	}
+	else_if = {
+		limit = { tag = RHI has_power_balance = { id = sp_unity_balance_RHI } }
+		add_power_balance_value = { id = sp_unity_balance_RHI value = -0.1 }
+	}
+	else_if = {
+		limit = { tag = WUR has_power_balance = { id = sp_unity_balance_WUR } }
+		add_power_balance_value = { id = sp_unity_balance_WUR value = -0.1 }
+	}
+	else_if = {
+		limit = { tag = HES has_power_balance = { id = sp_unity_balance_HES } }
+		add_power_balance_value = { id = sp_unity_balance_HES value = -0.1 }
+	}
+	else_if = {
+		limit = { tag = THU has_power_balance = { id = sp_unity_balance_THU } }
+		add_power_balance_value = { id = sp_unity_balance_THU value = -0.1 }
+	}
+	else_if = {
+		limit = { tag = MEK has_power_balance = { id = sp_unity_balance_MEK } }
+		add_power_balance_value = { id = sp_unity_balance_MEK value = -0.1 }
+	}
+	else_if = {
+		limit = { tag = SIL has_power_balance = { id = sp_unity_balance_SIL } }
+		add_power_balance_value = { id = sp_unity_balance_SIL value = -0.1 }
+	}
+	else_if = {
+		limit = { tag = SHL has_power_balance = { id = sp_unity_balance_SHL } }
+		add_power_balance_value = { id = sp_unity_balance_SHL value = -0.1 }
+	}
+}
+
+sp_unity_bar_particularism_20 = {
+	if = {
+		limit = { tag = PRE has_power_balance = { id = sp_unity_balance_PRE } }
+		add_power_balance_value = { id = sp_unity_balance_PRE value = -0.2 }
+	}
+	else_if = {
+		limit = { tag = BAY has_power_balance = { id = sp_unity_balance_BAY } }
+		add_power_balance_value = { id = sp_unity_balance_BAY value = -0.2 }
+	}
+	else_if = {
+		limit = { tag = SAX has_power_balance = { id = sp_unity_balance_SAX } }
+		add_power_balance_value = { id = sp_unity_balance_SAX value = -0.2 }
+	}
+	else_if = {
+		limit = { tag = HAN has_power_balance = { id = sp_unity_balance_HAN } }
+		add_power_balance_value = { id = sp_unity_balance_HAN value = -0.2 }
+	}
+	else_if = {
+		limit = { tag = RHI has_power_balance = { id = sp_unity_balance_RHI } }
+		add_power_balance_value = { id = sp_unity_balance_RHI value = -0.2 }
+	}
+	else_if = {
+		limit = { tag = WUR has_power_balance = { id = sp_unity_balance_WUR } }
+		add_power_balance_value = { id = sp_unity_balance_WUR value = -0.2 }
+	}
+	else_if = {
+		limit = { tag = HES has_power_balance = { id = sp_unity_balance_HES } }
+		add_power_balance_value = { id = sp_unity_balance_HES value = -0.2 }
+	}
+	else_if = {
+		limit = { tag = THU has_power_balance = { id = sp_unity_balance_THU } }
+		add_power_balance_value = { id = sp_unity_balance_THU value = -0.2 }
+	}
+	else_if = {
+		limit = { tag = MEK has_power_balance = { id = sp_unity_balance_MEK } }
+		add_power_balance_value = { id = sp_unity_balance_MEK value = -0.2 }
+	}
+	else_if = {
+		limit = { tag = SIL has_power_balance = { id = sp_unity_balance_SIL } }
+		add_power_balance_value = { id = sp_unity_balance_SIL value = -0.2 }
+	}
+	else_if = {
+		limit = { tag = SHL has_power_balance = { id = sp_unity_balance_SHL } }
+		add_power_balance_value = { id = sp_unity_balance_SHL value = -0.2 }
+	}
+}
+
+sp_unity_bar_particularism_full = {
+	if = {
+		limit = { tag = PRE has_power_balance = { id = sp_unity_balance_PRE } }
+		add_power_balance_value = { id = sp_unity_balance_PRE value = -2 }
+	}
+	else_if = {
+		limit = { tag = BAY has_power_balance = { id = sp_unity_balance_BAY } }
+		add_power_balance_value = { id = sp_unity_balance_BAY value = -2 }
+	}
+	else_if = {
+		limit = { tag = SAX has_power_balance = { id = sp_unity_balance_SAX } }
+		add_power_balance_value = { id = sp_unity_balance_SAX value = -2 }
+	}
+	else_if = {
+		limit = { tag = HAN has_power_balance = { id = sp_unity_balance_HAN } }
+		add_power_balance_value = { id = sp_unity_balance_HAN value = -2 }
+	}
+	else_if = {
+		limit = { tag = RHI has_power_balance = { id = sp_unity_balance_RHI } }
+		add_power_balance_value = { id = sp_unity_balance_RHI value = -2 }
+	}
+	else_if = {
+		limit = { tag = WUR has_power_balance = { id = sp_unity_balance_WUR } }
+		add_power_balance_value = { id = sp_unity_balance_WUR value = -2 }
+	}
+	else_if = {
+		limit = { tag = HES has_power_balance = { id = sp_unity_balance_HES } }
+		add_power_balance_value = { id = sp_unity_balance_HES value = -2 }
+	}
+	else_if = {
+		limit = { tag = THU has_power_balance = { id = sp_unity_balance_THU } }
+		add_power_balance_value = { id = sp_unity_balance_THU value = -2 }
+	}
+	else_if = {
+		limit = { tag = MEK has_power_balance = { id = sp_unity_balance_MEK } }
+		add_power_balance_value = { id = sp_unity_balance_MEK value = -2 }
+	}
+	else_if = {
+		limit = { tag = SIL has_power_balance = { id = sp_unity_balance_SIL } }
+		add_power_balance_value = { id = sp_unity_balance_SIL value = -2 }
+	}
+	else_if = {
+		limit = { tag = SHL has_power_balance = { id = sp_unity_balance_SHL } }
+		add_power_balance_value = { id = sp_unity_balance_SHL value = -2 }
+	}
+}

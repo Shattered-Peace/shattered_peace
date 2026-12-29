@@ -1,0 +1,50 @@
+# Shattered Peace: has this state its own bar of Particularism and Unity? Written by tools/build_balance.py, do not edit by hand.
+# Without By Blood Alone, and on the new side of a civil war, there is none: the dynamic modifier sp_unity_fallback stands in.
+sp_has_unity_bar = {
+	OR = {
+		AND = {
+			tag = PRE
+			has_power_balance = { id = sp_unity_balance_PRE }
+		}
+		AND = {
+			tag = BAY
+			has_power_balance = { id = sp_unity_balance_BAY }
+		}
+		AND = {
+			tag = SAX
+			has_power_balance = { id = sp_unity_balance_SAX }
+		}
+		AND = {
+			tag = HAN
+			has_power_balance = { id = sp_unity_balance_HAN }
+		}
+		AND = {
+			tag = RHI
+			has_power_balance = { id = sp_unity_balance_RHI }
+		}
+		AND = {
+			tag = WUR
+			has_power_balance = { id = sp_unity_balance_WUR }
+		}
+		AND = {
+			tag = HES
+			has_power_balance = { id = sp_unity_balance_HES }
+		}
+		AND = {
+			tag = THU
+			has_power_balance = { id = sp_unity_balance_THU }
+		}
+		AND = {
+			tag = MEK
+			has_power_balance = { id = sp_unity_balance_MEK }
+		}
+		AND = {
+			tag = SIL
+			has_power_balance = { id = sp_unity_balance_SIL }
+		}
+		AND = {
+			tag = SHL
+			has_power_balance = { id = sp_unity_balance_SHL }
+		}
+	}
+}

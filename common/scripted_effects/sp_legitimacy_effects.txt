@@ -97,12 +97,6 @@ sp_init_new_german_state = {
 	set_variable = { sp_legitimacy = 15 }
 	set_variable = { sp_state_order = 12 }
 	set_variable = { sp_legitimacy_rank = 12 }
-	set_power_balance = {
-		id = sp_unity_balance
-		left_side = sp_particularism_side
-		right_side = sp_unity_side
-		set_value = 0
-	}
-	set_variable = { sp_unity = 0 }
+	set_variable = { sp_unity = 0 }			# no bar of its own: the game has one per id, and that one belongs to the old side
 	sp_start_unity_balance = yes
 }

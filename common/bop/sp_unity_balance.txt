@@ -1,20 +1,18 @@
-# Shattered Peace: Particularism and Unity (stage 2, part 4: RANCANGAN.md 7.2).
+# Shattered Peace: Particularism and Unity (RANCANGAN.md 7.2 and 27.6). Written by tools/build_balance.py, do not edit by hand.
 # Left (negative) is Particularism: the state is calm, but unification is held back.
 # Right (positive) is Unity: unification focuses open, but the local elites grow restless.
 #
-# Never change this balance directly: use the effects in common/scripted_effects/sp_unity_effects.txt,
-# which keep the variable sp_unity in step with it. The variable is what focuses and decisions check,
-# and what the "German Question" panel shows, so the mechanic also works where this balance is missing.
-# If you change a range here, change sp_update_unity_fallback to match.
+# One balance per state, because the game keeps only one value for every id. No decision_category: the game would show
+# the decisions of that category only in the window of the balance, and hide them from the list of decisions.
+# Never move a balance directly: use common/scripted_effects/sp_unity_effects.txt, which keeps the variable sp_unity in step.
 
-sp_unity_balance = {
+sp_unity_balance_PRE = {
 	initial_value = 0
-	left_side = sp_particularism_side
-	right_side = sp_unity_side
-	decision_category = sp_german_question
+	left_side = sp_particularism_side_PRE
+	right_side = sp_unity_side_PRE
 
 	range = {
-		id = sp_unity_balanced_range
+		id = sp_unity_balanced_range_PRE
 		min = -0.1
 		max = 0.1
 		modifier = {
@@ -23,10 +21,10 @@ sp_unity_balance = {
 	}
 
 	side = {
-		id = sp_particularism_side
+		id = sp_particularism_side_PRE
 		icon = GFX_SP_bop_particularism_side
 		range = {
-			id = sp_particularism_low_range
+			id = sp_particularism_low_range_PRE
 			min = -0.4
 			max = -0.1
 			modifier = {
@@ -34,7 +32,7 @@ sp_unity_balance = {
 			}
 		}
 		range = {
-			id = sp_particularism_medium_range
+			id = sp_particularism_medium_range_PRE
 			min = -0.7
 			max = -0.4
 			modifier = {
@@ -42,7 +40,7 @@ sp_unity_balance = {
 			}
 		}
 		range = {
-			id = sp_particularism_high_range
+			id = sp_particularism_high_range_PRE
 			min = -1
 			max = -0.7
 			modifier = {
@@ -52,10 +50,10 @@ sp_unity_balance = {
 	}
 
 	side = {
-		id = sp_unity_side
+		id = sp_unity_side_PRE
 		icon = GFX_SP_bop_unity_side
 		range = {
-			id = sp_unity_low_range
+			id = sp_unity_low_range_PRE
 			min = 0.1
 			max = 0.4
 			modifier = {
@@ -63,7 +61,7 @@ sp_unity_balance = {
 			}
 		}
 		range = {
-			id = sp_unity_medium_range
+			id = sp_unity_medium_range_PRE
 			min = 0.4
 			max = 0.7
 			modifier = {
@@ -71,7 +69,737 @@ sp_unity_balance = {
 			}
 		}
 		range = {
-			id = sp_unity_high_range
+			id = sp_unity_high_range_PRE
+			min = 0.7
+			max = 1
+			modifier = {
+				stability_factor = -0.06
+			}
+		}
+	}
+}
+
+sp_unity_balance_BAY = {
+	initial_value = 0
+	left_side = sp_particularism_side_BAY
+	right_side = sp_unity_side_BAY
+
+	range = {
+		id = sp_unity_balanced_range_BAY
+		min = -0.1
+		max = 0.1
+		modifier = {
+			stability_factor = 0
+		}
+	}
+
+	side = {
+		id = sp_particularism_side_BAY
+		icon = GFX_SP_bop_particularism_side
+		range = {
+			id = sp_particularism_low_range_BAY
+			min = -0.4
+			max = -0.1
+			modifier = {
+				stability_factor = 0.03
+			}
+		}
+		range = {
+			id = sp_particularism_medium_range_BAY
+			min = -0.7
+			max = -0.4
+			modifier = {
+				stability_factor = 0.06
+			}
+		}
+		range = {
+			id = sp_particularism_high_range_BAY
+			min = -1
+			max = -0.7
+			modifier = {
+				stability_factor = 0.1
+			}
+		}
+	}
+
+	side = {
+		id = sp_unity_side_BAY
+		icon = GFX_SP_bop_unity_side
+		range = {
+			id = sp_unity_low_range_BAY
+			min = 0.1
+			max = 0.4
+			modifier = {
+				stability_factor = -0.02
+			}
+		}
+		range = {
+			id = sp_unity_medium_range_BAY
+			min = 0.4
+			max = 0.7
+			modifier = {
+				stability_factor = -0.04
+			}
+		}
+		range = {
+			id = sp_unity_high_range_BAY
+			min = 0.7
+			max = 1
+			modifier = {
+				stability_factor = -0.06
+			}
+		}
+	}
+}
+
+sp_unity_balance_SAX = {
+	initial_value = 0
+	left_side = sp_particularism_side_SAX
+	right_side = sp_unity_side_SAX
+
+	range = {
+		id = sp_unity_balanced_range_SAX
+		min = -0.1
+		max = 0.1
+		modifier = {
+			stability_factor = 0
+		}
+	}
+
+	side = {
+		id = sp_particularism_side_SAX
+		icon = GFX_SP_bop_particularism_side
+		range = {
+			id = sp_particularism_low_range_SAX
+			min = -0.4
+			max = -0.1
+			modifier = {
+				stability_factor = 0.03
+			}
+		}
+		range = {
+			id = sp_particularism_medium_range_SAX
+			min = -0.7
+			max = -0.4
+			modifier = {
+				stability_factor = 0.06
+			}
+		}
+		range = {
+			id = sp_particularism_high_range_SAX
+			min = -1
+			max = -0.7
+			modifier = {
+				stability_factor = 0.1
+			}
+		}
+	}
+
+	side = {
+		id = sp_unity_side_SAX
+		icon = GFX_SP_bop_unity_side
+		range = {
+			id = sp_unity_low_range_SAX
+			min = 0.1
+			max = 0.4
+			modifier = {
+				stability_factor = -0.02
+			}
+		}
+		range = {
+			id = sp_unity_medium_range_SAX
+			min = 0.4
+			max = 0.7
+			modifier = {
+				stability_factor = -0.04
+			}
+		}
+		range = {
+			id = sp_unity_high_range_SAX
+			min = 0.7
+			max = 1
+			modifier = {
+				stability_factor = -0.06
+			}
+		}
+	}
+}
+
+sp_unity_balance_HAN = {
+	initial_value = 0
+	left_side = sp_particularism_side_HAN
+	right_side = sp_unity_side_HAN
+
+	range = {
+		id = sp_unity_balanced_range_HAN
+		min = -0.1
+		max = 0.1
+		modifier = {
+			stability_factor = 0
+		}
+	}
+
+	side = {
+		id = sp_particularism_side_HAN
+		icon = GFX_SP_bop_particularism_side
+		range = {
+			id = sp_particularism_low_range_HAN
+			min = -0.4
+			max = -0.1
+			modifier = {
+				stability_factor = 0.03
+			}
+		}
+		range = {
+			id = sp_particularism_medium_range_HAN
+			min = -0.7
+			max = -0.4
+			modifier = {
+				stability_factor = 0.06
+			}
+		}
+		range = {
+			id = sp_particularism_high_range_HAN
+			min = -1
+			max = -0.7
+			modifier = {
+				stability_factor = 0.1
+			}
+		}
+	}
+
+	side = {
+		id = sp_unity_side_HAN
+		icon = GFX_SP_bop_unity_side
+		range = {
+			id = sp_unity_low_range_HAN
+			min = 0.1
+			max = 0.4
+			modifier = {
+				stability_factor = -0.02
+			}
+		}
+		range = {
+			id = sp_unity_medium_range_HAN
+			min = 0.4
+			max = 0.7
+			modifier = {
+				stability_factor = -0.04
+			}
+		}
+		range = {
+			id = sp_unity_high_range_HAN
+			min = 0.7
+			max = 1
+			modifier = {
+				stability_factor = -0.06
+			}
+		}
+	}
+}
+
+sp_unity_balance_RHI = {
+	initial_value = 0
+	left_side = sp_particularism_side_RHI
+	right_side = sp_unity_side_RHI
+
+	range = {
+		id = sp_unity_balanced_range_RHI
+		min = -0.1
+		max = 0.1
+		modifier = {
+			stability_factor = 0
+		}
+	}
+
+	side = {
+		id = sp_particularism_side_RHI
+		icon = GFX_SP_bop_particularism_side
+		range = {
+			id = sp_particularism_low_range_RHI
+			min = -0.4
+			max = -0.1
+			modifier = {
+				stability_factor = 0.03
+			}
+		}
+		range = {
+			id = sp_particularism_medium_range_RHI
+			min = -0.7
+			max = -0.4
+			modifier = {
+				stability_factor = 0.06
+			}
+		}
+		range = {
+			id = sp_particularism_high_range_RHI
+			min = -1
+			max = -0.7
+			modifier = {
+				stability_factor = 0.1
+			}
+		}
+	}
+
+	side = {
+		id = sp_unity_side_RHI
+		icon = GFX_SP_bop_unity_side
+		range = {
+			id = sp_unity_low_range_RHI
+			min = 0.1
+			max = 0.4
+			modifier = {
+				stability_factor = -0.02
+			}
+		}
+		range = {
+			id = sp_unity_medium_range_RHI
+			min = 0.4
+			max = 0.7
+			modifier = {
+				stability_factor = -0.04
+			}
+		}
+		range = {
+			id = sp_unity_high_range_RHI
+			min = 0.7
+			max = 1
+			modifier = {
+				stability_factor = -0.06
+			}
+		}
+	}
+}
+
+sp_unity_balance_WUR = {
+	initial_value = 0
+	left_side = sp_particularism_side_WUR
+	right_side = sp_unity_side_WUR
+
+	range = {
+		id = sp_unity_balanced_range_WUR
+		min = -0.1
+		max = 0.1
+		modifier = {
+			stability_factor = 0
+		}
+	}
+
+	side = {
+		id = sp_particularism_side_WUR
+		icon = GFX_SP_bop_particularism_side
+		range = {
+			id = sp_particularism_low_range_WUR
+			min = -0.4
+			max = -0.1
+			modifier = {
+				stability_factor = 0.03
+			}
+		}
+		range = {
+			id = sp_particularism_medium_range_WUR
+			min = -0.7
+			max = -0.4
+			modifier = {
+				stability_factor = 0.06
+			}
+		}
+		range = {
+			id = sp_particularism_high_range_WUR
+			min = -1
+			max = -0.7
+			modifier = {
+				stability_factor = 0.1
+			}
+		}
+	}
+
+	side = {
+		id = sp_unity_side_WUR
+		icon = GFX_SP_bop_unity_side
+		range = {
+			id = sp_unity_low_range_WUR
+			min = 0.1
+			max = 0.4
+			modifier = {
+				stability_factor = -0.02
+			}
+		}
+		range = {
+			id = sp_unity_medium_range_WUR
+			min = 0.4
+			max = 0.7
+			modifier = {
+				stability_factor = -0.04
+			}
+		}
+		range = {
+			id = sp_unity_high_range_WUR
+			min = 0.7
+			max = 1
+			modifier = {
+				stability_factor = -0.06
+			}
+		}
+	}
+}
+
+sp_unity_balance_HES = {
+	initial_value = 0
+	left_side = sp_particularism_side_HES
+	right_side = sp_unity_side_HES
+
+	range = {
+		id = sp_unity_balanced_range_HES
+		min = -0.1
+		max = 0.1
+		modifier = {
+			stability_factor = 0
+		}
+	}
+
+	side = {
+		id = sp_particularism_side_HES
+		icon = GFX_SP_bop_particularism_side
+		range = {
+			id = sp_particularism_low_range_HES
+			min = -0.4
+			max = -0.1
+			modifier = {
+				stability_factor = 0.03
+			}
+		}
+		range = {
+			id = sp_particularism_medium_range_HES
+			min = -0.7
+			max = -0.4
+			modifier = {
+				stability_factor = 0.06
+			}
+		}
+		range = {
+			id = sp_particularism_high_range_HES
+			min = -1
+			max = -0.7
+			modifier = {
+				stability_factor = 0.1
+			}
+		}
+	}
+
+	side = {
+		id = sp_unity_side_HES
+		icon = GFX_SP_bop_unity_side
+		range = {
+			id = sp_unity_low_range_HES
+			min = 0.1
+			max = 0.4
+			modifier = {
+				stability_factor = -0.02
+			}
+		}
+		range = {
+			id = sp_unity_medium_range_HES
+			min = 0.4
+			max = 0.7
+			modifier = {
+				stability_factor = -0.04
+			}
+		}
+		range = {
+			id = sp_unity_high_range_HES
+			min = 0.7
+			max = 1
+			modifier = {
+				stability_factor = -0.06
+			}
+		}
+	}
+}
+
+sp_unity_balance_THU = {
+	initial_value = 0
+	left_side = sp_particularism_side_THU
+	right_side = sp_unity_side_THU
+
+	range = {
+		id = sp_unity_balanced_range_THU
+		min = -0.1
+		max = 0.1
+		modifier = {
+			stability_factor = 0
+		}
+	}
+
+	side = {
+		id = sp_particularism_side_THU
+		icon = GFX_SP_bop_particularism_side
+		range = {
+			id = sp_particularism_low_range_THU
+			min = -0.4
+			max = -0.1
+			modifier = {
+				stability_factor = 0.03
+			}
+		}
+		range = {
+			id = sp_particularism_medium_range_THU
+			min = -0.7
+			max = -0.4
+			modifier = {
+				stability_factor = 0.06
+			}
+		}
+		range = {
+			id = sp_particularism_high_range_THU
+			min = -1
+			max = -0.7
+			modifier = {
+				stability_factor = 0.1
+			}
+		}
+	}
+
+	side = {
+		id = sp_unity_side_THU
+		icon = GFX_SP_bop_unity_side
+		range = {
+			id = sp_unity_low_range_THU
+			min = 0.1
+			max = 0.4
+			modifier = {
+				stability_factor = -0.02
+			}
+		}
+		range = {
+			id = sp_unity_medium_range_THU
+			min = 0.4
+			max = 0.7
+			modifier = {
+				stability_factor = -0.04
+			}
+		}
+		range = {
+			id = sp_unity_high_range_THU
+			min = 0.7
+			max = 1
+			modifier = {
+				stability_factor = -0.06
+			}
+		}
+	}
+}
+
+sp_unity_balance_MEK = {
+	initial_value = 0
+	left_side = sp_particularism_side_MEK
+	right_side = sp_unity_side_MEK
+
+	range = {
+		id = sp_unity_balanced_range_MEK
+		min = -0.1
+		max = 0.1
+		modifier = {
+			stability_factor = 0
+		}
+	}
+
+	side = {
+		id = sp_particularism_side_MEK
+		icon = GFX_SP_bop_particularism_side
+		range = {
+			id = sp_particularism_low_range_MEK
+			min = -0.4
+			max = -0.1
+			modifier = {
+				stability_factor = 0.03
+			}
+		}
+		range = {
+			id = sp_particularism_medium_range_MEK
+			min = -0.7
+			max = -0.4
+			modifier = {
+				stability_factor = 0.06
+			}
+		}
+		range = {
+			id = sp_particularism_high_range_MEK
+			min = -1
+			max = -0.7
+			modifier = {
+				stability_factor = 0.1
+			}
+		}
+	}
+
+	side = {
+		id = sp_unity_side_MEK
+		icon = GFX_SP_bop_unity_side
+		range = {
+			id = sp_unity_low_range_MEK
+			min = 0.1
+			max = 0.4
+			modifier = {
+				stability_factor = -0.02
+			}
+		}
+		range = {
+			id = sp_unity_medium_range_MEK
+			min = 0.4
+			max = 0.7
+			modifier = {
+				stability_factor = -0.04
+			}
+		}
+		range = {
+			id = sp_unity_high_range_MEK
+			min = 0.7
+			max = 1
+			modifier = {
+				stability_factor = -0.06
+			}
+		}
+	}
+}
+
+sp_unity_balance_SIL = {
+	initial_value = 0
+	left_side = sp_particularism_side_SIL
+	right_side = sp_unity_side_SIL
+
+	range = {
+		id = sp_unity_balanced_range_SIL
+		min = -0.1
+		max = 0.1
+		modifier = {
+			stability_factor = 0
+		}
+	}
+
+	side = {
+		id = sp_particularism_side_SIL
+		icon = GFX_SP_bop_particularism_side
+		range = {
+			id = sp_particularism_low_range_SIL
+			min = -0.4
+			max = -0.1
+			modifier = {
+				stability_factor = 0.03
+			}
+		}
+		range = {
+			id = sp_particularism_medium_range_SIL
+			min = -0.7
+			max = -0.4
+			modifier = {
+				stability_factor = 0.06
+			}
+		}
+		range = {
+			id = sp_particularism_high_range_SIL
+			min = -1
+			max = -0.7
+			modifier = {
+				stability_factor = 0.1
+			}
+		}
+	}
+
+	side = {
+		id = sp_unity_side_SIL
+		icon = GFX_SP_bop_unity_side
+		range = {
+			id = sp_unity_low_range_SIL
+			min = 0.1
+			max = 0.4
+			modifier = {
+				stability_factor = -0.02
+			}
+		}
+		range = {
+			id = sp_unity_medium_range_SIL
+			min = 0.4
+			max = 0.7
+			modifier = {
+				stability_factor = -0.04
+			}
+		}
+		range = {
+			id = sp_unity_high_range_SIL
+			min = 0.7
+			max = 1
+			modifier = {
+				stability_factor = -0.06
+			}
+		}
+	}
+}
+
+sp_unity_balance_SHL = {
+	initial_value = 0
+	left_side = sp_particularism_side_SHL
+	right_side = sp_unity_side_SHL
+
+	range = {
+		id = sp_unity_balanced_range_SHL
+		min = -0.1
+		max = 0.1
+		modifier = {
+			stability_factor = 0
+		}
+	}
+
+	side = {
+		id = sp_particularism_side_SHL
+		icon = GFX_SP_bop_particularism_side
+		range = {
+			id = sp_particularism_low_range_SHL
+			min = -0.4
+			max = -0.1
+			modifier = {
+				stability_factor = 0.03
+			}
+		}
+		range = {
+			id = sp_particularism_medium_range_SHL
+			min = -0.7
+			max = -0.4
+			modifier = {
+				stability_factor = 0.06
+			}
+		}
+		range = {
+			id = sp_particularism_high_range_SHL
+			min = -1
+			max = -0.7
+			modifier = {
+				stability_factor = 0.1
+			}
+		}
+	}
+
+	side = {
+		id = sp_unity_side_SHL
+		icon = GFX_SP_bop_unity_side
+		range = {
+			id = sp_unity_low_range_SHL
+			min = 0.1
+			max = 0.4
+			modifier = {
+				stability_factor = -0.02
+			}
+		}
+		range = {
+			id = sp_unity_medium_range_SHL
+			min = 0.4
+			max = 0.7
+			modifier = {
+				stability_factor = -0.04
+			}
+		}
+		range = {
+			id = sp_unity_high_range_SHL
 			min = 0.7
 			max = 1
 			modifier = {
