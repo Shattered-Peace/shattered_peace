@@ -23,34 +23,39 @@ sp_pre_kaiser_returns = {
 sp_pre_on_startup = {
 	if = {
 		limit = { is_ai = yes }
-		random_list = {
-			60 = {
-				set_country_flag = sp_ai_path_monarchy
-			}
-			20 = {
-				modifier = {
-					factor = 2
-					has_game_rule = { rule = sp_german_ai_behavior option = AGGRESSIVE }
-				}
-				modifier = {
-					factor = 0.25
-					has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
-				}
-				set_country_flag = sp_ai_path_fascism
-			}
-			15 = {
-				modifier = {
-					factor = 2
-					has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
-				}
-				set_country_flag = sp_ai_path_democracy
-			}
-			5 = {
-				set_country_flag = sp_ai_path_communism
-			}
-		}
+		sp_pre_choose_ai_path = yes
 	}
 	country_event = { id = sp_pre.104 days = 227 }		# 16 August 1936
 	country_event = { id = sp_pre.103 days = 1979 }		# 4 June 1941
 	country_event = { id = sp_pre.105 days = 2531 }		# 8 December 1942
+}
+
+# The draw itself. Also used when the AI takes over a state that a player had at the start (sp_ai_path_effects.txt).
+sp_pre_choose_ai_path = {
+	random_list = {
+		60 = {
+			set_country_flag = sp_ai_path_monarchy
+		}
+		20 = {
+			modifier = {
+				factor = 2
+				has_game_rule = { rule = sp_german_ai_behavior option = AGGRESSIVE }
+			}
+			modifier = {
+				factor = 0.25
+				has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+			}
+			set_country_flag = sp_ai_path_fascism
+		}
+		15 = {
+			modifier = {
+				factor = 2
+				has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+			}
+			set_country_flag = sp_ai_path_democracy
+		}
+		5 = {
+			set_country_flag = sp_ai_path_communism
+		}
+	}
 }

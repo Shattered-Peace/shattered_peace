@@ -1,0 +1,60 @@
+# Shattered Peace: a political path for an AI that has none. The paths are drawn on the first day, for the states the AI
+# plays then. When a player leaves a game or changes country, the AI stopped before the four branches of politics.
+# Country scope, from on_monthly.
+sp_ai_draw_missing_path = {
+	if = {
+		limit = {
+			is_ai = yes
+			NOT = { has_country_flag = sp_united_germany }
+			NOT = { has_country_flag = sp_regime_changed }
+			NOT = { has_country_flag = sp_ai_path_monarchy }
+			NOT = { has_country_flag = sp_ai_path_democracy }
+			NOT = { has_country_flag = sp_ai_path_fascism }
+			NOT = { has_country_flag = sp_ai_path_communism }
+		}
+		if = {
+			limit = { tag = PRE }
+			sp_pre_choose_ai_path = yes
+		}
+		else_if = {
+			limit = { tag = BAY }
+			sp_bay_choose_ai_path = yes
+		}
+		else_if = {
+			limit = { tag = SAX }
+			sp_sax_choose_ai_path = yes
+		}
+		else_if = {
+			limit = { tag = HAN }
+			sp_han_choose_ai_path = yes
+		}
+		else_if = {
+			limit = { tag = RHI }
+			sp_rhi_choose_ai_path = yes
+		}
+		else_if = {
+			limit = { tag = WUR }
+			sp_wur_choose_ai_path = yes
+		}
+		else_if = {
+			limit = { tag = HES }
+			sp_hes_choose_ai_path = yes
+		}
+		else_if = {
+			limit = { tag = THU }
+			sp_thu_choose_ai_path = yes
+		}
+		else_if = {
+			limit = { tag = MEK }
+			sp_mek_choose_ai_path = yes
+		}
+		else_if = {
+			limit = { tag = SIL }
+			sp_sil_choose_ai_path = yes
+		}
+		else_if = {
+			limit = { tag = SHL }
+			sp_shl_choose_ai_path = yes
+		}
+	}
+}

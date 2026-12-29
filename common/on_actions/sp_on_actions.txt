@@ -298,6 +298,10 @@ on_actions = {
 				limit = { has_dynamic_modifier = { modifier = sp_foreign_credit } }
 				sp_update_foreign_credit = yes
 			}
+			if = {									# an AI that took over from a player gets a political path
+				limit = { sp_is_german_fragment = yes }
+				sp_ai_draw_missing_path = yes
+			}
 			if = {									# 23.2: once a month, from one state: does every road have a leader?
 				limit = {
 					sp_is_german_fragment = yes

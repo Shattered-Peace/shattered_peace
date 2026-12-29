@@ -6,32 +6,37 @@
 sp_sil_on_startup = {
 	if = {
 		limit = { is_ai = yes }
-		random_list = {
-			40 = {
-				set_country_flag = sp_ai_path_democracy
-				set_country_flag = sp_ai_path_regional
+		sp_sil_choose_ai_path = yes
+	}
+}
+
+# The draw itself. Also used when the AI takes over a state that a player had at the start (sp_ai_path_effects.txt).
+sp_sil_choose_ai_path = {
+	random_list = {
+		40 = {
+			set_country_flag = sp_ai_path_democracy
+			set_country_flag = sp_ai_path_regional
+		}
+		25 = {
+			set_country_flag = sp_ai_path_democracy
+			set_country_flag = sp_ai_path_catholic
+		}
+		15 = {
+			set_country_flag = sp_ai_path_communism
+		}
+		12 = {
+			set_country_flag = sp_ai_path_monarchy
+		}
+		8 = {
+			modifier = {
+				factor = 2
+				has_game_rule = { rule = sp_german_ai_behavior option = AGGRESSIVE }
 			}
-			25 = {
-				set_country_flag = sp_ai_path_democracy
-				set_country_flag = sp_ai_path_catholic
+			modifier = {
+				factor = 0.25
+				has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
 			}
-			15 = {
-				set_country_flag = sp_ai_path_communism
-			}
-			12 = {
-				set_country_flag = sp_ai_path_monarchy
-			}
-			8 = {
-				modifier = {
-					factor = 2
-					has_game_rule = { rule = sp_german_ai_behavior option = AGGRESSIVE }
-				}
-				modifier = {
-					factor = 0.25
-					has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
-				}
-				set_country_flag = sp_ai_path_fascism
-			}
+			set_country_flag = sp_ai_path_fascism
 		}
 	}
 }

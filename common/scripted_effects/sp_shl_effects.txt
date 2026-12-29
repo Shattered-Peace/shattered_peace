@@ -7,22 +7,27 @@
 sp_shl_on_startup = {
 	if = {
 		limit = { is_ai = yes }
-		random_list = {
-			45 = {
-				set_country_flag = sp_ai_path_democracy
-				set_country_flag = sp_ai_path_kiel
-			}
-			35 = {
-				set_country_flag = sp_ai_path_democracy
-				set_country_flag = sp_ai_path_hamburg
-			}
-			20 = {
-				set_country_flag = sp_ai_path_communism
-			}
-		}
+		sp_shl_choose_ai_path = yes
 	}
 	country_event = { id = sp_shl.102 days = 215 }						# 4 August 1936: the regatta at Kiel
 	country_event = { id = sp_shl.101 days = 90 random_days = 700 }		# Black Flags, April 1936 to March 1938
+}
+
+# The draw itself. Also used when the AI takes over a state that a player had at the start (sp_ai_path_effects.txt).
+sp_shl_choose_ai_path = {
+	random_list = {
+		45 = {
+			set_country_flag = sp_ai_path_democracy
+			set_country_flag = sp_ai_path_kiel
+		}
+		35 = {
+			set_country_flag = sp_ai_path_democracy
+			set_country_flag = sp_ai_path_hamburg
+		}
+		20 = {
+			set_country_flag = sp_ai_path_communism
+		}
+	}
 }
 
 ##### Black Flags in Dithmarschen (sp_shl.3) #####

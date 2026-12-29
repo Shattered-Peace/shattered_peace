@@ -1,0 +1,14 @@
+﻿l_english:
+ # What a player reads where a condition names a flag (found with tools/audit_flags.py)
+ sp_constitutional_monarchy: "Is a constitutional monarchy"
+ sp_congress_in_session: "The Congress of Princes is in session"
+ sp_zollverein_member: "Is a member of the New Zollverein"
+ sp_sax_throne_open: "The succession in Saxony is still open"
+ sp_south_league_exists: "The South German League exists"
+ sp_south_league_leader: "Leads the South German League"
+ sp_joined_olympic_team: "Has joined the common German team for the Olympic Games"
+ sp_regency_opened_democracy: "The regency has agreed to a democratic constitution"
+ sp_danzig_plebiscite_failed: "The plebiscite in Danzig has failed"
+ sp_crown_decided: "The imperial crown has been decided"
+ sp_assembly_sitting: "The Constitutional Assembly is sitting"
+ sp_congress_cooldown: "The Congress of Princes has met only recently"

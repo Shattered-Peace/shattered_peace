@@ -129,6 +129,7 @@ sp_german_question = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
 				exists = yes
 				NOT = { tag = ROOT }
 				is_subject = no
@@ -160,6 +161,7 @@ sp_german_question = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
 				NOT = { tag = ROOT }
 				sp_zv_candidate = yes
 				has_country_flag = sp_refused_zollverein_once
@@ -192,6 +194,7 @@ sp_german_question = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
 				NOT = { tag = ROOT }
 				sp_zv_candidate = yes
 				sp_leans_unity = yes
@@ -218,6 +221,7 @@ sp_german_question = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
 				NOT = { tag = ROOT }
 				sp_zv_candidate = yes
 				check_variable = { sp_zv_refusals > 1 }
@@ -359,6 +363,7 @@ sp_german_question = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
 				NOT = { tag = ROOT }
 				sp_crown_free_monarchy = yes
 				NOT = { has_variable = sp_crown_backs }		# a house backs one prince only
@@ -387,6 +392,7 @@ sp_german_question = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
 				NOT = { tag = ROOT }
 				sp_crown_republic = yes
 				sp_crown_protectable = yes
@@ -420,6 +426,7 @@ sp_german_question = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
 				exists = yes
 				NOT = { tag = ROOT }
 				is_subject_of = ROOT
@@ -450,6 +457,7 @@ sp_german_question = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
 				NOT = { tag = ROOT }
 				sp_rv_can_lead = yes
 				NOT = { is_in_faction_with = ROOT }
@@ -478,6 +486,7 @@ sp_german_question = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
 				exists = yes
 				NOT = { tag = ROOT }
 				NOT = { has_government = communism }
@@ -516,6 +525,7 @@ sp_german_question = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
 				NOT = { tag = ROOT }
 				sp_rv_candidate = yes
 				communism > 0.29
@@ -548,6 +558,7 @@ sp_german_question = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
 				NOT = { tag = ROOT }
 				sp_rv_candidate = yes
 				communism > 0.19
@@ -579,6 +590,7 @@ sp_german_question = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
 				NOT = { tag = ROOT }
 				sp_rv_candidate = yes
 				communism > 0.29
@@ -655,6 +667,7 @@ sp_german_question = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
 				exists = yes
 				NOT = { tag = ROOT }
 				NOT = { has_war_with = ROOT }
@@ -698,6 +711,7 @@ sp_german_question = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
 				exists = yes
 				NOT = { tag = ROOT }
 				NOT = { has_war_with = ROOT }
@@ -784,6 +798,7 @@ sp_german_question = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
 				NOT = { tag = ROOT }
 				sp_db_target = yes
 				sp_db_neighbour = yes
@@ -825,6 +840,7 @@ sp_german_question = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				OR = { original_tag = WUR original_tag = HES original_tag = BAY original_tag = SAX original_tag = THU }	# targets_dynamic lets every country in, not only the list above
 				exists = yes
 				NOT = { tag = ROOT }
 				has_country_flag = sp_south_league_member
@@ -852,6 +868,7 @@ sp_german_question = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
 				exists = yes
 				NOT = { tag = ROOT }
 				sp_leads_a_road = yes

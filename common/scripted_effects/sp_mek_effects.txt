@@ -5,28 +5,33 @@
 sp_mek_on_startup = {
 	if = {
 		limit = { is_ai = yes }
-		random_list = {
-			55 = {
-				set_country_flag = sp_ai_path_monarchy
+		sp_mek_choose_ai_path = yes
+	}
+}
+
+# The draw itself. Also used when the AI takes over a state that a player had at the start (sp_ai_path_effects.txt).
+sp_mek_choose_ai_path = {
+	random_list = {
+		55 = {
+			set_country_flag = sp_ai_path_monarchy
+		}
+		25 = {
+			modifier = {
+				factor = 2
+				has_game_rule = { rule = sp_german_ai_behavior option = AGGRESSIVE }
 			}
-			25 = {
-				modifier = {
-					factor = 2
-					has_game_rule = { rule = sp_german_ai_behavior option = AGGRESSIVE }
-				}
-				modifier = {
-					factor = 0.25
-					has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
-				}
-				set_country_flag = sp_ai_path_fascism
+			modifier = {
+				factor = 0.25
+				has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
 			}
-			20 = {
-				modifier = {
-					factor = 1.5
-					has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
-				}
-				set_country_flag = sp_ai_path_democracy
+			set_country_flag = sp_ai_path_fascism
+		}
+		20 = {
+			modifier = {
+				factor = 1.5
+				has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
 			}
+			set_country_flag = sp_ai_path_democracy
 		}
 	}
 }

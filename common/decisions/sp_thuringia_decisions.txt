@@ -9,6 +9,7 @@ sp_thuringia = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
 				exists = yes
 				NOT = { tag = ROOT }
 				NOT = { has_war_with = ROOT }

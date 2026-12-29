@@ -67,6 +67,7 @@ sp_german_question = {
 		targets_dynamic = yes
 		target_trigger = {
 			FROM = {
+				OR = { original_tag = WUR original_tag = HES original_tag = AUS }	# targets_dynamic lets every country in, not only the list above
 				exists = yes
 				NOT = { tag = ROOT }
 				is_subject = no

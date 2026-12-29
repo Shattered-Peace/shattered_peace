@@ -23,22 +23,27 @@ sp_sax_on_startup = {
 	}
 	if = {
 		limit = { is_ai = yes }
-		random_list = {
-			45 = {
-				set_country_flag = sp_ai_path_communism
-			}
-			30 = {
-				modifier = {
-					factor = 1.5
-					has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
-				}
-				set_country_flag = sp_ai_path_democracy
-			}
-			25 = {
-				set_country_flag = sp_ai_path_monarchy
-			}
-		}
+		sp_sax_choose_ai_path = yes
 	}
 	country_event = { id = sp_sax.101 days = 1020 }		# 18 October 1938: 125 years since the Battle of Leipzig
 	country_event = { id = sp_sax.102 days = 2681 }		# 7 May 1943: King Georg drowns
+}
+
+# The draw itself. Also used when the AI takes over a state that a player had at the start (sp_ai_path_effects.txt).
+sp_sax_choose_ai_path = {
+	random_list = {
+		45 = {
+			set_country_flag = sp_ai_path_communism
+		}
+		30 = {
+			modifier = {
+				factor = 1.5
+				has_game_rule = { rule = sp_german_ai_behavior option = PEACEFUL }
+			}
+			set_country_flag = sp_ai_path_democracy
+		}
+		25 = {
+			set_country_flag = sp_ai_path_monarchy
+		}
+	}
 }
