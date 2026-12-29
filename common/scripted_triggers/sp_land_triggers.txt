@@ -1,0 +1,610 @@
+# Shattered Peace: the 24 lands of Germany (RANCANGAN.md 27.2). Written by tools/build_lands.py, do not edit by hand.
+
+# State scope: one of the lands the eleven German states held on 1 January 1936.
+sp_is_german_land = {
+	OR = {
+		state = 5
+		state = 42
+		state = 50
+		state = 51
+		state = 52
+		state = 53
+		state = 54
+		state = 55
+		state = 56
+		state = 57
+		state = 58
+		state = 59
+		state = 60
+		state = 61
+		state = 62
+		state = 63
+		state = 64
+		state = 65
+		state = 66
+		state = 67
+		state = 68
+		state = 763
+		state = 909
+		state = 978
+	}
+}
+
+# State scope: a foreign power took it. Nobody has to wait for such land; united Germany claims it instead.
+sp_land_lost_abroad = {
+	owner = { NOT = { sp_is_german_fragment = yes } }
+}
+
+# State scope, ROOT is the country: German land that is ours, but not yet a core.
+sp_land_to_integrate = {
+	sp_is_german_land = yes
+	is_fully_controlled_by = ROOT
+	is_owned_by = ROOT
+	NOT = { is_core_of = ROOT }
+}
+
+# State scope.
+sp_land_counts_for_zollverein = {
+	OR = {
+		sp_state_in_zollverein_union = yes
+		sp_land_lost_abroad = yes
+	}
+}
+sp_zollverein_holds_all_germany = {
+	custom_trigger_tooltip = {
+		tooltip = sp_all_germany_zollverein_tt
+		5 = { sp_land_counts_for_zollverein = yes }
+		42 = { sp_land_counts_for_zollverein = yes }
+		50 = { sp_land_counts_for_zollverein = yes }
+		51 = { sp_land_counts_for_zollverein = yes }
+		52 = { sp_land_counts_for_zollverein = yes }
+		53 = { sp_land_counts_for_zollverein = yes }
+		54 = { sp_land_counts_for_zollverein = yes }
+		55 = { sp_land_counts_for_zollverein = yes }
+		56 = { sp_land_counts_for_zollverein = yes }
+		57 = { sp_land_counts_for_zollverein = yes }
+		58 = { sp_land_counts_for_zollverein = yes }
+		59 = { sp_land_counts_for_zollverein = yes }
+		60 = { sp_land_counts_for_zollverein = yes }
+		61 = { sp_land_counts_for_zollverein = yes }
+		62 = { sp_land_counts_for_zollverein = yes }
+		63 = { sp_land_counts_for_zollverein = yes }
+		64 = { sp_land_counts_for_zollverein = yes }
+		65 = { sp_land_counts_for_zollverein = yes }
+		66 = { sp_land_counts_for_zollverein = yes }
+		67 = { sp_land_counts_for_zollverein = yes }
+		68 = { sp_land_counts_for_zollverein = yes }
+		763 = { sp_land_counts_for_zollverein = yes }
+		909 = { sp_land_counts_for_zollverein = yes }
+		978 = { sp_land_counts_for_zollverein = yes }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 5 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		5 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 42 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		42 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 50 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		50 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 51 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		51 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 52 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		52 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 53 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		53 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 54 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		54 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 55 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		55 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 56 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		56 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 57 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		57 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 58 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		58 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 59 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		59 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 60 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		60 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 61 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		61 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 62 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		62 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 63 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		63 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 64 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		64 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 65 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		65 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 66 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		66 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 67 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		67 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 68 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		68 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 763 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		763 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 909 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		909 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 978 = { NOT = { sp_land_counts_for_zollverein = yes } } }
+		978 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+}
+
+# State scope.
+sp_land_counts_for_crown = {
+	OR = {
+		sp_state_in_crown_union = yes
+		sp_land_lost_abroad = yes
+	}
+}
+sp_crown_holds_all_germany = {
+	custom_trigger_tooltip = {
+		tooltip = sp_all_germany_crown_tt
+		5 = { sp_land_counts_for_crown = yes }
+		42 = { sp_land_counts_for_crown = yes }
+		50 = { sp_land_counts_for_crown = yes }
+		51 = { sp_land_counts_for_crown = yes }
+		52 = { sp_land_counts_for_crown = yes }
+		53 = { sp_land_counts_for_crown = yes }
+		54 = { sp_land_counts_for_crown = yes }
+		55 = { sp_land_counts_for_crown = yes }
+		56 = { sp_land_counts_for_crown = yes }
+		57 = { sp_land_counts_for_crown = yes }
+		58 = { sp_land_counts_for_crown = yes }
+		59 = { sp_land_counts_for_crown = yes }
+		60 = { sp_land_counts_for_crown = yes }
+		61 = { sp_land_counts_for_crown = yes }
+		62 = { sp_land_counts_for_crown = yes }
+		63 = { sp_land_counts_for_crown = yes }
+		64 = { sp_land_counts_for_crown = yes }
+		65 = { sp_land_counts_for_crown = yes }
+		66 = { sp_land_counts_for_crown = yes }
+		67 = { sp_land_counts_for_crown = yes }
+		68 = { sp_land_counts_for_crown = yes }
+		763 = { sp_land_counts_for_crown = yes }
+		909 = { sp_land_counts_for_crown = yes }
+		978 = { sp_land_counts_for_crown = yes }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 5 = { NOT = { sp_land_counts_for_crown = yes } } }
+		5 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 42 = { NOT = { sp_land_counts_for_crown = yes } } }
+		42 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 50 = { NOT = { sp_land_counts_for_crown = yes } } }
+		50 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 51 = { NOT = { sp_land_counts_for_crown = yes } } }
+		51 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 52 = { NOT = { sp_land_counts_for_crown = yes } } }
+		52 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 53 = { NOT = { sp_land_counts_for_crown = yes } } }
+		53 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 54 = { NOT = { sp_land_counts_for_crown = yes } } }
+		54 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 55 = { NOT = { sp_land_counts_for_crown = yes } } }
+		55 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 56 = { NOT = { sp_land_counts_for_crown = yes } } }
+		56 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 57 = { NOT = { sp_land_counts_for_crown = yes } } }
+		57 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 58 = { NOT = { sp_land_counts_for_crown = yes } } }
+		58 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 59 = { NOT = { sp_land_counts_for_crown = yes } } }
+		59 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 60 = { NOT = { sp_land_counts_for_crown = yes } } }
+		60 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 61 = { NOT = { sp_land_counts_for_crown = yes } } }
+		61 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 62 = { NOT = { sp_land_counts_for_crown = yes } } }
+		62 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 63 = { NOT = { sp_land_counts_for_crown = yes } } }
+		63 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 64 = { NOT = { sp_land_counts_for_crown = yes } } }
+		64 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 65 = { NOT = { sp_land_counts_for_crown = yes } } }
+		65 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 66 = { NOT = { sp_land_counts_for_crown = yes } } }
+		66 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 67 = { NOT = { sp_land_counts_for_crown = yes } } }
+		67 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 68 = { NOT = { sp_land_counts_for_crown = yes } } }
+		68 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 763 = { NOT = { sp_land_counts_for_crown = yes } } }
+		763 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 909 = { NOT = { sp_land_counts_for_crown = yes } } }
+		909 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 978 = { NOT = { sp_land_counts_for_crown = yes } } }
+		978 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+}
+
+# State scope.
+sp_land_counts_for_revolution = {
+	OR = {
+		sp_state_in_revolution_union = yes
+		sp_land_lost_abroad = yes
+	}
+}
+sp_revolution_holds_all_germany = {
+	custom_trigger_tooltip = {
+		tooltip = sp_all_germany_revolution_tt
+		5 = { sp_land_counts_for_revolution = yes }
+		42 = { sp_land_counts_for_revolution = yes }
+		50 = { sp_land_counts_for_revolution = yes }
+		51 = { sp_land_counts_for_revolution = yes }
+		52 = { sp_land_counts_for_revolution = yes }
+		53 = { sp_land_counts_for_revolution = yes }
+		54 = { sp_land_counts_for_revolution = yes }
+		55 = { sp_land_counts_for_revolution = yes }
+		56 = { sp_land_counts_for_revolution = yes }
+		57 = { sp_land_counts_for_revolution = yes }
+		58 = { sp_land_counts_for_revolution = yes }
+		59 = { sp_land_counts_for_revolution = yes }
+		60 = { sp_land_counts_for_revolution = yes }
+		61 = { sp_land_counts_for_revolution = yes }
+		62 = { sp_land_counts_for_revolution = yes }
+		63 = { sp_land_counts_for_revolution = yes }
+		64 = { sp_land_counts_for_revolution = yes }
+		65 = { sp_land_counts_for_revolution = yes }
+		66 = { sp_land_counts_for_revolution = yes }
+		67 = { sp_land_counts_for_revolution = yes }
+		68 = { sp_land_counts_for_revolution = yes }
+		763 = { sp_land_counts_for_revolution = yes }
+		909 = { sp_land_counts_for_revolution = yes }
+		978 = { sp_land_counts_for_revolution = yes }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 5 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		5 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 42 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		42 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 50 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		50 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 51 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		51 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 52 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		52 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 53 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		53 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 54 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		54 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 55 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		55 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 56 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		56 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 57 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		57 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 58 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		58 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 59 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		59 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 60 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		60 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 61 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		61 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 62 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		62 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 63 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		63 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 64 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		64 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 65 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		65 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 66 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		66 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 67 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		67 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 68 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		68 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 763 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		763 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 909 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		909 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 978 = { NOT = { sp_land_counts_for_revolution = yes } } }
+		978 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+}
+
+# State scope.
+sp_land_counts_for_reich = {
+	OR = {
+		sp_state_in_reich_union = yes
+		sp_land_lost_abroad = yes
+	}
+}
+sp_reich_holds_all_germany = {
+	custom_trigger_tooltip = {
+		tooltip = sp_all_germany_reich_tt
+		5 = { sp_land_counts_for_reich = yes }
+		42 = { sp_land_counts_for_reich = yes }
+		50 = { sp_land_counts_for_reich = yes }
+		51 = { sp_land_counts_for_reich = yes }
+		52 = { sp_land_counts_for_reich = yes }
+		53 = { sp_land_counts_for_reich = yes }
+		54 = { sp_land_counts_for_reich = yes }
+		55 = { sp_land_counts_for_reich = yes }
+		56 = { sp_land_counts_for_reich = yes }
+		57 = { sp_land_counts_for_reich = yes }
+		58 = { sp_land_counts_for_reich = yes }
+		59 = { sp_land_counts_for_reich = yes }
+		60 = { sp_land_counts_for_reich = yes }
+		61 = { sp_land_counts_for_reich = yes }
+		62 = { sp_land_counts_for_reich = yes }
+		63 = { sp_land_counts_for_reich = yes }
+		64 = { sp_land_counts_for_reich = yes }
+		65 = { sp_land_counts_for_reich = yes }
+		66 = { sp_land_counts_for_reich = yes }
+		67 = { sp_land_counts_for_reich = yes }
+		68 = { sp_land_counts_for_reich = yes }
+		763 = { sp_land_counts_for_reich = yes }
+		909 = { sp_land_counts_for_reich = yes }
+		978 = { sp_land_counts_for_reich = yes }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 5 = { NOT = { sp_land_counts_for_reich = yes } } }
+		5 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 42 = { NOT = { sp_land_counts_for_reich = yes } } }
+		42 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 50 = { NOT = { sp_land_counts_for_reich = yes } } }
+		50 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 51 = { NOT = { sp_land_counts_for_reich = yes } } }
+		51 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 52 = { NOT = { sp_land_counts_for_reich = yes } } }
+		52 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 53 = { NOT = { sp_land_counts_for_reich = yes } } }
+		53 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 54 = { NOT = { sp_land_counts_for_reich = yes } } }
+		54 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 55 = { NOT = { sp_land_counts_for_reich = yes } } }
+		55 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 56 = { NOT = { sp_land_counts_for_reich = yes } } }
+		56 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 57 = { NOT = { sp_land_counts_for_reich = yes } } }
+		57 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 58 = { NOT = { sp_land_counts_for_reich = yes } } }
+		58 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 59 = { NOT = { sp_land_counts_for_reich = yes } } }
+		59 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 60 = { NOT = { sp_land_counts_for_reich = yes } } }
+		60 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 61 = { NOT = { sp_land_counts_for_reich = yes } } }
+		61 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 62 = { NOT = { sp_land_counts_for_reich = yes } } }
+		62 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 63 = { NOT = { sp_land_counts_for_reich = yes } } }
+		63 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 64 = { NOT = { sp_land_counts_for_reich = yes } } }
+		64 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 65 = { NOT = { sp_land_counts_for_reich = yes } } }
+		65 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 66 = { NOT = { sp_land_counts_for_reich = yes } } }
+		66 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 67 = { NOT = { sp_land_counts_for_reich = yes } } }
+		67 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 68 = { NOT = { sp_land_counts_for_reich = yes } } }
+		68 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 763 = { NOT = { sp_land_counts_for_reich = yes } } }
+		763 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 909 = { NOT = { sp_land_counts_for_reich = yes } } }
+		909 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+	if = {				# the tooltip names only the lands that are missing
+		limit = { 978 = { NOT = { sp_land_counts_for_reich = yes } } }
+		978 = { custom_trigger_tooltip = { tooltip = sp_land_missing_tt always = no } }
+	}
+}
+
+# The Assembly in Frankfurt can be called with two thirds of Germany; its year of work is the time to win the rest.
+sp_zollverein_holds_most_of_germany = {
+	custom_trigger_tooltip = {
+		tooltip = sp_most_of_germany_tt
+		count_triggers = {
+			amount = 16
+			5 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			42 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			50 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			51 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			52 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			53 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			54 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			55 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			56 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			57 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			58 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			59 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			60 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			61 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			62 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			63 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			64 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			65 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			66 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			67 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			68 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			763 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			909 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+			978 = { OR = { sp_state_in_zollverein_union = yes sp_land_lost_abroad = yes } }
+		}
+	}
+}

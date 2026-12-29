@@ -23,10 +23,10 @@ focus_tree = {
 	reset_on_civilwar = no
 
 	initial_show_position = {
-		x = 14
+		x = 20
 		y = 0
 	}
-	continuous_focus_position = { x = 50 y = 1100 }
+	continuous_focus_position = { x = 5234 y = 1000 }
 
 	shared_focus = SP_wpb_end_notgeld
 	shared_focus = SP_wpb_veterans_return
@@ -36,11 +36,15 @@ focus_tree = {
 	shared_focus = SP_mil_imperial_air_veterans
 	shared_focus = SP_mil_high_seas_fleet_remnant
 	shared_focus = SP_dq_german_question
+	shared_focus = SP_dq_customs_union_proposal
+	shared_focus = SP_dq_princes_league
+	shared_focus = SP_dq_central_council
+	shared_focus = SP_dq_blood_and_iron
 
 	focus = {
 		id = SP_WUR_two_crowns_one_state
 		icon = GFX_focus_generic_monarchy_1
-		x = -18
+		x = -34
 		y = 0
 		cost = @sp_quick
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -57,7 +61,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_swabian_diligence
 		icon = GFX_focus_generic_industrial_experts
-		x = -18
+		x = -28
 		y = 1
 		cost = @sp_quick
 		prerequisite = { focus = SP_WUR_two_crowns_one_state }
@@ -79,7 +83,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_between_france_and_bavaria
 		icon = GFX_goal_generic_improve_relations
-		x = -8
+		x = -18
 		y = 1
 		cost = @sp_quick
 		prerequisite = { focus = SP_WUR_two_crowns_one_state }
@@ -101,7 +105,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_wurttemberg_army
 		icon = GFX_goal_generic_allies_build_infantry
-		x = -14
+		x = -24
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_WUR_swabian_diligence }
@@ -120,7 +124,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_future_of_wurttemberg
 		icon = GFX_focus_generic_support_the_left_right
-		x = -28
+		x = -44
 		y = 1
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_two_crowns_one_state }
@@ -137,7 +141,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_king_philipp_albrecht
 		icon = GFX_focus_generic_monarchy_1
-		x = -31
+		x = -51
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_future_of_wurttemberg }
@@ -170,7 +174,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_absolute_monarchy
 		icon = GFX_focus_generic_monarchy_2
-		x = -32
+		x = -52
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_king_philipp_albrecht }
@@ -214,7 +218,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_constitutional_monarchy
 		icon = GFX_focus_generic_monarchist_sentiment
-		x = -30
+		x = -48
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_king_philipp_albrecht }
@@ -257,7 +261,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_prince_of_baden
 		icon = GFX_focus_generic_royal_wedding
-		x = -32
+		x = -52
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_absolute_monarchy focus = SP_WUR_constitutional_monarchy }
@@ -273,7 +277,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_to_the_congress_of_princes
 		icon = GFX_focus_ger_revive_kaiserreich
-		x = -32
+		x = -52
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_prince_of_baden }
@@ -292,7 +296,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_swabian_liberal_tradition
 		icon = GFX_focus_generic_democratic_europe
-		x = -27
+		x = -43
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_future_of_wurttemberg }
@@ -323,7 +327,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_theodor_heuss
 		icon = GFX_goal_support_democracy
-		x = -27
+		x = -43
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_swabian_liberal_tradition }
@@ -353,7 +357,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_peoples_constitution
 		icon = GFX_focus_generic_universal_suffrage
-		x = -28
+		x = -44
 		y = 4
 		cost = @sp_major
 		prerequisite = { focus = SP_WUR_theodor_heuss }
@@ -397,7 +401,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_stuttgart_general_strike
 		icon = GFX_focus_generic_workers
-		x = -26
+		x = -40
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_theodor_heuss }
@@ -439,7 +443,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_south_west_state
 		icon = GFX_goal_generic_national_unity
-		x = -28
+		x = -44
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_peoples_constitution focus = SP_WUR_stuttgart_general_strike }
@@ -468,7 +472,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_joseph_wirth
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = -28
+		x = -44
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_south_west_state }
@@ -498,7 +502,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_towards_federation
 		icon = GFX_goal_generic_national_unity
-		x = -28
+		x = -44
 		y = 7
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_joseph_wirth }
@@ -515,7 +519,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_stuttgart_councils_1918
 		icon = GFX_focus_generic_worker_administration
-		x = -24
+		x = -36
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_future_of_wurttemberg }
@@ -546,7 +550,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_legacy_of_clara_zetkin
 		icon = GFX_focus_generic_communist
-		x = -24
+		x = -36
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_stuttgart_councils_1918 }
@@ -581,7 +585,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_stuttgart_spartacist_rising
 		icon = GFX_focus_generic_spur_communist_revolutions
-		x = -24
+		x = -36
 		y = 4
 		cost = @sp_major
 		prerequisite = { focus = SP_WUR_legacy_of_clara_zetkin }
@@ -617,7 +621,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_swabian_council_republic
 		icon = GFX_focus_generic_self_management
-		x = -24
+		x = -36
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_stuttgart_spartacist_rising }
@@ -637,7 +641,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_towards_central_council
 		icon = GFX_focus_generic_join_comintern
-		x = -24
+		x = -36
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_swabian_council_republic }
@@ -654,7 +658,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_bosch_in_stuttgart
 		icon = GFX_goal_generic_construct_civ_factory
-		x = -21
+		x = -31
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_swabian_diligence }
@@ -677,7 +681,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_zeppelin_from_friedrichshafen
 		icon = GFX_focus_generic_long_range_aircraft
-		x = -22
+		x = -32
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_bosch_in_stuttgart }
@@ -700,7 +704,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_maybach_engines
 		icon = GFX_focus_generic_mass_production
-		x = -22
+		x = -32
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_zeppelin_from_friedrichshafen }
@@ -722,7 +726,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_black_forest_clocks
 		icon = GFX_focus_generic_industrial_experts
-		x = -20
+		x = -30
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_WUR_bosch_in_stuttgart }
@@ -743,7 +747,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_heidelberg_tubingen_freiburg
 		icon = GFX_focus_generic_university_1
-		x = -18
+		x = -28
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_swabian_diligence }
@@ -763,7 +767,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_neckar_canal
 		icon = GFX_focus_generic_supply_line
-		x = -16
+		x = -26
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_swabian_diligence }
@@ -782,7 +786,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_lanz_tractors
 		icon = GFX_focus_generic_modernizing_agriculture
-		x = -16
+		x = -26
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_neckar_canal }
@@ -808,7 +812,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_salem_school
 		icon = GFX_focus_generic_education
-		x = -18
+		x = -28
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_WUR_heidelberg_tubingen_freiburg }
@@ -828,7 +832,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_diligent_swabia
 		icon = GFX_focus_generic_industry_3
-		x = -22
+		x = -32
 		y = 5
 		cost = @sp_major
 		prerequisite = { focus = SP_WUR_maybach_engines }
@@ -851,7 +855,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_south_german_league
 		icon = GFX_goal_generic_alliance
-		x = -11
+		x = -21
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_WUR_between_france_and_bavaria }
@@ -903,7 +907,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_switzerland_and_lake_constance
 		icon = GFX_focus_generic_befriend_switzerland
-		x = -7
+		x = -17
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_between_france_and_bavaria }
@@ -923,7 +927,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_vorarlberg
 		icon = GFX_focus_generic_befriend_austria
-		x = -8
+		x = -18
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_WUR_switzerland_and_lake_constance }
@@ -942,7 +946,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_alsace_across_the_rhine
 		icon = GFX_focus_generic_treaty
-		x = -4
+		x = -14
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_between_france_and_bavaria }
@@ -961,7 +965,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_danube_swabians
 		icon = GFX_focus_generic_befriend_hungary
-		x = -6
+		x = -16
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_switzerland_and_lake_constance }
@@ -994,7 +998,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_hesse_and_frankfurt
 		icon = GFX_goal_generic_improve_relations
-		x = -10
+		x = -20
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_WUR_south_german_league }
@@ -1014,7 +1018,7 @@ focus_tree = {
 	focus = {
 		id = SP_WUR_bavaria_partner_or_protector
 		icon = GFX_goal_generic_political_pressure
-		x = -12
+		x = -22
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_WUR_south_german_league }

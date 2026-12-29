@@ -800,6 +800,7 @@ country_event = {
 			}
 		}
 		else = {
+			sp_mark_willing_land = yes
 			FROM = { annex_country = { target = ROOT transfer_troops = yes } }
 		}
 	}

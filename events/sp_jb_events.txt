@@ -733,6 +733,7 @@ country_event = {
 				has_opinion = { target = FROM value > 49 }
 			}
 		}
+		sp_mark_willing_land = yes
 		FROM = { annex_country = { target = ROOT transfer_troops = yes } }
 	}
 	option = {

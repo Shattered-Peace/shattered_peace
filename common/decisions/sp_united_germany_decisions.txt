@@ -38,6 +38,7 @@ sp_united_germany = {
 						is_subject_of = ROOT
 					}
 				}
+				FROM = { sp_mark_willing_land = yes }
 				annex_country = { target = FROM transfer_troops = yes }
 			}
 		}
@@ -79,6 +80,7 @@ sp_united_germany = {
 						is_subject_of = ROOT
 					}
 				}
+				FROM = { sp_mark_willing_land = yes }
 				annex_country = { target = FROM transfer_troops = yes }
 			}
 		}
@@ -121,6 +123,7 @@ sp_united_germany = {
 						is_subject_of = ROOT
 					}
 				}
+				FROM = { sp_mark_willing_land = yes }
 				annex_country = { target = FROM transfer_troops = yes }
 				add_stability = 0.03
 			}

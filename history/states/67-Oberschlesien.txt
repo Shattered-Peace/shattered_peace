@@ -15,7 +15,6 @@ state = {
 
 		owner = SIL
 		add_core_of = SIL
-		add_core_of = PRE
 
 		victory_points = {
 			11467 5 # Gleiwitz

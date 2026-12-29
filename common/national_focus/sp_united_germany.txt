@@ -20,7 +20,7 @@ focus_tree = {
 		x = 27
 		y = 0
 	}
-	continuous_focus_position = { x = 50 y = 1000 }
+	continuous_focus_position = { x = 5618 y = 1000 }
 
 	shared_focus = SP_wpb_end_notgeld
 	shared_focus = SP_wpb_veterans_return

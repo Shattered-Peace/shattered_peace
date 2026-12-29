@@ -23,10 +23,10 @@ focus_tree = {
 	reset_on_civilwar = no
 
 	initial_show_position = {
-		x = 13
+		x = 17
 		y = 0
 	}
-	continuous_focus_position = { x = 50 y = 1000 }
+	continuous_focus_position = { x = 4658 y = 1000 }
 
 	shared_focus = SP_wpb_end_notgeld
 	shared_focus = SP_wpb_veterans_return
@@ -36,11 +36,15 @@ focus_tree = {
 	shared_focus = SP_mil_imperial_air_veterans
 	shared_focus = SP_mil_high_seas_fleet_remnant
 	shared_focus = SP_dq_german_question
+	shared_focus = SP_dq_customs_union_proposal
+	shared_focus = SP_dq_princes_league
+	shared_focus = SP_dq_central_council
+	shared_focus = SP_dq_blood_and_iron
 
 	focus = {
 		id = SP_THU_seven_states_become_one
 		icon = GFX_goal_generic_national_unity
-		x = -17
+		x = -31
 		y = 0
 		cost = @sp_quick
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -56,7 +60,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_weimar_city_of_the_constitution
 		icon = GFX_focus_generic_public_meetings
-		x = -16
+		x = -26
 		y = 1
 		cost = @sp_quick
 		prerequisite = { focus = SP_THU_seven_states_become_one }
@@ -73,7 +77,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_in_the_middle_of_everything
 		icon = GFX_goal_generic_improve_relations
-		x = -6
+		x = -16
 		y = 1
 		cost = @sp_quick
 		prerequisite = { focus = SP_THU_seven_states_become_one }
@@ -90,7 +94,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_state_police
 		icon = GFX_focus_generic_national_security
-		x = -10
+		x = -20
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_THU_weimar_city_of_the_constitution }
@@ -108,7 +112,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_future_of_the_republic
 		icon = GFX_focus_generic_support_the_left_right
-		x = -27
+		x = -41
 		y = 1
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_seven_states_become_one }
@@ -125,7 +129,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_keeper_of_weimar
 		icon = GFX_goal_support_democracy
-		x = -29
+		x = -45
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_future_of_the_republic }
@@ -158,7 +162,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_village_or_town
 		icon = GFX_focus_generic_election
-		x = -29
+		x = -45
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_keeper_of_weimar }
@@ -188,7 +192,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_agrarian_league
 		icon = GFX_focus_generic_workers_and_farmers_rise
-		x = -30
+		x = -46
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_village_or_town }
@@ -229,7 +233,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_coalition_of_order
 		icon = GFX_goal_generic_war_with_comintern
-		x = -30
+		x = -46
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_agrarian_league }
@@ -249,7 +253,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_august_frolich
 		icon = GFX_focus_generic_social_democracy
-		x = -28
+		x = -42
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_village_or_town }
@@ -286,7 +290,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_gotha_and_erfurt_programmes
 		icon = GFX_focus_generic_printing_press
-		x = -28
+		x = -42
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_august_frolich }
@@ -303,7 +307,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_towards_federation
 		icon = GFX_goal_generic_national_unity
-		x = -30
+		x = -46
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_coalition_of_order focus = SP_THU_gotha_and_erfurt_programmes }
@@ -320,7 +324,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_october_1923
 		icon = GFX_goal_support_communism
-		x = -25
+		x = -37
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_future_of_the_republic }
@@ -351,7 +355,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_march_action_1921
 		icon = GFX_focus_generic_red_flags
-		x = -25
+		x = -37
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_october_1923 }
@@ -382,7 +386,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_workers_government
 		icon = GFX_focus_generic_worker_administration
-		x = -26
+		x = -38
 		y = 4
 		cost = @sp_major
 		prerequisite = { focus = SP_THU_march_action_1921 }
@@ -427,7 +431,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_central_german_rising
 		icon = GFX_focus_generic_spur_communist_revolutions
-		x = -24
+		x = -34
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_march_action_1921 }
@@ -465,7 +469,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_theodor_neubauer
 		icon = GFX_focus_generic_communist
-		x = -26
+		x = -38
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_workers_government focus = SP_THU_central_german_rising }
@@ -485,7 +489,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_towards_central_council
 		icon = GFX_focus_generic_join_comintern
-		x = -26
+		x = -38
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_theodor_neubauer }
@@ -503,7 +507,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_weimar_national_assembly
 		icon = GFX_focus_generic_universal_suffrage
-		x = -21
+		x = -31
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_THU_weimar_city_of_the_constitution }
@@ -520,7 +524,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_bauhaus_comes_home
 		icon = GFX_focus_generic_modernize_industry
-		x = -22
+		x = -32
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_weimar_national_assembly }
@@ -548,7 +552,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_zeiss_and_schott
 		icon = GFX_focus_generic_radio_communication
-		x = -17
+		x = -27
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_weimar_city_of_the_constitution }
@@ -571,7 +575,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_suhl_arms_town
 		icon = GFX_goal_generic_small_arms
-		x = -12
+		x = -22
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_thuringian_forest_minerals }
@@ -593,7 +597,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_leuna
 		icon = GFX_goal_generic_oil_refinery
-		x = -13
+		x = -23
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_weimar_city_of_the_constitution }
@@ -639,7 +643,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_wartburg
 		icon = GFX_focus_generic_catholic_dominion
-		x = -20
+		x = -30
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_THU_weimar_national_assembly }
@@ -657,7 +661,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_kyffhauser
 		icon = GFX_focus_ger_revive_kaiserreich
-		x = -20
+		x = -30
 		y = 4
 		cost = @sp_quick
 		prerequisite = { focus = SP_THU_wartburg }
@@ -675,7 +679,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_bmw_eisenach
 		icon = GFX_focus_generic_truck
-		x = -18
+		x = -28
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_zeiss_and_schott }
@@ -696,7 +700,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_thuringian_forest_minerals
 		icon = GFX_focus_generic_chromium
-		x = -12
+		x = -22
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_leuna }
@@ -718,7 +722,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_green_heart_of_germany
 		icon = GFX_focus_generic_industry_3
-		x = -12
+		x = -22
 		y = 5
 		cost = @sp_major
 		prerequisite = { focus = SP_THU_suhl_arms_town }
@@ -743,7 +747,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_optics_for_the_world
 		icon = GFX_goal_generic_trade
-		x = -16
+		x = -26
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_zeiss_and_schott }
@@ -774,7 +778,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_fuel_for_whom
 		icon = GFX_goal_generic_positive_trade_relations
-		x = -14
+		x = -24
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_leuna }
@@ -790,7 +794,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_red_brothers_in_saxony
 		icon = GFX_goal_generic_alliance
-		x = -8
+		x = -18
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_THU_in_the_middle_of_everything }
@@ -812,7 +816,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_coburg_that_left
 		icon = GFX_goal_generic_improve_relations
-		x = -6
+		x = -16
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_THU_in_the_middle_of_everything }
@@ -831,7 +835,7 @@ focus_tree = {
 	focus = {
 		id = SP_THU_between_prussia_and_saxony
 		icon = GFX_goal_generic_defence
-		x = -4
+		x = -14
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_THU_in_the_middle_of_everything }

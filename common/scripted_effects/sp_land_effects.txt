@@ -1,0 +1,11 @@
+# Shattered Peace: land that joins willingly (RANCANGAN.md 27.4). Written by tools/build_lands.py, do not edit by hand.
+
+# Country scope, right before a peaceful annexation: its land is integrated faster and cheaper.
+sp_mark_willing_land = {
+	hidden_effect = {
+		every_owned_state = {
+			limit = { sp_is_german_land = yes }
+			set_state_flag = sp_joined_willingly
+		}
+	}
+}

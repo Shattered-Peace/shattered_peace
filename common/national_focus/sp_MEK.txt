@@ -23,10 +23,10 @@ focus_tree = {
 	reset_on_civilwar = no
 
 	initial_show_position = {
-		x = 16
+		x = 22
 		y = 0
 	}
-	continuous_focus_position = { x = 50 y = 1000 }
+	continuous_focus_position = { x = 5618 y = 1000 }
 
 	shared_focus = SP_wpb_end_notgeld
 	shared_focus = SP_wpb_veterans_return
@@ -36,11 +36,15 @@ focus_tree = {
 	shared_focus = SP_mil_imperial_air_veterans
 	shared_focus = SP_mil_high_seas_fleet_remnant
 	shared_focus = SP_dq_german_question
+	shared_focus = SP_dq_customs_union_proposal
+	shared_focus = SP_dq_princes_league
+	shared_focus = SP_dq_central_council
+	shared_focus = SP_dq_blood_and_iron
 
 	focus = {
 		id = SP_MEK_two_mecklenburgs_united
 		icon = GFX_goal_generic_national_unity
-		x = -20
+		x = -36
 		y = 0
 		cost = @sp_quick
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -56,7 +60,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_fields_on_the_baltic
 		icon = GFX_focus_generic_farmland
-		x = -17
+		x = -27
 		y = 1
 		cost = @sp_quick
 		prerequisite = { focus = SP_MEK_two_mecklenburgs_united }
@@ -73,7 +77,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_window_on_the_baltic
 		icon = GFX_goal_generic_improve_relations
-		x = -7
+		x = -17
 		y = 1
 		cost = @sp_quick
 		prerequisite = { focus = SP_MEK_two_mecklenburgs_united }
@@ -95,7 +99,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_schwerin_garrison
 		icon = GFX_goal_generic_allies_build_infantry
-		x = -12
+		x = -22
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_MEK_fields_on_the_baltic }
@@ -114,7 +118,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_future_of_the_grand_duchy
 		icon = GFX_focus_generic_support_the_left_right
-		x = -30
+		x = -46
 		y = 1
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_two_mecklenburgs_united }
@@ -131,7 +135,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_grand_duke_christian_ludwig
 		icon = GFX_focus_generic_monarchy_1
-		x = -34
+		x = -54
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_future_of_the_grand_duchy }
@@ -164,7 +168,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_absolute_monarchy
 		icon = GFX_focus_generic_monarchy_2
-		x = -34
+		x = -54
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_grand_duke_christian_ludwig }
@@ -208,7 +212,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_constitutional_monarchy
 		icon = GFX_focus_generic_monarchist_sentiment
-		x = -32
+		x = -50
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_grand_duke_christian_ludwig }
@@ -251,7 +255,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_strelitz_inheritance
 		icon = GFX_focus_generic_royal_wedding
-		x = -36
+		x = -58
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_MEK_grand_duke_christian_ludwig }
@@ -267,7 +271,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_duke_from_africa
 		icon = GFX_focus_generic_africa_liberation
-		x = -34
+		x = -54
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_absolute_monarchy focus = SP_MEK_constitutional_monarchy }
@@ -283,7 +287,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_to_the_congress_of_princes
 		icon = GFX_focus_ger_revive_kaiserreich
-		x = -34
+		x = -54
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_duke_from_africa }
@@ -302,7 +306,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_schwerin_social_democrats
 		icon = GFX_focus_generic_social_democracy
-		x = -29
+		x = -45
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_future_of_the_grand_duchy }
@@ -333,7 +337,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_johannes_stelling
 		icon = GFX_goal_support_democracy
-		x = -29
+		x = -45
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_schwerin_social_democrats }
@@ -363,7 +367,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_constitution_of_1920
 		icon = GFX_focus_generic_universal_suffrage
-		x = -30
+		x = -46
 		y = 4
 		cost = @sp_major
 		prerequisite = { focus = SP_MEK_johannes_stelling }
@@ -407,7 +411,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_rostock_general_strike
 		icon = GFX_focus_generic_workers
-		x = -28
+		x = -42
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_johannes_stelling }
@@ -453,7 +457,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_land_reform
 		icon = GFX_focus_generic_land_redistribution
-		x = -30
+		x = -46
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_constitution_of_1920 focus = SP_MEK_rostock_general_strike }
@@ -479,7 +483,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_towards_federation
 		icon = GFX_goal_generic_national_unity
-		x = -30
+		x = -46
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_land_reform }
@@ -496,7 +500,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_memories_of_march_1920
 		icon = GFX_focus_generic_conspiracy
-		x = -25
+		x = -37
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_future_of_the_grand_duchy }
@@ -527,7 +531,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_hero_of_east_africa
 		icon = GFX_focus_generic_military_dictatorship
-		x = -25
+		x = -37
 		y = 3
 		cost = @sp_major
 		prerequisite = { focus = SP_MEK_memories_of_march_1920 }
@@ -567,7 +571,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_junkers_and_the_army
 		icon = GFX_focus_generic_workers_and_farmers_rise
-		x = -26
+		x = -38
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_hero_of_east_africa }
@@ -587,7 +591,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_shadow_of_kapp_in_berlin
 		icon = GFX_goal_generic_military_deal
-		x = -24
+		x = -34
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_hero_of_east_africa }
@@ -610,7 +614,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_towards_blood_and_iron
 		icon = GFX_goal_generic_major_war
-		x = -26
+		x = -38
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_junkers_and_the_army }
@@ -627,7 +631,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_heinkel_and_arado
 		icon = GFX_focus_generic_aircraft_production
-		x = -22
+		x = -32
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_neptun_shipyard }
@@ -655,7 +659,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_neptun_shipyard
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = -20
+		x = -30
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_fields_on_the_baltic }
@@ -678,7 +682,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_free_city_of_lubeck
 		icon = GFX_goal_generic_positive_trade_relations
-		x = -16
+		x = -26
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_MEK_fields_on_the_baltic }
@@ -694,7 +698,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_northern_granary
 		icon = GFX_focus_generic_farmland
-		x = -14
+		x = -24
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_fields_on_the_baltic }
@@ -716,7 +720,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_university_of_rostock
 		icon = GFX_focus_generic_university_1
-		x = -18
+		x = -28
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_MEK_neptun_shipyard }
@@ -736,7 +740,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_ferry_to_denmark
 		icon = GFX_focus_generic_befriend_denmark
-		x = -16
+		x = -26
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_MEK_free_city_of_lubeck }
@@ -757,7 +761,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_heiligendamm
 		icon = GFX_focus_generic_happy_cheer
-		x = -14
+		x = -24
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_MEK_northern_granary }
@@ -774,7 +778,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_wismar_coastal_forts
 		icon = GFX_focus_generic_coastal_fort
-		x = -20
+		x = -30
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_neptun_shipyard }
@@ -803,7 +807,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_guardian_of_the_baltic
 		icon = GFX_focus_generic_baltic_sea_fleet
-		x = -22
+		x = -32
 		y = 4
 		cost = @sp_major
 		prerequisite = { focus = SP_MEK_heinkel_and_arado }
@@ -829,7 +833,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_baltic_duchy_1918
 		icon = GFX_focus_generic_baltic_sea_empire
-		x = -10
+		x = -20
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_hanseatic_league }
@@ -851,7 +855,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_togo_and_africa
 		icon = GFX_focus_generic_africa_liberation
-		x = -10
+		x = -20
 		y = 4
 		cost = @sp_quick
 		prerequisite = { focus = SP_MEK_baltic_duchy_1918 }
@@ -873,7 +877,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_wismar_and_sweden
 		icon = GFX_focus_generic_scandinavian_alliance
-		x = -8
+		x = -18
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_MEK_hanseatic_league }
@@ -893,7 +897,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_hanseatic_league
 		icon = GFX_focus_generic_merchant_fleet
-		x = -9
+		x = -19
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_MEK_window_on_the_baltic }
@@ -915,7 +919,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_surrounded_by_prussia
 		icon = GFX_goal_generic_defence
-		x = -6
+		x = -16
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_MEK_window_on_the_baltic }
@@ -931,7 +935,7 @@ focus_tree = {
 	focus = {
 		id = SP_MEK_olympic_committee
 		icon = GFX_SP_focus_olympics
-		x = -4
+		x = -14
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_MEK_window_on_the_baltic }

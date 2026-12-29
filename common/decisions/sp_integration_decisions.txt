@@ -1,0 +1,158 @@
+# Shattered Peace: German land becomes a core only by integration (RANCANGAN.md 27.4). Written by tools/build_lands.py,
+# do not edit by hand. Land that joined willingly costs half; after the proclamation everything goes twice as fast.
+
+sp_german_question = {
+	sp_integrate_willing_land = {
+		icon = generic_nationalism
+		state_target = any_owned_state
+		target_trigger = {
+			FROM = {
+				sp_land_to_integrate = yes
+				has_state_flag = sp_joined_willingly
+			}
+		}
+		visible = {
+			FROM = {
+				sp_land_to_integrate = yes
+				has_state_flag = sp_joined_willingly
+			}
+		}
+		available = {
+			has_war = no
+		}
+		on_map_mode = map_and_decisions_view
+		cost = 25
+		days_remove = 60
+		complete_effect = {
+			custom_effect_tooltip = sp_integrate_land_tt
+		}
+		remove_effect = {
+			FROM = {
+				if = {
+					limit = { is_owned_by = ROOT }
+					add_core_of = ROOT
+				}
+			}
+			set_temp_variable = { sp_legit_change = 1 }
+			sp_add_legitimacy = yes
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	sp_integrate_conquered_land = {
+		icon = generic_nationalism
+		state_target = any_owned_state
+		target_trigger = {
+			FROM = {
+				sp_land_to_integrate = yes
+				NOT = { has_state_flag = sp_joined_willingly }
+			}
+		}
+		visible = {
+			FROM = {
+				sp_land_to_integrate = yes
+				NOT = { has_state_flag = sp_joined_willingly }
+			}
+		}
+		available = {
+			has_war = no
+			FROM = { compliance > 24 }
+		}
+		on_map_mode = map_and_decisions_view
+		cost = 50
+		days_remove = 120
+		complete_effect = {
+			custom_effect_tooltip = sp_integrate_land_tt
+		}
+		remove_effect = {
+			FROM = {
+				if = {
+					limit = { is_owned_by = ROOT }
+					add_core_of = ROOT
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 8
+		}
+	}
+}
+
+sp_united_germany = {
+	sp_jb_integrate_willing_land = {
+		icon = generic_nationalism
+		state_target = any_owned_state
+		target_trigger = {
+			FROM = {
+				sp_land_to_integrate = yes
+				has_state_flag = sp_joined_willingly
+			}
+		}
+		visible = {
+			FROM = {
+				sp_land_to_integrate = yes
+				has_state_flag = sp_joined_willingly
+			}
+		}
+		available = {
+			has_war = no
+		}
+		on_map_mode = map_and_decisions_view
+		cost = 15
+		days_remove = 30
+		complete_effect = {
+			custom_effect_tooltip = sp_integrate_land_tt
+		}
+		remove_effect = {
+			FROM = {
+				if = {
+					limit = { is_owned_by = ROOT }
+					add_core_of = ROOT
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 12
+		}
+	}
+
+	sp_jb_integrate_conquered_land = {
+		icon = generic_nationalism
+		state_target = any_owned_state
+		target_trigger = {
+			FROM = {
+				sp_land_to_integrate = yes
+				NOT = { has_state_flag = sp_joined_willingly }
+			}
+		}
+		visible = {
+			FROM = {
+				sp_land_to_integrate = yes
+				NOT = { has_state_flag = sp_joined_willingly }
+			}
+		}
+		available = {
+			has_war = no
+			FROM = { compliance > 9 }
+		}
+		on_map_mode = map_and_decisions_view
+		cost = 25
+		days_remove = 60
+		complete_effect = {
+			custom_effect_tooltip = sp_integrate_land_tt
+		}
+		remove_effect = {
+			FROM = {
+				if = {
+					limit = { is_owned_by = ROOT }
+					add_core_of = ROOT
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+}

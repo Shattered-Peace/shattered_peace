@@ -407,6 +407,7 @@ sp_proclaim_united_germany = {
 					ROOT = { has_country_flag = sp_unified_by_zollverein }
 					has_country_flag = sp_zollverein_member
 				}
+				sp_mark_willing_land = yes		# 27.4: integrated faster and cheaper
 				ROOT = { annex_country = { target = PREV transfer_troops = yes } }
 			}
 			else_if = {
@@ -463,6 +464,16 @@ sp_proclaim_united_germany = {
 			}
 		}
 		sp_update_legitimacy_standings = yes
+	}
+	custom_effect_tooltip = sp_lost_lands_tt
+	hidden_effect = {
+		every_state = {
+			limit = {
+				sp_is_german_land = yes
+				sp_land_lost_abroad = yes
+			}
+			add_claim_by = ROOT
+		}
 	}
 }
 

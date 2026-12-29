@@ -16,7 +16,6 @@ state = {
 
 		owner = SIL
 		add_core_of = SIL
-		add_core_of = PRE
 
 		victory_points = {
 			9570 10 # Breslau

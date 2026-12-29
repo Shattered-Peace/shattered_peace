@@ -100,6 +100,18 @@ on_actions = {
 			}
 		}
 	}
+	# 27.3: a road to unity opens for a state whose government fell to a coup or a revolution
+	on_government_change = {
+		effect = {
+			if = {
+				limit = {
+					sp_is_german_fragment = yes
+					NOT = { has_country_flag = sp_united_germany }
+				}
+				sp_open_road_after_upheaval = yes
+			}
+		}
+	}
 	on_annex = {
 		effect = {
 			sp_update_legitimacy_standings = yes	# a German state may be gone, and its neighbours with it (16.3)

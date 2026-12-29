@@ -23,10 +23,10 @@ focus_tree = {
 	reset_on_civilwar = no
 
 	initial_show_position = {
-		x = 14
+		x = 23
 		y = 0
 	}
-	continuous_focus_position = { x = 50 y = 1000 }
+	continuous_focus_position = { x = 5810 y = 1000 }
 
 	shared_focus = SP_wpb_end_notgeld
 	shared_focus = SP_wpb_veterans_return
@@ -36,11 +36,15 @@ focus_tree = {
 	shared_focus = SP_mil_imperial_air_veterans
 	shared_focus = SP_mil_high_seas_fleet_remnant
 	shared_focus = SP_dq_german_question
+	shared_focus = SP_dq_customs_union_proposal
+	shared_focus = SP_dq_princes_league
+	shared_focus = SP_dq_central_council
+	shared_focus = SP_dq_blood_and_iron
 
 	focus = {
 		id = SP_SIL_silesia_for_silesians
 		icon = GFX_goal_generic_neutrality_focus
-		x = -18
+		x = -37
 		y = 0
 		cost = @sp_quick
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -56,7 +60,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_mines_and_looms
 		icon = GFX_focus_generic_coal_mining
-		x = -15
+		x = -25
 		y = 1
 		cost = @sp_quick
 		prerequisite = { focus = SP_SIL_silesia_for_silesians }
@@ -76,7 +80,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_between_three_nations
 		icon = GFX_goal_generic_improve_relations
-		x = -7
+		x = -17
 		y = 1
 		cost = @sp_quick
 		prerequisite = { focus = SP_SIL_silesia_for_silesians }
@@ -93,7 +97,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_silesian_guard
 		icon = GFX_goal_generic_allies_build_infantry
-		x = -12
+		x = -22
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_SIL_mines_and_looms }
@@ -111,7 +115,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_future_of_silesia
 		icon = GFX_focus_generic_support_the_left_right
-		x = -26
+		x = -45
 		y = 1
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_silesia_for_silesians }
@@ -128,7 +132,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_silesian_peoples_party
 		icon = GFX_goal_support_democracy
-		x = -31
+		x = -57
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_future_of_silesia }
@@ -159,7 +163,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_silesia_or_germany
 		icon = GFX_focus_generic_election
-		x = -31
+		x = -57
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_silesian_peoples_party }
@@ -189,7 +193,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_union_of_upper_silesians
 		icon = GFX_focus_generic_public_meetings
-		x = -32
+		x = -60
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_silesia_or_germany }
@@ -228,7 +232,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_neutral_silesian_republic
 		icon = GFX_goal_generic_neutrality_focus
-		x = -32
+		x = -60
 		y = 5
 		cost = @sp_major
 		prerequisite = { focus = SP_SIL_union_of_upper_silesians }
@@ -262,7 +266,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_father_ulitzka
 		icon = GFX_focus_generic_catholic_dominion
-		x = -30
+		x = -56
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_silesia_or_germany }
@@ -301,7 +305,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_silesia_inside_germany
 		icon = GFX_goal_generic_national_unity
-		x = -30
+		x = -56
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_father_ulitzka }
@@ -318,7 +322,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_prince_of_pless
 		icon = GFX_focus_generic_monarchy_1
-		x = -27
+		x = -48
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_future_of_silesia }
@@ -350,7 +354,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_principality_of_silesia
 		icon = GFX_focus_generic_monarchy_2
-		x = -27
+		x = -48
 		y = 3
 		cost = @sp_major
 		prerequisite = { focus = SP_SIL_prince_of_pless }
@@ -414,7 +418,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_wealth_of_pless
 		icon = GFX_focus_generic_stockpile_currency
-		x = -28
+		x = -52
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_principality_of_silesia }
@@ -438,7 +442,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_friend_of_poland
 		icon = GFX_focus_generic_befriend_poland
-		x = -26
+		x = -50
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_principality_of_silesia }
@@ -470,7 +474,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_self_defence_1921
 		icon = GFX_focus_generic_fascist_troops
-		x = -24
+		x = -40
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_future_of_silesia }
@@ -501,7 +505,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_general_hoefer
 		icon = GFX_focus_generic_military_dictatorship
-		x = -24
+		x = -40
 		y = 3
 		cost = @sp_major
 		prerequisite = { focus = SP_SIL_self_defence_1921 }
@@ -544,7 +548,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_german_silesia
 		icon = GFX_goal_generic_major_war
-		x = -24
+		x = -40
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_general_hoefer }
@@ -575,7 +579,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_communist_party_of_upper_silesia
 		icon = GFX_goal_support_communism
-		x = -21
+		x = -33
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_future_of_silesia }
@@ -606,7 +610,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_committee_21
 		icon = GFX_focus_generic_red_flags
-		x = -21
+		x = -33
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_communist_party_of_upper_silesia }
@@ -637,7 +641,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_miners_government
 		icon = GFX_focus_generic_worker_administration
-		x = -22
+		x = -34
 		y = 4
 		cost = @sp_major
 		prerequisite = { focus = SP_SIL_committee_21 }
@@ -678,7 +682,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_great_miners_strike
 		icon = GFX_focus_generic_spur_communist_revolutions
-		x = -20
+		x = -30
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_committee_21 }
@@ -722,7 +726,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_jozef_wieczorek
 		icon = GFX_focus_generic_communist
-		x = -22
+		x = -34
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_miners_government focus = SP_SIL_great_miners_strike }
@@ -742,7 +746,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_red_silesia_across_borders
 		icon = GFX_focus_generic_join_comintern
-		x = -22
+		x = -34
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_jozef_wieczorek }
@@ -772,7 +776,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_silesian_language
 		icon = GFX_focus_generic_printing_press
-		x = -16
+		x = -26
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_SIL_silesian_weavers }
@@ -789,7 +793,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_upper_silesian_coal
 		icon = GFX_focus_generic_coal_mining
-		x = -18
+		x = -28
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_mines_and_looms }
@@ -809,7 +813,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_gleiwitz_steel
 		icon = GFX_focus_generic_steel_mill
-		x = -18
+		x = -28
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_upper_silesian_coal }
@@ -832,7 +836,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_breslau_centennial_hall
 		icon = GFX_focus_generic_happy_cheer
-		x = -14
+		x = -24
 		y = 4
 		cost = @sp_quick
 		prerequisite = { focus = SP_SIL_gerhart_hauptmann }
@@ -849,7 +853,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_breslau_wagons_and_tractors
 		icon = GFX_focus_generic_railroad
-		x = -14
+		x = -24
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_breslau_centennial_hall }
@@ -870,7 +874,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_silesian_weavers
 		icon = GFX_goal_generic_construct_civ_factory
-		x = -15
+		x = -25
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_SIL_mines_and_looms }
@@ -887,7 +891,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_gerhart_hauptmann
 		icon = GFX_focus_generic_education
-		x = -14
+		x = -24
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_SIL_silesian_weavers }
@@ -905,7 +909,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_waldenburg_coal
 		icon = GFX_focus_generic_mining_industry
-		x = -18
+		x = -28
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_gleiwitz_steel }
@@ -924,7 +928,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_silesian_autonomy
 		icon = GFX_focus_generic_vote
-		x = -16
+		x = -26
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_silesian_language }
@@ -940,7 +944,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_silesia_whole
 		icon = GFX_focus_generic_industry_3
-		x = -18
+		x = -28
 		y = 6
 		cost = @sp_major
 		prerequisite = { focus = SP_SIL_waldenburg_coal }
@@ -964,7 +968,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_cieszyn_silesia
 		icon = GFX_focus_generic_befriend_teschen
-		x = -9
+		x = -19
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_between_three_nations }
@@ -983,7 +987,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_sudeten_silesia
 		icon = GFX_focus_generic_befriend_bohemia
-		x = -9
+		x = -19
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_cieszyn_silesia }
@@ -1002,7 +1006,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_katowice_and_the_plebiscite
 		icon = GFX_goal_generic_more_territorial_claims
-		x = -5
+		x = -15
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_korfanty }
@@ -1031,7 +1035,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_annaberg
 		icon = GFX_goal_generic_major_war
-		x = -4
+		x = -14
 		y = 4
 		cost = @sp_quick
 		prerequisite = { focus = SP_SIL_katowice_and_the_plebiscite }
@@ -1055,7 +1059,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_korfanty
 		icon = GFX_focus_generic_befriend_poland
-		x = -5
+		x = -15
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_SIL_between_three_nations }
@@ -1071,7 +1075,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_road_to_prague
 		icon = GFX_focus_generic_befriend_czechoslovakia
-		x = -10
+		x = -20
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_sudeten_silesia }
@@ -1092,7 +1096,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_road_to_warsaw
 		icon = GFX_goal_generic_alliance
-		x = -6
+		x = -16
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_SIL_katowice_and_the_plebiscite }
@@ -1113,7 +1117,7 @@ focus_tree = {
 	focus = {
 		id = SP_SIL_greater_silesia
 		icon = GFX_goal_generic_military_sphere
-		x = -8
+		x = -18
 		y = 4
 		cost = @sp_major
 		prerequisite = { focus = SP_SIL_sudeten_silesia }

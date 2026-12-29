@@ -23,10 +23,10 @@ focus_tree = {
 	reset_on_civilwar = no
 
 	initial_show_position = {
-		x = 20
+		x = 24
 		y = 0
 	}
-	continuous_focus_position = { x = 50 y = 1100 }
+	continuous_focus_position = { x = 6002 y = 1000 }
 
 	shared_focus = SP_wpb_end_notgeld
 	shared_focus = SP_wpb_veterans_return
@@ -36,11 +36,15 @@ focus_tree = {
 	shared_focus = SP_mil_imperial_air_veterans
 	shared_focus = SP_mil_high_seas_fleet_remnant
 	shared_focus = SP_dq_german_question
+	shared_focus = SP_dq_customs_union_proposal
+	shared_focus = SP_dq_princes_league
+	shared_focus = SP_dq_central_council
+	shared_focus = SP_dq_blood_and_iron
 
 	focus = {
 		id = SP_RHI_republic_on_the_rhine
 		icon = GFX_goal_support_democracy
-		x = -24
+		x = -38
 		y = 0
 		cost = @sp_quick
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -56,7 +60,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_steel_and_coal
 		icon = GFX_focus_generic_steel_mill
-		x = -21
+		x = -31
 		y = 1
 		cost = @sp_quick
 		prerequisite = { focus = SP_RHI_republic_on_the_rhine }
@@ -76,7 +80,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_between_paris_and_berlin
 		icon = GFX_focus_generic_treaty
-		x = -9
+		x = -19
 		y = 1
 		cost = @sp_quick
 		prerequisite = { focus = SP_RHI_republic_on_the_rhine }
@@ -98,7 +102,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_rhine_guard
 		icon = GFX_goal_generic_allies_build_infantry
-		x = -16
+		x = -26
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_RHI_steel_and_coal }
@@ -116,7 +120,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_aachen_charlemagnes_city
 		icon = GFX_focus_generic_public_meetings
-		x = -28
+		x = -38
 		y = 1
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_republic_on_the_rhine }
@@ -134,7 +138,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_future_of_the_republic
 		icon = GFX_focus_generic_support_the_left_right
-		x = -37
+		x = -51
 		y = 1
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_republic_on_the_rhine }
@@ -151,7 +155,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_catholic_centre_party
 		icon = GFX_focus_generic_catholic_dominion
-		x = -41
+		x = -57
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_future_of_the_republic }
@@ -183,7 +187,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_matthes_or_adenauer
 		icon = GFX_focus_generic_election
-		x = -41
+		x = -57
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_catholic_centre_party }
@@ -213,7 +217,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_matthes_holds_on
 		icon = GFX_focus_generic_approach_the_west
-		x = -43
+		x = -61
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_matthes_or_adenauer }
@@ -261,7 +265,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_defence_pact_with_france
 		icon = GFX_goal_generic_alliance
-		x = -44
+		x = -62
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_matthes_holds_on }
@@ -302,7 +306,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_international_steel_cartel
 		icon = GFX_goal_generic_positive_trade_relations
-		x = -42
+		x = -60
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_matthes_holds_on }
@@ -337,7 +341,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_free_rhenish_republic
 		icon = GFX_goal_generic_neutrality_focus
-		x = -44
+		x = -62
 		y = 6
 		cost = @sp_major
 		prerequisite = { focus = SP_RHI_defence_pact_with_france }
@@ -364,7 +368,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_coal_and_steel_community
 		icon = GFX_focus_generic_the_council_of_europe
-		x = -44
+		x = -62
 		y = 7
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_free_rhenish_republic }
@@ -394,7 +398,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_mayor_of_cologne
 		icon = GFX_focus_generic_improve_the_administration
-		x = -39
+		x = -55
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_matthes_or_adenauer }
@@ -433,7 +437,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_west_german_republic
 		icon = GFX_goal_generic_national_unity
-		x = -40
+		x = -56
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_mayor_of_cologne }
@@ -457,7 +461,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_leave_french_protection
 		icon = GFX_focus_generic_treaty
-		x = -40
+		x = -56
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_west_german_republic }
@@ -491,7 +495,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_state_council
 		icon = GFX_goal_generic_improve_relations
-		x = -38
+		x = -52
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_mayor_of_cologne }
@@ -512,7 +516,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_towards_federation
 		icon = GFX_goal_generic_national_unity
-		x = -40
+		x = -56
 		y = 7
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_leave_french_protection }
@@ -529,7 +533,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_memories_of_march_1920
 		icon = GFX_focus_generic_red_flags
-		x = -33
+		x = -45
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_future_of_the_republic }
@@ -560,7 +564,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_ruhr_echo
 		icon = GFX_focus_generic_printing_press
-		x = -34
+		x = -46
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_memories_of_march_1920 }
@@ -590,7 +594,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_easter_saturday_massacre
 		icon = GFX_focus_generic_workers
-		x = -30
+		x = -40
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_RHI_memories_of_march_1920 }
@@ -620,7 +624,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_essen_central_council
 		icon = GFX_focus_generic_worker_administration
-		x = -35
+		x = -47
 		y = 4
 		cost = @sp_major
 		prerequisite = { focus = SP_RHI_ruhr_echo }
@@ -657,7 +661,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_ruhr_red_army_rises
 		icon = GFX_focus_generic_spur_communist_revolutions
-		x = -32
+		x = -42
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_ruhr_echo }
@@ -695,7 +699,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_zaisser_leads
 		icon = GFX_focus_generic_communist
-		x = -35
+		x = -47
 		y = 5
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_essen_central_council focus = SP_RHI_ruhr_red_army_rises }
@@ -715,7 +719,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_against_the_protectorate
 		icon = GFX_goal_generic_major_war
-		x = -36
+		x = -50
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_zaisser_leads }
@@ -756,7 +760,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_towards_central_council
 		icon = GFX_focus_generic_spur_communist_revolutions
-		x = -34
+		x = -46
 		y = 6
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_zaisser_leads }
@@ -773,7 +777,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_krupp_in_essen
 		icon = GFX_goal_generic_construct_mil_factory
-		x = -26
+		x = -36
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_steel_and_coal }
@@ -809,7 +813,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_united_steelworks
 		icon = GFX_focus_generic_steel_mill
-		x = -26
+		x = -36
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_city_of_tubes_and_guns }
@@ -829,7 +833,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_saar_coal
 		icon = GFX_focus_generic_coal_mining
-		x = -20
+		x = -30
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_moselle_wine }
@@ -849,7 +853,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_port_of_duisburg
 		icon = GFX_focus_generic_supply_line
-		x = -23
+		x = -33
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_steel_and_coal }
@@ -874,7 +878,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_leverkusen_chemicals
 		icon = GFX_goal_generic_oil_refinery
-		x = -24
+		x = -34
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_port_of_duisburg }
@@ -896,7 +900,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_ford_in_cologne
 		icon = GFX_focus_generic_truck
-		x = -24
+		x = -34
 		y = 4
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_leverkusen_chemicals }
@@ -921,7 +925,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_city_of_tubes_and_guns
 		icon = GFX_goal_generic_army_artillery
-		x = -26
+		x = -36
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_krupp_in_essen }
@@ -943,7 +947,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_moselle_wine
 		icon = GFX_focus_generic_farmland
-		x = -19
+		x = -29
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_RHI_steel_and_coal }
@@ -960,7 +964,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_cologne_cathedral
 		icon = GFX_focus_generic_catholic_dominion
-		x = -18
+		x = -28
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_RHI_moselle_wine }
@@ -978,7 +982,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_ruhr_rising
 		icon = GFX_focus_generic_industry_3
-		x = -26
+		x = -36
 		y = 5
 		cost = @sp_major
 		prerequisite = { focus = SP_RHI_united_steelworks }
@@ -1005,7 +1009,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_rotterdam_gateway
 		icon = GFX_focus_generic_merchant_fleet
-		x = -22
+		x = -32
 		y = 3
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_port_of_duisburg }
@@ -1026,7 +1030,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_relations_with_paris
 		icon = GFX_focus_generic_treaty
-		x = -12
+		x = -22
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_RHI_between_paris_and_berlin }
@@ -1062,7 +1066,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_shadow_of_the_rhine_line
 		icon = GFX_goal_generic_political_pressure
-		x = -14
+		x = -24
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_RHI_relations_with_paris }
@@ -1081,7 +1085,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_britain_as_counterweight
 		icon = GFX_focus_generic_british_trade
-		x = -12
+		x = -22
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_RHI_relations_with_paris }
@@ -1101,7 +1105,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_belgium_and_eupen_malmedy
 		icon = GFX_focus_generic_influence_benelux
-		x = -8
+		x = -18
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_RHI_between_paris_and_berlin }
@@ -1120,7 +1124,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_luxembourg_zollverein_brother
 		icon = GFX_goal_generic_positive_trade_relations
-		x = -8
+		x = -18
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_RHI_belgium_and_eupen_malmedy }
@@ -1150,7 +1154,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_palatinate_answer
 		icon = GFX_goal_generic_improve_relations
-		x = -6
+		x = -16
 		y = 2
 		cost = @sp_quick
 		prerequisite = { focus = SP_RHI_between_paris_and_berlin }
@@ -1176,7 +1180,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_divided_ruhr
 		icon = GFX_focus_generic_industry_investment
-		x = -4
+		x = -14
 		y = 2
 		cost = @sp_normal
 		prerequisite = { focus = SP_RHI_between_paris_and_berlin }
@@ -1202,7 +1206,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_america_and_credit
 		icon = GFX_focus_generic_befriend_usa
-		x = -10
+		x = -20
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_RHI_relations_with_paris }
@@ -1228,7 +1232,7 @@ focus_tree = {
 	focus = {
 		id = SP_RHI_saar_chose_us
 		icon = GFX_focus_generic_vote
-		x = -4
+		x = -14
 		y = 3
 		cost = @sp_quick
 		prerequisite = { focus = SP_RHI_divided_ruhr }
