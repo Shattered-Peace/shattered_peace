@@ -48,6 +48,7 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 50
 			country_event = { id = sp_sax.1 }
+			custom_effect_tooltip = sp_tree_opens_tt
 		}
 	}
 

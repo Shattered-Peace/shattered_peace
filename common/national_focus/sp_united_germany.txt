@@ -41,6 +41,7 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.05
 			country_event = { id = sp_jb.1 }
+			custom_effect_tooltip = sp_jb_tree_opens_tt
 		}
 	}
 

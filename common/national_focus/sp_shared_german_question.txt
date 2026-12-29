@@ -9,9 +9,15 @@
 shared_focus = {
 	id = SP_dq_german_question
 	icon = GFX_goal_generic_national_unity
-	x = 44
+	x = 74
 	y = 0
 	cost = @sp_quick
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = sp_tree_is_open_tt
+			sp_tree_is_open = yes
+		}
+	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
 	ai_will_do = {
 		factor = 3
@@ -26,7 +32,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_particularism_or_unity
 	icon = GFX_focus_generic_support_the_left_right
-	x = 41
+	x = 71
 	y = 1
 	cost = @sp_quick
 	prerequisite = { focus = SP_dq_german_question }
@@ -42,7 +48,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_symbolic_cities
 	icon = GFX_focus_generic_public_meetings
-	x = 54
+	x = 84
 	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_german_question }
@@ -58,7 +64,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_customs_union_proposal
 	icon = GFX_goal_generic_positive_trade_relations
-	x = 32
+	x = 62
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_particularism_or_unity }
@@ -90,7 +96,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_common_tariff
 	icon = GFX_goal_generic_trade
-	x = 32
+	x = 62
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_customs_union_proposal }
@@ -114,7 +120,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_customs_parliament
 	icon = GFX_focus_generic_vote
-	x = 32
+	x = 62
 	y = 4
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_common_tariff }
@@ -146,7 +152,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_call_to_frankfurt
 	icon = GFX_focus_generic_conference
-	x = 32
+	x = 62
 	y = 5
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_customs_parliament }
@@ -175,7 +181,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_paulskirche_constitution
 	icon = GFX_focus_generic_universal_suffrage
-	x = 32
+	x = 62
 	y = 6
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_call_to_frankfurt }
@@ -215,7 +221,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_railway_conventions
 	icon = GFX_focus_generic_railroad
-	x = 30
+	x = 60
 	y = 4
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_common_tariff }
@@ -250,7 +256,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_neighbour_treaties
 	icon = GFX_focus_generic_diplomatic_treaty
-	x = 30
+	x = 60
 	y = 5
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_railway_conventions }
@@ -292,7 +298,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_great_union_1834
 	icon = GFX_focus_generic_german_trade
-	x = 30
+	x = 60
 	y = 6
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_neighbour_treaties }
@@ -330,7 +336,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_praecipuum
 	icon = GFX_focus_generic_monetary_union
-	x = 30
+	x = 60
 	y = 7
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_great_union_1834 }
@@ -378,7 +384,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_rhine_under_the_tricolour
 	icon = GFX_goal_rhineland
-	x = 30
+	x = 60
 	y = 8
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_praecipuum }
@@ -447,7 +453,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_customs_crisis_1852
 	icon = GFX_focus_generic_trade_interdiction
-	x = 34
+	x = 64
 	y = 4
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_common_tariff }
@@ -471,7 +477,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_let_the_people_decide
 	icon = GFX_focus_generic_election
-	x = 34
+	x = 64
 	y = 5
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_customs_crisis_1852 }
@@ -495,7 +501,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_federal_execution
 	icon = GFX_goal_generic_occupy_states_ongoing_war
-	x = 34
+	x = 64
 	y = 6
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_let_the_people_decide }
@@ -522,7 +528,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_princes_league
 	icon = GFX_focus_generic_monarchy_2
-	x = 38
+	x = 68
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_particularism_or_unity }
@@ -547,7 +553,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_dynastic_claims
 	icon = GFX_focus_generic_royal_wedding
-	x = 38
+	x = 68
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_princes_league }
@@ -578,7 +584,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_congress_of_princes
 	icon = GFX_focus_GER_monarchy_compromise
-	x = 39
+	x = 69
 	y = 4
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_dynastic_claims }
@@ -600,7 +606,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_reserved_rights
 	icon = GFX_focus_generic_court
-	x = 38
+	x = 68
 	y = 5
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_congress_of_princes }
@@ -632,7 +638,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_proclaim_empire
 	icon = GFX_focus_ger_revive_kaiserreich
-	x = 38
+	x = 68
 	y = 7
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_imperial_regalia }
@@ -662,7 +668,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_marriage_policy
 	icon = GFX_goal_generic_alliance
-	x = 36
+	x = 66
 	y = 4
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_dynastic_claims }
@@ -683,7 +689,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_august_alliance
 	icon = GFX_goal_generic_major_alliance
-	x = 36
+	x = 66
 	y = 5
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_marriage_policy }
@@ -728,7 +734,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_monarchists_call
 	icon = GFX_focus_generic_monarchist_sentiment
-	x = 36
+	x = 66
 	y = 6
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_august_alliance }
@@ -749,7 +755,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_punctation_of_olmutz
 	icon = GFX_focus_generic_treaty
-	x = 36
+	x = 66
 	y = 7
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_monarchists_call }
@@ -795,7 +801,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_war_of_succession
 	icon = GFX_focus_generic_annex_country
-	x = 36
+	x = 66
 	y = 8
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_punctation_of_olmutz }
@@ -835,7 +841,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_mediatisation
 	icon = GFX_focus_generic_annex_country_2
-	x = 40
+	x = 70
 	y = 5
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_congress_of_princes }
@@ -861,7 +867,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_imperial_regalia
 	icon = GFX_focus_generic_monarchy_1
-	x = 38
+	x = 68
 	y = 6
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_reserved_rights focus = SP_dq_mediatisation }
@@ -899,7 +905,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_central_council
 	icon = GFX_focus_generic_worker_administration
-	x = 44
+	x = 74
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_particularism_or_unity }
@@ -924,7 +930,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_fund_cells
 	icon = GFX_focus_generic_infiltration
-	x = 43
+	x = 73
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_central_council }
@@ -944,7 +950,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_congress_of_councils
 	icon = GFX_focus_generic_self_management
-	x = 46
+	x = 76
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_central_council }
@@ -981,7 +987,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_simultaneous_uprising
 	icon = GFX_focus_generic_spur_communist_revolutions
-	x = 44
+	x = 74
 	y = 6
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_red_front_fighters }
@@ -1005,7 +1011,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_moscow_or_berlin
 	icon = GFX_focus_generic_join_comintern
-	x = 46
+	x = 76
 	y = 4
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_congress_of_councils }
@@ -1025,7 +1031,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_council_republic
 	icon = GFX_focus_generic_communist
-	x = 44
+	x = 74
 	y = 7
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_simultaneous_uprising focus = SP_dq_moscow_or_berlin }
@@ -1061,7 +1067,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_rote_hilfe
 	icon = GFX_focus_generic_workers
-	x = 42
+	x = 72
 	y = 4
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_fund_cells }
@@ -1082,7 +1088,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_red_cities
 	icon = GFX_focus_generic_red_flags
-	x = 42
+	x = 72
 	y = 5
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_rote_hilfe }
@@ -1113,7 +1119,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_first_council_republic
 	icon = GFX_focus_generic_workers_and_farmers_rise
-	x = 42
+	x = 72
 	y = 6
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_red_cities }
@@ -1171,7 +1177,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_proletarian_hundreds
 	icon = GFX_focus_generic_strike_at_democracy1
-	x = 44
+	x = 74
 	y = 4
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_fund_cells }
@@ -1193,7 +1199,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_red_front_fighters
 	icon = GFX_focus_generic_strike_at_democracy3
-	x = 44
+	x = 74
 	y = 5
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_proletarian_hundreds }
@@ -1214,7 +1220,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_blood_and_iron
 	icon = GFX_goal_generic_major_war
-	x = 50
+	x = 80
 	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_particularism_or_unity }
@@ -1239,7 +1245,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_short_war
 	icon = GFX_goal_generic_occupy_start_war
-	x = 48
+	x = 78
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_blood_and_iron }
@@ -1260,7 +1266,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_secret_alliances
 	icon = GFX_goal_generic_dangerous_deal
-	x = 51
+	x = 81
 	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_blood_and_iron }
@@ -1280,7 +1286,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_swift_annexation
 	icon = GFX_focus_generic_annex_country
-	x = 50
+	x = 80
 	y = 6
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_ultimatum_of_15_june }
@@ -1303,7 +1309,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_proclaim_reich
 	icon = GFX_goal_generic_national_unity
-	x = 50
+	x = 80
 	y = 10
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_main_campaign }
@@ -1336,7 +1342,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_moltkes_railways
 	icon = GFX_focus_generic_railroad
-	x = 48
+	x = 78
 	y = 4
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_short_war }
@@ -1357,7 +1363,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_biarritz
 	icon = GFX_focus_generic_diplomatic_treaty
-	x = 51
+	x = 81
 	y = 4
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_secret_alliances }
@@ -1378,7 +1384,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_ultimatum_of_15_june
 	icon = GFX_goal_generic_forceful_treaty
-	x = 51
+	x = 81
 	y = 5
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_biarritz }
@@ -1399,7 +1405,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_peace_of_nikolsburg
 	icon = GFX_focus_generic_treaty
-	x = 52
+	x = 82
 	y = 6
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_ultimatum_of_15_june }
@@ -1423,7 +1429,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_simultaneous_invasion
 	icon = GFX_goal_generic_occupy_states_ongoing_war
-	x = 50
+	x = 80
 	y = 7
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_swift_annexation focus = SP_dq_peace_of_nikolsburg }
@@ -1476,7 +1482,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_decisive_battle
 	icon = GFX_goal_generic_army_artillery
-	x = 50
+	x = 80
 	y = 8
 	cost = @sp_major
 	prerequisite = { focus = SP_dq_simultaneous_invasion }
@@ -1536,7 +1542,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_main_campaign
 	icon = GFX_goal_generic_army_motorized
-	x = 50
+	x = 80
 	y = 9
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_decisive_battle }
@@ -1575,7 +1581,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_join_voluntarily
 	icon = GFX_goal_generic_improve_relations
-	x = 56
+	x = 86
 	y = 1
 	cost = @sp_quick
 	prerequisite = { focus = SP_dq_german_question }
@@ -1612,7 +1618,7 @@ shared_focus = {
 shared_focus = {
 	id = SP_dq_remain_independent
 	icon = GFX_goal_generic_neutrality_focus
-	x = 58
+	x = 88
 	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_dq_german_question }

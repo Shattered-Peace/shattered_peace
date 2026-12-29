@@ -48,6 +48,7 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 50
 			country_event = { id = sp_wur.1 }
+			custom_effect_tooltip = sp_tree_opens_tt
 		}
 	}
 
@@ -277,6 +278,8 @@ focus_tree = {
 			factor = 3
 		}
 		completion_reward = {
+			set_temp_variable = { sp_legit_change = 2 }
+			sp_add_legitimacy = yes
 			set_country_flag = sp_backs_wittelsbach
 			custom_effect_tooltip = SP_WUR_congress_tt
 		}
@@ -963,6 +966,22 @@ focus_tree = {
 			factor = 2
 		}
 		completion_reward = {
+			add_political_power = 25
+			if = {
+				limit = { country_exists = HUN }
+				HUN = { add_opinion_modifier = { target = ROOT modifier = sp_danubian_friendship } }
+				add_opinion_modifier = { target = HUN modifier = sp_danubian_friendship }
+			}
+			if = {
+				limit = { country_exists = YUG }
+				YUG = { add_opinion_modifier = { target = ROOT modifier = sp_danubian_friendship } }
+				add_opinion_modifier = { target = YUG modifier = sp_danubian_friendship }
+			}
+			if = {
+				limit = { country_exists = ROM }
+				ROM = { add_opinion_modifier = { target = ROOT modifier = sp_danubian_friendship } }
+				add_opinion_modifier = { target = ROM modifier = sp_danubian_friendship }
+			}
 			set_global_flag = sp_seed_danube_swabians
 			custom_effect_tooltip = SP_WUR_danube_seed_tt
 		}

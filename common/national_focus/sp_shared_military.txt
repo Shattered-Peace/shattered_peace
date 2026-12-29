@@ -9,10 +9,14 @@
 shared_focus = {
 	id = SP_mil_state_army
 	icon = GFX_goal_generic_allies_build_infantry
-	x = 6
-	y = 6
+	x = 36
+	y = 0
 	cost = @sp_quick
 	available = {
+		custom_trigger_tooltip = {
+			tooltip = sp_tree_is_open_tt
+			sp_tree_is_open = yes
+		}
 		custom_trigger_tooltip = {
 			tooltip = sp_state_army_open_tt
 			OR = {
@@ -82,8 +86,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_absorb_freikorps
 	icon = GFX_focus_generic_fascist_troops
-	x = 2
-	y = 7
+	x = 32
+	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_state_army }
 	mutually_exclusive = { focus = SP_mil_disband_freikorps }
@@ -129,8 +133,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_disband_freikorps
 	icon = GFX_focus_generic_reduce_unneccessary_expenditure
-	x = 6
-	y = 7
+	x = 36
+	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_state_army }
 	mutually_exclusive = { focus = SP_mil_absorb_freikorps }
@@ -190,8 +194,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_army_of_leaders
 	icon = GFX_goal_generic_army_doctrines
-	x = 2
-	y = 8
+	x = 32
+	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_absorb_freikorps focus = SP_mil_disband_freikorps }
 	search_filters = { FOCUS_FILTER_RESEARCH }
@@ -211,8 +215,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_secret_arsenals
 	icon = GFX_goal_generic_small_arms
-	x = 9
-	y = 7
+	x = 39
+	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_state_army }
 	search_filters = { FOCUS_FILTER_RESEARCH }
@@ -244,8 +248,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_trucks_and_motors
 	icon = GFX_goal_generic_army_motorized
-	x = 8
-	y = 8
+	x = 38
+	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_secret_arsenals }
 	search_filters = { FOCUS_FILTER_RESEARCH }
@@ -265,8 +269,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_great_tractor
 	icon = GFX_goal_generic_secret_weapon
-	x = 8
-	y = 9
+	x = 38
+	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_trucks_and_motors }
 	search_filters = { FOCUS_FILTER_RESEARCH }
@@ -296,8 +300,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_local_arms_industry
 	icon = GFX_focus_generic_military_industry
-	x = 10
-	y = 8
+	x = 40
+	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_secret_arsenals }
 	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
@@ -326,8 +330,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_border_defences
 	icon = GFX_goal_generic_fortify_city
-	x = 12
-	y = 7
+	x = 42
+	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_state_army }
 	search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -379,8 +383,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_landsturm
 	icon = GFX_focus_generic_manpower
-	x = 0
-	y = 9
+	x = 30
+	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_army_of_leaders }
 	available = {
@@ -406,8 +410,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_mountain_troops
 	icon = GFX_focus_generic_mountain_troops
-	x = 2
-	y = 9
+	x = 32
+	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_army_of_leaders }
 	allow_branch = {
@@ -436,8 +440,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_war_of_movement
 	icon = GFX_focus_generic_combined_arms
-	x = 4
-	y = 9
+	x = 34
+	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_army_of_leaders }
 	search_filters = { FOCUS_FILTER_RESEARCH }
@@ -457,8 +461,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_army_ready
 	icon = GFX_focus_generic_military_academy
-	x = 0
-	y = 10
+	x = 30
+	y = 4
 	cost = @sp_major
 	prerequisite = { focus = SP_mil_landsturm focus = SP_mil_war_of_movement }
 	search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -479,9 +483,15 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_imperial_air_veterans
 	icon = GFX_goal_generic_build_airforce
-	x = 16
-	y = 6
+	x = 46
+	y = 0
 	cost = @sp_quick
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = sp_tree_is_open_tt
+			sp_tree_is_open = yes
+		}
+	}
 	search_filters = { FOCUS_FILTER_AIR_XP }
 	ai_will_do = {
 		factor = 2
@@ -494,8 +504,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_flying_schools
 	icon = GFX_focus_generic_pilot_training
-	x = 16
-	y = 7
+	x = 46
+	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_imperial_air_veterans }
 	search_filters = { FOCUS_FILTER_AIR_XP }
@@ -516,8 +526,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_fighters
 	icon = GFX_goal_generic_air_fighter
-	x = 14
-	y = 8
+	x = 44
+	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_flying_schools }
 	search_filters = { FOCUS_FILTER_RESEARCH }
@@ -537,8 +547,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_bombers
 	icon = GFX_goal_generic_CAS
-	x = 16
-	y = 8
+	x = 46
+	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_flying_schools }
 	search_filters = { FOCUS_FILTER_RESEARCH }
@@ -559,8 +569,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_local_aircraft_works
 	icon = GFX_focus_generic_aircraft_production
-	x = 14
-	y = 9
+	x = 44
+	y = 3
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_fighters focus = SP_mil_bombers }
 	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
@@ -588,8 +598,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_air_bases
 	icon = GFX_focus_generic_air_bases
-	x = 18
-	y = 8
+	x = 48
+	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_flying_schools }
 	search_filters = { FOCUS_FILTER_AIR_XP }
@@ -610,8 +620,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_state_air_force
 	icon = GFX_goal_generic_air_doctrine
-	x = 14
-	y = 10
+	x = 44
+	y = 4
 	cost = @sp_major
 	prerequisite = { focus = SP_mil_local_aircraft_works }
 	available = {
@@ -632,8 +642,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_high_seas_fleet_remnant
 	icon = GFX_goal_generic_build_navy
-	x = 23
-	y = 6
+	x = 53
+	y = 0
 	cost = @sp_quick
 	allow_branch = {
 		OR = {
@@ -642,6 +652,12 @@ shared_focus = {
 			original_tag = SHL
 			original_tag = MEK
 			has_country_flag = sp_united_germany
+		}
+	}
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = sp_tree_is_open_tt
+			sp_tree_is_open = yes
 		}
 	}
 	search_filters = { FOCUS_FILTER_NAVY_XP }
@@ -656,8 +672,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_local_shipyards
 	icon = GFX_goal_generic_construct_naval_dockyard
-	x = 21
-	y = 7
+	x = 51
+	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_high_seas_fleet_remnant }
 	search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -686,8 +702,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_hague_design_office
 	icon = GFX_goal_generic_navy_submarine
-	x = 24
-	y = 7
+	x = 54
+	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_high_seas_fleet_remnant }
 	search_filters = { FOCUS_FILTER_RESEARCH }
@@ -721,8 +737,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_light_cruisers
 	icon = GFX_goal_generic_navy_cruiser
-	x = 20
-	y = 8
+	x = 50
+	y = 2
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_local_shipyards }
 	search_filters = { FOCUS_FILTER_RESEARCH }
@@ -742,8 +758,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_coastal_defences
 	icon = GFX_focus_generic_coastal_fort
-	x = 26
-	y = 7
+	x = 56
+	y = 1
 	cost = @sp_normal
 	prerequisite = { focus = SP_mil_high_seas_fleet_remnant }
 	search_filters = { FOCUS_FILTER_NAVY_XP }
@@ -769,8 +785,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_baltic_or_north_sea
 	icon = GFX_focus_generic_baltic_sea_fleet
-	x = 22
-	y = 8
+	x = 52
+	y = 2
 	cost = @sp_quick
 	prerequisite = { focus = SP_mil_local_shipyards }
 	search_filters = { FOCUS_FILTER_RESEARCH }
@@ -785,8 +801,8 @@ shared_focus = {
 shared_focus = {
 	id = SP_mil_state_navy
 	icon = GFX_goal_generic_navy_doctrines_tactics
-	x = 20
-	y = 9
+	x = 50
+	y = 3
 	cost = @sp_major
 	prerequisite = { focus = SP_mil_light_cruisers }
 	available = {

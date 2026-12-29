@@ -47,6 +47,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_political_power = 50
+			custom_effect_tooltip = sp_tree_opens_tt
 		}
 	}
 
@@ -833,6 +834,7 @@ focus_tree = {
 			factor = 2
 		}
 		completion_reward = {
+			add_political_power = 25
 			set_global_flag = sp_seed_united_baltic_duchy
 			if = {
 				limit = { has_country_flag = sp_mek_af_regent }
@@ -854,6 +856,7 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
+			add_political_power = 25
 			set_global_flag = sp_seed_togo
 			if = {
 				limit = { has_country_flag = sp_mek_af_regent }

@@ -457,7 +457,10 @@ country_event = {
 	option = {
 		name = sp_pre.16.b
 		ai_chance = { factor = 40 }
-		FROM = { add_opinion_modifier = { target = ROOT modifier = sp_corridor_refused } }
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = sp_corridor_refused }
+			add_war_support = 0.03
+		}
 	}
 }
 

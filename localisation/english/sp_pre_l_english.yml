@@ -240,3 +240,4 @@
  # Review fixes (stage 4)
  SP_PRE_no_king_yet_tt: "No Hohenzollern king is on the throne yet"
  SP_PRE_kaiser_alive_tt: "Wilhelm II is still alive (before 4 June 1941)"
+ SP_PRE_sealed_trains_tt: "If Poland accepts, our gap to the east is half closed. If it refuses, we gain §G+3%§! War Support."

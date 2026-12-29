@@ -48,6 +48,7 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 50
 			country_event = { id = sp_pre.1 }
+			custom_effect_tooltip = sp_tree_opens_tt
 		}
 	}
 
@@ -107,6 +108,8 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_stability = 0.02
+			add_political_power = 25
 			set_country_flag = sp_olympics_hosted
 			country_event = { id = sp_pre.2 }
 		}
@@ -1345,6 +1348,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			POL = { country_event = { id = sp_pre.16 days = 3 } }
+			custom_effect_tooltip = SP_PRE_sealed_trains_tt
 		}
 	}
 
@@ -1364,6 +1368,9 @@ focus_tree = {
 			factor = 3
 		}
 		completion_reward = {
+			add_war_support = 0.03
+			set_temp_variable = { sp_legit_change = 2 }
+			sp_add_legitimacy = yes
 			custom_effect_tooltip = SP_PRE_danzig_crisis_tt
 			hidden_effect = {
 				every_country = {
@@ -1578,6 +1585,7 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
+			army_experience = 10
 			set_global_flag = sp_seed_united_baltic_duchy
 			custom_effect_tooltip = SP_PRE_baltic_seed_tt
 		}

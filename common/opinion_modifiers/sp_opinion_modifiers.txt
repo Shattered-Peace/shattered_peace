@@ -863,6 +863,10 @@ opinion_modifiers = {
 	sp_old_ties = {
 		value = 15
 	}
+	# RANCANGAN.md 22.3b: Bavaria's Danubian Federation, Wuerttemberg's Danube Swabians
+	sp_danubian_friendship = {
+		value = 10
+	}
 	# Stage 9c part d (RANCANGAN.md 21.9): a neighbour presses a divided Germany.
 	sp_foreign_pressure = {
 		value = -15

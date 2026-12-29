@@ -32,6 +32,8 @@ The Great War did not end in November 1918. It dragged on into the summer of 191
 
 Each state has its own focus tree, plus 111 focuses that all of them share: Economy, Military and The German Question. New to the mod? Prussia is the recommended start.
 
+Every tree begins with one focus. It opens the shared branches, which stand side by side to the right of the state's own: economy, military, unification.
+
 ## Four roads to unity
 
 | Road | For | How it works |

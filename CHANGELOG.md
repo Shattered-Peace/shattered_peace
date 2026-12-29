@@ -4,6 +4,12 @@ All notable changes to Shattered Peace. The newest come first.
 
 ## Unreleased (0.1.0)
 
+### 29 December 2026: focus trees that show where to begin
+
+- **One place to start.** Every tree begins with a single focus of 21 days. It opens Legacy of the Great War, the Military branch and The German Question, whose first focuses name it until it is done. United Germany begins with "The First Day of a United Germany" in the same way.
+- **Every branch starts in the top row,** from left to right: the state's own branch, economy, military, unification. The Military branch used to hang below the economy, with its first focuses in the sixth row.
+- **Effects at once.** Focuses that only fired an event or planted a seed for later now also give something when they are completed: The Berlin Olympics, The Danzig Crisis and The Baltic German Nobility (Prussia), A Danubian Federation (Bavaria), The Danube Swabians and To the Congress of Princes (Württemberg), Togo and Africa and The Baltic Duchy of 1918 (Mecklenburg). If Poland refuses the Sealed Trains, Prussia gains war support.
+
 ### 28 December 2026: a slower Zollverein, a Revolution that can win
 
 - **The Constitutional Assembly sits for a year,** as in Frankfurt from May 1848 to May 1849 (305 days if it hurries), no longer 180 days.

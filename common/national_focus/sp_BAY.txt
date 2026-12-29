@@ -48,6 +48,7 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 50
 			country_event = { id = sp_bay.1 }
+			custom_effect_tooltip = sp_tree_opens_tt
 		}
 	}
 
@@ -1269,6 +1270,12 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
+			add_political_power = 25
+			if = {
+				limit = { country_exists = AUS }
+				AUS = { add_opinion_modifier = { target = ROOT modifier = sp_danubian_friendship } }
+				add_opinion_modifier = { target = AUS modifier = sp_danubian_friendship }
+			}
 			set_global_flag = sp_seed_danubian_federation
 			custom_effect_tooltip = SP_BAY_danubian_seed_tt
 		}

@@ -430,3 +430,8 @@
  sp_ger.65.t: "The Government Falls"
  sp_ger.65.desc: "It began with a strike and ended with an empty cabinet room. The garrison refused to march against the crowds, the ministers left through the back door, and by evening red flags flew over [ROOT.Capital.GetCapitalVictoryPointName]. Like the thrones of November 1918, the old order fell almost without a shot. [ROOT.GetLeader] speaks for the councils now. Those who served the old government are waiting for their hour."
  sp_ger.65.a: "All power to the councils!"
+ # 22: one entry focus opens the shared branches
+ sp_tree_is_open_tt: "Completed the focus §Y[SP_FIRST_FOCUS]§!, the first of our tree"
+ sp_tree_opens_tt: "Opens three branches to the right: §YLegacy of the Great War§! (economy), the §YMilitary§! branch and §YThe German Question§! (unification)."
+ sp_jb_tree_opens_tt: "Opens the branches to the right that are not finished yet: §YLegacy of the Great War§! (economy) and the §YMilitary§! branch."
+ sp_danubian_friendship: "Friends on the Danube"

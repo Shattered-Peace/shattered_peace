@@ -12,6 +12,12 @@ shared_focus = {
 	x = 3
 	y = 0
 	cost = @sp_quick
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = sp_tree_is_open_tt
+			sp_tree_is_open = yes
+		}
+	}
 	search_filters = { FOCUS_FILTER_STABILITY }
 	ai_will_do = {
 		factor = 2
@@ -247,6 +253,12 @@ shared_focus = {
 	x = 12
 	y = 0
 	cost = @sp_quick
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = sp_tree_is_open_tt
+			sp_tree_is_open = yes
+		}
+	}
 	search_filters = { FOCUS_FILTER_MANPOWER }
 	ai_will_do = {
 		factor = 2
@@ -431,6 +443,12 @@ shared_focus = {
 	x = 19
 	y = 0
 	cost = @sp_quick
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = sp_tree_is_open_tt
+			sp_tree_is_open = yes
+		}
+	}
 	search_filters = { FOCUS_FILTER_INDUSTRY }
 	ai_will_do = {
 		factor = 3
@@ -582,6 +600,12 @@ shared_focus = {
 	x = 24
 	y = 0
 	cost = @sp_quick
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = sp_tree_is_open_tt
+			sp_tree_is_open = yes
+		}
+	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
 	ai_will_do = {
 		factor = 2
