@@ -1,0 +1,2 @@
+# descriptor.mod is not a program in AMPL, which is what GitHub takes *.mod files for
+*.mod linguist-detectable=false
