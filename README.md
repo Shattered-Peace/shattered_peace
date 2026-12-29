@@ -1,106 +1,141 @@
-# Shattered Peace
+<p align="center"><img src="docs/banner.jpg" width="100%" alt="Shattered Peace. Germany fell apart in 1924. Who will put it back together, and how?"></p>
 
-**An alternate-history mod for Hearts of Iron IV: Germany fell apart in 1924. Who will put it back together, and how?**
+<p align="center"><b>An alternate-history mod for Hearts of Iron IV</b><br>
+Game version 1.20 &nbsp;·&nbsp; No DLC needed &nbsp;·&nbsp; English &nbsp;·&nbsp; In development, 0.1.0</p>
 
-The Great War did not end in November 1918. It dragged on into the summer of 1919, and the Allies won a victory that ruined them almost as badly as their enemies. Versailles was harsher, the Reich sank into civil war and hyperinflation, and in 1924 it dissolved. On 1 January 1936, eleven German states stand where one stood before, each with its own crown or republic, its own army and its own money.
+<p align="center">
+<a href="#story">Story</a> &nbsp;|&nbsp;
+<a href="#states">Eleven states</a> &nbsp;|&nbsp;
+<a href="#roads">Four roads</a> &nbsp;|&nbsp;
+<a href="#play">How it plays</a> &nbsp;|&nbsp;
+<a href="#screenshots">Screenshots</a> &nbsp;|&nbsp;
+<a href="#install"><b>Install</b></a> &nbsp;|&nbsp;
+<a href="#questions">Questions</a>
+</p>
 
-| | |
-|---|---|
-| Game version | Hearts of Iron IV 1.20.* |
-| Mod version | 0.1.0, in development |
-| Language | English |
-| DLC | None required (see [Requirements](#requirements)) |
-| Start date | 1 January 1936, with a bookmark of its own |
+<a name="story"></a>
+<h2><img src="docs/headers/story.png" width="100%" alt="The Story"></h2>
 
-![The introduction window](docs/introduction.jpg)
+The Great War did not end in November 1918. It dragged on into the summer of 1919, and the Allies won a victory that ruined them almost as badly as their enemies. The Treaty of Versailles was harsher. The Reich sank into civil war and hyperinflation, and in 1924 it was dissolved.
 
-*The first thing you see in a new game: the story, your state, how to play, and the roads open to you.*
+It is 1 January 1936. Eleven German states stand where one stood before, each with its own crown or republic, its own army and its own money. In Berlin a regent guards an empty throne. In Munich a king reigns again. On the Rhine a republic lives under the protection of France. They all speak one language, and none of them trusts the others.
 
-## The eleven states
+**You lead one of them. Unite Germany by treaty, by crown, by revolution or by war.**
 
-| Tag | State | Government in 1936 | Own focuses |
-|---|---|---|---|
-| PRE | Prussia | Hohenzollern regency | 56 |
-| BAY | Bavaria | Monarchy (Wittelsbach) | 53 |
-| SAX | Saxony | Monarchy (Wettin) | 45 |
-| HAN | Hanover | Monarchy (Welf) | 45 |
-| RHI | Rhineland | Republic under French protection | 46 |
-| WUR | Württemberg, with Baden | Monarchy | 38 |
-| HES | Hesse | Monarchy | 33 |
-| THU | Thuringia | Republic | 33 |
-| MEK | Mecklenburg | Monarchy | 37 |
-| SIL | Silesia | Republic | 42 |
-| SHL | Schleswig-Holstein, with Hamburg | Republic | 35 |
+<p align="center"><img src="docs/introduction.jpg" width="85%" alt="The introduction window: a map of Germany with Prussia in gold, and the four roads open to it"></p>
+<p align="center"><i>Every game begins with an introduction to the state you chose: its story, its roads, and what really happened there.</i></p>
 
-Each state has its own focus tree, plus 111 focuses that all of them share: Economy, Military and The German Question. New to the mod? Prussia is the recommended start.
+<a name="states"></a>
+<h2><img src="docs/headers/states.png" width="100%" alt="Eleven States"></h2>
 
-Every tree begins with one focus. On the left stand the branches of politics, and each leads straight down into its own road to unity: from the first focus to the proclamation it is one line. To the right follow the state's own economy and foreign policy, and the shared branches.
+Every state has its own focus tree, its own leaders and its own reasons to distrust the rest.
 
-## Four roads to unity
+<table>
+<tr>
+<td width="33%" valign="top"><img src="docs/states/prussia.jpg" alt="Map: Prussia"><br><b>Prussia</b><br><i>Prince Eitel Friedrich, regent</i><br>The best army and the most feared name in Germany. Someone will have to fill the empty throne. <b>A good first game.</b></td>
+<td width="33%" valign="top"><img src="docs/states/bavaria.jpg" alt="Map: Bavaria"><br><b>Bavaria</b><br><i>King Rupprecht</i><br>Munich defied Berlin in 1923 and never came back. It wants a Germany of free states, and would not mind leading them.</td>
+<td width="33%" valign="top"><img src="docs/states/saxony.jpg" alt="Map: Saxony"><br><b>Saxony</b><br><i>King Georg</i><br>The workshop of Germany, ruled by a priest who never asked for the crown. The left is waiting.</td>
+</tr>
+<tr>
+<td valign="top"><img src="docs/states/hanover.jpg" alt="Map: Hanover"><br><b>Hanover</b><br><i>King Ernst August</i><br>It voted to leave Prussia in 1924. Old friends in London, old scores in Berlin, and Prussian soldiers on both sides.</td>
+<td valign="top"><img src="docs/states/rhineland.jpg" alt="Map: Rhineland"><br><b>Rhineland</b><br><i>Josef Matthes</i><br>Coal, steel and a French shield. Matthes wants independence. Konrad Adenauer wants Germany.</td>
+<td valign="top"><img src="docs/states/wurttemberg.jpg" alt="Map: Württemberg"><br><b>Württemberg</b><br><i>King Philipp Albrecht</i><br>Two crowns in one state, the best engineers in the south, and a Baden that is still not convinced.</td>
+</tr>
+<tr>
+<td valign="top"><img src="docs/states/hesse.jpg" alt="Map: Hesse"><br><b>Hesse</b><br><i>King Philipp</i><br>Small, young and in everyone's way. But it holds Frankfurt, where Germans have always met to decide their future.</td>
+<td valign="top"><img src="docs/states/thuringia.jpg" alt="Map: Thuringia"><br><b>Thuringia</b><br><i>Erwin Baum</i><br>Seven former duchies around Weimar, where the republic was born in 1919. Village and factory both claim it.</td>
+<td valign="top"><img src="docs/states/mecklenburg.jpg" alt="Map: Mecklenburg"><br><b>Mecklenburg</b><br><i>Grand Duke Christian Ludwig</i><br>Lakes, great estates and officers. Hardly a factory, but a very old name.</td>
+</tr>
+<tr>
+<td valign="top"><img src="docs/states/silesia.jpg" alt="Map: Silesia"><br><b>Silesia</b><br><i>Józef Kożdoń</i><br>Neither German nor Polish, and rich enough for three neighbours to want it. <b>The hardest start.</b></td>
+<td valign="top"><img src="docs/states/schleswig-holstein.jpg" alt="Map: Schleswig-Holstein"><br><b>Schleswig-Holstein</b><br><i>Hermann Lüdemann</i><br>The sailors of Kiel and the merchants of Hamburg share one republic and the best German fleet, but not one opinion.</td>
+<td valign="top"><img src="docs/states/united-germany.jpg" alt="Map: all of Germany in gold"><br><b>United Germany</b><br><i>Whoever gets there</i><br>Unite them all and play on, as a federation, an empire, a council republic or a Reich, with a new focus tree.</td>
+</tr>
+</table>
 
-| Road | For | How it works |
-|---|---|---|
-| **The New Zollverein** | Democracies, constitutional monarchies | A customs union that grows into a constitution |
-| **The Crown** | Monarchies | A Congress of Princes chooses a Kaiser |
-| **The Revolution** | Communist states | Council republics gather in a Red Front |
-| **Blood and Iron** | Fascist states | Ultimatums and wars |
+<a name="roads"></a>
+<h2><img src="docs/headers/roads.png" width="100%" alt="Four Roads to Unity"></h2>
 
-- **All of Germany.** Only the last focus of a road unites the country, and it needs all 24 German lands: yours, your subjects' or your union's. Its tooltip names the ones that are missing and who holds them. Land that a foreign power has taken does not count, and can be claimed back later.
-- **Integrate.** Every state begins with cores on its own land only. New land becomes a core through the decision *Integrate*: 25 political power and 60 days if it joined willingly, 50 and 120 days if it was conquered, and half of that after the proclamation.
-- **Legitimacy** (0 to 100) measures how far the other German states accept you as the heir of Germany.
-- **Particularism and Unity** is a balance of power: a state that leans towards Particularism cannot proclaim a united Germany.
-- **After the proclamation** the tree changes to United Germany (95 focuses), with a name, a flag and a political branch that depend on the road.
-- **A road outlives its leader.** If the founder, the Kaiser or the Central Council falls, another state can take over, or the road can be started again.
+Your politics decide your road. Each ideology leads straight down the focus tree into its own way of uniting Germany.
 
-## Also in the mod
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/roads/zollverein.jpg" alt="Map with railways between the German states and a ring of eleven links"><br><b>The New Zollverein</b> · <i>democracy</i><br>A customs union, as in 1834, that grows into a constitution. Win members by treaty, pressure and referendum, then call an Assembly to Frankfurt.</td>
+<td width="50%" valign="top"><img src="docs/roads/crown.jpg" alt="Map with the monarchies in gold and an imperial crown"><br><b>The Crown</b> · <i>monarchy</i><br>Marriages and alliances among the old houses, and a Congress of Princes that chooses a Kaiser. It does not have to be a Hohenzollern.</td>
+</tr>
+<tr>
+<td valign="top"><img src="docs/roads/revolution.jpg" alt="Map glowing red with a star"><br><b>Revolution</b> · <i>communism</i><br>Fund cells, arm the workers, call strikes and risings, and gather the council republics in a Red Front.</td>
+<td valign="top"><img src="docs/roads/blood-and-iron.jpg" alt="Map with arrows from Prussia and an Iron Cross"><br><b>Blood and Iron</b> · <i>fascism and military rule</i><br>Secret pacts, ultimatums and short wars, the way Bismarck did it in 1866.</td>
+</tr>
+</table>
 
-- **An introduction for new players.** A window with the story of this world, your state, the four roads and how to play, written for each of the eleven states, with a note on what really happened. The emblem in the top bar opens it again.
-- **Pressure from outside.** From 1938, while Germany is still divided, France, Poland and Denmark press the German states on their borders. The others can answer with a Common Front.
-- **Historical people.** Leaders, advisers and commanders are real people, placed in the state they came from. Many portraits were made from historical photos.
-- **A look of its own.** The whole interface in Prussian blue and brass. It applies to every country, and it may clash with other mods that restyle the interface.
-- **Compatible neighbours.** The trees of Czechoslovakia, Denmark, France, the Netherlands, Romania, Switzerland, Turkey, the United Kingdom and Yugoslavia were adapted to a world without a German Reich.
+<a name="play"></a>
+<h2><img src="docs/headers/play.png" width="100%" alt="How It Plays"></h2>
 
-![The main menu](docs/main_menu.jpg)
+<img src="docs/focus_tree_in_game.jpg" width="100%" alt="The focus tree of Prussia: each branch of politics leads down to its road">
 
-![The loading screens](docs/loading_screens.jpg)
+1. **Choose who governs.** The branches of politics exclude each other. Prussia can bring back Wilhelm II, crown his son, restore the democracy of Otto Braun, follow the generals, or turn red.
+2. **Win legitimacy.** It measures how far the other states accept you as the heir of Germany. Without it, nobody follows you.
+3. **Lean towards Unity.** Every state stands somewhere between Particularism and Unity. Nobody can proclaim a united Germany while looking the other way.
+4. **Gather all of Germany.** The last focus of your road needs all 24 German lands: yours, your subjects' or your union's. Its tooltip names what is missing and who holds it.
+5. **Integrate.** New land becomes a core through a decision. Land that joined willingly costs half as much as land you conquered.
+6. **Watch the neighbours.** From 1938 France, Poland and Denmark lose patience with a divided Germany.
 
-![The political view of Prussia](docs/interface.jpg)
+The other states play the same game. If a road loses its leader, another state can take it over, and they may well unite Germany without you.
 
-![The focus tree of Prussia: each branch of politics leads down to its road](docs/focus_tree_in_game.jpg)
+<a name="inside"></a>
+<h2><img src="docs/headers/inside.png" width="100%" alt="What Is Inside"></h2>
 
-![The last focus of a road, and the lands that are missing](docs/proclamation.jpg)
+<table>
+<tr>
+<td align="center" width="25%"><h3>669</h3>new focuses</td>
+<td align="center" width="25%"><h3>237</h3>new events</td>
+<td align="center" width="25%"><h3>142</h3>new leaders, advisers and commanders</td>
+<td align="center" width="25%"><h3>9</h3>loading screens</td>
+</tr>
+</table>
 
-![The German Question, with the legitimacy of the eleven states](docs/german_question.jpg)
+- **Real people.** Leaders, advisers and commanders lived, and stand in the state they came from. Many portraits were made from historical photos.
+- **A look of its own.** The whole interface in Prussian blue and brass, with a new main menu.
+- **A world that fits.** The focus trees of nine other countries, among them France, the United Kingdom and Czechoslovakia, were adapted to a world without a German Reich.
+- **Your rules.** Choose how aggressive the German states are, how fast unification goes, and whether foreign powers interfere.
 
-*The introduction and the last four are screenshots from the game. The picture of the main menu is composed from the mod's own textures.*
+<a name="screenshots"></a>
+<h2><img src="docs/headers/screenshots.png" width="100%" alt="Screenshots"></h2>
 
-![Portraits](docs/portraits.jpg)
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/interface.jpg" alt="The political view of Prussia"><br><i>The political view of Prussia</i></td>
+<td width="50%" valign="top"><img src="docs/main_menu.jpg" alt="The main menu"><br><i>The main menu</i></td>
+</tr>
+<tr>
+<td valign="top"><img src="docs/german_question.jpg" alt="The German Question among the decisions"><br><i>The German Question: who is accepted as the heir of Germany?</i></td>
+<td valign="top"><img src="docs/proclamation.jpg" alt="The tooltip of the focus Proclaim the Reich"><br><i>The last focus of a road, and the lands that are missing</i></td>
+</tr>
+</table>
+
+<details>
+<summary><b>More pictures</b>: portraits, events, loading screens</summary>
+<br>
+
+![Portraits made from historical photos](docs/portraits.jpg)
 
 ![Event pictures](docs/event_pictures.jpg)
 
-![Balance of power icons](docs/balance_of_power.png)
+![The nine loading screens](docs/loading_screens.jpg)
 
-## Game rules
+</details>
 
-| Rule | Options |
-|---|---|
-| German AI Behaviour | Peaceful, **Balanced**, Aggressive |
-| Unification Speed | Slow, **Normal**, Fast |
-| Foreign Pressure | **On**, Weak, Off |
-| Introduction | **Show**, Hide |
-| Test Tools | **Off**, On (adds decisions for testing) |
+*The introduction, the focus tree and the pictures above are screenshots from the game, except the main menu, which is composed from the mod's own art.*
 
-Defaults are in bold.
+<a name="install"></a>
+<h2><img src="docs/headers/install.png" width="100%" alt="Installation"></h2>
 
-## Requirements
+The mod is not on the Steam Workshop yet. For now you can install it by hand:
 
-No DLC is required. Features that use a DLC have a fallback, for example research bonuses in place of military industrial organisations. A few leaders use portraits from *Götterdämmerung*, and may show a generic face without it.
-
-## Installation
-
-1. Download or clone this repository into a folder named `shattered_peace` inside
-   `Documents/Paradox Interactive/Hearts of Iron IV/mod/`.
-2. In the same `mod` folder, create a text file named `shattered_peace.mod`:
+1. Press **Code → Download ZIP** at the top of this page.
+2. Unpack it into `Documents/Paradox Interactive/Hearts of Iron IV/mod/` and rename the folder to `shattered_peace`.
+3. In the same `mod` folder, next to that folder, create a text file named `shattered_peace.mod` (not `.mod.txt`) with this content:
 
    ```
    name="Shattered Peace"
@@ -109,44 +144,66 @@ No DLC is required. Features that use a DLC have a fallback, for example researc
    replace_path="gfx/loadingscreens"
    ```
 
-   Without the last line everything works, but the loading pictures of the game appear among ours.
-3. Start the launcher, add **Shattered Peace** to your playset and start the game.
+4. Start the launcher, add **Shattered Peace** to your playset, and start a **new game** on 1 January 1936.
 
-Start a new game after an update that changes focus trees or the starting setup.
+<a name="questions"></a>
+<h2><img src="docs/headers/questions.png" width="100%" alt="Questions"></h2>
 
-## What is where
+<details>
+<summary><b>Do I need any DLC?</b></summary>
+<br>
+No. Where a feature uses a DLC, there is something else in its place, for example research bonuses instead of military industrial organisations. A few leaders use portraits from <i>Götterdämmerung</i> and may show a generic face without it.
+</details>
 
-| Folder | Contents |
-|---|---|
-| `common/national_focus/` | Focus trees: `sp_<TAG>.txt` for each state, `sp_shared_*.txt` for the shared branches, `sp_united_germany.txt`. Files without `sp_` are adapted base-game trees |
-| `common/scripted_effects/`, `common/scripted_triggers/` | The rules of the roads, legitimacy, the balance of power and foreign pressure |
-| `common/decisions/` | Decisions of the German Question and of single states |
-| `common/ideas/`, `common/characters/` | National spirits; leaders, advisers and commanders |
-| `events/` | `sp_ger_*` for all of Germany, `sp_<tag>_*` for single states, `sp_jb_*` for United Germany, `sp_fp_*` for foreign pressure |
-| `history/` | The map, governments and armies of 1 January 1936 |
-| `localisation/english/` | All texts |
-| `gfx/`, `interface/` | Portraits, flags, icons and event pictures; `gfx/interface/` also holds the restyled panels. To play with the original look, delete every file in it except the folders `bop`, `goals/SP_*` and `ideas/SP` |
-| `docs/` | Pictures for this page |
+<details>
+<summary><b>Which state should I play first?</b></summary>
+<br>
+Prussia. It has the strongest army and all four roads are open to it. Bavaria is a good second choice. Leave Silesia for later.
+</details>
 
-## State of the mod
+<details>
+<summary><b>Does it work with other mods?</b></summary>
+<br>
+It has only been tested alone. It changes the map of Germany, several focus trees of the base game and the whole interface, so expect trouble with other overhauls and with mods that restyle the interface.
+</details>
 
-The content for the eleven states and for United Germany is in place. Still to come: final balance, final texts and music.
+<details>
+<summary><b>Can I continue an old save after an update?</b></summary>
+<br>
+Better not. Most updates change focus trees or the start of the game, and they only take full effect in a new game.
+</details>
 
-Known issues:
+<details>
+<summary><b>Is this real history?</b></summary>
+<br>
+It is alternate history built on real people, movements and claims. The introduction in the game tells you for every state what really happened. The fascist states of this world are movements of veterans and Freikorps. There is no Nazi regime, imagery or racial ideology in the mod.
+</details>
+
+<details>
+<summary><b>I like the original interface better. Can I keep it?</b></summary>
+<br>
+Yes. The page <a href="docs/FOR_MODDERS.md">For modders</a> says which files to delete. The mod plays the same.
+</details>
+
+<a name="status"></a>
+<h2><img src="docs/headers/status.png" width="100%" alt="State of the Mod"></h2>
+
+You can play all eleven states and the united Germany from start to finish. Still to come before the first release: more balancing, a last look at all texts, and music.
+
+**Known issues**
 
 - `error.log` contains warnings about `recruit_character`. They are harmless.
-- With *Historical AI Focuses* off, the world outside Germany can go very different ways, and neighbours may attack a divided Germany.
+- With *Historical AI Focuses* off, the world outside Germany can go very different ways, and a neighbour may attack a divided Germany early.
 
-See [CHANGELOG.md](CHANGELOG.md) for what changed and when.
+**Found a problem?** [Open an issue](../../issues) with the state you played, the date in the game, what you expected and what happened. A screenshot and the file `error.log` from `Documents/Paradox Interactive/Hearts of Iron IV/logs/` help most.
 
-## Reporting a problem
+What changed and when is in the [changelog](CHANGELOG.md). How the files are organised is on the page [For modders](docs/FOR_MODDERS.md).
 
-Open an issue with the state you played, the date in the game, what you expected and what happened. A screenshot of the tooltip and the file `error.log` (in `Documents/Paradox Interactive/Hearts of Iron IV/logs/`) help most.
+<a name="credits"></a>
+<h2><img src="docs/headers/credits.png" width="100%" alt="Credits"></h2>
 
-## History and fiction
+- Historical photos and paintings: sources, authors and licences are listed in [CREDITS.txt](CREDITS.txt). Pictures made from sources under CC BY-SA are shared under the same licence.
+- The interface textures are restyled from those of the game.
+- The logo is set in Cinzel by Natanael Gama, under the SIL Open Font License.
 
-The mod is alternate history built on real people, movements and claims. Its fascist states are movements of veterans and Freikorps; there is no Nazi regime, imagery or racial ideology in it.
-
-## Credits
-
-Sources, authors and licences of all historical photos and paintings are listed in [CREDITS.txt](CREDITS.txt). Pictures made from sources under CC BY-SA are shared under the same licence. The interface textures are restyled from those of the game. The logo is set in Cinzel by Natanael Gama (SIL Open Font License). Hearts of Iron IV belongs to Paradox Interactive; this is an unofficial fan project.
+Hearts of Iron IV belongs to Paradox Interactive. This is an unofficial fan project.
