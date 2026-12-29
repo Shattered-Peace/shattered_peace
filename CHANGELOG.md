@@ -4,6 +4,11 @@ All notable changes to Shattered Peace. The newest come first.
 
 ## Unreleased (0.1.0)
 
+### 29 December 2026: a look of its own
+
+- **"Kanzlei".** The panels, frames and buttons of the whole interface wear Prussian blue and brass, like the ministries of the 1920s. Events come in a folder with a ribbon in black, red and gold, and fine gold seams run across the political view.
+- 1,104 textures are restyled copies of the originals with the same size and transparency. No layout file is changed. Green and red signals, icons and pictures keep their colours.
+
 ### 29 December 2026: rewards you can feel
 
 Measured against 54,000 focuses of the base game, Kaiserreich and The Road to 56.

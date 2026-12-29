@@ -52,7 +52,12 @@ Every tree begins with one focus. It opens the shared branches, which stand side
 
 - **Pressure from outside.** From 1938, while Germany is still divided, France, Poland and Denmark press the German states on their borders. The others can answer with a Common Front.
 - **Historical people.** Leaders, advisers and commanders are real people, placed in the state they came from. Many portraits were made from historical photos.
+- **A look of its own.** The whole interface in Prussian blue and brass. It applies to every country, and it may clash with other mods that restyle the interface.
 - **Compatible neighbours.** The trees of Czechoslovakia, Denmark, France, the Netherlands, Romania, Switzerland, Turkey, the United Kingdom and Yugoslavia were adapted to a world without a German Reich.
+
+![The interface in Prussian blue and brass](docs/interface.jpg)
+
+*Composed from the mod's own textures; the arrangement is only an illustration, not a screenshot.*
 
 ![Portraits](docs/portraits.jpg)
 
@@ -101,7 +106,7 @@ Start a new game after an update that changes focus trees or the starting setup.
 | `events/` | `sp_ger_*` for all of Germany, `sp_<tag>_*` for single states, `sp_jb_*` for United Germany, `sp_fp_*` for foreign pressure |
 | `history/` | The map, governments and armies of 1 January 1936 |
 | `localisation/english/` | All texts |
-| `gfx/`, `interface/` | Portraits, flags, icons and event pictures |
+| `gfx/`, `interface/` | Portraits, flags, icons and event pictures; `gfx/interface/` also holds the restyled panels. To play with the original look, delete every file in it except the folders `bop`, `goals/SP_*` and `ideas/SP` |
 | `docs/` | Pictures for this page |
 
 ## State of the mod
@@ -124,4 +129,4 @@ The mod is alternate history built on real people, movements and claims. Its fas
 
 ## Credits
 
-Sources, authors and licences of all historical photos and paintings are listed in [CREDITS.txt](CREDITS.txt). Pictures made from sources under CC BY-SA are shared under the same licence. Hearts of Iron IV belongs to Paradox Interactive; this is an unofficial fan project.
+Sources, authors and licences of all historical photos and paintings are listed in [CREDITS.txt](CREDITS.txt). Pictures made from sources under CC BY-SA are shared under the same licence. The interface textures are restyled from those of the game. Hearts of Iron IV belongs to Paradox Interactive; this is an unofficial fan project.
