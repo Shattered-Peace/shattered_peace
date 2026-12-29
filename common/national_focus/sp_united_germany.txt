@@ -17,8 +17,10 @@ focus_tree = {
 	reset_on_civilwar = no
 
 	initial_show_position = {
-		focus = SP_jb_first_day
+		x = 27
+		y = 0
 	}
+	continuous_focus_position = { x = 50 y = 1000 }
 
 	shared_focus = SP_wpb_end_notgeld
 	shared_focus = SP_wpb_veterans_return

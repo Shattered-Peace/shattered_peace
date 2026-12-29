@@ -14,24 +14,28 @@
 #   country_event = { id = sp_ger.29 }        (only for a coup or uprising; it starts the civil war)
 
 sp_take_power_democratic = {
+	sp_drop_crown_name = yes
 	set_politics = {
 		ruling_party = democratic
 		elections_allowed = yes
 	}
 }
 sp_take_power_neutrality = {
+	sp_drop_crown_name = yes
 	set_politics = {
 		ruling_party = neutrality
 		elections_allowed = no
 	}
 }
 sp_take_power_fascism = {
+	sp_drop_crown_name = yes
 	set_politics = {
 		ruling_party = fascism
 		elections_allowed = no
 	}
 }
 sp_take_power_communism = {
+	sp_drop_crown_name = yes
 	set_politics = {
 		ruling_party = communism
 		elections_allowed = no

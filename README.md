@@ -59,9 +59,13 @@ Every tree begins with one focus. It opens the shared branches, which stand side
 
 ![The loading screens](docs/loading_screens.jpg)
 
-![The interface in Prussian blue and brass](docs/interface.jpg)
+![The political view of Prussia](docs/interface.jpg)
 
-*The menu and the interface are composed from the mod's own textures; the arrangement is only an illustration, not a screenshot.*
+![The focus tree of Prussia in the game](docs/focus_tree_in_game.jpg)
+
+![The German Question, with the legitimacy of the eleven states](docs/german_question.jpg)
+
+*The last three are screenshots from the game. The picture of the main menu is composed from the mod's own textures.*
 
 ![Portraits](docs/portraits.jpg)
 
@@ -123,6 +127,8 @@ The content for the eleven states and for United Germany is in place. Still to c
 Known issues:
 
 - `error.log` contains warnings about `recruit_character`. They are harmless.
+- With *Historical AI Focuses* off, the world outside Germany can go very different ways, and neighbours may attack a divided Germany.
+- United Germany does not yet get cores on the land of the states that joined it.
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed and when.
 

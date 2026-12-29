@@ -139,6 +139,7 @@ country_event = {
 		promote_character = SP_HAN_gustav_noske
 		set_country_flag = sp_regime_changed
 		set_country_flag = sp_constitutional_monarchy
+		sp_keep_crown_name = yes
 		add_stability = 0.03
 		custom_effect_tooltip = sp_han.5.a_tt
 	}

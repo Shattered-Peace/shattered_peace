@@ -417,7 +417,7 @@ country_event = {
 	id = sp_ger.5
 	title = sp_ger.5.t
 	desc = sp_ger.5.desc
-	picture = GFX_news_event_CZE_militia_soldiers_waiting_with_guns
+	picture = GFX_report_event_GER_grenzshutz_forces
 	is_triggered_only = yes
 
 	option = {
@@ -508,7 +508,7 @@ news_event = {
 	id = sp_ger.25
 	title = sp_ger.25.t
 	desc = sp_ger.25.desc
-	picture = GFX_report_event_worried_french
+	picture = GFX_news_event_generic_strike
 	is_triggered_only = yes
 
 	option = {
@@ -816,7 +816,7 @@ country_event = {
 	id = sp_ger.28
 	title = sp_ger.28.t
 	desc = sp_ger.28.desc
-	picture = GFX_news_event_generic_riot
+	picture = GFX_report_event_generic_riot
 	is_triggered_only = yes
 
 	option = {
@@ -840,7 +840,7 @@ country_event = {
 		text = sp_ger.29.desc_small
 		trigger = { check_variable = { num_owned_states < 2 } }
 	}
-	picture = GFX_news_event_ger_civil_war
+	picture = GFX_report_event_ger_civil_war
 	is_triggered_only = yes
 
 	option = {
@@ -905,7 +905,7 @@ news_event = {
 		text = sp_ger.31.desc_joint
 		trigger = { PRE = { NOT = { has_country_flag = sp_team_prussia } } }
 	}
-	picture = GFX_report_event_SP_berlin_olympics
+	picture = GFX_news_event_SP_olympics_news
 	is_triggered_only = yes
 
 	option = {
@@ -948,7 +948,7 @@ country_event = {
 	id = sp_ger.34
 	title = sp_ger.34.t
 	desc = sp_ger.34.desc
-	picture = GFX_news_event_generic_funeral
+	picture = GFX_report_event_generic_funeral
 	is_triggered_only = yes
 
 	option = {
@@ -1116,7 +1116,7 @@ news_event = {
 	id = sp_ger.19
 	title = sp_ger.19.t
 	desc = sp_ger.19.desc
-	picture = GFX_report_event_generic_military_parade
+	picture = GFX_news_event_generic_sign_treaty3
 	is_triggered_only = yes
 
 	option = {

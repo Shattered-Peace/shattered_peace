@@ -4,6 +4,21 @@ All notable changes to Shattered Peace. The newest come first.
 
 ## Unreleased (0.1.0)
 
+### 29 December 2026: a first full check inside the running game
+
+Until now the mod had only been checked with tools. This time every state was opened in the game itself, all 1,684 focuses of the eleven states and all country events were run there, and the AI played on its own. What came to light, and is fixed:
+
+- **Silesia had the wrong focus tree.** A tree of the base game for the heirs of Austria-Hungary also asks for Silesia and came first, so Silesia played the generic tree. All 42 Silesian focuses are now really used.
+- **The panel "The German Question" never showed.** The legitimacy standings of the eleven states are now at the top of the decisions, from the first day.
+- **The game's own decision "Declare Germany Reunified!" is gone.** It handed out the name German Empire and every core without any of the four roads, and left the player with the old focus tree.
+- **Neighbours know from the first day which state they see as Germany.** The effect behind it failed at the start of every game.
+- **The focus tree opens at its first focus,** not at the far left, and the panel of the continuous focuses no longer covers focuses.
+- **Officers and advisers of an annexed German state really change sides.**
+- **Constitutional monarchies keep the name and flag of their kingdom.** Before, Hanover became a "Free State" with a king.
+- **25 events had a picture of the wrong shape,** among them all four proclamations of a united Germany. Seven new wide pictures fill the newspaper.
+- **Breslau is Breslau again,** and Munich is Munich. The base game gives free Silesia Polish names and free Bavaria names in dialect.
+- The main menu opens with the emblem of the mod, and 77 more panels wear Prussian blue, among them the choice of a country and the advisers.
+
 ### 29 December 2026: main menu and loading screens
 
 - **Main menu.** Germany in eleven pieces of stone, gold in the cracks, and a logo of our own. The start of 1936 has a new picture too.

@@ -2,7 +2,12 @@
 on_actions = {
 	on_startup = {
 		effect = {
-			sp_update_legitimacy_standings = yes	# legitimacy standings (RANCANGAN.md 14.5 A), also runs the German translator
+			# Legitimacy standings (RANCANGAN.md 14.5 A), also runs the German translator. on_startup has no scope of its own, and
+			# the effect needs one: without a country it failed with "Invalid Scope", and nobody was Germany on the first day.
+			random_country = {
+				limit = { sp_is_german_fragment = yes }
+				sp_update_legitimacy_standings = yes
+			}
 			# 21.9 Pressure from outside: France, Poland and Denmark first look at their German borders on 1 January
 			# 1938 (731 days after the start), then every half year (sp_fp_effects.txt).
 			if = { limit = { country_exists = FRA } FRA = { country_event = { id = sp_fp.1 days = 731 } } }

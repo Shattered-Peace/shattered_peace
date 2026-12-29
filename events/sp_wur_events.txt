@@ -81,7 +81,7 @@ news_event = {
 			NOT = { has_global_flag = sp_airship_schwaben }
 		}
 	}
-	picture = GFX_report_event_hindenburg_flames
+	picture = GFX_news_event_generic_funeral
 	is_triggered_only = yes
 
 	option = {

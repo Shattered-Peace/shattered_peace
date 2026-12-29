@@ -361,7 +361,7 @@ news_event = {
 	id = sp_ger.9
 	title = sp_ger.9.t
 	desc = sp_ger.9.desc
-	picture = GFX_report_event_SP_paulskirche
+	picture = GFX_news_event_SP_paulskirche_news
 	is_triggered_only = yes
 
 	option = {
@@ -597,7 +597,7 @@ news_event = {
 	id = sp_ger.15
 	title = sp_ger.15.t
 	desc = sp_ger.15.desc
-	picture = GFX_report_event_generic_conference
+	picture = GFX_news_event_SP_princes_congress_news
 	is_triggered_only = yes
 
 	option = {
@@ -620,7 +620,7 @@ news_event = {
 	id = sp_ger.16
 	title = sp_ger.16.t
 	desc = sp_ger.16.desc
-	picture = GFX_report_event_monarchy_question
+	picture = GFX_news_event_SP_princes_congress_news
 	is_triggered_only = yes
 
 	option = {
@@ -707,7 +707,7 @@ news_event = {
 	id = sp_ger.20
 	title = sp_ger.20.t
 	desc = sp_ger.20.desc
-	picture = GFX_report_event_SP_federation_proclaimed
+	picture = GFX_news_event_SP_federation_news
 	is_triggered_only = yes
 
 	option = {
@@ -719,7 +719,7 @@ news_event = {
 	id = sp_ger.21
 	title = sp_ger.21.t
 	desc = sp_ger.21.desc
-	picture = GFX_report_event_SP_empire_proclaimed
+	picture = GFX_news_event_SP_empire_news
 	is_triggered_only = yes
 
 	option = {
@@ -731,7 +731,7 @@ news_event = {
 	id = sp_ger.22
 	title = sp_ger.22.t
 	desc = sp_ger.22.desc
-	picture = GFX_report_event_SP_council_republic
+	picture = GFX_news_event_SP_council_news
 	is_triggered_only = yes
 
 	option = {
@@ -743,7 +743,7 @@ news_event = {
 	id = sp_ger.23
 	title = sp_ger.23.t
 	desc = sp_ger.23.desc
-	picture = GFX_report_event_SP_reich_parade
+	picture = GFX_news_event_SP_reich_parade_news
 	is_triggered_only = yes
 
 	option = {
@@ -756,7 +756,7 @@ country_event = {
 	id = sp_ger.24
 	title = sp_ger.24.t
 	desc = sp_ger.24.desc
-	picture = GFX_news_event_generic_handshake
+	picture = GFX_report_event_generic_handshake
 	is_triggered_only = yes
 
 	option = {
@@ -1117,6 +1117,7 @@ country_event = {
 			}
 		}
 		set_country_flag = sp_constitutional_monarchy
+		sp_keep_crown_name = yes
 		set_country_flag = sp_regime_changed
 		custom_effect_tooltip = sp_ger.49.a_tt
 		hidden_effect = { sp_crown_take_under_protection = yes }
@@ -1572,7 +1573,7 @@ news_event = {
 	id = sp_ger.63
 	title = sp_ger.63.t
 	desc = sp_ger.63.desc
-	picture = GFX_report_event_generic_communist_congress
+	picture = GFX_news_event_generic_communist_militia
 	is_triggered_only = yes
 
 	option = {
@@ -1585,7 +1586,7 @@ news_event = {
 	id = sp_ger.64
 	title = sp_ger.64.t
 	desc = sp_ger.64.desc
-	picture = GFX_report_event_monarchy_question
+	picture = GFX_news_event_SP_princes_congress_news
 	is_triggered_only = yes
 
 	option = {

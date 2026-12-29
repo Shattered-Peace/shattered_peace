@@ -354,6 +354,7 @@ sp_proclaim_united_germany = {
 	set_global_flag = sp_germany_unified
 	set_country_flag = sp_united_germany
 	save_global_event_target_as = sp_unifier
+	clr_country_flag = sp_crown_name		# the name of the union takes its place
 	custom_effect_tooltip = sp_proclaim_united_germany_tt
 	# 13.9 and 15.3: the name and flag of the road, and the tree of United Germany. keep_completed carries
 	# over the finished focuses of the shared branches; seeds are global flags, so they carry over too.

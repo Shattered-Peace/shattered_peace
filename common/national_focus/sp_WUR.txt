@@ -12,7 +12,7 @@ focus_tree = {
 	country = {
 		factor = 0
 		modifier = {
-			add = 10
+			add = 100
 			OR = {
 				original_tag = WUR
 			}
@@ -23,8 +23,10 @@ focus_tree = {
 	reset_on_civilwar = no
 
 	initial_show_position = {
-		focus = SP_WUR_two_crowns_one_state
+		x = 14
+		y = 0
 	}
+	continuous_focus_position = { x = 50 y = 1100 }
 
 	shared_focus = SP_wpb_end_notgeld
 	shared_focus = SP_wpb_veterans_return
@@ -246,6 +248,7 @@ focus_tree = {
 				}
 			}
 			set_country_flag = sp_constitutional_monarchy
+			sp_keep_crown_name = yes
 			set_country_flag = sp_regime_changed
 			custom_effect_tooltip = SP_PRE_opens_crown_and_zollverein_tt
 		}

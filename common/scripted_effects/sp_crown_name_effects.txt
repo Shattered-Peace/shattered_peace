@@ -1,0 +1,53 @@
+# Shattered Peace: names of the constitutional monarchies. Written by tools/build_crown_names.py, do not edit by hand.
+
+# Called right after sp_constitutional_monarchy is set.
+sp_keep_crown_name = {
+	hidden_effect = {
+		if = {
+			limit = { original_tag = PRE NOT = { has_country_flag = sp_united_germany } }
+			set_cosmetic_tag = SP_PRE_crown
+			set_country_flag = sp_crown_name
+		}
+		else_if = {
+			limit = { original_tag = BAY NOT = { has_country_flag = sp_united_germany } }
+			set_cosmetic_tag = SP_BAY_crown
+			set_country_flag = sp_crown_name
+		}
+		else_if = {
+			limit = { original_tag = SAX NOT = { has_country_flag = sp_united_germany } }
+			set_cosmetic_tag = SP_SAX_crown
+			set_country_flag = sp_crown_name
+		}
+		else_if = {
+			limit = { original_tag = HAN NOT = { has_country_flag = sp_united_germany } }
+			set_cosmetic_tag = SP_HAN_crown
+			set_country_flag = sp_crown_name
+		}
+		else_if = {
+			limit = { original_tag = WUR NOT = { has_country_flag = sp_united_germany } }
+			set_cosmetic_tag = SP_WUR_crown
+			set_country_flag = sp_crown_name
+		}
+		else_if = {
+			limit = { original_tag = HES NOT = { has_country_flag = sp_united_germany } }
+			set_cosmetic_tag = SP_HES_crown
+			set_country_flag = sp_crown_name
+		}
+		else_if = {
+			limit = { original_tag = MEK NOT = { has_country_flag = sp_united_germany } }
+			set_cosmetic_tag = SP_MEK_crown
+			set_country_flag = sp_crown_name
+		}
+	}
+}
+
+# Called whenever a government falls or changes: the crown goes, and with it the name.
+sp_drop_crown_name = {
+	if = {
+		limit = { has_country_flag = sp_crown_name }
+		hidden_effect = {
+			clr_country_flag = sp_crown_name
+			drop_cosmetic_tag = yes
+		}
+	}
+}

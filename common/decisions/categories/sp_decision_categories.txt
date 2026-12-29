@@ -4,6 +4,8 @@
 sp_german_question = {
 	icon = generic_political_discourse
 	picture = GFX_decision_cat_picture_unite_germany
+	priority = 200					# above the everyday decisions of the game
+	visible_when_empty = yes		# the standings in the description are the point, with or without a decision
 	visible = {
 		sp_is_german_fragment = yes
 		NOT = { has_country_flag = sp_united_germany }	# 13.9 JA14: legitimacy is not used after the union

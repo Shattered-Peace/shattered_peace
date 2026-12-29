@@ -1,9 +1,8 @@
 # Shattered Peace: the backgrounds that can be chosen in the main menu (RANCANGAN.md 26.3).
 # Replaces the file of the game, so only the pictures of this mod are offered. The names are the ones the game already
 # uses (gfx/loadingscreens/load_1 to load_9), so no sprite definition has to change.
-# load_5 is the default menu picture of the game and carries the emblem of the mod.
+# The game opens with the LAST picture of the list, so load_5, the emblem of the mod, comes last.
 
-load_5 = {}
 load_1 = {}
 load_2 = {}
 load_3 = {}
@@ -12,3 +11,4 @@ load_6 = {}
 load_7 = {}
 load_8 = {}
 load_9 = {}
+load_5 = {}
