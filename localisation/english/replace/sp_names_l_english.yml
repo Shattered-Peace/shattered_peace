@@ -3,6 +3,7 @@
  PRE_communism: "Prussian Council Republic"
  BAY_fascism: "Bavarian State"
  HAN: "Hanover"
+ HAN_ernest_august: "Ernst August of Hanover"
  HAN_DEF: "Hanover"
  HAN_neutrality: "Kingdom of Hanover"
  HAN_fascism: "Hanoverian State"
@@ -59,6 +60,9 @@
  # City names. The game gives a free Silesia Polish names and a free Bavaria names in dialect; the texts of this mod use
  # the names of the time.
  SIL_VICTORY_POINTS_9570: "Breslau"
+ SIL_STATE_66: "Niederschlesien"
+ SIL_STATE_67: "Oberschlesien"
+ SIL_STATE_74: "$STATE_74$"
  SIL_VICTORY_POINTS_6464: "Kattowitz"
  SIL_VICTORY_POINTS_11467: "Gleiwitz"
  SIL_VICTORY_POINTS_9511: "Oppeln"

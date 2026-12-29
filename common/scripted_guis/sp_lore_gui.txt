@@ -1,0 +1,64 @@
+# Shattered Peace: the introduction window (RANCANGAN.md 28). Written by tools/build_lore.py, do not edit by hand.
+# sp_lore_tab: 0 closed, 1 the story, 2 our state, 3 the four roads (German states only), 4 how to play.
+scripted_gui = {
+	sp_lore_button = {
+		context_type = player_context
+		window_name = "sp_lore_button_window"
+		parent_window_token = top_bar
+		ai_enabled = { always = no }
+		effects = {
+			sp_lore_open_click = {
+				if = {
+					limit = { check_variable = { sp_lore_tab > 0 } }
+					set_variable = { sp_lore_tab = 0 }
+				}
+				else = {
+					set_variable = { sp_lore_tab = 2 }
+				}
+				set_variable_to_random = sp_lore_refresh
+			}
+		}
+	}
+
+	sp_lore = {
+		context_type = player_context
+		window_name = "sp_lore_window"
+		dirty = sp_lore_refresh
+		ai_enabled = { always = no }
+		visible = { check_variable = { sp_lore_tab > 0 } }
+		triggers = {
+			sp_lore_tab_3_visible = { sp_is_german_fragment = yes NOT = { has_country_flag = sp_united_germany } }
+			sp_lore_tab_3_label_visible = { sp_is_german_fragment = yes NOT = { has_country_flag = sp_united_germany } }
+			sp_lore_on_1_visible = { check_variable = { sp_lore_tab = 1 } }
+			sp_lore_on_2_visible = { check_variable = { sp_lore_tab = 2 } }
+			sp_lore_on_3_visible = { check_variable = { sp_lore_tab = 3 } }
+			sp_lore_on_4_visible = { check_variable = { sp_lore_tab = 4 } }
+		}
+		effects = {
+			sp_lore_tab_1_click = { set_variable = { sp_lore_tab = 1 } set_variable_to_random = sp_lore_refresh }
+			sp_lore_tab_2_click = { set_variable = { sp_lore_tab = 2 } set_variable_to_random = sp_lore_refresh }
+			sp_lore_tab_3_click = { set_variable = { sp_lore_tab = 3 } set_variable_to_random = sp_lore_refresh }
+			sp_lore_tab_4_click = { set_variable = { sp_lore_tab = 4 } set_variable_to_random = sp_lore_refresh }
+			sp_lore_close_click = { set_variable = { sp_lore_tab = 0 } set_variable_to_random = sp_lore_refresh }
+			sp_lore_x_click = { set_variable = { sp_lore_tab = 0 } set_variable_to_random = sp_lore_refresh }
+		}
+		properties = {
+			sp_lore_map = { image = "[SP_LORE_MAP]" }
+		}
+	}
+
+	sp_lore_roads = {
+		context_type = player_context
+		window_name = "sp_lore_roads_window"
+		parent_window_name = "sp_lore_window"
+		dirty = sp_lore_refresh
+		ai_enabled = { always = no }
+		visible = { check_variable = { sp_lore_tab = 3 } }
+		triggers = {
+			sp_lore_card_zollverein_visible = { OR = { original_tag = PRE original_tag = BAY original_tag = SAX original_tag = HAN original_tag = RHI original_tag = WUR original_tag = HES original_tag = THU original_tag = MEK original_tag = SIL original_tag = SHL } }
+			sp_lore_card_crown_visible = { OR = { original_tag = PRE original_tag = BAY original_tag = SAX original_tag = HAN original_tag = WUR original_tag = HES original_tag = MEK original_tag = SIL } }
+			sp_lore_card_revolution_visible = { OR = { original_tag = PRE original_tag = BAY original_tag = SAX original_tag = RHI original_tag = WUR original_tag = THU original_tag = SIL original_tag = SHL } }
+			sp_lore_card_reich_visible = { OR = { original_tag = PRE original_tag = BAY original_tag = HAN original_tag = MEK original_tag = SIL } }
+		}
+	}
+}

@@ -63,6 +63,22 @@ sp_foreign_pressure = {
 	}
 }
 
+# The window with the story, the state and its paths, opened on the first day (RANCANGAN.md 28).
+sp_introduction = {
+	name = "SP_RULE_INTRO"
+	group = "SP_RULE_GROUP_SHATTERED_PEACE"
+	default = {
+		name = SHOW
+		text = "SP_RULE_OPTION_SHOW"
+		desc = "SP_RULE_INTRO_SHOW_DESC"
+	}
+	option = {
+		name = HIDE
+		text = "SP_RULE_OPTION_HIDE"
+		desc = "SP_RULE_INTRO_HIDE_DESC"
+	}
+}
+
 # Temporary testing aid while the mod is being built (stage 2 onwards). Off by default. Turning it on
 # shows the "Shattered Peace Test Tools" decision category. Remove before release (stage 10).
 sp_test_tools = {

@@ -1,0 +1,86 @@
+# Shattered Peace: art of the introduction window. Written by tools/build_lore.py, do not edit by hand.
+spriteTypes = {
+	spriteType = {
+		name = "GFX_sp_lore_bg"
+		texturefile = "gfx/interface/sp_lore/bg.dds"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_card"
+		texturefile = "gfx/interface/sp_lore/card.dds"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_card_off"
+		texturefile = "gfx/interface/sp_lore/card_off.dds"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_tab"
+		texturefile = "gfx/interface/sp_lore/tab.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_tab_on"
+		texturefile = "gfx/interface/sp_lore/tab_on.dds"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_go"
+		texturefile = "gfx/interface/sp_lore/go.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_button"
+		texturefile = "gfx/interface/sp_lore/button.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_map_PRE"
+		texturefile = "gfx/interface/sp_lore/map_PRE.dds"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_map_BAY"
+		texturefile = "gfx/interface/sp_lore/map_BAY.dds"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_map_SAX"
+		texturefile = "gfx/interface/sp_lore/map_SAX.dds"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_map_HAN"
+		texturefile = "gfx/interface/sp_lore/map_HAN.dds"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_map_RHI"
+		texturefile = "gfx/interface/sp_lore/map_RHI.dds"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_map_WUR"
+		texturefile = "gfx/interface/sp_lore/map_WUR.dds"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_map_HES"
+		texturefile = "gfx/interface/sp_lore/map_HES.dds"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_map_THU"
+		texturefile = "gfx/interface/sp_lore/map_THU.dds"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_map_MEK"
+		texturefile = "gfx/interface/sp_lore/map_MEK.dds"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_map_SIL"
+		texturefile = "gfx/interface/sp_lore/map_SIL.dds"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_map_SHL"
+		texturefile = "gfx/interface/sp_lore/map_SHL.dds"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_map_ALL"
+		texturefile = "gfx/interface/sp_lore/map_ALL.dds"
+	}
+	spriteType = {
+		name = "GFX_sp_lore_map_ONE"
+		texturefile = "gfx/interface/sp_lore/map_ONE.dds"
+	}
+}

@@ -1,0 +1,375 @@
+# Shattered Peace: the introduction window (RANCANGAN.md 28). Written by tools/build_lore.py, do not edit by hand.
+guiTypes = {
+	containerWindowType = {
+		name = "sp_lore_button_window"
+		position = { x = -372 y = 40 }
+		size = { width = 40 height = 40 }
+		orientation = upper_right
+		buttonType = {
+			name = "sp_lore_open"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_sp_lore_button"
+			pdx_tooltip = "sp_lore_button_tt"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+	}
+
+	containerWindowType = {
+		name = "sp_lore_window"
+		position = { x = -560 y = -344 }
+		size = { width = 1120 height = 716 }
+		orientation = center
+		moveable = yes
+		clipping = no
+		background = {
+			name = "Background"
+			spriteType = "GFX_sp_lore_bg"
+		}
+		instantTextboxType = {
+			name = "sp_lore_title"
+			position = { x = 30 y = 24 }
+			font = "hoi_36header"
+			text = "sp_lore_title"
+			maxWidth = 820
+			maxHeight = 44
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "sp_lore_subtitle"
+			position = { x = 790 y = 34 }
+			font = "hoi_18mbs"
+			text = "sp_lore_subtitle"
+			maxWidth = 260
+			maxHeight = 24
+			format = right
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "sp_lore_x"
+			position = { x = 1070 y = 26 }
+			quadTextureSprite = "GFX_closebutton"
+			shortcut = "ESCAPE"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "sp_lore_map"
+			position = { x = 26 y = 112 }
+			spriteType = "GFX_sp_lore_map_ALL"
+		}
+		instantTextboxType = {
+			name = "sp_lore_facts"
+			position = { x = 36 y = 472 }
+			font = "hoi_18mbs"
+			text = "sp_lore_facts_all"
+			maxWidth = 318
+			maxHeight = 214
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "sp_lore_tab_1"
+			position = { x = 378 y = 108 }
+			quadTextureSprite = "GFX_sp_lore_tab"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "sp_lore_on_1"
+			position = { x = 378 y = 108 }
+			spriteType = "GFX_sp_lore_tab_on"
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "sp_lore_tab_1_label"
+			position = { x = 378 y = 118 }
+			font = "hoi_18mbs"
+			text = "sp_lore_tab_1"
+			maxWidth = 164
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "sp_lore_tab_2"
+			position = { x = 558 y = 108 }
+			quadTextureSprite = "GFX_sp_lore_tab"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "sp_lore_on_2"
+			position = { x = 558 y = 108 }
+			spriteType = "GFX_sp_lore_tab_on"
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "sp_lore_tab_2_label"
+			position = { x = 558 y = 118 }
+			font = "hoi_18mbs"
+			text = "sp_lore_tab_2"
+			maxWidth = 164
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "sp_lore_tab_4"
+			position = { x = 738 y = 108 }
+			quadTextureSprite = "GFX_sp_lore_tab"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "sp_lore_on_4"
+			position = { x = 738 y = 108 }
+			spriteType = "GFX_sp_lore_tab_on"
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "sp_lore_tab_4_label"
+			position = { x = 738 y = 118 }
+			font = "hoi_18mbs"
+			text = "sp_lore_tab_4"
+			maxWidth = 164
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "sp_lore_tab_3"
+			position = { x = 918 y = 108 }
+			quadTextureSprite = "GFX_sp_lore_tab"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "sp_lore_on_3"
+			position = { x = 918 y = 108 }
+			spriteType = "GFX_sp_lore_tab_on"
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "sp_lore_tab_3_label"
+			position = { x = 918 y = 118 }
+			font = "hoi_18mbs"
+			text = "sp_lore_tab_3"
+			maxWidth = 164
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "sp_lore_body"
+			position = { x = 392 y = 166 }
+			font = "hoi_18mbs"
+			text = "sp_lore_body"
+			maxWidth = 700
+			maxHeight = 474
+			format = left
+			scrollbartype = "standardtext_slider"
+			borderSize = { x = 4 y = 2 }
+			alwaystransparent = no
+		}
+		instantTextboxType = {
+			name = "sp_lore_hint"
+			position = { x = 384 y = 672 }
+			font = "hoi_16mbs"
+			text = "sp_lore_hint"
+			maxWidth = 480
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "sp_lore_close"
+			position = { x = 898 y = 660 }
+			quadTextureSprite = "GFX_sp_lore_go"
+			buttonText = "sp_lore_close"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+	}
+
+	containerWindowType = {
+		name = "sp_lore_roads_window"
+		position = { x = 384 y = 162 }
+		size = { width = 706 height = 478 }
+		clipping = no
+		iconType = {
+			name = "sp_lore_card_off_zollverein"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_sp_lore_card_off"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "sp_lore_card_zollverein"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_sp_lore_card"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "sp_lore_icon_zollverein"
+			position = { x = 4 y = 3 }
+			spriteType = "GFX_goal_generic_positive_trade_relations"
+			scale = 0.62
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "sp_lore_name_zollverein"
+			position = { x = 72 y = 8 }
+			font = "hoi_18mbs"
+			text = "sp_lore_road_zollverein"
+			maxWidth = 260
+			maxHeight = 42
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "sp_lore_desc_zollverein"
+			position = { x = 14 y = 62 }
+			font = "hoi_18mbs"
+			text = "sp_lore_text_zollverein"
+			maxWidth = 320
+			maxHeight = 164
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "sp_lore_card_off_crown"
+			position = { x = 358 y = 0 }
+			spriteType = "GFX_sp_lore_card_off"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "sp_lore_card_crown"
+			position = { x = 358 y = 0 }
+			spriteType = "GFX_sp_lore_card"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "sp_lore_icon_crown"
+			position = { x = 362 y = 3 }
+			spriteType = "GFX_focus_generic_monarchy_2"
+			scale = 0.62
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "sp_lore_name_crown"
+			position = { x = 430 y = 8 }
+			font = "hoi_18mbs"
+			text = "sp_lore_road_crown"
+			maxWidth = 260
+			maxHeight = 42
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "sp_lore_desc_crown"
+			position = { x = 372 y = 62 }
+			font = "hoi_18mbs"
+			text = "sp_lore_text_crown"
+			maxWidth = 320
+			maxHeight = 164
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "sp_lore_card_off_revolution"
+			position = { x = 0 y = 244 }
+			spriteType = "GFX_sp_lore_card_off"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "sp_lore_card_revolution"
+			position = { x = 0 y = 244 }
+			spriteType = "GFX_sp_lore_card"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "sp_lore_icon_revolution"
+			position = { x = 4 y = 247 }
+			spriteType = "GFX_focus_generic_worker_administration"
+			scale = 0.62
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "sp_lore_name_revolution"
+			position = { x = 72 y = 252 }
+			font = "hoi_18mbs"
+			text = "sp_lore_road_revolution"
+			maxWidth = 260
+			maxHeight = 42
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "sp_lore_desc_revolution"
+			position = { x = 14 y = 306 }
+			font = "hoi_18mbs"
+			text = "sp_lore_text_revolution"
+			maxWidth = 320
+			maxHeight = 164
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "sp_lore_card_off_reich"
+			position = { x = 358 y = 244 }
+			spriteType = "GFX_sp_lore_card_off"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "sp_lore_card_reich"
+			position = { x = 358 y = 244 }
+			spriteType = "GFX_sp_lore_card"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "sp_lore_icon_reich"
+			position = { x = 362 y = 247 }
+			spriteType = "GFX_goal_generic_major_war"
+			scale = 0.62
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "sp_lore_name_reich"
+			position = { x = 430 y = 252 }
+			font = "hoi_18mbs"
+			text = "sp_lore_road_reich"
+			maxWidth = 260
+			maxHeight = 42
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "sp_lore_desc_reich"
+			position = { x = 372 y = 306 }
+			font = "hoi_18mbs"
+			text = "sp_lore_text_reich"
+			maxWidth = 320
+			maxHeight = 164
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+}

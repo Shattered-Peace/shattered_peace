@@ -31,6 +31,13 @@ on_actions = {
 					add_ideas = sp_pace_fast
 				}
 			}
+			every_country = {						# the introduction window for human players (RANCANGAN.md 28)
+				limit = {
+					is_ai = no
+					has_game_rule = { rule = sp_introduction option = SHOW }
+				}
+				sp_open_introduction = yes
+			}
 			every_country = {						# opening news "A Germany Torn Apart" (sp_ger.1), for human players
 				limit = { is_ai = no }
 				news_event = { id = sp_ger.1 days = 1 }

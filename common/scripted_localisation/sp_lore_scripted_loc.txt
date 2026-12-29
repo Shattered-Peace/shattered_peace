@@ -1,0 +1,426 @@
+# Shattered Peace: texts of the introduction window (RANCANGAN.md 28). Written by tools/build_lore.py, do not edit by hand.
+
+defined_text = {
+	name = SP_LORE_TEXT
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 1 } }
+		localization_key = sp_lore_story
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } has_country_flag = sp_united_germany }
+		localization_key = sp_lore_united_state
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = PRE }
+		localization_key = sp_lore_state_PRE
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = BAY }
+		localization_key = sp_lore_state_BAY
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = SAX }
+		localization_key = sp_lore_state_SAX
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = HAN }
+		localization_key = sp_lore_state_HAN
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = RHI }
+		localization_key = sp_lore_state_RHI
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = WUR }
+		localization_key = sp_lore_state_WUR
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = HES }
+		localization_key = sp_lore_state_HES
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = THU }
+		localization_key = sp_lore_state_THU
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = MEK }
+		localization_key = sp_lore_state_MEK
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = SIL }
+		localization_key = sp_lore_state_SIL
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = SHL }
+		localization_key = sp_lore_state_SHL
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = FRA }
+		localization_key = sp_lore_state_FRA
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = POL }
+		localization_key = sp_lore_state_POL
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = CZE }
+		localization_key = sp_lore_state_CZE
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = AUS }
+		localization_key = sp_lore_state_AUS
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = DEN }
+		localization_key = sp_lore_state_DEN
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = ENG }
+		localization_key = sp_lore_state_ENG
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = SOV }
+		localization_key = sp_lore_state_SOV
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = ITA }
+		localization_key = sp_lore_state_ITA
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = USA }
+		localization_key = sp_lore_state_USA
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } original_tag = JAP }
+		localization_key = sp_lore_state_JAP
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 2 } }
+		localization_key = sp_lore_foreign_state
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 4 } has_country_flag = sp_united_germany }
+		localization_key = sp_lore_united_howto
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 4 } original_tag = PRE }
+		localization_key = sp_lore_howto_PRE
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 4 } original_tag = BAY }
+		localization_key = sp_lore_howto_BAY
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 4 } original_tag = SAX }
+		localization_key = sp_lore_howto_SAX
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 4 } original_tag = HAN }
+		localization_key = sp_lore_howto_HAN
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 4 } original_tag = RHI }
+		localization_key = sp_lore_howto_RHI
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 4 } original_tag = WUR }
+		localization_key = sp_lore_howto_WUR
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 4 } original_tag = HES }
+		localization_key = sp_lore_howto_HES
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 4 } original_tag = THU }
+		localization_key = sp_lore_howto_THU
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 4 } original_tag = MEK }
+		localization_key = sp_lore_howto_MEK
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 4 } original_tag = SIL }
+		localization_key = sp_lore_howto_SIL
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 4 } original_tag = SHL }
+		localization_key = sp_lore_howto_SHL
+	}
+	text = {
+		trigger = { check_variable = { sp_lore_tab = 4 } }
+		localization_key = sp_lore_foreign_howto
+	}
+	text = {
+		localization_key = sp_lore_nothing
+	}
+}
+
+defined_text = {
+	name = SP_LORE_LEGITIMACY
+	text = {
+		trigger = { sp_is_german_fragment = yes NOT = { has_country_flag = sp_united_germany } }
+		localization_key = sp_lore_legitimacy
+	}
+	text = {
+		localization_key = sp_lore_nothing
+	}
+}
+
+defined_text = {
+	name = SP_LORE_ROAD_ZOLLVEREIN
+	text = {
+		trigger = { original_tag = PRE }
+		localization_key = sp_lore_zollverein_PRE
+	}
+	text = {
+		trigger = { original_tag = BAY }
+		localization_key = sp_lore_zollverein_BAY
+	}
+	text = {
+		trigger = { original_tag = SAX }
+		localization_key = sp_lore_zollverein_SAX
+	}
+	text = {
+		trigger = { original_tag = HAN }
+		localization_key = sp_lore_zollverein_HAN
+	}
+	text = {
+		trigger = { original_tag = RHI }
+		localization_key = sp_lore_zollverein_RHI
+	}
+	text = {
+		trigger = { original_tag = WUR }
+		localization_key = sp_lore_zollverein_WUR
+	}
+	text = {
+		trigger = { original_tag = HES }
+		localization_key = sp_lore_zollverein_HES
+	}
+	text = {
+		trigger = { original_tag = THU }
+		localization_key = sp_lore_zollverein_THU
+	}
+	text = {
+		trigger = { original_tag = MEK }
+		localization_key = sp_lore_zollverein_MEK
+	}
+	text = {
+		trigger = { original_tag = SIL }
+		localization_key = sp_lore_zollverein_SIL
+	}
+	text = {
+		trigger = { original_tag = SHL }
+		localization_key = sp_lore_zollverein_SHL
+	}
+	text = {
+		localization_key = sp_lore_nothing
+	}
+}
+
+defined_text = {
+	name = SP_LORE_ROAD_CROWN
+	text = {
+		trigger = { original_tag = PRE }
+		localization_key = sp_lore_crown_PRE
+	}
+	text = {
+		trigger = { original_tag = BAY }
+		localization_key = sp_lore_crown_BAY
+	}
+	text = {
+		trigger = { original_tag = SAX }
+		localization_key = sp_lore_crown_SAX
+	}
+	text = {
+		trigger = { original_tag = HAN }
+		localization_key = sp_lore_crown_HAN
+	}
+	text = {
+		trigger = { original_tag = RHI }
+		localization_key = sp_lore_crown_RHI
+	}
+	text = {
+		trigger = { original_tag = WUR }
+		localization_key = sp_lore_crown_WUR
+	}
+	text = {
+		trigger = { original_tag = HES }
+		localization_key = sp_lore_crown_HES
+	}
+	text = {
+		trigger = { original_tag = THU }
+		localization_key = sp_lore_crown_THU
+	}
+	text = {
+		trigger = { original_tag = MEK }
+		localization_key = sp_lore_crown_MEK
+	}
+	text = {
+		trigger = { original_tag = SIL }
+		localization_key = sp_lore_crown_SIL
+	}
+	text = {
+		trigger = { original_tag = SHL }
+		localization_key = sp_lore_crown_SHL
+	}
+	text = {
+		localization_key = sp_lore_nothing
+	}
+}
+
+defined_text = {
+	name = SP_LORE_ROAD_REVOLUTION
+	text = {
+		trigger = { original_tag = PRE }
+		localization_key = sp_lore_revolution_PRE
+	}
+	text = {
+		trigger = { original_tag = BAY }
+		localization_key = sp_lore_revolution_BAY
+	}
+	text = {
+		trigger = { original_tag = SAX }
+		localization_key = sp_lore_revolution_SAX
+	}
+	text = {
+		trigger = { original_tag = HAN }
+		localization_key = sp_lore_revolution_HAN
+	}
+	text = {
+		trigger = { original_tag = RHI }
+		localization_key = sp_lore_revolution_RHI
+	}
+	text = {
+		trigger = { original_tag = WUR }
+		localization_key = sp_lore_revolution_WUR
+	}
+	text = {
+		trigger = { original_tag = HES }
+		localization_key = sp_lore_revolution_HES
+	}
+	text = {
+		trigger = { original_tag = THU }
+		localization_key = sp_lore_revolution_THU
+	}
+	text = {
+		trigger = { original_tag = MEK }
+		localization_key = sp_lore_revolution_MEK
+	}
+	text = {
+		trigger = { original_tag = SIL }
+		localization_key = sp_lore_revolution_SIL
+	}
+	text = {
+		trigger = { original_tag = SHL }
+		localization_key = sp_lore_revolution_SHL
+	}
+	text = {
+		localization_key = sp_lore_nothing
+	}
+}
+
+defined_text = {
+	name = SP_LORE_ROAD_REICH
+	text = {
+		trigger = { original_tag = PRE }
+		localization_key = sp_lore_reich_PRE
+	}
+	text = {
+		trigger = { original_tag = BAY }
+		localization_key = sp_lore_reich_BAY
+	}
+	text = {
+		trigger = { original_tag = SAX }
+		localization_key = sp_lore_reich_SAX
+	}
+	text = {
+		trigger = { original_tag = HAN }
+		localization_key = sp_lore_reich_HAN
+	}
+	text = {
+		trigger = { original_tag = RHI }
+		localization_key = sp_lore_reich_RHI
+	}
+	text = {
+		trigger = { original_tag = WUR }
+		localization_key = sp_lore_reich_WUR
+	}
+	text = {
+		trigger = { original_tag = HES }
+		localization_key = sp_lore_reich_HES
+	}
+	text = {
+		trigger = { original_tag = THU }
+		localization_key = sp_lore_reich_THU
+	}
+	text = {
+		trigger = { original_tag = MEK }
+		localization_key = sp_lore_reich_MEK
+	}
+	text = {
+		trigger = { original_tag = SIL }
+		localization_key = sp_lore_reich_SIL
+	}
+	text = {
+		trigger = { original_tag = SHL }
+		localization_key = sp_lore_reich_SHL
+	}
+	text = {
+		localization_key = sp_lore_nothing
+	}
+}
+
+defined_text = {
+	name = SP_LORE_MAP
+	text = {
+		trigger = { original_tag = PRE NOT = { has_country_flag = sp_united_germany } }
+		localization_key = GFX_sp_lore_map_PRE
+	}
+	text = {
+		trigger = { original_tag = BAY NOT = { has_country_flag = sp_united_germany } }
+		localization_key = GFX_sp_lore_map_BAY
+	}
+	text = {
+		trigger = { original_tag = SAX NOT = { has_country_flag = sp_united_germany } }
+		localization_key = GFX_sp_lore_map_SAX
+	}
+	text = {
+		trigger = { original_tag = HAN NOT = { has_country_flag = sp_united_germany } }
+		localization_key = GFX_sp_lore_map_HAN
+	}
+	text = {
+		trigger = { original_tag = RHI NOT = { has_country_flag = sp_united_germany } }
+		localization_key = GFX_sp_lore_map_RHI
+	}
+	text = {
+		trigger = { original_tag = WUR NOT = { has_country_flag = sp_united_germany } }
+		localization_key = GFX_sp_lore_map_WUR
+	}
+	text = {
+		trigger = { original_tag = HES NOT = { has_country_flag = sp_united_germany } }
+		localization_key = GFX_sp_lore_map_HES
+	}
+	text = {
+		trigger = { original_tag = THU NOT = { has_country_flag = sp_united_germany } }
+		localization_key = GFX_sp_lore_map_THU
+	}
+	text = {
+		trigger = { original_tag = MEK NOT = { has_country_flag = sp_united_germany } }
+		localization_key = GFX_sp_lore_map_MEK
+	}
+	text = {
+		trigger = { original_tag = SIL NOT = { has_country_flag = sp_united_germany } }
+		localization_key = GFX_sp_lore_map_SIL
+	}
+	text = {
+		trigger = { original_tag = SHL NOT = { has_country_flag = sp_united_germany } }
+		localization_key = GFX_sp_lore_map_SHL
+	}
+	text = {
+		trigger = { has_country_flag = sp_united_germany }
+		localization_key = GFX_sp_lore_map_ONE
+	}
+	text = {
+		localization_key = GFX_sp_lore_map_ALL
+	}
+}

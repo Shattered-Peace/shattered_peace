@@ -1,0 +1,5 @@
+# Shattered Peace: opens the introduction window of the country in scope (RANCANGAN.md 28). Written by tools/build_lore.py.
+sp_open_introduction = {
+	set_variable = { sp_lore_tab = 1 }
+	set_variable_to_random = sp_lore_refresh
+}
