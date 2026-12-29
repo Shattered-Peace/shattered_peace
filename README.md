@@ -12,7 +12,9 @@ The Great War did not end in November 1918. It dragged on into the summer of 191
 | DLC | None required (see [Requirements](#requirements)) |
 | Start date | 1 January 1936, with a bookmark of its own |
 
-![Prussia's focus tree](docs/focus_tree_prussia.jpg)
+![The introduction window](docs/introduction.jpg)
+
+*The first thing you see in a new game: the story, your state, how to play, and the roads open to you.*
 
 ## The eleven states
 
@@ -32,7 +34,7 @@ The Great War did not end in November 1918. It dragged on into the summer of 191
 
 Each state has its own focus tree, plus 111 focuses that all of them share: Economy, Military and The German Question. New to the mod? Prussia is the recommended start.
 
-Every tree begins with one focus. It opens the shared branches, which stand side by side to the right of the state's own: economy, military, unification.
+Every tree begins with one focus. On the left stand the branches of politics, and each leads straight down into its own road to unity: from the first focus to the proclamation it is one line. To the right follow the state's own economy and foreign policy, and the shared branches.
 
 ## Four roads to unity
 
@@ -43,6 +45,8 @@ Every tree begins with one focus. It opens the shared branches, which stand side
 | **The Revolution** | Communist states | Council republics gather in a Red Front |
 | **Blood and Iron** | Fascist states | Ultimatums and wars |
 
+- **All of Germany.** Only the last focus of a road unites the country, and it needs all 24 German lands: yours, your subjects' or your union's. Its tooltip names the ones that are missing and who holds them. Land that a foreign power has taken does not count, and can be claimed back later.
+- **Integrate.** Every state begins with cores on its own land only. New land becomes a core through the decision *Integrate*: 25 political power and 60 days if it joined willingly, 50 and 120 days if it was conquered, and half of that after the proclamation.
 - **Legitimacy** (0 to 100) measures how far the other German states accept you as the heir of Germany.
 - **Particularism and Unity** is a balance of power: a state that leans towards Particularism cannot proclaim a united Germany.
 - **After the proclamation** the tree changes to United Germany (95 focuses), with a name, a flag and a political branch that depend on the road.
@@ -50,6 +54,7 @@ Every tree begins with one focus. It opens the shared branches, which stand side
 
 ## Also in the mod
 
+- **An introduction for new players.** A window with the story of this world, your state, the four roads and how to play, written for each of the eleven states, with a note on what really happened. The emblem in the top bar opens it again.
 - **Pressure from outside.** From 1938, while Germany is still divided, France, Poland and Denmark press the German states on their borders. The others can answer with a Common Front.
 - **Historical people.** Leaders, advisers and commanders are real people, placed in the state they came from. Many portraits were made from historical photos.
 - **A look of its own.** The whole interface in Prussian blue and brass. It applies to every country, and it may clash with other mods that restyle the interface.
@@ -61,11 +66,13 @@ Every tree begins with one focus. It opens the shared branches, which stand side
 
 ![The political view of Prussia](docs/interface.jpg)
 
-![The focus tree of Prussia in the game](docs/focus_tree_in_game.jpg)
+![The focus tree of Prussia: each branch of politics leads down to its road](docs/focus_tree_in_game.jpg)
+
+![The last focus of a road, and the lands that are missing](docs/proclamation.jpg)
 
 ![The German Question, with the legitimacy of the eleven states](docs/german_question.jpg)
 
-*The last three are screenshots from the game. The picture of the main menu is composed from the mod's own textures.*
+*The introduction and the last four are screenshots from the game. The picture of the main menu is composed from the mod's own textures.*
 
 ![Portraits](docs/portraits.jpg)
 
@@ -80,6 +87,7 @@ Every tree begins with one focus. It opens the shared branches, which stand side
 | German AI Behaviour | Peaceful, **Balanced**, Aggressive |
 | Unification Speed | Slow, **Normal**, Fast |
 | Foreign Pressure | **On**, Weak, Off |
+| Introduction | **Show**, Hide |
 | Test Tools | **Off**, On (adds decisions for testing) |
 
 Defaults are in bold.
@@ -122,13 +130,12 @@ Start a new game after an update that changes focus trees or the starting setup.
 
 ## State of the mod
 
-The content for the eleven states and for United Germany is in place. Still to come: final balance, final texts, music and loading screens.
+The content for the eleven states and for United Germany is in place. Still to come: final balance, final texts and music.
 
 Known issues:
 
 - `error.log` contains warnings about `recruit_character`. They are harmless.
 - With *Historical AI Focuses* off, the world outside Germany can go very different ways, and neighbours may attack a divided Germany.
-- United Germany does not yet get cores on the land of the states that joined it.
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed and when.
 

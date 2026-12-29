@@ -4,6 +4,32 @@ All notable changes to Shattered Peace. The newest come first.
 
 ## Unreleased (0.1.0)
 
+### 29 December 2026: one line from the first focus to a united Germany
+
+From a player's report: a decision called itself reunification, the focus tree did not follow, and the way to unity stood apart from politics.
+
+- **Every road hangs under its ideology.** Democracy leads down to the New Zollverein, monarchy to the Crown, communism to the Revolution, and the veterans' movement to Blood and Iron. A road a state does not have stays hidden, until a coup or a revolution brings that government to power; then it opens at once.
+- **Uniting Germany takes all of Germany.** The last focus of each road needs all 24 lands of the eleven states, instead of 13 to 15 out of 18. The tooltip names every missing land and who holds it. Land taken by a foreign power does not count; the united country claims it. The Call to Frankfurt needs 16 of the 24.
+- **Cores only on your own land.** Prussia used to begin with cores on nine lands of other states, and Hanover with one. And a united Germany never received cores on the land that joined it.
+- **New decision "Integrate"** for every German land that is not a core yet, cheaper and faster for land that joined willingly.
+- In 24 simulated AI games Germany was united in 17, between 1941 and 1945.
+- In an AI game in the running game itself, Prussia brought Wilhelm II home as a constitutional king, defeated an attack from Hanover, and proclaimed the German Federation on 11 October 1939.
+
+### 29 December 2026: eleven bars instead of one
+
+- **Particularism and Unity belongs to each state alone.** The game keeps one value for every balance of power, and all eleven states used the same one. Each shift of any AI state moved the bar of the player. That is why "Proclaim the Reich" could be blocked with the bar at full Unity. Every state has its own balance now.
+- **30 decisions of the German Question are back in the list of decisions.** Invitations to the Zollverein, risings, ultimatums and all others were shown only in the window of the balance.
+- **They only reach German states now.** The game ignored the list of targets of 25 decisions. Bavaria could invite Australia or Siam to the South German League, and the Central Council could pay communists in any country of the world.
+- **An AI that takes over from a player finds a path.** The AI draws its politics on the first day, and only for states it plays then. When a player left a shared game, the state stopped before the four branches of politics for good.
+- Twelve conditions showed the name of a flag instead of a text, among them the constitutional monarchy.
+
+### 29 December 2026: an introduction for new players
+
+- **A window opens on the first day** with the story of this world, your state, how to play and the four roads, written for each of the eleven states. Every state has a note on what really happened. Roads that a state does not have are shown too, with the reason.
+- Other countries learn what they can do about divided Germany, and united Germany has a page of its own.
+- The emblem in the top bar opens the window again. The game rule "Introduction" keeps it closed.
+- The King of Hanover is called Ernst August, as in his focuses, and Silesia's lands have their German names.
+
 ### 29 December 2026: a first full check inside the running game
 
 Until now the mod had only been checked with tools. This time every state was opened in the game itself, all 1,684 focuses of the eleven states and all country events were run there, and the AI played on its own. What came to light, and is fixed:

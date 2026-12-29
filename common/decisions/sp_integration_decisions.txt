@@ -114,7 +114,7 @@ sp_united_germany = {
 			}
 		}
 		ai_will_do = {
-			factor = 12
+			factor = 60
 		}
 	}
 
@@ -152,7 +152,7 @@ sp_united_germany = {
 			}
 		}
 		ai_will_do = {
-			factor = 10
+			factor = 50
 		}
 	}
 }
