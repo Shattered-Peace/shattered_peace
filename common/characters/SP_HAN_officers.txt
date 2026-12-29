@@ -95,4 +95,50 @@ characters = {
 			coordination_skill = 4
 		}
 	}
+	SP_HAN_jasper = {
+		name = SP_HAN_jasper
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_4
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_HAN_jasper
+			cost = 150
+			traits = { democratic_reformer }
+			do_effect = { NOT = { has_government = democratic } }
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					add = 10
+					has_country_flag = sp_ai_path_democracy
+					NOT = { has_government = democratic }
+				}
+			}
+		}
+	}
+	SP_HAN_schmidt_hannover = {
+		name = SP_HAN_schmidt_hannover
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_2
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_HAN_schmidt_hannover
+			cost = 150
+			traits = { fascist_demagogue }
+			do_effect = { NOT = { has_government = fascism } }
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					add = 10
+					has_country_flag = sp_ai_path_fascism
+					NOT = { has_government = fascism }
+				}
+			}
+		}
+	}
 }

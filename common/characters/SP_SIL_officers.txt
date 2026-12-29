@@ -65,6 +65,14 @@ characters = {
 			planning_skill = 2
 			logistics_skill = 4
 		}
+		advisor = {
+			slot = army_chief
+			idea_token = SP_SIL_witzleben_army_chief
+			ledger = army
+			cost = 100
+			traits = { army_chief_defensive_1 }
+			ai_will_do = { factor = 1 }
+		}
 	}
 	SP_SIL_falkenhausen = {
 		name = SP_SIL_falkenhausen
@@ -81,6 +89,45 @@ characters = {
 			defense_skill = 2
 			planning_skill = 3
 			logistics_skill = 3
+		}
+	}
+	SP_SIL_jadasch = {
+		name = SP_SIL_jadasch
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_3
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_SIL_jadasch
+			cost = 150
+			traits = { communist_revolutionary }
+			do_effect = { NOT = { has_government = communism } }
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					add = 10
+					has_country_flag = sp_ai_path_communism
+					NOT = { has_government = communism }
+				}
+			}
+		}
+	}
+	SP_SIL_ballestrem = {
+		name = SP_SIL_ballestrem
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_2
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_SIL_ballestrem
+			cost = 150
+			available = { NOT = { has_government = communism } }
+			traits = { captain_of_industry }
+			ai_will_do = { factor = 1 }
 		}
 	}
 }

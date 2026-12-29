@@ -112,6 +112,8 @@ recruit_character = SP_HES_dornberger
 recruit_character = SP_HES_paulus
 recruit_character = SP_HES_kleist
 recruit_character = SP_HES_kuchler
+recruit_character = SP_HES_adelung
+recruit_character = SP_HES_merton
 
 # Starting opinions (RANCANGAN.md 19.4)
 add_opinion_modifier = { target = PRE modifier = sp_hated_prussia }

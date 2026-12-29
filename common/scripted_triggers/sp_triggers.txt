@@ -73,6 +73,19 @@ sp_unity_at_least_30 = {
 	}
 }
 
+sp_unity_at_least_50 = {
+	OR = {
+		AND = {
+			has_power_balance = { id = sp_unity_balance }
+			power_balance_value = { id = sp_unity_balance value > 0.4999 }
+		}
+		AND = {
+			NOT = { has_power_balance = { id = sp_unity_balance } }
+			check_variable = { var = sp_unity value = 0.5 compare = greater_than_or_equals }
+		}
+	}
+}
+
 # Still bound by any Versailles spirit (RANCANGAN.md 7.5), in any of its four versions.
 sp_has_versailles_limits = {
 	OR = {

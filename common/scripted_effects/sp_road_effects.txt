@@ -351,3 +351,132 @@ sp_install_council_leader = {
 		promote_character = SP_SHL_hugo_urbahns
 	}
 }
+
+##### The custom rule "Unification Speed" (RANCANGAN.md 23.2, item 5) #####
+
+# THIS: a German state, at the start of the game. The focuses of the four roads take 10 days (of 35) or 20 days (of
+# 70) longer on Slow, and as much less on Fast. A negative cost makes a focus longer, as in vanilla (Australia).
+sp_set_unification_speed = {
+	if = {
+		limit = { has_game_rule = { rule = sp_unification_speed option = SLOW } }
+		reduce_focus_completion_cost = {
+			focus = {
+				SP_dq_customs_union_proposal
+				SP_dq_common_tariff
+				SP_dq_customs_parliament
+				SP_dq_call_to_frankfurt
+				SP_dq_railway_conventions
+				SP_dq_neighbour_treaties
+				SP_dq_great_union_1834
+				SP_dq_praecipuum
+				SP_dq_rhine_under_the_tricolour
+				SP_dq_customs_crisis_1852
+				SP_dq_let_the_people_decide
+				SP_dq_princes_league
+				SP_dq_dynastic_claims
+				SP_dq_reserved_rights
+				SP_dq_marriage_policy
+				SP_dq_august_alliance
+				SP_dq_monarchists_call
+				SP_dq_punctation_of_olmutz
+				SP_dq_mediatisation
+				SP_dq_imperial_regalia
+				SP_dq_central_council
+				SP_dq_fund_cells
+				SP_dq_congress_of_councils
+				SP_dq_moscow_or_berlin
+				SP_dq_rote_hilfe
+				SP_dq_red_cities
+				SP_dq_proletarian_hundreds
+				SP_dq_red_front_fighters
+				SP_dq_blood_and_iron
+				SP_dq_short_war
+				SP_dq_secret_alliances
+				SP_dq_swift_annexation
+				SP_dq_moltkes_railways
+				SP_dq_biarritz
+				SP_dq_ultimatum_of_15_june
+				SP_dq_peace_of_nikolsburg
+				SP_dq_simultaneous_invasion
+				SP_dq_main_campaign
+			}
+			cost = -10
+		}
+		reduce_focus_completion_cost = {
+			focus = {
+				SP_dq_paulskirche_constitution
+				SP_dq_federal_execution
+				SP_dq_congress_of_princes
+				SP_dq_proclaim_empire
+				SP_dq_war_of_succession
+				SP_dq_simultaneous_uprising
+				SP_dq_council_republic
+				SP_dq_first_council_republic
+				SP_dq_proclaim_reich
+				SP_dq_decisive_battle
+			}
+			cost = -20
+		}
+	}
+	else_if = {
+		limit = { has_game_rule = { rule = sp_unification_speed option = FAST } }
+		reduce_focus_completion_cost = {
+			focus = {
+				SP_dq_customs_union_proposal
+				SP_dq_common_tariff
+				SP_dq_customs_parliament
+				SP_dq_call_to_frankfurt
+				SP_dq_railway_conventions
+				SP_dq_neighbour_treaties
+				SP_dq_great_union_1834
+				SP_dq_praecipuum
+				SP_dq_rhine_under_the_tricolour
+				SP_dq_customs_crisis_1852
+				SP_dq_let_the_people_decide
+				SP_dq_princes_league
+				SP_dq_dynastic_claims
+				SP_dq_reserved_rights
+				SP_dq_marriage_policy
+				SP_dq_august_alliance
+				SP_dq_monarchists_call
+				SP_dq_punctation_of_olmutz
+				SP_dq_mediatisation
+				SP_dq_imperial_regalia
+				SP_dq_central_council
+				SP_dq_fund_cells
+				SP_dq_congress_of_councils
+				SP_dq_moscow_or_berlin
+				SP_dq_rote_hilfe
+				SP_dq_red_cities
+				SP_dq_proletarian_hundreds
+				SP_dq_red_front_fighters
+				SP_dq_blood_and_iron
+				SP_dq_short_war
+				SP_dq_secret_alliances
+				SP_dq_swift_annexation
+				SP_dq_moltkes_railways
+				SP_dq_biarritz
+				SP_dq_ultimatum_of_15_june
+				SP_dq_peace_of_nikolsburg
+				SP_dq_simultaneous_invasion
+				SP_dq_main_campaign
+			}
+			cost = 10
+		}
+		reduce_focus_completion_cost = {
+			focus = {
+				SP_dq_paulskirche_constitution
+				SP_dq_federal_execution
+				SP_dq_congress_of_princes
+				SP_dq_proclaim_empire
+				SP_dq_war_of_succession
+				SP_dq_simultaneous_uprising
+				SP_dq_council_republic
+				SP_dq_first_council_republic
+				SP_dq_proclaim_reich
+				SP_dq_decisive_battle
+			}
+			cost = 20
+		}
+	}
+}

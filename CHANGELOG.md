@@ -4,6 +4,13 @@ All notable changes to Shattered Peace. The newest come first.
 
 ## Unreleased (0.1.0)
 
+### 29 December 2026: promises kept, and advisers for every state
+
+- **"Unification Speed" does what it says.** On Slow and Fast the Call to Frankfurt needs 65 or 35 legitimacy instead of 50, the Constitutional Assembly sits for 16 or nine months instead of a year, and the focuses of the four roads take about a third longer or shorter. It holds for players too.
+- **Germany remembers.** The seeds of three states now pay off in the tree of United Germany: Togo (Mecklenburg), Greater Silesia (Silesia) and Prince Wolfgang's claim to the Finnish crown (Hesse).
+- **New decision "Speak for a United Germany"** moves a state 10% towards Unity, twice a year at most and up to 50%. A state that leans towards Particularism is no longer stuck there.
+- **22 new political advisers,** all real people of their region. Every state has a democrat, a communist or a nationalist who raises the support of his party until it governs, for each path that needs one. Rhineland, Hesse, Thuringia and Silesia also gain an industrialist; Thuringia and Silesia a chief of the army. The AI hires them when they fit its path.
+
 ### 29 December 2026: focus trees that show where to begin
 
 - **One place to start.** Every tree begins with a single focus of 21 days. It opens Legacy of the Great War, the Military branch and The German Question, whose first focuses name it until it is done. United Germany begins with "The First Day of a United Germany" in the same way.

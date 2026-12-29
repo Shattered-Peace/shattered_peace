@@ -1,0 +1,29 @@
+# Shattered Peace: numbers of the custom rule "Unification Speed" in tooltips (RANCANGAN.md 23.2, item 5).
+defined_text = {
+	name = SP_ASSEMBLY_LEGITIMACY
+	text = {
+		trigger = { has_game_rule = { rule = sp_unification_speed option = SLOW } }
+		localization_key = sp_assembly_legitimacy_slow
+	}
+	text = {
+		trigger = { has_game_rule = { rule = sp_unification_speed option = FAST } }
+		localization_key = sp_assembly_legitimacy_fast
+	}
+	text = {
+		localization_key = sp_assembly_legitimacy_normal
+	}
+}
+defined_text = {
+	name = SP_ASSEMBLY_LENGTH
+	text = {
+		trigger = { has_game_rule = { rule = sp_unification_speed option = SLOW } }
+		localization_key = sp_assembly_length_slow
+	}
+	text = {
+		trigger = { has_game_rule = { rule = sp_unification_speed option = FAST } }
+		localization_key = sp_assembly_length_fast
+	}
+	text = {
+		localization_key = sp_assembly_length_normal
+	}
+}

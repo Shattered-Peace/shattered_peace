@@ -192,6 +192,7 @@ recruit_character = SP_SHL_schutze
 recruit_character = SP_SHL_seeckt
 recruit_character = SP_SHL_seydlitz
 recruit_character = SP_SHL_saalwachter
+recruit_character = SP_SHL_andre
 
 # Starting opinions (RANCANGAN.md 19.4)
 add_opinion_modifier = { target = PRE modifier = sp_hated_prussia }

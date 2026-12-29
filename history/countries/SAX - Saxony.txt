@@ -110,6 +110,8 @@ recruit_character = SP_SAX_oster
 recruit_character = SP_SAX_ruhle
 recruit_character = SP_SAX_olbricht
 recruit_character = SP_SAX_reinhardt
+recruit_character = SP_SAX_buck
+recruit_character = SP_SAX_raedel
 
 # Starting opinions (RANCANGAN.md 19.4)
 add_opinion_modifier = { target = PRE modifier = sp_hated_prussia }

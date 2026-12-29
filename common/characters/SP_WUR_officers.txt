@@ -97,4 +97,50 @@ characters = {
 			logistics_skill = 2
 		}
 	}
+	SP_WUR_keil = {
+		name = SP_WUR_keil
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_1
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_WUR_keil
+			cost = 150
+			traits = { democratic_reformer }
+			do_effect = { NOT = { has_government = democratic } }
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					add = 10
+					has_country_flag = sp_ai_path_democracy
+					NOT = { has_government = democratic }
+				}
+			}
+		}
+	}
+	SP_WUR_hoernle = {
+		name = SP_WUR_hoernle
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_6
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_WUR_hoernle
+			cost = 150
+			traits = { communist_revolutionary }
+			do_effect = { NOT = { has_government = communism } }
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					add = 10
+					has_country_flag = sp_ai_path_communism
+					NOT = { has_government = communism }
+				}
+			}
+		}
+	}
 }

@@ -116,6 +116,9 @@ recruit_character = SP_BAY_weichs
 recruit_character = SP_BAY_lutz
 recruit_character = SP_BAY_jodl
 recruit_character = SP_BAY_vincenz_muller
+recruit_character = SP_BAY_hoegner
+recruit_character = SP_BAY_beimler
+recruit_character = SP_BAY_escherich
 
 # Starting opinions (RANCANGAN.md 19.4)
 add_opinion_modifier = { target = PRE modifier = sp_hated_prussia }

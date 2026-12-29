@@ -213,6 +213,9 @@ recruit_character = SP_PRE_nehring
 recruit_character = SP_PRE_hell
 recruit_character = SP_PRE_kahle
 recruit_character = SP_PRE_lenski
+recruit_character = SP_PRE_severing
+recruit_character = SP_PRE_torgler
+recruit_character = SP_PRE_duesterberg
 
 # Starting opinions (RANCANGAN.md 19.4)
 add_opinion_modifier = { target = BAY modifier = sp_prussia_bavaria_rivalry }

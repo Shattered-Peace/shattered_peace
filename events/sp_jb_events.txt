@@ -1041,6 +1041,11 @@ country_event = {
 				factor = 3
 				has_global_flag = sp_seed_finnish_crown
 			}
+			modifier = {	# Prince Wolfgang took up the claim of his father (sp_hes.5)
+				factor = 2
+				date > 1940.5.27
+				has_global_flag = sp_seed_finnish_crown_wolfgang
+			}
 		}
 		set_cosmetic_tag = FIN_kingdom_of_finland
 		custom_effect_tooltip = sp_jb.9.b_tt
@@ -1109,7 +1114,19 @@ country_event = {
 				}
 			}
 		}
-		ai_chance = { factor = 15 }
+		ai_chance = {
+			factor = 15
+			modifier = {	# Mecklenburg's seed (SP_MEK_togo_and_africa): Togo knows its last German governor
+				add = 15
+				owns_state = 777
+				has_global_flag = sp_seed_togo
+			}
+			modifier = {
+				add = 15
+				owns_state = 777
+				has_global_flag = sp_seed_togo_strong
+			}
+		}
 		add_opinion_modifier = { target = FROM modifier = sp_jb_colonial_return }
 		if = {
 			limit = { tag = ENG }

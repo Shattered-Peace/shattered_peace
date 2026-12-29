@@ -109,6 +109,7 @@ recruit_character = MEK_christian_louis
 recruit_character = SP_MEK_hammerstein
 recruit_character = SP_MEK_carls
 recruit_character = SP_MEK_marschall
+recruit_character = SP_MEK_moltmann
 
 # Starting opinions (RANCANGAN.md 19.4)
 add_opinion_modifier = { target = PRE modifier = sp_hated_prussia }

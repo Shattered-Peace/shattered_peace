@@ -112,6 +112,8 @@ recruit_character = RHI_josef_friedrich_matthes
 recruit_character = SP_RHI_hermes
 recruit_character = SP_RHI_fritsch
 recruit_character = SP_RHI_busch
+recruit_character = SP_RHI_stoecker
+recruit_character = SP_RHI_silverberg
 
 # Starting opinions (RANCANGAN.md 19.4)
 add_opinion_modifier = { target = PRE modifier = sp_hated_prussia }

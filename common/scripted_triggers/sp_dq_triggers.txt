@@ -503,3 +503,23 @@ sp_crown_can_lead = {
 	is_subject = no
 	sp_may_take_crown_road = yes
 }
+
+##### The custom rule "Unification Speed" (RANCANGAN.md 23.2, item 5) #####
+
+# Country scope: enough legitimacy for The Call to Frankfurt: 50, with the rule on Slow 65, on Fast 35.
+sp_has_legitimacy_for_assembly = {
+	OR = {
+		AND = {
+			has_game_rule = { rule = sp_unification_speed option = SLOW }
+			check_variable = { var = sp_legitimacy value = 65 compare = greater_than_or_equals }
+		}
+		AND = {
+			has_game_rule = { rule = sp_unification_speed option = NORMAL }
+			check_variable = { var = sp_legitimacy value = 50 compare = greater_than_or_equals }
+		}
+		AND = {
+			has_game_rule = { rule = sp_unification_speed option = FAST }
+			check_variable = { var = sp_legitimacy value = 35 compare = greater_than_or_equals }
+		}
+	}
+}

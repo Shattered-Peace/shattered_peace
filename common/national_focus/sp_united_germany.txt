@@ -1505,6 +1505,28 @@ focus_tree = {
 				}
 				add_state_claim = 762
 			}
+			if = {	# Silesia's seed: Greater Silesia was whole before the union
+				limit = { has_global_flag = sp_seed_greater_silesia }
+				custom_effect_tooltip = SP_jb_greater_silesia_seed_tt
+				hidden_effect = {
+					every_state = {
+						limit = {
+							OR = {
+								state = 762
+								state = 72
+								state = 74
+							}
+							OR = {
+								is_owned_by = ROOT
+								owner = { is_subject_of = ROOT }
+							}
+							NOT = { is_core_of = ROOT }
+						}
+						add_core_of = ROOT
+					}
+				}
+				add_political_power = 50
+			}
 		}
 	}
 
@@ -1856,6 +1878,15 @@ focus_tree = {
 		}
 		completion_reward = {
 			FIN = { country_event = { id = sp_jb.9 days = 3 } }
+			if = {	# Hesse's seeds: the memory of 1918, and since 1940 the claim of Prince Wolfgang
+				limit = {
+					OR = {
+						has_global_flag = sp_seed_finnish_crown
+						has_global_flag = sp_seed_finnish_crown_wolfgang
+					}
+				}
+				custom_effect_tooltip = SP_jb_finnish_seed_tt
+			}
 		}
 	}
 
@@ -2173,6 +2204,16 @@ focus_tree = {
 		completion_reward = {
 			add_named_threat = { threat = 2 name = sp_threat_place_in_the_sun }
 			custom_effect_tooltip = SP_jb_colonies_open_tt
+			if = {	# Mecklenburg's seed: Duke Adolf Friedrich, the last governor of Togo, speaks for the colonies
+				limit = { has_global_flag = sp_seed_togo_strong }
+				custom_effect_tooltip = SP_jb_togo_seed_strong_tt
+				add_political_power = 100
+			}
+			else_if = {
+				limit = { has_global_flag = sp_seed_togo }
+				custom_effect_tooltip = SP_jb_togo_seed_tt
+				add_political_power = 50
+			}
 		}
 	}
 

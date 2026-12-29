@@ -100,4 +100,43 @@ characters = {
 			logistics_skill = 4
 		}
 	}
+	SP_HES_adelung = {
+		name = SP_HES_adelung
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_4
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_HES_adelung
+			cost = 150
+			traits = { democratic_reformer }
+			do_effect = { NOT = { has_government = democratic } }
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					add = 10
+					has_country_flag = sp_ai_path_democracy
+					NOT = { has_government = democratic }
+				}
+			}
+		}
+	}
+	SP_HES_merton = {
+		name = SP_HES_merton
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_5
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_HES_merton
+			cost = 150
+			available = { NOT = { has_government = communism } }
+			traits = { captain_of_industry }
+			ai_will_do = { factor = 1 }
+		}
+	}
 }

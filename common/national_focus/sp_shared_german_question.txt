@@ -165,8 +165,8 @@ shared_focus = {
 		}
 		sp_zollverein_union_holds_15_core_states = yes
 		custom_trigger_tooltip = {
-			tooltip = sp_legitimacy_50_tt
-			check_variable = { var = sp_legitimacy value = 50 compare = greater_than_or_equals }
+			tooltip = sp_assembly_legitimacy_tt
+			sp_has_legitimacy_for_assembly = yes
 		}
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }

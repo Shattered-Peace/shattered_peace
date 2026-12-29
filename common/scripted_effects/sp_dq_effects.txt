@@ -88,7 +88,17 @@ sp_convene_constitutional_assembly = {
 			limit = { is_ai = no }
 			news_event = { id = sp_ger.9 days = 1 }
 		}
-		country_event = { id = sp_ger.10 days = 125 }
+		if = {								# the custom rule "Unification Speed"
+			limit = { has_game_rule = { rule = sp_unification_speed option = SLOW } }
+			country_event = { id = sp_ger.10 days = 245 }
+		}
+		else_if = {
+			limit = { has_game_rule = { rule = sp_unification_speed option = FAST } }
+			country_event = { id = sp_ger.10 days = 35 }
+		}
+		else = {
+			country_event = { id = sp_ger.10 days = 125 }
+		}
 	}
 }
 

@@ -8,7 +8,11 @@ on_actions = {
 			if = { limit = { country_exists = FRA } FRA = { country_event = { id = sp_fp.1 days = 731 } } }
 			if = { limit = { country_exists = POL } POL = { country_event = { id = sp_fp.3 days = 731 } } }
 			if = { limit = { country_exists = DEN } DEN = { country_event = { id = sp_fp.5 days = 731 } } }
-			every_country = {						# 7.9 custom rule "Unification Speed": the AI German states only
+			every_country = {						# 7.9 custom rule "Unification Speed": the roads of every German state
+				limit = { sp_is_german_fragment = yes }
+				sp_set_unification_speed = yes
+			}
+			every_country = {						# and the political power of the AI German states
 				limit = {
 					sp_is_german_fragment = yes
 					is_ai = yes

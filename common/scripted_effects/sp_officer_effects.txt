@@ -27,6 +27,9 @@ sp_take_over_officers = {
 		if = { limit = { NOT = { has_character = SP_PRE_hell } } recruit_character = SP_PRE_hell }
 		if = { limit = { NOT = { has_character = SP_PRE_kahle } } recruit_character = SP_PRE_kahle }
 		if = { limit = { NOT = { has_character = SP_PRE_lenski } } recruit_character = SP_PRE_lenski }
+		if = { limit = { NOT = { has_character = SP_PRE_severing } } recruit_character = SP_PRE_severing }
+		if = { limit = { NOT = { has_character = SP_PRE_torgler } } recruit_character = SP_PRE_torgler }
+		if = { limit = { NOT = { has_character = SP_PRE_duesterberg } } recruit_character = SP_PRE_duesterberg }
 	}
 	if = {
 		limit = { FROM = { original_tag = BAY } }
@@ -40,6 +43,9 @@ sp_take_over_officers = {
 		if = { limit = { NOT = { has_character = SP_BAY_lutz } } recruit_character = SP_BAY_lutz }
 		if = { limit = { NOT = { has_character = SP_BAY_jodl } } recruit_character = SP_BAY_jodl }
 		if = { limit = { NOT = { has_character = SP_BAY_vincenz_muller } } recruit_character = SP_BAY_vincenz_muller }
+		if = { limit = { NOT = { has_character = SP_BAY_hoegner } } recruit_character = SP_BAY_hoegner }
+		if = { limit = { NOT = { has_character = SP_BAY_beimler } } recruit_character = SP_BAY_beimler }
+		if = { limit = { NOT = { has_character = SP_BAY_escherich } } recruit_character = SP_BAY_escherich }
 	}
 	if = {
 		limit = { FROM = { original_tag = SAX } }
@@ -47,6 +53,8 @@ sp_take_over_officers = {
 		if = { limit = { NOT = { has_character = SP_SAX_ruhle } } recruit_character = SP_SAX_ruhle }
 		if = { limit = { NOT = { has_character = SP_SAX_olbricht } } recruit_character = SP_SAX_olbricht }
 		if = { limit = { NOT = { has_character = SP_SAX_reinhardt } } recruit_character = SP_SAX_reinhardt }
+		if = { limit = { NOT = { has_character = SP_SAX_buck } } recruit_character = SP_SAX_buck }
+		if = { limit = { NOT = { has_character = SP_SAX_raedel } } recruit_character = SP_SAX_raedel }
 	}
 	if = {
 		limit = { FROM = { original_tag = HAN } }
@@ -55,12 +63,16 @@ sp_take_over_officers = {
 		if = { limit = { NOT = { has_character = SP_HAN_krebs } } recruit_character = SP_HAN_krebs }
 		if = { limit = { NOT = { has_character = SP_HAN_boehm } } recruit_character = SP_HAN_boehm }
 		if = { limit = { NOT = { has_character = SP_HAN_lutjens } } recruit_character = SP_HAN_lutjens }
+		if = { limit = { NOT = { has_character = SP_HAN_jasper } } recruit_character = SP_HAN_jasper }
+		if = { limit = { NOT = { has_character = SP_HAN_schmidt_hannover } } recruit_character = SP_HAN_schmidt_hannover }
 	}
 	if = {
 		limit = { FROM = { original_tag = RHI } }
 		if = { limit = { NOT = { has_character = SP_RHI_hermes } } recruit_character = SP_RHI_hermes }
 		if = { limit = { NOT = { has_character = SP_RHI_fritsch } } recruit_character = SP_RHI_fritsch }
 		if = { limit = { NOT = { has_character = SP_RHI_busch } } recruit_character = SP_RHI_busch }
+		if = { limit = { NOT = { has_character = SP_RHI_stoecker } } recruit_character = SP_RHI_stoecker }
+		if = { limit = { NOT = { has_character = SP_RHI_silverberg } } recruit_character = SP_RHI_silverberg }
 	}
 	if = {
 		limit = { FROM = { original_tag = WUR } }
@@ -70,6 +82,8 @@ sp_take_over_officers = {
 		if = { limit = { NOT = { has_character = SP_WUR_speidel } } recruit_character = SP_WUR_speidel }
 		if = { limit = { NOT = { has_character = SP_WUR_list } } recruit_character = SP_WUR_list }
 		if = { limit = { NOT = { has_character = SP_WUR_reichenau } } recruit_character = SP_WUR_reichenau }
+		if = { limit = { NOT = { has_character = SP_WUR_keil } } recruit_character = SP_WUR_keil }
+		if = { limit = { NOT = { has_character = SP_WUR_hoernle } } recruit_character = SP_WUR_hoernle }
 	}
 	if = {
 		limit = { FROM = { original_tag = HES } }
@@ -79,17 +93,22 @@ sp_take_over_officers = {
 		if = { limit = { NOT = { has_character = SP_HES_paulus } } recruit_character = SP_HES_paulus }
 		if = { limit = { NOT = { has_character = SP_HES_kleist } } recruit_character = SP_HES_kleist }
 		if = { limit = { NOT = { has_character = SP_HES_kuchler } } recruit_character = SP_HES_kuchler }
+		if = { limit = { NOT = { has_character = SP_HES_adelung } } recruit_character = SP_HES_adelung }
+		if = { limit = { NOT = { has_character = SP_HES_merton } } recruit_character = SP_HES_merton }
 	}
 	if = {
 		limit = { FROM = { original_tag = THU } }
 		if = { limit = { NOT = { has_character = SP_THU_ciliax } } recruit_character = SP_THU_ciliax }
 		if = { limit = { NOT = { has_character = SP_THU_schulz } } recruit_character = SP_THU_schulz }
+		if = { limit = { NOT = { has_character = SP_THU_korsch } } recruit_character = SP_THU_korsch }
+		if = { limit = { NOT = { has_character = SP_THU_straubel } } recruit_character = SP_THU_straubel }
 	}
 	if = {
 		limit = { FROM = { original_tag = MEK } }
 		if = { limit = { NOT = { has_character = SP_MEK_hammerstein } } recruit_character = SP_MEK_hammerstein }
 		if = { limit = { NOT = { has_character = SP_MEK_carls } } recruit_character = SP_MEK_carls }
 		if = { limit = { NOT = { has_character = SP_MEK_marschall } } recruit_character = SP_MEK_marschall }
+		if = { limit = { NOT = { has_character = SP_MEK_moltmann } } recruit_character = SP_MEK_moltmann }
 	}
 	if = {
 		limit = { FROM = { original_tag = SIL } }
@@ -98,6 +117,8 @@ sp_take_over_officers = {
 		if = { limit = { NOT = { has_character = SP_SIL_richthofen } } recruit_character = SP_SIL_richthofen }
 		if = { limit = { NOT = { has_character = SP_SIL_witzleben } } recruit_character = SP_SIL_witzleben }
 		if = { limit = { NOT = { has_character = SP_SIL_falkenhausen } } recruit_character = SP_SIL_falkenhausen }
+		if = { limit = { NOT = { has_character = SP_SIL_jadasch } } recruit_character = SP_SIL_jadasch }
+		if = { limit = { NOT = { has_character = SP_SIL_ballestrem } } recruit_character = SP_SIL_ballestrem }
 	}
 	if = {
 		limit = { FROM = { original_tag = SHL } }
@@ -110,5 +131,6 @@ sp_take_over_officers = {
 		if = { limit = { NOT = { has_character = SP_SHL_seeckt } } recruit_character = SP_SHL_seeckt }
 		if = { limit = { NOT = { has_character = SP_SHL_seydlitz } } recruit_character = SP_SHL_seydlitz }
 		if = { limit = { NOT = { has_character = SP_SHL_saalwachter } } recruit_character = SP_SHL_saalwachter }
+		if = { limit = { NOT = { has_character = SP_SHL_andre } } recruit_character = SP_SHL_andre }
 	}
 }

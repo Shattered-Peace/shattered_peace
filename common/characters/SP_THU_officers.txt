@@ -34,5 +34,52 @@ characters = {
 			planning_skill = 1
 			logistics_skill = 3
 		}
+		advisor = {
+			slot = army_chief
+			idea_token = SP_THU_schulz_army_chief
+			ledger = army
+			cost = 100
+			traits = { army_chief_defensive_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SP_THU_korsch = {
+		name = SP_THU_korsch
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_6
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_THU_korsch
+			cost = 150
+			traits = { communist_revolutionary }
+			do_effect = { NOT = { has_government = communism } }
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					add = 10
+					has_country_flag = sp_ai_path_communism
+					NOT = { has_government = communism }
+				}
+			}
+		}
+	}
+	SP_THU_straubel = {
+		name = SP_THU_straubel
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_1
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_THU_straubel
+			cost = 150
+			available = { NOT = { has_government = communism } }
+			traits = { captain_of_industry }
+			ai_will_do = { factor = 1 }
+		}
 	}
 }

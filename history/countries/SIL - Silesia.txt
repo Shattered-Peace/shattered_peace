@@ -111,6 +111,8 @@ recruit_character = SP_SIL_falkenhorst
 recruit_character = SP_SIL_richthofen
 recruit_character = SP_SIL_witzleben
 recruit_character = SP_SIL_falkenhausen
+recruit_character = SP_SIL_jadasch
+recruit_character = SP_SIL_ballestrem
 
 # Starting opinions (RANCANGAN.md 19.4)
 add_opinion_modifier = { target = PRE modifier = sp_hated_prussia }

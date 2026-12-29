@@ -66,4 +66,43 @@ characters = {
 			logistics_skill = 2
 		}
 	}
+	SP_RHI_stoecker = {
+		name = SP_RHI_stoecker
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_3
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_RHI_stoecker
+			cost = 150
+			traits = { communist_revolutionary }
+			do_effect = { NOT = { has_government = communism } }
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					add = 10
+					has_country_flag = sp_ai_path_communism
+					NOT = { has_government = communism }
+				}
+			}
+		}
+	}
+	SP_RHI_silverberg = {
+		name = SP_RHI_silverberg
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_5
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_RHI_silverberg
+			cost = 150
+			available = { NOT = { has_government = communism } }
+			traits = { captain_of_industry }
+			ai_will_do = { factor = 1 }
+		}
+	}
 }

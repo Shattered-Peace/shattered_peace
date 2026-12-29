@@ -368,3 +368,8 @@
  sp_jb.26.t: "France Rebuilds Its Alliances"
  sp_jb.26.desc: "Paris has renewed its guarantees to Warsaw and Prague. The alliance system France built after Versailles to contain Germany is alive again, now that there is a Germany to contain."
  sp_jb.26.a: "The old ring closes again."
+ # 23.2 item 6: the seeds of Mecklenburg, Silesia and Hesse
+ SP_jb_togo_seed_tt: "§YMecklenburg remembered Togo:§! the colonial societies are ready, and France is more likely to give Togo back."
+ SP_jb_togo_seed_strong_tt: "§YMecklenburg remembered Togo, and its last German governor speaks for it:§! the colonial societies are ready, and France is much more likely to give Togo back."
+ SP_jb_greater_silesia_seed_tt: "§YSilesia was whole before Germany was:§! Katowice, Zaolzie and East Sudetenland become core states of ours where we or our subjects own them."
+ SP_jb_finnish_seed_tt: "§YHesse kept the memory of 1918:§! Finland is more likely to offer its crown."

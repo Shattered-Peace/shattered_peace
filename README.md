@@ -110,8 +110,7 @@ The content for the eleven states and for United Germany is in place. Still to c
 
 Known issues:
 
-- The "Unification Speed" rule only changes the political power of the AI, not the legitimacy or the length of the stages that its text promises.
-- Some seeds that "a united Germany will remember" (Togo, the Finnish crown, Greater Silesia) have no effect yet.
+- Stability starts high and soon reaches 100% in most German states.
 - `error.log` contains warnings about `recruit_character`. They are harmless.
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed and when.

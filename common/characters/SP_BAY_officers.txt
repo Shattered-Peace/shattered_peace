@@ -175,4 +175,73 @@ characters = {
 			logistics_skill = 2
 		}
 	}
+	SP_BAY_hoegner = {
+		name = SP_BAY_hoegner
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_4
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_BAY_hoegner
+			cost = 150
+			traits = { democratic_reformer }
+			do_effect = { NOT = { has_government = democratic } }
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					add = 10
+					has_country_flag = sp_ai_path_democracy
+					NOT = { has_government = democratic }
+				}
+			}
+		}
+	}
+	SP_BAY_beimler = {
+		name = SP_BAY_beimler
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_3
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_BAY_beimler
+			cost = 150
+			traits = { communist_revolutionary }
+			do_effect = { NOT = { has_government = communism } }
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					add = 10
+					has_country_flag = sp_ai_path_communism
+					NOT = { has_government = communism }
+				}
+			}
+		}
+	}
+	SP_BAY_escherich = {
+		name = SP_BAY_escherich
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_5
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_BAY_escherich
+			cost = 150
+			traits = { fascist_demagogue }
+			do_effect = { NOT = { has_government = fascism } }
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					add = 10
+					has_country_flag = sp_ai_path_fascism
+					NOT = { has_government = fascism }
+				}
+			}
+		}
+	}
 }

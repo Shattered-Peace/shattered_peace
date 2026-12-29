@@ -188,6 +188,8 @@ recruit_character = SP_HAN_milch
 recruit_character = SP_HAN_krebs
 recruit_character = SP_HAN_boehm
 recruit_character = SP_HAN_lutjens
+recruit_character = SP_HAN_jasper
+recruit_character = SP_HAN_schmidt_hannover
 
 # Starting opinions (RANCANGAN.md 19.4)
 add_opinion_modifier = { target = PRE modifier = sp_hated_prussia }

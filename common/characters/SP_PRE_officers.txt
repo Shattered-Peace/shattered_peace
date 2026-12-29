@@ -433,4 +433,73 @@ characters = {
 			logistics_skill = 2
 		}
 	}
+	SP_PRE_severing = {
+		name = SP_PRE_severing
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_1
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_PRE_severing
+			cost = 150
+			traits = { democratic_reformer }
+			do_effect = { NOT = { has_government = democratic } }
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					add = 10
+					has_country_flag = sp_ai_path_democracy
+					NOT = { has_government = democratic }
+				}
+			}
+		}
+	}
+	SP_PRE_torgler = {
+		name = SP_PRE_torgler
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_3
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_PRE_torgler
+			cost = 150
+			traits = { communist_revolutionary }
+			do_effect = { NOT = { has_government = communism } }
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					add = 10
+					has_country_flag = sp_ai_path_communism
+					NOT = { has_government = communism }
+				}
+			}
+		}
+	}
+	SP_PRE_duesterberg = {
+		name = SP_PRE_duesterberg
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_2
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SP_PRE_duesterberg
+			cost = 150
+			traits = { fascist_demagogue }
+			do_effect = { NOT = { has_government = fascism } }
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					add = 10
+					has_country_flag = sp_ai_path_fascism
+					NOT = { has_government = fascism }
+				}
+			}
+		}
+	}
 }

@@ -86,6 +86,41 @@ sp_german_question = {
 		ai_will_do = { factor = 5 }
 	}
 
+	##### Unity (RANCANGAN.md 23.2, item 7) #####
+
+	# The only way back for a state that leans towards Particularism when its focuses are used up.
+	sp_speak_for_unity = {
+		icon = generic_political_rally
+		visible = {
+			has_completed_focus = SP_dq_particularism_or_unity
+			sp_germany_still_divided = yes
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = sp_unity_below_50_tt
+				NOT = { sp_unity_at_least_50 = yes }
+			}
+		}
+		cost = 75
+		days_re_enable = 180
+		complete_effect = {
+			sp_lean_unity = yes
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 5
+				sp_leads_a_road = yes
+				sp_leans_particularism = yes
+			}
+			modifier = {
+				add = 1
+				sp_leads_a_road = yes
+				NOT = { sp_leans_unity = yes }
+			}
+		}
+	}
+
 	##### New Zollverein (13.4 Z) #####
 
 	sp_invite_to_zollverein = {
