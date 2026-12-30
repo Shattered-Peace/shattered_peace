@@ -458,3 +458,12 @@
  sp_last_holdouts_tt: "At least §Y16§! of the 24 German lands follow us. We may go to war to bring in this state. It joins our union or its government falls; its land is not annexed."
  sp_no_dominant_union_tt: "No other state has §Y16§! of the 24 German lands behind it"
  sp_give_up_own_road_tt: "If we lead a road to unity ourselves, we give it up §Rfor good§!."
+ # The parties of united Germany
+ SP_united_democratic_party: "Weimar Coalition"
+ SP_united_democratic_party_long: "Weimar Coalition (SPD, Centre Party and DDP)"
+ SP_united_communism_party: "KPD"
+ SP_united_communism_party_long: "Communist Party of Germany"
+ SP_united_fascism_party: "Stahlhelm"
+ SP_united_fascism_party_long: "Stahlhelm, League of Front Soldiers"
+ SP_united_neutrality_party: "Monarchists"
+ SP_united_neutrality_party_long: "League of the Upright (Bund der Aufrechten)"

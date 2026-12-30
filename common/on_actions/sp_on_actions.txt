@@ -320,6 +320,14 @@ on_actions = {
 				limit = { has_dynamic_modifier = { modifier = sp_foreign_credit } }
 				sp_update_foreign_credit = yes
 			}
+			if = {									# 30.8: two AI states that cannot reach each other make peace
+				limit = {
+					sp_is_german_fragment = yes
+					is_ai = yes
+					has_war = yes
+				}
+				sp_end_wars_without_a_front = yes
+			}
 			if = {									# an AI that took over from a player gets a political path
 				limit = { sp_is_german_fragment = yes }
 				sp_ai_draw_missing_path = yes

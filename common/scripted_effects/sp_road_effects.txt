@@ -125,6 +125,25 @@ sp_give_up_own_road = {
 	clr_country_flag = sp_zollverein_founder
 }
 
+# Country scope (30.8): Hesse went to war with Silesia for the New Zollverein in April 1939, without a common border, and was
+# still at war in 1941. A state at war can neither join a leader nor lead a union. After a year and a half two AI states
+# make peace, if no civil war is behind it.
+sp_end_wars_without_a_front = {
+	every_other_country = {
+		limit = {
+			sp_is_german_fragment = yes
+			is_ai = yes
+			has_war_with = PREV
+			NOT = { has_civil_war = yes }
+			war_length_with = {
+				tag = PREV
+				months > 17
+			}
+		}
+		white_peace = PREV
+	}
+}
+
 # 30.4: a leader has fallen or changed, so whoever joined one may look for another.
 sp_members_look_around = {
 	every_country = {

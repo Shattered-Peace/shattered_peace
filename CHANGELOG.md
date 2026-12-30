@@ -4,6 +4,15 @@ All notable changes to Shattered Peace. The newest come first.
 
 ## Unreleased (0.1.0)
 
+### 30 December 2026: a third long AI game, and a united Germany that lives on
+
+Played by the AI alone from January 1936 to January 1945. The chair of the New Zollverein moved from Hesse to Thuringia in 1939, and Thuringia proclaimed the German Federation on 12 May 1941, in the middle of a war with Poland. The Federation won that war, joined the Allies, took in Austria in 1943 and finished more than 30 focuses of its own tree.
+
+- **Land can be integrated during a war,** as long as the front holds. The Federation was at war from its first day, and after two years only one of its 24 lands was a core.
+- **Wars without a front end.** Hesse and Thuringia fought Silesia for two years without a common border. Two AI states that are at war for 18 months make peace.
+- **Prussia is content with Memel.** An AI Prussia went to war for Memel and took all of Lithuania. As long as Germany is divided, AI German states take only foreign land that they claim.
+- United Germany has national parties. The Federation was governed by the Landbund, a party of Thuringian farmers.
+
 ### 30 December 2026: Germany no longer freezes
 
 In the second long AI game nothing changed in Germany after 1942: three leaders held the balance, and nobody had a move left. In 44 simulated AI games Germany is united in 37 now, before it was 26, and all four roads win.

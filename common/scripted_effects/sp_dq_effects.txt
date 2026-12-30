@@ -446,6 +446,27 @@ sp_proclaim_united_germany = {
 			set_cosmetic_tag = SP_german_reich
 		}
 		load_focus_tree = { tree = sp_united_germany_focus keep_completed = yes }
+		# The parties of all Germany: the Federation of 1941 was governed by the Landbund, a party of Thuringian farmers.
+		set_party_name = {
+			ideology = democratic
+			long_name = SP_united_democratic_party_long
+			name = SP_united_democratic_party
+		}
+		set_party_name = {
+			ideology = communism
+			long_name = SP_united_communism_party_long
+			name = SP_united_communism_party
+		}
+		set_party_name = {
+			ideology = fascism
+			long_name = SP_united_fascism_party_long
+			name = SP_united_fascism_party
+		}
+		set_party_name = {
+			ideology = neutrality
+			long_name = SP_united_neutrality_party_long
+			name = SP_united_neutrality_party
+		}
 	}
 	hidden_effect = {
 		every_other_country = {				# the subjects of the members come along (30.4)

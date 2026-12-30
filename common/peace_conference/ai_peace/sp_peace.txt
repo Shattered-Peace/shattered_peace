@@ -55,4 +55,31 @@ peace_ai_desires = {
 		}
 		ai_desire = -10000		# two rules of the base game add 1000 and 1100 to make a beaten country a subject
 	}
+
+	# The other way round: Prussia went to war for Memel in 1936 and took all of Lithuania in three days. As long as Germany
+	# is divided, an AI German state takes from its foreign neighbours only what it claims.
+	sp_german_states_take_only_what_they_claim = {
+		peace_action_type = { take_states }
+		enable = {
+			NOT = { has_global_flag = sp_germany_unified }
+			ROOT.FROM = { sp_is_german_fragment = yes }
+			ROOT.FROM.FROM = { NOT = { sp_is_german_fragment = yes } }
+			ROOT.FROM.FROM.FROM = {
+				NOT = { sp_is_german_land = yes }
+				NOT = { is_core_of = ROOT.FROM }
+				NOT = { is_claimed_by = ROOT.FROM }
+			}
+		}
+		ai_desire = -10000
+	}
+
+	sp_german_states_make_no_foreign_subjects = {
+		peace_action_type = { puppet }
+		enable = {
+			NOT = { has_global_flag = sp_germany_unified }
+			ROOT = { sp_is_german_fragment = yes }
+			ROOT.FROM = { NOT = { sp_is_german_fragment = yes } }
+		}
+		ai_desire = -10000
+	}
 }
