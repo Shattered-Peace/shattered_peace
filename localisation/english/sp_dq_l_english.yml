@@ -442,3 +442,7 @@
  sp_speak_for_unity_desc: "Speeches in black, red and gold, choral societies from every state on one stage, a schoolbook that shows one map. In the 1840s the singers and gymnasts carried the idea of Germany where its princes would not. They can do it again."
  sp_unity_below_50_tt: "The balance stands at less than §Y50%§! Unity"
  sp_one_road_tt: "Has not taken another road to unity"
+ # 29.2 The focus that a coup or a revolution completes
+ sp_gate_tt: "Comes about by itself when a coup, a revolution or a civil war changes our government"
+ sp_gate_effect_tt: "This road to unity is open to us now."
+ sp_no_zone_left_tt: "We own no demilitarised land any more"

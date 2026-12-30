@@ -34,7 +34,8 @@ sp_open_road_after_upheaval = {
 			}
 		}
 		set_country_flag = sp_road_open_zollverein
-		unlock_national_focus = SP_dq_customs_union_proposal
+		unlock_national_focus = SP_dq_democracy_overnight
+		mark_focus_tree_layout_dirty = yes
 	}
 	if = {
 		limit = {
@@ -55,7 +56,8 @@ sp_open_road_after_upheaval = {
 			}
 		}
 		set_country_flag = sp_road_open_crown
-		unlock_national_focus = SP_dq_princes_league
+		unlock_national_focus = SP_dq_crown_returns
+		mark_focus_tree_layout_dirty = yes
 	}
 	if = {
 		limit = {
@@ -76,7 +78,8 @@ sp_open_road_after_upheaval = {
 			}
 		}
 		set_country_flag = sp_road_open_revolution
-		unlock_national_focus = SP_dq_central_council
+		unlock_national_focus = SP_dq_councils_hold_the_city
+		mark_focus_tree_layout_dirty = yes
 	}
 	if = {
 		limit = {
@@ -94,6 +97,7 @@ sp_open_road_after_upheaval = {
 			}
 		}
 		set_country_flag = sp_road_open_reich
-		unlock_national_focus = SP_dq_blood_and_iron
+		unlock_national_focus = SP_dq_soldiers_stay
+		mark_focus_tree_layout_dirty = yes
 	}
 }

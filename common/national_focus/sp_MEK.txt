@@ -40,6 +40,10 @@ focus_tree = {
 	shared_focus = SP_dq_princes_league
 	shared_focus = SP_dq_central_council
 	shared_focus = SP_dq_blood_and_iron
+	shared_focus = SP_dq_democracy_overnight
+	shared_focus = SP_dq_crown_returns
+	shared_focus = SP_dq_councils_hold_the_city
+	shared_focus = SP_dq_soldiers_stay
 
 	focus = {
 		id = SP_MEK_two_mecklenburgs_united
