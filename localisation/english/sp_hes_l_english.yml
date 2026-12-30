@@ -37,7 +37,7 @@
 
  # Spirits
  sp_ostend_mourning: "Mourning at Darmstadt"
- sp_ostend_mourning_desc: "The heir of Darmstadt and his whole family died in a crash near Ostend. The country mourns with the city."
+ sp_ostend_mourning_desc: "Georg Donatus of Darmstadt and most of his family died in an air crash near Ostend. The country mourns with the city."
  sp_mourning_friedrich_karl: "Mourning Friedrich Karl"
  sp_mourning_friedrich_karl_desc: "The king's father, the king who never reigned, has died at Kassel."
 
@@ -73,15 +73,15 @@
  sp_hes.2.a: "Rhein-Main will be our harbour in the sky."
  sp_hes.2.b: "Swabian airships leave from Swabian soil."
  sp_hes.3.t: "The Death of Ernst Ludwig"
- sp_hes.3.desc: "Ernst Ludwig, the last Grand Duke of Hesse-Darmstadt, has died near Darmstadt. He is remembered more as a patron of the arts than as a ruler: the artists' colony of the Mathildenhöhe is his legacy. The Darmstadt line is now led by his son Georg Donatus. In Kassel the king has sent a wreath, and wonders whether this death will bring the two branches of the family closer or drive them apart."
- sp_hes.3.desc_republic: "Ernst Ludwig, the last Grand Duke of Hesse-Darmstadt, has died near Darmstadt. He is remembered more as a patron of the arts than as a ruler: the artists' colony of the Mathildenhöhe is his legacy. The Darmstadt line is now led by his son Georg Donatus. The republic sends its condolences, and many in Darmstadt feel that the old house deserved more."
+ sp_hes.3.desc: "Ernst Ludwig, the last Grand Duke of Hesse-Darmstadt, has died near Darmstadt. He is remembered more as a patron of the arts than as a ruler: the artists' colony on the Mathildenhöhe is his legacy. The Darmstadt line is now led by his son Georg Donatus. From Kassel the king has sent a wreath, and wonders whether this death will bring the two branches of the family closer or drive them apart."
+ sp_hes.3.desc_republic: "Ernst Ludwig, the last Grand Duke of Hesse-Darmstadt, has died near Darmstadt. He is remembered more as a patron of the arts than as a ruler: the artists' colony on the Mathildenhöhe is his legacy. The Darmstadt line is now led by his son Georg Donatus. The republic sends its condolences, and many in Darmstadt feel that the old house deserved more."
  sp_hes.3.a: "Darmstadt mourns, and Hesse mourns with it."
  sp_hes.4.t: "The Ostend Tragedy"
  sp_hes.4.desc: "The news came from Belgium this morning. The aeroplane carrying the Darmstadt family to London struck a factory chimney in the fog near Ostend. Georg Donatus, his wife, their two sons and his mother are dead. They were on their way to the wedding of Prince Ludwig, Georg Donatus's younger brother, who has suddenly become head of the Darmstadt line. Only five weeks after Ernst Ludwig was buried, Darmstadt mourns again."
  sp_hes.4.a: "Hesse mourns with Darmstadt."
  sp_hes.5.t: "The Death of Friedrich Karl"
  sp_hes.5.desc: "Prince Friedrich Karl, King Philipp's father, has died at Kassel. In 1918 the Finnish parliament elected him king, but he stepped down before he could travel to Helsinki. In 1924 he also refused the crown of Hesse and passed it to his son. Now the old claim to Finland passes to Wolfgang, the king's twin brother."
- sp_hes.5.desc_republic: "Prince Friedrich Karl of Hesse has died at Kassel. In 1918 the Finnish parliament elected him king, but he stepped down before he could travel to Helsinki. In 1924 he refused the crown of Hesse as well and passed it to his son. Now the old claim to Finland passes to his son Wolfgang."
+ sp_hes.5.desc_republic: "Prince Friedrich Karl of Hesse has died at Kassel. In 1918 the Finnish parliament elected him king, but he stepped down before he could travel to Helsinki. In 1924 he refused the crown of Hesse as well and passed it to his son Philipp. Now the old claim to Finland passes to Philipp's twin brother, Wolfgang."
  sp_hes.5.a: "The king who never reigned."
  sp_hes.5.a_tt: "The claim to the Finnish crown of 1918 passes to Wolfgang, to be remembered by a united Germany."
  sp_hes.6.t: "Hesse Offers to Mediate"

@@ -29,14 +29,14 @@
  sp_assembly_hurries_tt: "The Assembly will finish §G60§! days sooner."
  sp_greater_germany_seat_tt: "A seat is kept empty for Austria. A united Germany will remember it."
  sp_dq_dynastic_claims_tt: "Monarchist support grows by §G3%§! in every neighbouring German republic."
- sp_congress_called_tt: "Every German monarchy is invited to Frankfurt. The votes are counted in 30 days: each prince's vote is its legitimacy, plus §Y5§! for every state it owns. If our strongest rival stays away, the congress fails."
+ sp_congress_called_tt: "Every German monarchy is invited to Frankfurt. The votes are counted in 30 days: each prince's vote is his legitimacy, plus §Y5§! for every state he owns. If our strongest rival stays away, the congress fails."
  sp_dq_reserved_rights_tt: "The kingdoms under our crown keep their reserved rights: stability §G+5%§! for each. In §YUnited Germany§! they are integrated more slowly, and each integration brings §G+3%§! stability."
  sp_dq_proclaim_empire_tt: "§YProclaims the German Empire§!, after choosing where."
  sp_central_council_founded_tt: "Founds the §YCentral Council of Germany§! and the §YRed Front§!."
  sp_central_council_exists_tt: "A Central Council already exists elsewhere: we must choose whether to join it or to compete with it."
  sp_dq_fund_cells_tt: "Unlocks the decision to §Yfund communist cells§! in other German states."
  sp_invite_to_red_front_tt: "Every other communist German state is invited to join our §YRed Front§!."
- sp_simultaneous_uprising_tt: "The councils rise in every German state where communist support is at least §Y30%§!: a civil war, or in a state that holds only one region a change of government that the loyalists resist (in Hesse and Mecklenburg, where no communist leader of their own could govern, the rising is put down). Where support is at least §Y60%§!, the old government falls without a civil war, except in Hanover, Hesse and Mecklenburg. Councils that win are invited into the Red Front.\n\nUnlocks the decision §YCall the Rising§! against one German state at a time."
+ sp_simultaneous_uprising_tt: "The councils rise in every German state where communist support is at least §Y30%§!: a civil war, or in a one-region state a change of government that the loyalists resist (in Hesse and Mecklenburg, which have no communist leader of their own, the rising is put down). Where support is at least §Y60%§!, the old government falls without a civil war, except in Hanover, Hesse and Mecklenburg. Councils that win are invited into the Red Front.\n\nUnlocks the decision §YCall the Rising§! against one German state at a time."
  sp_dq_blood_and_iron_tt: "Unlocks the decision to §Yprepare a war§! against any German state in 30 days for 50 political power, instead of the usual justification. Every war we start against a German state still costs §R10§! legitimacy."
  sp_dq_short_war_tt: "For the first §Y90§! days of every war we start against a German state: Attack §G+10%§!, Division Speed §G+10%§!."
  sp_dq_secret_alliances_tt: "Unlocks the decision to offer §Ysecret alliances§! to members of the South German League."
@@ -47,9 +47,9 @@
 
  # Decisions
  sp_ceremony_berlin: "Ceremony in Berlin"
- sp_ceremony_berlin_desc: "A ceremony in the old capital of the Reich reminds every German who once governed from here."
+ sp_ceremony_berlin_desc: "A ceremony in the old capital of the Reich reminds every German of who once governed from here."
  sp_ceremony_frankfurt: "Ceremony in Frankfurt"
- sp_ceremony_frankfurt_desc: "Emperors were crowned in Frankfurt from 1562 to 1792, and the parliament of 1848 met in its Church of St. Paul."
+ sp_ceremony_frankfurt_desc: "Emperors were crowned in Frankfurt from 1562 to 1792, and the parliament of 1848 met there in St Paul's Church."
  sp_ceremony_weimar: "Ceremony in Weimar"
  sp_ceremony_weimar_desc: "The city of Goethe and Schiller, where the National Assembly gave Germany its first democratic constitution in 1919."
  sp_ceremony_nuremberg: "Ceremony in Nuremberg"
@@ -111,7 +111,7 @@
  sp_ger.6.c: "The two can go together."
 
  sp_ger.7.t: "A New Customs Union"
- sp_ger.7.desc: "[From.GetNameDefCap] has announced the founding of a §YNew Zollverein§!, a customs union open to every German state. One hundred and two years ago a customs union like it was the first step towards German unity. The merchants cheer; the princes frown."
+ sp_ger.7.desc: "[From.GetNameDefCap] has announced the founding of a §YNew Zollverein§!, a customs union open to every German state. A century ago a customs union like it was the first step towards German unity. The merchants cheer; the princes frown."
  sp_ger.7.a: "Goods unite before flags do."
 
  sp_ger.8.t: "Invitation to the Zollverein"
@@ -120,7 +120,7 @@
  sp_ger.8.b: "Not yet."
 
  sp_ger.9.t: "The Assembly Meets in Frankfurt"
- sp_ger.9.desc: "For the second time in history, representatives from all Germany have gathered in St. Paul's Church in Frankfurt. More than eighty years ago their predecessors failed to write a constitution that united the nation. This time, they say, it must not fail."
+ sp_ger.9.desc: "For the second time in history, representatives from all Germany have gathered in St Paul's Church in Frankfurt. More than eighty years ago their predecessors failed to write a constitution that united the nation. This time, they say, it must not fail."
  sp_ger.9.a: "May they be luckier than those who came before."
 
  sp_ger.10.t: "Greater or Lesser Germany?"
@@ -148,12 +148,12 @@
  sp_ger.14.t: "Invitation to the Congress of Princes"
  sp_ger.14.desc: "[From.GetNameDefCap] invites every German king and duke to Frankfurt to choose an emperor. In 1863 a congress like this failed because the King of Prussia refused to come. Now every eye is on us: do we attend and vote, or stay away and let the congress fall apart?"
  sp_ger.14.a: "We will attend."
- sp_ger.14.a_tt: "We take part in the vote. Each prince's vote is its legitimacy, plus §Y5§! for every state it owns."
+ sp_ger.14.a_tt: "We take part in the vote. Each prince's vote is his legitimacy, plus §Y5§! for every state he owns."
  sp_ger.14.b: "We will not bow to this congress."
  sp_ger.14.b_tt: "If we are the host's strongest rival, the congress fails."
 
  sp_ger.15.t: "The Congress Fails"
- sp_ger.15.desc: "The seat of [sp_congress_boycotter.GetNameDef] in Frankfurt stayed empty, and without it the Congress of Princes means nothing. The princes go home with empty hands. History repeats itself: in 1863 a congress like it collapsed in exactly the same way."
+ sp_ger.15.desc: "The seat of [sp_congress_boycotter.GetNameDef] in Frankfurt stayed empty, and without it the Congress of Princes means nothing. The princes go home empty-handed. History repeats itself: in 1863 a congress like it collapsed in exactly the same way."
  sp_ger.15.a: "Next time, we will not ask."
  sp_ger.15.b: "So much for the princes."
 
@@ -162,7 +162,7 @@
  sp_ger.16.a: "Long live the Kaiser!"
 
  sp_ger.17.t: "The Red Capital"
- sp_ger.17.desc: "Our comrades in [sp_red_inviter.GetNameDef] have already founded the Central Council of Germany. A revolution cannot have two heads, they say, and invite us to join them. But who says the capital of the German revolution should be there, and not here?"
+ sp_ger.17.desc: "Our comrades in [sp_red_inviter.GetNameDef] have already founded the Central Council of Germany. A revolution cannot have two heads, they say, and they invite us to join them. But who says the capital of the German revolution should be there, and not here?"
  sp_ger.17.a: "United under one council."
  sp_ger.17.a_tt: "We join the §YRed Front§! of [sp_red_inviter.GetNameDef]. If we lead a council of our own, we give it up."
  sp_ger.17.b: "The German revolution is centred here."
@@ -186,7 +186,7 @@
  sp_ger.22.a: "All power to the councils!"
 
  sp_ger.23.t: "The German Reich Rises"
- sp_ger.23.desc: "Not by speeches and votes, but by blood and iron. With the other German states in its power, [sp_unifier.GetLeader] has proclaimed the German Reich restored in [sp_unifier.Capital.GetCapitalVictoryPointName]. Europe watches with unease."
+ sp_ger.23.desc: "Not by speeches and votes, but by blood and iron. With the other German states subdued, [sp_unifier.GetLeader] has proclaimed the German Reich restored in [sp_unifier.Capital.GetCapitalVictoryPointName]. Europe watches with unease."
  sp_ger.23.a: "This nation was forged in fire."
 
  sp_ger.24.t: "A Choice for Those Left Outside"
@@ -209,13 +209,13 @@
 
  # New Zollverein, the expanded road (13.4 "Perluasan empat jalan", Z7-Z14)
  sp_dq_railway_conventions_tt: "Every invitation to the §YNew Zollverein§! is more likely to be accepted."
- sp_dq_neighbour_treaties_tt: "Every German state that borders us or a member and is not yet a member is invited to the §YNew Zollverein§!, with a much better chance to accept."
- sp_dq_great_union_tt: "Every German state still outside the §YNew Zollverein§! is invited, with a better chance to accept."
- sp_dq_praecipuum_tt: "The strongest German state still outside (legitimacy × states) is offered membership with a larger share of the customs revenue. If it accepts, it gains §G5%§! Stability at once and §G-3%§! Consumer Goods for two years, and we pay §R50§! Political Power. A refusal is remembered."
- sp_dq_rhine_tricolour_tt: "If France guarantees the Rhineland, Paris is asked to let it join the §YNew Zollverein§! (or, if we are the Rhineland, to let us leave the French customs area). If France does not guarantee it and it is still outside, the Rhineland is invited with a much better chance to accept. §YLuxembourg§! is invited too, if it is free and not yet a member."
- sp_dq_customs_crisis_tt: "Unlocks the decision §YCustoms Pressure§! against German states that refused the Zollverein: they lose §R3%§! Stability at once and pay §R+5%§! Consumer Goods for 180 days, and are more likely to join."
- sp_dq_plebiscite_tt: "Unlocks the decision §YA Plebiscite§! in German states outside the union whose people lean towards §YUnity§!. A government that ignores the result loses §R10%§! Stability."
- sp_dq_federal_execution_tt: "Unlocks the decision §YFederal Execution§!: a war goal to make a German state that refused us twice and borders a member our subject. The war costs no legitimacy, and the beaten state joins the §YNew Zollverein§!. So that a democracy can act, we may now declare war on states of our own ideology and make subjects."
+ sp_dq_neighbour_treaties_tt: "Every German state that borders us or a member and is not yet a member is invited to the §YNew Zollverein§! and is much more likely to accept."
+ sp_dq_great_union_tt: "Every German state still outside the §YNew Zollverein§! is invited and is more likely to accept."
+ sp_dq_praecipuum_tt: "The strongest German state still outside (legitimacy × states) is offered membership with a larger share of the customs revenue. If it accepts, it gains §G5%§! stability at once and §G-3%§! Consumer Goods for two years, and we pay §R50§! political power. A refusal is remembered."
+ sp_dq_rhine_tricolour_tt: "If France guarantees the Rhineland, Paris is asked to let it join the §YNew Zollverein§! (or, if we are the Rhineland, to let us leave the French customs area). If France does not guarantee it and it is still outside, the Rhineland is invited and is much more likely to accept. §YLuxembourg§! is invited too, if it is free and not yet a member."
+ sp_dq_customs_crisis_tt: "Unlocks the decision §YCustoms Pressure§! against German states that refused the Zollverein: they lose §R3%§! stability at once and pay §R+5%§! Consumer Goods for 180 days, and are more likely to join."
+ sp_dq_plebiscite_tt: "Unlocks the decision §YA Plebiscite§! in German states outside the union whose people lean towards §YUnity§!. A government that ignores the result loses §R10%§! stability."
+ sp_dq_federal_execution_tt: "Unlocks the decision §YFederal Execution§!: a war goal to make a subject of a German state that refused us twice and borders a member. The war costs no legitimacy, and the beaten state joins the §YNew Zollverein§!. So that a democracy can act, we may now declare war on states of our own ideology and take subjects."
  sp_zollverein_4_members_tt: "The §YNew Zollverein§! has at least §Y4§! members"
  sp_zollverein_federal_execution_tt: "We gain a war goal to make [From.GetNameDef] our subject. Declaring this war costs no legitimacy, and if we win, [From.GetNameDef] joins the §YNew Zollverein§!."
  sp_zollverein_customs_pressure: "Customs Pressure on [From.GetNameDef]"
@@ -262,18 +262,18 @@
  sp_ger.45.b: "The result does not bind us."
 
  sp_ger.46.t: "The Federal Execution"
- sp_ger.46.desc: "Acting for the members of the New Zollverein, [From.GetNameDef] has ordered troops to the border of [sp_federal_execution_target.GetNameDef], which refused the union twice. The last Federal Execution, by Saxon and Hanoverian troops in Holstein in December 1863, began the wars that changed Germany."
+ sp_ger.46.desc: "Acting for the members of the New Zollverein, [From.GetNameDef] has ordered troops to the border of [sp_federal_execution_target.GetNameDef], which refused the union twice. The best-known Federal Execution, by Saxon and Hanoverian troops in Holstein in December 1863, began the wars that changed Germany."
  sp_ger.46.a: "The union acts together."
 
  # The Crown, the expanded road (13.4 "Perluasan empat jalan", H6-H12)
  sp_dq_marriage_policy_tt: "Unlocks the decision §YA Dynastic Alliance§! with other German monarchies. A house bound to us by marriage is more likely to come to the §YCongress of Princes§!, and gives us its vote there, unless its legitimacy is more than §Y25§! above ours."
- sp_dq_august_alliance_tt: "Every German monarchy that borders us or our subjects and is smaller than us (legitimacy plus 5 for every state) is offered our protection: it would become an §Yautonomous kingdom§! under our crown and keep its king. States that lead a road or sit at a Congress of Princes are not asked. If no neighbour is smaller than us, nobody is asked."
+ sp_dq_august_alliance_tt: "Every German monarchy that borders us or our subjects and is smaller than us (legitimacy plus 5 for every state) is offered our protection: it would become an §Yautonomous kingdom§! under our crown and keep its king. States that lead a road or sit at a Congress of Princes are not asked."
  sp_dq_monarchists_call_tt: "Unlocks the decision §YFund the Monarchists§! in German republics. Where monarchist support reaches §Y30%§!, the republic may offer us its crown and become a constitutional kingdom under us."
  sp_dq_olmutz_tt: "The strongest other German monarchy (legitimacy plus 5 for every state) is asked to accept our lead: it would back us at the §YCongress of Princes§! and keep a place of honour. A refusal opens §YA War of Succession§!."
  sp_dq_succession_rival_tt: "A German house refused us at Olmütz, or made our Congress of Princes fail"
- sp_dq_war_of_succession_tt: "We gain a war goal to make that house an autonomous kingdom under our crown. Such a war costs only half the usual legitimacy. So that a constitutional monarchy can act, we may now declare war on states of our own ideology and make subjects."
+ sp_dq_war_of_succession_tt: "We gain a war goal to make that house an autonomous kingdom under our crown. Such a war costs only half the usual legitimacy. So that a constitutional monarchy can act, we may now declare war on states of our own ideology and take subjects."
  sp_dq_mediatisation_tt: "Unlocks the decision §YMediatise§! for autonomous kingdoms of one state under our crown. In §YUnited Germany§! the remaining kingdoms are integrated in half the time."
- sp_dq_imperial_regalia_tt: "Austria is asked to return the crown and regalia of the old Empire: §G+10§! legitimacy if it agrees. If Austria no longer stands free, the regalia are ours anyway: §G+5§! legitimacy."
+ sp_dq_imperial_regalia_tt: "Austria is asked to return the crown and regalia of the old Empire: §G+10§! legitimacy if it agrees. If Austria is no longer independent, the regalia are ours anyway: §G+5§! legitimacy."
  sp_crown_dynastic_alliance: "A Dynastic Alliance with [From.GetNameDef]"
  sp_crown_dynastic_alliance_desc: "A wedding in the cathedral, a treaty in the palace: our royal house and that of [From.GetNameDef] can be bound together."
  sp_crown_fund_monarchists: "Fund the Monarchists of [From.GetNameDef]"
@@ -327,9 +327,9 @@
  sp_ger.53.a: "So be it."
 
  # The Revolution, the expanded road (13.4 "Perluasan empat jalan", R7-R11)
- sp_dq_rote_hilfe_tt: "Unlocks the decision §YGeneral Strike§! in German states where communist support is at least §Y20%§!: §R-5%§! Stability and §R-5%§! War Support there."
+ sp_dq_rote_hilfe_tt: "Unlocks the decision §YGeneral Strike§! in German states where communist support is at least §Y20%§!: §R-5%§! stability and §R-5%§! war support there."
  sp_dq_red_cities_tt: "Communist support grows by §G5%§! in every German state where it is already at least §Y15%§!."
- sp_dq_first_council_republic_tt: "The German state with the strongest communist support rises first. If support there is at least §Y30%§!, the councils rise: a civil war, or in a state that holds only one region a change of government that the loyalists resist (in Hesse and Mecklenburg the rising is put down). Where support is at least §Y60%§!, the old government falls without a civil war, except in Hanover, Hesse and Mecklenburg. Otherwise communist support there grows by §G10%§!."
+ sp_dq_first_council_republic_tt: "The German state with the strongest communist support rises first. If support there is at least §Y30%§!, the councils rise: a civil war, or in a one-region state a change of government that the loyalists resist (in Hesse and Mecklenburg the rising is put down). Where support is at least §Y60%§!, the old government falls without a civil war, except in Hanover, Hesse and Mecklenburg. Otherwise communist support there grows by §G10%§!."
  sp_dq_proletarian_hundreds_tt: "Unlocks the decision §YArm the Proletarian Hundreds§! in German states where communist support is at least §Y30%§!."
  sp_dq_red_front_fighters_tt: "Unlocks the decision §YRevolutionary War§! against a German state that crushed a council rising or borders a council republic."
  sp_council_general_strike: "General Strike in [From.GetNameDef]"
@@ -342,7 +342,7 @@
  sp_council_revolutionary_war_tt: "We gain a war goal to topple the government of [From.GetNameDef]. If it falls, the new council republic is invited into the Red Front."
 
  sp_ger.54.t: "General Strike"
- sp_ger.54.desc: "At dawn the sirens did not sound. The trains stand in the stations, the pits are empty and the factory gates are closed. Leaflets printed in [From.GetNameDef] call on the workers to stay out until the government gives way. In March 1920 a strike like this brought down the Kapp Putsch in five days."
+ sp_ger.54.desc: "At dawn the sirens did not sound. The trains stand in the stations, the pits are empty and the factory gates are closed. Leaflets printed in [From.GetNameDef] call on the workers to stay out until the government gives way. In March 1920 a strike like this brought down the Kapp Putsch in four days."
  sp_ger.54.a: "It will pass."
 
  sp_ger.55.t: "A Council Republic Rises"
@@ -350,9 +350,9 @@
  sp_ger.55.desc_hanover: "The workers of Bremen have proclaimed a council republic, as they did in January 1919, and the docks of the Weser are in their hands. The rising is spreading to the factories of Hanover."
  sp_ger.55.desc_shl: "It began in Kiel, as in November 1918, when the sailors rose to free their arrested comrades. Now the docks of Hamburg, where the communists rose in October 1923, have joined them."
  sp_ger.55.desc_bavaria: "Munich has a council republic again. In April 1919 the Bavarian Soviet Republic lasted less than a month; its successors swear that this one will last longer."
- sp_ger.55.desc_rhineland: "The Red Ruhr Army has marched again. In March 1920 some fifty thousand armed workers held the Ruhr from Duisburg to Dortmund for weeks; in Essen and Duisburg their sons have taken up the same rifles."
- sp_ger.55.desc_saxony: "The workers' government of October 1923 has returned to Dresden. In 1923 the Reichswehr marched in and removed it within weeks; this time no army has come."
- sp_ger.55.desc_thuringia: "The workers of Jena, Gera and Weimar have brought back the workers' government of October 1923, which the Reichswehr removed that November. The councils sit in Weimar, where the National Assembly once met."
+ sp_ger.55.desc_rhineland: "The Ruhr Red Army has marched again. In March 1920 some fifty thousand armed workers held the Ruhr from Duisburg to Dortmund for weeks; in Essen and Duisburg their sons have taken up the same rifles."
+ sp_ger.55.desc_saxony: "The workers' government of October 1923 has returned to Dresden. In 1923 the army sent from Berlin refused to march; this time no army has come at all."
+ sp_ger.55.desc_thuringia: "The workers of Jena, Gera and Weimar have brought back the workers' government of October 1923. The councils sit in Weimar, where the National Assembly once met."
  sp_ger.55.desc_wurttemberg: "The workers' and soldiers' councils of Stuttgart, which ruled the city in November 1918, have been called back to life by a general strike."
  sp_ger.55.desc_hesse: "The workers' and soldiers' council of Frankfurt, which met in November 1918, sits again in the city hall, and the factories of the Main follow its orders."
  sp_ger.55.desc_mecklenburg: "The workers' and soldiers' council of Rostock, born in November 1918, has seized the shipyards and the railway, and the estates of the countryside are next."
@@ -378,7 +378,7 @@
  sp_db_ultimatum_desc: "[From.GetNameDefCap] will be given one day to disarm and place itself under our protection."
  sp_db_ultimatum_tt: "[From.GetNameDefCap] must submit as a protected state, or refuse and face war."
  sp_forge_casus_belli_main: "Prepare a War against [From.GetNameDef]"
- sp_forge_casus_belli_main_desc: "After the campaigns of this summer, one more war will cost us little to prepare."
+ sp_forge_casus_belli_main_desc: "With the main campaign behind us, one more war will cost us little to prepare."
  sp_british_aid_suspended_tt: "Britain has not promised to stay out of German quarrels (Biarritz)"
  sp_moltkes_railways: "Moltke's Railways"
  sp_moltkes_railways_desc: "Five railway lines, one timetable, every regiment at the frontier on the planned day."
@@ -408,7 +408,7 @@
  sp_old_ties: "Old Ties"
  # 23.2: the leaders of the roads
  sp_challenge_the_kaiser: "Demand a New Election"
- sp_challenge_the_kaiser_desc: "For centuries the German crown was not inherited but voted on, and more than once the princes set up a king against the king. Our house now stands higher in German eyes than the one we voted for."
+ sp_challenge_the_kaiser_desc: "For centuries the German crown was not inherited but voted on, and more than once the princes set up a rival king. Our house now stands higher in German eyes than the one we voted for."
  sp_challenge_the_kaiser_tt: "The present Kaiser loses the crown, and every kingdom under it is free again."
  sp_more_legitimate_than_kaiser_tt: "Has more legitimacy than the present Kaiser"
  sp_call_for_red_unity: "Call [From.GetNameDef] into the Red Front"
@@ -426,11 +426,11 @@
  # 24.3: the Revolution
  sp_council_call_rising: "Call the Rising in [From.GetNameDef]"
  sp_council_call_rising_desc: "In November 1918 no order from above told the sailors of Kiel to march. But someone has to be the first to say the word in [From.GetNameDef]."
- sp_council_call_rising_tt: "The councils rise in [From.GetNameDef]: a civil war, or in a state that holds only one region a change of government. If communist support there is at least §Y60%§!, the old government falls without a civil war. In Hesse and Mecklenburg a rising in a single region is put down, and in Hanover, Hesse and Mecklenburg no government falls without a fight."
+ sp_council_call_rising_tt: "The councils rise in [From.GetNameDef]: a civil war, or in a one-region state a change of government. If communist support there is at least §Y60%§!, the old government falls without a civil war. In Hesse and Mecklenburg a rising in a single region is put down, and in Hanover, Hesse and Mecklenburg no government falls without a fight."
  sp_dq_congress_of_councils_tt: "Communist support grows by §G5%§! in every German state that is not a council republic."
  sp_central_council_spark_tt: "From now on, every new council republic lifts communist support by §G5%§! in the other German states."
  sp_ger.65.t: "The Government Falls"
- sp_ger.65.desc: "It began with a strike and ended with an empty cabinet room. The garrison refused to march against the crowds, the ministers left through the back door, and by evening red flags flew over [ROOT.Capital.GetCapitalVictoryPointName]. Like the thrones of November 1918, the old order fell almost without a shot. [ROOT.GetLeader] speaks for the councils now. Those who served the old government are waiting for their hour."
+ sp_ger.65.desc: "It began with a strike and ended with an empty cabinet room. The garrison refused to march against the crowds, the ministers left through the back door, and by evening red flags flew over [ROOT.Capital.GetCapitalVictoryPointName]. Like the thrones of the Empire, the old order fell almost without a shot. [ROOT.GetLeader] speaks for the councils now. Those who served the old government are waiting for their hour."
  sp_ger.65.a: "All power to the councils!"
  # 22: one entry focus opens the shared branches
  sp_tree_is_open_tt: "Completed the focus §Y[SP_FIRST_FOCUS]§!, the first of our tree"
@@ -443,12 +443,12 @@
  sp_unity_below_50_tt: "The balance stands at less than §Y50%§! Unity"
  sp_one_road_tt: "Has not taken another road to unity"
  # 29.2 The focus that a coup or a revolution completes
- sp_gate_tt: "Comes about by itself when a coup, a revolution or a civil war changes our government"
+ sp_gate_tt: "Completes itself when a coup, a revolution or a civil war changes our government"
  sp_gate_effect_tt: "This road to unity is open to us now."
- sp_no_zone_left_tt: "We own no demilitarised land any more"
+ sp_no_zone_left_tt: "We no longer own any demilitarised land"
  # 30 The chair of the Zollverein, and a second choice of a leader
  sp_ger.113.t: "The Chair of the Zollverein"
- sp_ger.113.desc: "The delegates meet in our capital, but they talk in the corridors. We chair a customs union whose members are recognised in Germany far more than we are, and without the trust of the others we cannot call the Assembly in Frankfurt. The old Zollverein never had this trouble: from 1834 on, everybody knew that Berlin led it. Some members propose, very politely, that another state should have it."
+ sp_ger.113.desc: "The delegates meet in our capital, but they talk in the corridors. We chair a customs union whose members are recognised in Germany far more than we are, and without the trust of the others we cannot call the Assembly in Frankfurt. The old Zollverein never had this trouble: from 1834 on, everybody knew that Berlin led it. Some members propose, very politely, that another state should take the chair."
  sp_ger.113.a: "The chair stays where it is."
  sp_ger.113.a_tt: "We lead the §YNew Zollverein§! for another year. Then the members will ask again, if our legitimacy is still too low for the Assembly."
  sp_ger.113.b: "Germany matters more than our chair."

@@ -7,7 +7,7 @@
  SP_THU_foreign_opens_tt: "Opens Thuringia's §Yforeign affairs§!: Saxony, Bavaria, and the choice between Prussia and Saxony."
  SP_THU_police_tt: "Opens the shared §YMilitary§! branch in place of §YThe State Army§!."
  SP_THU_regime_change_rules_tt: "Opens two paths: democracy and communism. The republic is already democratic: choosing Baum or Frölich closes the communist path. Communism takes §Y40%§! support to come peacefully; with §Y20–40%§! it is an uprising. Thuringia holds only one state, so an uprising brings no civil war: the old regime's loyalists resist instead."
- SP_THU_baum_chosen_tt: "The election chose the Agrarian League and the villages"
+ SP_THU_baum_chosen_tt: "The election chose the Landbund and the villages"
  SP_THU_frolich_chosen_tt: "The election chose the Social Democrats and the towns"
  SP_THU_agrarian_tt: "§YPostwar Reforms§!: Consumer Goods §G-2%§! (the farms feed the towns)"
  SP_THU_leuna_council_tt: "The Leuna workers' council is ready."
@@ -43,7 +43,7 @@
 
  # Events (RANCANGAN-EVENT.md wave 7)
  sp_thu.1.t: "Village or Town?"
- sp_thu.1.desc: "The Thuringian republic was born from seven small duchies, and from the start it has been split between village and town. Erwin Baum and the Agrarian League speak for the farmers of the forests and valleys, who want order, fair grain prices and light taxes. August Frölich and the Social Democrats speak for the workers of Jena, Gera and Erfurt. This election will decide the face of the republic for years to come."
+ sp_thu.1.desc: "The Thuringian republic was born from seven small duchies, and from the start it has been split between village and town. Erwin Baum and the Landbund speak for the farmers of the forests and valleys, who want order, fair grain prices and light taxes. August Frölich and the Social Democrats speak for the workers of Jena, Gera and Erfurt. This election will decide the face of the republic for years to come."
  sp_thu.1.a: "A republic of farmers."
  sp_thu.1.a_tt: "Opens the §YBaum§! line."
  sp_thu.1.b: "A republic of workers."

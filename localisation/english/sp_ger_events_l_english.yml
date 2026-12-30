@@ -15,7 +15,7 @@
  sp_ger.2.f: "This question can wait."
 
  sp_ger.3.t: "Two Heirs"
- sp_ger.3.desc: "The world now watches two German governments, each claiming to be the rightful heir of the Reich. In Geneva the diplomats do not know whom to address. In Paris and London the reparation bills go to two addresses at once. Only one can be the true heir."
+ sp_ger.3.desc: "The world now watches two German governments, each claiming to be the rightful heir of the Reich. In Geneva the diplomats do not know whom to address. From Paris and London the reparation bills go to two addresses at once. Only one can be the true heir."
  sp_ger.3.a: "We will not back down."
  sp_ger.3.a_tt: "In a year, the heir who stands higher in the §Ylegitimacy standings§! will be recognised. The other loses the claim and §R10§! legitimacy."
  sp_ger.3.b: "Let them carry that burden."
@@ -29,7 +29,7 @@
  sp_ger.4.c: "Let the world know: we are no longer afraid."
 
  sp_ger.37.t: "Versailles Torn Up"
- sp_ger.37.desc: "[From.GetNameDefCap] has announced that it is no longer bound by Versailles: conscription is restored and the limits on its army are gone. The generals demand firm action. The finance ministers remind us that the treasury is empty and that the people want no new war. Besides, [From.GetNameDef] is only one small piece of the Germany that once was."
+ sp_ger.37.desc: "[From.GetNameDefCap] has announced that it is no longer bound by Versailles: conscription is restored and the limits on its army are gone. The generals demand firm action. The finance minister reminds us that the treasury is empty and that the people want no new war. Besides, [From.GetNameDef] is only one small piece of the Germany that once was."
  sp_ger.37.a: "A firm protest, without arms."
  sp_ger.37.b: "Economic sanctions."
  sp_ger.37.c: "We must act before the others follow."
@@ -70,11 +70,11 @@
  sp_ger.27.a: "The people have spoken."
 
  sp_ger.32.t: "Hans von Seeckt Dies"
- sp_ger.32.desc: "Generaloberst Hans von Seeckt, chief of the Reichswehr from 1920 to 1926, has died in Berlin at the age of seventy. He made the small army of Versailles into a school of leaders, and quietly began the cooperation with the Soviet Union that led to Rapallo. Without him the Reich might have fallen sooner; with him it still could not be saved."
+ sp_ger.32.desc: "Generaloberst Hans von Seeckt, chief of the Reichswehr from 1920 to 1924, has died in Berlin at the age of seventy. He made the small army of Versailles into a school of leaders, and quietly began the cooperation with the Soviet Union that led to Rapallo. Without him the Reich might have fallen sooner; with him it still could not be saved."
  sp_ger.32.a: "A soldier of a time that is gone."
 
  sp_ger.36.t: "Whose Ship?"
- sp_ger.36.desc: "The old battleship [SP_SHIP_NAME], which bears the name of our own land, lies in a harbour of [SP_SHIP_OWNER]. Our people are asking how a ship with our name can sail under another flag. The foreign minister is advised to demand her back."
+ sp_ger.36.desc: "The old battleship [SP_SHIP_NAME], which bears the name of our own land, lies in a harbour of [SP_SHIP_OWNER]. Our people are asking how a ship with our name can sail under another flag. The foreign minister advises us to demand her back."
  sp_ger.36.a: "Demand the ship."
  sp_ger.36.a_tt: "[SP_SHIP_OWNER] will decide whether to hand her over."
  sp_ger.36.b: "It is only a name."

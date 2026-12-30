@@ -4,6 +4,18 @@ All notable changes to Shattered Peace. The newest come first.
 
 ## Unreleased (0.1.0)
 
+### 30 December 2026: all texts read again
+
+Every English text of the mod, 4,452 entries, was read line by line, and 214 were corrected.
+
+- **The Reich stays dead.** Some texts let the Reich or its laws act after 1924, the year it was dissolved: conscription in 1935, the insurance law of 1927, Locarno, the Young Plan. They fit this world now.
+- **1918 and 1919 agree.** The thrones of Munich, Dresden and Stuttgart fell in November 1918. The Kaiser held out in Berlin until 1919. Texts that mixed the two were put right.
+- **Facts.** Katowice came to Poland by a decision of the League of Nations, not by the vote of 1921. The mutiny of 1918 began off Wilhelmshaven, and Kiel rose to free the arrested sailors. Rathenau was a minister, never Chancellor. And others of this kind.
+- **One name for one thing.** The Thuringian Landbund had three names, Hanover's Hanseatic League two.
+- Grammar, stiff sentences and long tooltips.
+
+The page of the repository has war posters now, drawn by a script in the style of about 1920.
+
 ### 30 December 2026: a third long AI game, and a united Germany that lives on
 
 Played by the AI alone from January 1936 to January 1945. The chair of the New Zollverein moved from Hesse to Thuringia in 1939, and Thuringia proclaimed the German Federation on 12 May 1941, in the middle of a war with Poland. The Federation won that war, joined the Allies, took in Austria in 1943 and finished more than 30 focuses of its own tree.

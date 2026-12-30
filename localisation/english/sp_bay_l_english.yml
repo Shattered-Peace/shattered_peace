@@ -15,7 +15,7 @@
  SP_BAY_catholic_standing_tt: "The Catholic lands of Germany, the Rhineland and Silesia above all, look on Bavaria with favour."
  SP_BAY_peasants_league_tt: "§YPostwar Reforms§!: Consumer Goods §G-2%§! (the farms feed the cities)"
  SP_BAY_granary_tt: "§YPostwar Reforms§!: Consumer Goods §G-2%§! (Bavaria feeds itself)"
- SP_BAY_southern_hegemony_tt: "War goals to make a vassal of every southern German state that refused the §YSouth German League§!."
+ SP_BAY_southern_hegemony_tt: "War goals to make a subject of every southern German state that refused the §YSouth German League§!."
  SP_BAY_league_stability_tt: "Every member of the §YSouth German League§! gains stability §G+3%§!."
  SP_BAY_danubian_seed_tt: "The idea of a southern Mitteleuropa, led from Munich and Vienna, will not be forgotten by a united Germany."
  SP_BAY_grain_imports_tt: "§YPostwar Reforms§!: Consumer Goods §G-2%§! (Bavarian grain and meat)"
@@ -81,7 +81,7 @@
 
  # Events
  sp_bay.1.t: "Memories of 1923"
- sp_bay.1.desc: "Every autumn Munich remembers the days of 1923. When Berlin dismissed General Lossow, Gustav von Kahr refused the order, and the troops in Bavaria stayed loyal to Munich. A month later the Beer Hall Putsch collapsed on the Odeonsplatz, and out of that chaos the Kingdom of Bavaria was reborn. King Rupprecht's coronation coach passed along the Ludwigstraße through a sea of people. Now, before his ministers, the king asks: what does that year mean for us?"
+ sp_bay.1.desc: "Every autumn Munich remembers the days of 1923. When Berlin dismissed General Lossow, Gustav von Kahr refused the order, and the troops in Bavaria stayed loyal to Munich. Three weeks later the Beer Hall Putsch collapsed on the Odeonsplatz, and out of that chaos the Kingdom of Bavaria was reborn. King Rupprecht's coronation coach passed along the Ludwigstraße through a sea of people. Now, before his ministers, the king asks: what does that year mean for us?"
  sp_bay.1.a: "Bavaria never bowed to Berlin."
  sp_bay.1.b: "We stood against Berlin, not against Germany."
 
@@ -115,7 +115,7 @@
  sp_bay.7.b: "The king's government goes on."
 
  sp_bay.8.t: "The Veterans of Epp"
- sp_bay.8.desc: "King Rupprecht summons General Franz von Epp to the palace. There is a precedent: in September 1923 Kahr was made State Commissioner General with near-absolute powers. Now Epp receives the same office, with orders to restore order and rebuild the army. In the barracks the veterans of the Freikorps, first raised at Ohrdruf, celebrate."
+ sp_bay.8.desc: "King Rupprecht summons General Franz von Epp to the palace. There is a precedent: in September 1923 Kahr was made State Commissioner General with near-absolute powers. Now Epp receives the same office, with instructions to restore order and rebuild the army. In the barracks the veterans of the Freikorps, first raised at Ohrdruf, celebrate."
  sp_bay.8.desc_coup: "The veterans of the Epp Freikorps march on Munich again, as in May 1919. This time their target is not a council republic but a government they think too weak. General Epp declares that he has come to save Bavaria from itself."
  sp_bay.8.a: "Bavaria needs a soldier's hand."
 
@@ -129,7 +129,7 @@
  sp_bay.10.b: "No masters and no state, as Mühsam demands."
 
  sp_bay.11.t: "The Second Bavarian Soviet Republic"
- sp_bay.11.desc: "This morning the workers' councils of Munich, Augsburg and Nuremberg proclaimed the Bavarian Soviet Republic. Red banners hang again from the windows of Schwabing, as in April 1919. Then the council republic lasted less than a month before troops from the north destroyed it. This time, say its leaders, the workers are armed, and there will be no second May like that one."
+ sp_bay.11.desc: "This morning the workers' councils of Munich, Augsburg and Nuremberg proclaimed the Bavarian Soviet Republic. Red banners hang again from the windows of Schwabing, as in April 1919. That council republic lasted less than a month before troops from the north destroyed it. This time, say its leaders, the workers are armed, and there will be no second May 1919."
  sp_bay.11.a: "Red Bavaria will not fall twice."
 
  sp_bay.12.t: "Cardinal Faulhaber"
@@ -184,7 +184,7 @@
 
  sp_bay.20.t: "Egerland"
  sp_bay.20.desc: "Bavaria asks for a joint commission on the schools and language of the Germans of Egerland, across the border from Franconia. The note from Munich insists that Bavaria claims not an inch of Czechoslovak soil. In Prague some ministers see a sign of goodwill. Others fear that every commission is the start of the next demand."
- sp_bay.20.a: "A joint commission, as the minority treaty provides."
+ sp_bay.20.a: "A joint commission, in the spirit of the minority treaty."
  sp_bay.20.b: "That is our internal affair."
 
  sp_bay.21.t: "France and the Palatinate"

@@ -29,7 +29,7 @@
  SP_PRE_where_prussia_faces_tt: "Opens Prussia's §Yforeign affairs§!: Poland, Lithuania, the Soviet Union, the Netherlands, Hanover and France."
  SP_PRE_olympics_in_time_tt: "Started by 26 June 1936, so the Games can open on 1 August"
  SP_PRE_count_the_reichswehr_tt: "Opens the shared §YMilitary§! branch in place of §YThe State Army§!."
- SP_PRE_return_of_wilhelm_ii_tt: "The Netherlands is asked to let the Kaiser leave Doorn. If it agrees, §YWilhelm II§! returns as Kaiser: legitimacy §G+15§!, France and Britain think much worse of us."
+ SP_PRE_return_of_wilhelm_ii_tt: "The Netherlands is asked to let the Kaiser leave Doorn. If it agrees, §YWilhelm II§! returns as Kaiser: legitimacy §G+15§!, and France and Britain think much worse of us."
  sp_pre_kaiser_returns_tt: "§YWilhelm II§! returns to Berlin."
  SP_PRE_king_is_home_tt: "A Hohenzollern king is back on the throne"
  SP_PRE_opens_crown_road_tt: "Opens the road of the §YCrown§! (The German Question)."
@@ -115,7 +115,7 @@
  sp_pre.4.b_tt: "Berlin may ask again in 90 days."
 
  sp_pre.5.t: "The Kaiser Returns to Berlin"
- sp_pre.5.desc: "Eighteen years after he left Germany in defeat, Wilhelm II has returned to Berlin. The Guard lined Unter den Linden to greet him, while elsewhere in the city people watched in silence. The world wonders: is this the return of the old Empire, or only its shadow?"
+ sp_pre.5.desc: "Seventeen years after he left Germany in defeat, Wilhelm II has returned to Berlin. The Guard lined Unter den Linden to greet him, while elsewhere in the city people watched in silence. The world wonders: is this the return of the old Empire, or only its shadow?"
  sp_pre.5.a: "God save the Kaiser."
  sp_pre.5.b: "An old man comes home."
 
@@ -137,12 +137,12 @@
  sp_pre.8.b: "One wedding was enough."
 
  sp_pre.9.t: "Otto Braun Comes Home"
- sp_pre.9.desc: "The train from Zürich pulls into the Anhalter Bahnhof with a passenger once called “the Red Tsar of Prussia”. Otto Braun, the last democratic Prime Minister of Prussia, is back after twelve years in exile. Thousands of workers greet him; the regency's police write down their names."
+ sp_pre.9.desc: "The train from Zurich pulls into the Anhalter Bahnhof with a passenger once called “the Red Tsar of Prussia”. Otto Braun, the last democratic Prime Minister of Prussia, is back after twelve years in exile. Thousands of workers greet him; the regency's police write down their names."
  sp_pre.9.a: "The people of Prussia have not forgotten their republic."
 
  sp_pre.10.t: "The General Strike"
  sp_pre.10.desc: "At six in the morning the trains stop, the factories fall silent, and the lights of Berlin go out. The unions call a general strike until the Constitution of 1920 is restored. In 1920 the same weapon brought down the Kapp Putsch in four days. Now it is aimed at the regency."
- sp_pre.10.a: "Every wheel stands still when our arms say so."
+ sp_pre.10.a: "Every wheel stands still if our strong arm wills it."
 
  sp_pre.11.t: "The Second Kapp Putsch"
  sp_pre.11.desc: "The dawn of 13 March 1920 comes again. Columns of lorries and soldiers move from Döberitz into the centre of Berlin, led by officers who call themselves the saviours of the nation. This time they have learned from the first failure: the union offices are occupied first."
@@ -158,7 +158,7 @@
  sp_pre.13.a: "Their blood will feed the revolution."
 
  sp_pre.14.t: "Red Berlin Rises"
- sp_pre.14.desc: "Ernst Thälmann stands on a lorry in the Alexanderplatz and speaks to thousands of armed workers. “In 1919 they murdered Rosa and Karl. This year we finish what they began.” From Wedding to Köpenick, the factories become fortresses."
+ sp_pre.14.desc: "Ernst Thälmann stands on a lorry in Alexanderplatz and speaks to thousands of armed workers. “In 1919 they murdered Rosa and Karl. This year we finish what those two began.” From Wedding to Köpenick, the factories become fortresses."
  sp_pre.14.a: "All power to the councils!"
 
  sp_pre.15.t: "The Old Transit Rights"
@@ -194,7 +194,7 @@
  sp_pre.20.b: "Lithuania will hold."
 
  sp_pre.21.t: "The Eastern Dilemma"
- sp_pre.21.desc: "The general staff lays out two maps. The first shows the plan to attack the Corridor. The second shows the troops of the South German League gathering along the Main, ready to exploit every division we send east. “We cannot fight on two fronts,” says the chief of staff. “We must choose.”"
+ sp_pre.21.desc: "The General Staff lays out two maps. The first shows the plan to attack the Corridor. The second shows the troops of the South German League gathering along the Main, ready to exploit every division we send east. “We cannot fight on two fronts,” says the chief of staff. “We must choose.”"
  sp_pre.21.a: "The east first. Germany can wait."
  sp_pre.21.b: "Germany first. The Corridor can wait."
 
@@ -227,7 +227,7 @@
  sp_ger.31.a: "Until the next Games."
 
  sp_ger.33.t: "The Death of Kaiser Wilhelm II"
- sp_ger.33.desc: "Kaiser Wilhelm II has died at the age of eighty-two. He lost his throne in 1918 and won it back in his old age. Now the crown passes to his son."
+ sp_ger.33.desc: "Kaiser Wilhelm II has died at the age of eighty-two. He lost his throne in 1919 and won it back in his old age. Now the crown passes to his son."
  sp_ger.33.a: "The Kaiser is dead. Long live the Kaiser!"
 
  sp_ger.34.t: "The Regency Crisis"
@@ -240,4 +240,4 @@
  # Review fixes (stage 4)
  SP_PRE_no_king_yet_tt: "No Hohenzollern king is on the throne yet"
  SP_PRE_kaiser_alive_tt: "Wilhelm II is still alive (before 4 June 1941)"
- SP_PRE_sealed_trains_tt: "If Poland accepts, our gap to the east is half closed. If it refuses, we gain §G+3%§! War Support."
+ SP_PRE_sealed_trains_tt: "If Poland accepts, our eastern gap is half closed. If it refuses, we gain §G+3%§! war support."
