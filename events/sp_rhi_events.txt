@@ -468,3 +468,181 @@ country_event = {
 		PRE = { add_opinion_modifier = { target = ROOT modifier = sp_ruhr_claimed } }
 	}
 }
+
+##### 29.1  The war on the Rhine: the zone falls, and both sides find soldiers (hidden, for each side) #####
+country_event = {
+	id = sp_rhi.13
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		has_civil_war = yes
+		NOT = { has_country_flag = sp_armed_for_civil_war }		# both ways into a civil war may ask for it
+	}
+
+	immediate = {
+		set_country_flag = sp_armed_for_civil_war
+		sp_zone_falls = yes
+		if = {
+			limit = {
+				original_tag = RHI
+				has_government = communism
+			}
+			save_global_event_target_as = sp_rhine_reds
+			sp_arm_the_ruhr_red_army = yes
+		}
+		else_if = {
+			limit = { original_tag = RHI }
+			save_global_event_target_as = sp_rhine_republic
+			sp_arm_the_rhine_guard = yes
+			if = {
+				limit = {
+					country_exists = FRA
+					FRA = { NOT = { has_war_with = ROOT } }
+				}
+				FRA = { country_event = { id = sp_rhi.14 days = 4 } }
+			}
+		}
+	}
+}
+
+##### 29.1  Fighting on the Rhine: France helps, but does not enter the war. FROM is the republic #####
+country_event = {
+	id = sp_rhi.14
+	title = sp_rhi.14.t
+	desc = sp_rhi.14.desc
+	picture = GFX_report_event_french_british_officers
+	is_triggered_only = yes
+	trigger = {
+		FROM = { has_civil_war = yes }
+	}
+
+	option = {
+		name = sp_rhi.14.a
+		trigger = { NOT = { has_government = communism } }
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 1.5
+				FROM = { has_idea = sp_french_protectorate }
+			}
+			modifier = {
+				factor = 0.25
+				has_global_flag = sp_france_distracted
+			}
+		}
+		custom_effect_tooltip = sp_rhi.14.a_tt
+		add_political_power = -25
+		add_manpower = -14000
+		send_equipment = {
+			equipment = infantry_equipment
+			amount = 2000
+			target = FROM
+		}
+		hidden_effect = {
+			FROM = { country_event = { id = sp_rhi.15 days = 5 } }
+			sp_france_helps_the_other_side = yes
+		}
+	}
+	option = {
+		name = sp_rhi.14.b
+		trigger = { NOT = { has_government = communism } }
+		ai_chance = { factor = 30 }
+		custom_effect_tooltip = sp_rhi.14.b_tt
+		send_equipment = {
+			equipment = infantry_equipment
+			amount = 1000
+			target = FROM
+		}
+		hidden_effect = {
+			FROM = { country_event = { id = sp_rhi.16 days = 5 } }
+			sp_france_helps_the_other_side = yes
+		}
+	}
+	option = {
+		name = sp_rhi.14.c
+		trigger = { has_government = communism }
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = sp_rhi.14.c_tt
+		add_political_power = -25
+		add_manpower = -14000
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = -2000
+		}
+		hidden_effect = {
+			event_target:sp_rhine_reds = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 2000
+					producer = FRA
+				}
+				country_event = { id = sp_rhi.15 days = 5 }
+			}
+			FROM = { country_event = { id = sp_rhi.17 days = 6 } }
+		}
+	}
+	option = {
+		name = sp_rhi.14.d
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				has_global_flag = sp_france_distracted
+			}
+			modifier = {
+				factor = 0
+				has_government = communism
+			}
+		}
+		custom_effect_tooltip = sp_rhi.14.d_tt
+	}
+}
+
+##### 29.1  French volunteers arrive (the side France helps) #####
+country_event = {
+	id = sp_rhi.15
+	title = sp_rhi.15.t
+	desc = sp_rhi.15.desc
+	picture = GFX_report_event_FIN_heimosodat_volunteers
+	is_triggered_only = yes
+	trigger = { has_civil_war = yes }
+
+	option = {
+		name = sp_rhi.15.a
+		custom_effect_tooltip = sp_rhi.15.a_tt
+		hidden_effect = { sp_french_volunteers_arrive = yes }
+		add_opinion_modifier = { target = FRA modifier = sp_french_help_on_the_rhine }
+	}
+}
+
+##### 29.1  Rifles from Paris, but no Frenchmen (the republic) #####
+country_event = {
+	id = sp_rhi.16
+	title = sp_rhi.16.t
+	desc = sp_rhi.16.desc
+	picture = GFX_report_event_french_british_officers
+	is_triggered_only = yes
+	trigger = { has_civil_war = yes }
+
+	option = {
+		name = sp_rhi.16.a
+		custom_effect_tooltip = sp_rhi.16.a_tt
+		add_opinion_modifier = { target = FRA modifier = sp_french_help_on_the_rhine }
+	}
+}
+
+##### 29.1  France arms our enemies (the other side) #####
+country_event = {
+	id = sp_rhi.17
+	title = sp_rhi.17.t
+	desc = sp_rhi.17.desc
+	picture = GFX_report_event_generic_communist_militia
+	is_triggered_only = yes
+	trigger = { has_civil_war = yes }
+
+	option = {
+		name = sp_rhi.17.a
+		add_opinion_modifier = { target = FRA modifier = sp_france_armed_our_enemies }
+		custom_effect_tooltip = sp_rhi.17.a_tt
+	}
+}

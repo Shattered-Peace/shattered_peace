@@ -322,6 +322,14 @@ sp_zv_can_lead = {
 	sp_may_take_zollverein_road = yes
 }
 
+# Country scope: a German state under a foreign power. In the first long AI game Poland made Prussia its subject, and the
+# Federation of 1940 annexed it all the same, because Prussia had once been a member (RANCANGAN.md 29.5).
+sp_is_foreign_subject = {
+	sp_is_german_fragment = yes
+	is_subject = yes
+	overlord = { NOT = { sp_is_german_fragment = yes } }
+}
+
 # Country scope: takes over the New Zollverein when it has no leader. Not a state that opened another road.
 sp_zv_successor = {
 	sp_zv_can_lead = yes

@@ -99,4 +99,5 @@ sp_init_new_german_state = {
 	set_variable = { sp_legitimacy_rank = 12 }
 	set_variable = { sp_unity = 0 }			# no bar of its own: the game has one per id, and that one belongs to the old side
 	sp_start_unity_balance = yes
+	sp_civil_war_in_the_zone = yes			# the Rhineland and Baden: soldiers may fight there now (29.1)
 }

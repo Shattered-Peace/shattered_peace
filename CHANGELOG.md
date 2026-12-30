@@ -4,6 +4,19 @@ All notable changes to Shattered Peace. The newest come first.
 
 ## Unreleased (0.1.0)
 
+### 30 December 2026: what the first long AI game showed
+
+The AI played a historical game on its own from January 1936 to December 1940. It found what short tests cannot find.
+
+- **A civil war in the Rhineland can be won.** Nobody may keep soldiers in the demilitarised zone, so the war there went on for three years without a single division on either side. Now the zone falls when the shooting begins, as it did in April 1920: the Ruhr Red Army takes the field against the republic's guard. The same is true for Baden.
+- **France helps the Rhenish Republic, but it does not go to war.** It can send two divisions of volunteers and 2,000 rifles, rifles alone, or nothing. A communist France helps the councils instead. The volunteers go home when the war is over.
+- **A coup opens a road to unity and no longer walks it.** The first focus of the road completed itself, so Schleswig-Holstein founded the New Zollverein two weeks after a civil war, for free. A small focus of its own now marks the upheaval, and the road has to be worked for.
+- **"A Common Front" reaches the other states.** The question was sent an hour too early and never arrived, and those who would have agreed never entered the war. When the state that was attacked makes peace, its helpers make peace too.
+- **Foreign AI powers take only the land they quarrel about.** Poland went to war for East Prussia and took nine lands of five other states, as far as the North Sea. As long as Germany is divided, an AI Poland wants East Prussia and Upper Silesia, France the Saar and the Palatinate, and Denmark Schleswig. Beaten states stay on the map, and no foreign AI makes them its subjects. Players are free to do as they like.
+- **A king who joins the crown of another state keeps his own.** The King of Württemberg became an unknown president of a Free State on the day he joined Prussia.
+- **A German state under a foreign power is lost land.** It no longer joins a united Germany for free. Its land is claimed instead.
+- Both sides of a civil war are no longer invited to the New Zollverein, and the winner no longer tries to take over its own officers.
+
 ### 29 December 2026: one line from the first focus to a united Germany
 
 From a player's report: a decision called itself reunification, the focus tree did not follow, and the way to unity stood apart from politics.

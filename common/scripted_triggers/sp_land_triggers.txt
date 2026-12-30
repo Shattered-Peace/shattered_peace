@@ -30,9 +30,14 @@ sp_is_german_land = {
 	}
 }
 
-# State scope: a foreign power took it. Nobody has to wait for such land; united Germany claims it instead.
+# State scope: a foreign power took it, or made its state a subject. Nobody has to wait for such land; united Germany claims it instead.
 sp_land_lost_abroad = {
-	owner = { NOT = { sp_is_german_fragment = yes } }
+	owner = {
+		OR = {
+			NOT = { sp_is_german_fragment = yes }
+			sp_is_foreign_subject = yes
+		}
+	}
 }
 
 # State scope, ROOT is the country: German land that is ours, but not yet a core.

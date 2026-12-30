@@ -1,0 +1,127 @@
+# Shattered Peace: a civil war on the Rhine (RANCANGAN.md 29.1).
+# The Rhineland has no soldiers, and none may stand in its demilitarised zone. In the first long AI game its civil war was
+# still going on after 15 months with no division on either side. Now the zone falls when the shooting begins, as it did
+# in April 1920, when German troops entered it to put down the Ruhr Red Army. France helps the republic with volunteers
+# and rifles, but it never enters the war.
+
+# Country scope, from sp_init_new_german_state: the new side of a civil war. Baden is part of the same zone. The war may not
+# have begun yet when this runs, so the hidden event asks for it six hours later.
+sp_civil_war_in_the_zone = {
+	if = {
+		limit = {
+			OR = {
+				original_tag = RHI
+				original_tag = WUR
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sp_rhi.13 hours = 6 }
+			random_other_country = {
+				limit = { original_tag = PREV }
+				country_event = { id = sp_rhi.13 hours = 6 }
+			}
+		}
+	}
+}
+
+# Country scope: one side of the civil war. Lifts the zone in its own states.
+sp_zone_falls = {
+	every_owned_state = {
+		limit = { is_demilitarized_zone = yes }
+		set_demilitarized_zone = no
+	}
+}
+
+# ROOT: the council side in the Rhineland.
+sp_arm_the_ruhr_red_army = {
+	division_template = {
+		name = "Rote Ruhrarmee"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+		}
+	}
+	random_owned_controlled_state = {
+		create_unit = {
+			division = "name = \"Rote Ruhrarmee\" division_template = \"Rote Ruhrarmee\" start_experience_factor = 0.2 start_equipment_factor = 0.8"
+			owner = ROOT
+			count = 4
+		}
+	}
+	add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = ROOT }
+	add_manpower = 10000
+}
+
+# ROOT: the republic's side in the Rhineland.
+sp_arm_the_rhine_guard = {
+	division_template = {
+		name = "Rheinische Volkswehr"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+		}
+	}
+	random_owned_controlled_state = {
+		create_unit = {
+			division = "name = \"Rheinische Volkswehr\" division_template = \"Rheinische Volkswehr\" start_experience_factor = 0.2 start_equipment_factor = 0.8"
+			owner = ROOT
+			count = 3
+		}
+	}
+	add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = ROOT }
+	add_manpower = 10000
+}
+
+# ROOT: the side France helps with men. They fight under its command; France stays out of the war.
+sp_french_volunteers_arrive = {
+	set_country_flag = sp_has_french_volunteers
+	division_template = {
+		name = "French Volunteers"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+		}
+		support = {
+			artillery = { x = 0 y = 0 }
+		}
+	}
+	random_owned_controlled_state = {
+		create_unit = {
+			division = "name = \"French Volunteers\" division_template = \"French Volunteers\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+			owner = ROOT
+			count = 2
+		}
+	}
+}
+
+# The winner, from on_civil_war_end: the volunteers go home.
+sp_french_volunteers_leave = {
+	if = {
+		limit = { has_country_flag = sp_has_french_volunteers }
+		clr_country_flag = sp_has_french_volunteers
+		delete_unit_template_and_units = {
+			division_template = "French Volunteers"
+			disband = yes
+		}
+	}
+}
+
+# France, from sp_rhi.14: the council side learns who armed the republic.
+sp_france_helps_the_other_side = {
+	random_other_country = {
+		limit = {
+			original_tag = RHI
+			has_civil_war = yes
+			has_government = communism
+		}
+		country_event = { id = sp_rhi.17 days = 6 }
+	}
+}

@@ -1,0 +1,58 @@
+# Shattered Peace: what a foreign AI may take from a divided Germany (RANCANGAN.md 29.6).
+# In the first long AI game Poland went to war over East Prussia alone, won in ten weeks and took nine lands of five
+# other German states, as far as the North Sea. A war goal only makes one state cheap; the AI is free to ask for more.
+# As long as Germany is divided, an AI that is not German wants no German land but the one it quarrels about, and makes
+# no German state its subject. A beaten state stays on the map. Players are free to do what they like.
+#
+# ROOT is the country at the table, FROM the taker, FROM.FROM the giver, FROM.FROM.FROM the state.
+
+peace_ai_desires = {
+
+	sp_foreign_powers_leave_german_land = {
+		peace_action_type = { take_states }
+		enable = {
+			NOT = { has_global_flag = sp_germany_unified }
+			ROOT.FROM = { NOT = { sp_is_german_fragment = yes } }
+			ROOT.FROM.FROM.FROM = {
+				sp_is_german_land = yes
+				NOT = { is_core_of = ROOT.FROM }
+				NOT = { is_claimed_by = ROOT.FROM }
+			}
+			NOT = {			# Poland: East Prussia and Upper Silesia
+				AND = {
+					ROOT.FROM = { original_tag = POL }
+					ROOT.FROM.FROM.FROM = {
+						OR = {
+							state = 763
+							state = 5
+							state = 67
+						}
+					}
+				}
+			}
+			NOT = {			# France: the Saar and the Palatinate
+				AND = {
+					ROOT.FROM = { original_tag = FRA }
+					ROOT.FROM.FROM.FROM = { state = 42 }
+				}
+			}
+			NOT = {			# Denmark: Schleswig
+				AND = {
+					ROOT.FROM = { original_tag = DEN }
+					ROOT.FROM.FROM.FROM = { state = 909 }
+				}
+			}
+		}
+		ai_desire = -10000		# two rules of the base game add 1000 and 1100 to make a beaten country a subject
+	}
+
+	sp_foreign_powers_make_no_german_subjects = {
+		peace_action_type = { puppet }
+		enable = {
+			NOT = { has_global_flag = sp_germany_unified }
+			ROOT = { NOT = { sp_is_german_fragment = yes } }
+			ROOT.FROM = { sp_is_german_fragment = yes }		# in a puppet action FROM is the country that becomes the subject
+		}
+		ai_desire = -10000		# two rules of the base game add 1000 and 1100 to make a beaten country a subject
+	}
+}

@@ -1,0 +1,74 @@
+# Shattered Peace: a German state that joins a leader keeps its own government (RANCANGAN.md 29.4).
+# The effect puppet = X gives the new subject the ideology of its overlord. In the first long AI game the King of
+# Württemberg joined the crown of a constitutional Prussia, lost his throne at that moment and became an unknown
+# president of a Free State. Both effects run in the scope of the new subject, one before puppet and one after it.
+
+sp_remember_government = {
+	clr_country_flag = sp_own_government_neutrality
+	clr_country_flag = sp_own_government_democratic
+	clr_country_flag = sp_own_government_communism
+	clr_country_flag = sp_own_government_fascism
+	if = {
+		limit = { has_government = neutrality }
+		set_country_flag = sp_own_government_neutrality
+	}
+	else_if = {
+		limit = { has_government = democratic }
+		set_country_flag = sp_own_government_democratic
+	}
+	else_if = {
+		limit = { has_government = communism }
+		set_country_flag = sp_own_government_communism
+	}
+	else_if = {
+		limit = { has_government = fascism }
+		set_country_flag = sp_own_government_fascism
+	}
+}
+
+sp_restore_government = {
+	if = {
+		limit = {
+			has_country_flag = sp_own_government_neutrality
+			NOT = { has_government = neutrality }
+		}
+		set_politics = {
+			ruling_party = neutrality
+			elections_allowed = no
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_flag = sp_own_government_democratic
+			NOT = { has_government = democratic }
+		}
+		set_politics = {
+			ruling_party = democratic
+			elections_allowed = yes
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_flag = sp_own_government_communism
+			NOT = { has_government = communism }
+		}
+		set_politics = {
+			ruling_party = communism
+			elections_allowed = no
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_flag = sp_own_government_fascism
+			NOT = { has_government = fascism }
+		}
+		set_politics = {
+			ruling_party = fascism
+			elections_allowed = no
+		}
+	}
+	clr_country_flag = sp_own_government_neutrality
+	clr_country_flag = sp_own_government_democratic
+	clr_country_flag = sp_own_government_communism
+	clr_country_flag = sp_own_government_fascism
+}

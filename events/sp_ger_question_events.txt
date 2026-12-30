@@ -780,11 +780,13 @@ country_event = {
 			limit = { FROM = { has_country_flag = sp_unified_by_crown } }
 			set_country_flag = sp_autonomous_kingdom
 			FROM = {
+				ROOT = { sp_remember_government = yes }
 				puppet = ROOT
 				set_autonomy = {
 					target = ROOT
 					autonomy_state = sp_autonomy_german_state
 				}
+				ROOT = { sp_restore_government = yes }
 			}
 		}
 		else_if = {
@@ -792,11 +794,13 @@ country_event = {
 			limit = { FROM = { has_country_flag = sp_jb_privileges_offered } }
 			set_country_flag = sp_autonomous_member
 			FROM = {
+				ROOT = { sp_remember_government = yes }
 				puppet = ROOT
 				set_autonomy = {
 					target = ROOT
 					autonomy_state = sp_autonomy_german_state
 				}
+				ROOT = { sp_restore_government = yes }
 			}
 		}
 		else = {

@@ -220,11 +220,13 @@ sp_crown_the_kaiser = {
 		set_country_flag = sp_autonomous_kingdom
 		random_country = {
 			limit = { has_country_flag = sp_kaiser_state }
+			PREV = { sp_remember_government = yes }
 			puppet = PREV
 			set_autonomy = {
 				target = PREV
 				autonomy_state = sp_autonomy_german_state
 			}
+			PREV = { sp_restore_government = yes }
 		}
 	}
 	every_country = {
@@ -324,11 +326,13 @@ sp_join_unification_leader = {
 			set_country_flag = sp_autonomous_kingdom
 		}
 		FROM = {
+			ROOT = { sp_remember_government = yes }
 			puppet = ROOT
 			set_autonomy = {
 				target = ROOT
 				autonomy_state = sp_autonomy_german_state
 			}
+			ROOT = { sp_restore_government = yes }
 		}
 	}
 	set_country_flag = sp_joined_a_leader
@@ -401,7 +405,10 @@ sp_proclaim_united_germany = {
 	}
 	hidden_effect = {
 		every_other_country = {
-			limit = { sp_is_german_fragment = yes }
+			limit = {
+				sp_is_german_fragment = yes
+				NOT = { sp_is_foreign_subject = yes }		# its land is claimed below, like all land lost abroad
+			}
 			if = {
 				limit = {
 					ROOT = { has_country_flag = sp_unified_by_zollverein }
@@ -420,11 +427,13 @@ sp_proclaim_united_germany = {
 				}
 				set_country_flag = sp_council_member
 				ROOT = {
+					PREV = { sp_remember_government = yes }
 					puppet = PREV
 					set_autonomy = {
 						target = PREV
 						autonomy_state = sp_autonomy_german_state
 					}
+					PREV = { sp_restore_government = yes }
 				}
 			}
 			else_if = {
@@ -452,11 +461,13 @@ sp_proclaim_united_germany = {
 				set_country_flag = sp_princes_league_member
 				add_stability = 0.05
 				ROOT = {
+					PREV = { sp_remember_government = yes }
 					puppet = PREV
 					set_autonomy = {
 						target = PREV
 						autonomy_state = sp_autonomy_german_state
 					}
+					PREV = { sp_restore_government = yes }
 				}
 			}
 			else = {
@@ -597,11 +608,13 @@ sp_crown_take_under_protection = {
 	set_country_flag = sp_autonomous_kingdom
 	set_country_flag = sp_princes_league_member
 	FROM = {
+		ROOT = { sp_remember_government = yes }
 		puppet = ROOT
 		set_autonomy = {
 			target = ROOT
 			autonomy_state = sp_autonomy_german_state
 		}
+		ROOT = { sp_restore_government = yes }
 	}
 }
 
@@ -709,11 +722,13 @@ sp_invite_to_red_front_after_rising = {
 # ROOT accepted the ultimatum of FROM (sp_ger.60): a protected state under FROM, its prince on his throne.
 sp_db_accept_ultimatum = {
 	FROM = {
+		ROOT = { sp_remember_government = yes }
 		puppet = ROOT
 		set_autonomy = {
 			target = ROOT
 			autonomy_state = sp_autonomy_german_state
 		}
+		ROOT = { sp_restore_government = yes }
 	}
 }
 

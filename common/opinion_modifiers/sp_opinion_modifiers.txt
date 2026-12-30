@@ -874,4 +874,11 @@ opinion_modifiers = {
 	sp_common_front = {
 		value = 20
 	}
+	# RANCANGAN.md 29.1: France and the civil war in the Rhineland
+	sp_french_help_on_the_rhine = {
+		value = 30
+	}
+	sp_france_armed_our_enemies = {
+		value = -40
+	}
 }

@@ -133,6 +133,7 @@ sp_german_question = {
 				exists = yes
 				NOT = { tag = ROOT }
 				is_subject = no
+				has_civil_war = no		# both sides of the Rhineland's civil war once became members
 				NOT = { has_country_flag = sp_zollverein_member }
 			}
 		}
