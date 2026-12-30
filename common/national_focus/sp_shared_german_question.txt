@@ -110,6 +110,7 @@ shared_focus = {
 		}
 		sp_may_take_zollverein_road = yes
 		sp_germany_still_divided = yes
+		has_civil_war = no
 		custom_trigger_tooltip = {
 			tooltip = sp_not_strongly_particularist_tt
 			NOT = { sp_strongly_particularist = yes }
@@ -234,6 +235,7 @@ shared_focus = {
 			tooltip = sp_zollverein_founder_tt
 			has_country_flag = sp_zollverein_founder
 		}
+		has_civil_war = no
 		custom_trigger_tooltip = {
 			tooltip = sp_not_particularist_tt
 			NOT = { sp_leans_particularism = yes }
@@ -620,6 +622,7 @@ shared_focus = {
 		}
 		sp_may_take_crown_road = yes
 		sp_germany_still_divided = yes
+		has_civil_war = no
 		custom_trigger_tooltip = {
 			tooltip = sp_not_strongly_particularist_tt
 			NOT = { sp_strongly_particularist = yes }
@@ -737,6 +740,7 @@ shared_focus = {
 			tooltip = sp_kaiser_state_tt
 			has_country_flag = sp_kaiser_state
 		}
+		has_civil_war = no
 		custom_trigger_tooltip = {
 			tooltip = sp_not_particularist_tt
 			NOT = { sp_leans_particularism = yes }
@@ -1042,6 +1046,7 @@ shared_focus = {
 		}
 		sp_may_take_revolution_road = yes
 		sp_germany_still_divided = yes
+		has_civil_war = no
 		custom_trigger_tooltip = {
 			tooltip = sp_not_strongly_particularist_tt
 			NOT = { sp_strongly_particularist = yes }
@@ -1176,6 +1181,7 @@ shared_focus = {
 			tooltip = sp_council_founder_tt
 			has_country_flag = sp_council_founder
 		}
+		has_civil_war = no
 		custom_trigger_tooltip = {
 			tooltip = sp_not_particularist_tt
 			NOT = { sp_leans_particularism = yes }
@@ -1398,6 +1404,7 @@ shared_focus = {
 		}
 		sp_may_take_blood_and_iron_road = yes
 		sp_germany_still_divided = yes
+		has_civil_war = no
 		custom_trigger_tooltip = {
 			tooltip = sp_not_strongly_particularist_tt
 			NOT = { sp_strongly_particularist = yes }
@@ -1490,6 +1497,7 @@ shared_focus = {
 	available = {
 		sp_may_take_blood_and_iron_road = yes
 		sp_germany_still_divided = yes
+		has_civil_war = no
 		custom_trigger_tooltip = {
 			tooltip = sp_not_particularist_tt
 			NOT = { sp_leans_particularism = yes }

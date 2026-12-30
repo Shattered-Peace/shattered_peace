@@ -188,17 +188,17 @@ on_actions = {
 	on_peaceconference_ended = {
 		effect = {
 			# 29.3: a German state fell to a foreign power. Those who went to war only to help it make peace as well;
-			# otherwise they stay at war for years with an enemy they cannot reach. A helper that falls changes nothing
-			# for the others.
+			# otherwise they stay at war for years with an enemy they cannot reach. Only the state that was attacked counts:
+			# in the second long AI game a helper lost its own civil war, and that ended the war for everybody.
 			if = {
 				limit = {
 					NOT = { sp_is_german_fragment = yes }
 					FROM = {
 						sp_is_german_fragment = yes
-						is_subject = no
-						NOT = { has_country_flag = sp_joined_common_front }
+						has_country_flag = sp_called_common_front
 					}
 				}
+				FROM = { clr_country_flag = sp_called_common_front }
 				every_other_country = {
 					limit = {
 						sp_is_german_fragment = yes

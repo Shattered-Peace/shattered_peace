@@ -267,16 +267,19 @@ country_event = {
 			modifier = { factor = 0.3 has_war = yes }
 			modifier = { factor = 0.5 has_opinion = { target = event_target:sp_cf_victim value < -20 } }
 		}
-		event_target:sp_cf_attacker = {
-			ROOT = {
-				add_to_war = {		# takes no event targets: FROM is the state attacked (sp_fp.31), PREV the attacker
-					targeted_alliance = FROM
-					enemy = PREV
-					hostility_reason = asked_to_join
+		if = {
+			limit = { FROM = { has_war_with = event_target:sp_cf_attacker } }		# an answer may come after the war is over
+			event_target:sp_cf_attacker = {
+				ROOT = {
+					add_to_war = {		# takes no event targets: FROM is the state attacked (sp_fp.31), PREV the attacker
+						targeted_alliance = FROM
+						enemy = PREV
+						hostility_reason = asked_to_join
+					}
 				}
 			}
+			set_country_flag = sp_joined_common_front
 		}
-		set_country_flag = sp_joined_common_front
 		event_target:sp_cf_victim = { add_opinion_modifier = { target = ROOT modifier = sp_common_front } }
 		set_temp_variable = { sp_legit_change = 3 }
 		sp_add_legitimacy = yes
@@ -297,6 +300,7 @@ country_event = {
 	is_triggered_only = yes
 	trigger = { has_war_with = FROM }
 	immediate = {
+		set_country_flag = sp_called_common_front
 		save_event_target_as = sp_cf_victim
 		FROM = { save_event_target_as = sp_cf_attacker }
 		every_other_country = {

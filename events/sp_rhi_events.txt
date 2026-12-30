@@ -482,6 +482,7 @@ country_event = {
 	immediate = {
 		set_country_flag = sp_armed_for_civil_war
 		sp_zone_falls = yes
+		country_event = { id = sp_rhi.18 days = 180 }
 		if = {
 			limit = {
 				original_tag = RHI
@@ -644,5 +645,37 @@ country_event = {
 		name = sp_rhi.17.a
 		add_opinion_modifier = { target = FRA modifier = sp_france_armed_our_enemies }
 		custom_effect_tooltip = sp_rhi.17.a_tt
+	}
+}
+
+##### 29.8  The front breaks (hidden, for each side). Two AI armies stood still on the narrow front of the Rhineland for 16
+##### months. After half a year the weaker side goes home, the councils if both are equally strong, so French volunteers can
+##### decide the war. A war that a player fights is left to the player. #####
+country_event = {
+	id = sp_rhi.18
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		has_civil_war = yes
+		is_ai = yes
+	}
+
+	immediate = {
+		random_other_country = {
+			limit = {
+				original_tag = ROOT
+				has_war_with = ROOT
+				is_ai = yes
+				OR = {
+					check_variable = { num_divisions < ROOT.num_divisions }
+					AND = {
+						check_variable = { num_divisions = ROOT.num_divisions }
+						has_government = communism
+					}
+				}
+			}
+			delete_unit = { disband = yes }
+		}
+		country_event = { id = sp_rhi.18 days = 60 }		# in case it finds new soldiers
 	}
 }

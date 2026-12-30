@@ -4,6 +4,12 @@ All notable changes to Shattered Peace. The newest come first.
 
 ## Unreleased (0.1.0)
 
+### 30 December 2026: a second long AI game, to 1945
+
+- **The war in the Rhineland comes to an end.** With armies on both sides it stood still for 16 months, because the front is too narrow. After half a year the weaker side of two AI armies goes home. Without French volunteers the councils win, with them the republic does. A war that a player fights is left to the player.
+- **No road to unity begins or ends during a civil war.** One half of the Rhineland had founded the New Zollverein while it fought the other half.
+- **Helpers of a Common Front stay until the state they came to help makes peace.** A helper that lost a civil war of its own had ended the war for everybody. An answer that comes after the war no longer starts a new one.
+
 ### 30 December 2026: what the first long AI game showed
 
 The AI played a historical game on its own from January 1936 to December 1940. It found what short tests cannot find.
