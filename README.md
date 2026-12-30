@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.jpg" width="100%" alt="Shattered Peace. Germany fell apart in 1924. Who will put it back together, and how?"></p>
+<p align="center"><img src="docs/banner.jpg" width="100%" alt="A war poster. Shattered Peace, chapter one: Kleinstaaterei. 1924, the Reich is gone. Eleven states, one Germany. Whose?"></p>
 
 <p align="center"><b>An alternate-history mod for Hearts of Iron IV</b><br>
 Game version 1.20 &nbsp;·&nbsp; No DLC needed &nbsp;·&nbsp; English &nbsp;·&nbsp; In development, 0.1.0</p>
@@ -16,6 +16,8 @@ Game version 1.20 &nbsp;·&nbsp; No DLC needed &nbsp;·&nbsp; English &nbsp;·&n
 <a name="story"></a>
 <h2><img src="docs/headers/story.png" width="100%" alt="The Story"></h2>
 
+*Kleinstaaterei* is the old German word for a Germany of many small states, each with its own prince, its own army and its own customs posts. In this world it has come back.
+
 The Great War did not end in November 1918. It dragged on into the summer of 1919, and the Allies won a victory that ruined them almost as badly as their enemies. The Treaty of Versailles was harsher. The Reich sank into civil war and hyperinflation, and in 1924 it was dissolved.
 
 It is 1 January 1936. Eleven German states stand where one stood before, each with its own crown or republic, its own army and its own money. In Berlin a regent guards an empty throne. In Munich a king reigns again. On the Rhine a republic lives under the protection of France. They all speak one language, and none of them trusts the others.
@@ -32,24 +34,24 @@ Every state has its own focus tree, its own leaders and its own reasons to distr
 
 <table>
 <tr>
-<td width="33%" valign="top"><img src="docs/states/prussia.jpg" alt="Map: Prussia"><br><b>Prussia</b><br><i>Prince Eitel Friedrich, regent</i><br>The best army and the most feared name in Germany. Someone will have to fill the empty throne. <b>A good first game.</b></td>
-<td width="33%" valign="top"><img src="docs/states/bavaria.jpg" alt="Map: Bavaria"><br><b>Bavaria</b><br><i>King Rupprecht</i><br>Munich defied Berlin in 1923 and never came back. It wants a Germany of free states, and would not mind leading them.</td>
-<td width="33%" valign="top"><img src="docs/states/saxony.jpg" alt="Map: Saxony"><br><b>Saxony</b><br><i>King Georg</i><br>The workshop of Germany, ruled by a priest who never asked for the crown. The left is waiting.</td>
+<td width="33%" valign="top"><img src="docs/states/prussia.jpg" alt="Poster: Prussia"><br><b>Prussia</b><br><i>Prince Eitel Friedrich, regent</i><br>The best army and the most feared name in Germany. Someone will have to fill the empty throne. <b>A good first game.</b></td>
+<td width="33%" valign="top"><img src="docs/states/bavaria.jpg" alt="Poster: Bavaria"><br><b>Bavaria</b><br><i>King Rupprecht</i><br>Munich defied Berlin in 1923 and never came back. It wants a Germany of free states, and would not mind leading them.</td>
+<td width="33%" valign="top"><img src="docs/states/saxony.jpg" alt="Poster: Saxony"><br><b>Saxony</b><br><i>King Georg</i><br>The workshop of Germany, ruled by a priest who never asked for the crown. The left is waiting.</td>
 </tr>
 <tr>
-<td valign="top"><img src="docs/states/hanover.jpg" alt="Map: Hanover"><br><b>Hanover</b><br><i>King Ernst August</i><br>It voted to leave Prussia in 1924. Old friends in London, old scores in Berlin, and Prussian soldiers on both sides.</td>
-<td valign="top"><img src="docs/states/rhineland.jpg" alt="Map: Rhineland"><br><b>Rhineland</b><br><i>Josef Matthes</i><br>Coal, steel and a French shield. Matthes wants independence. Konrad Adenauer wants Germany.</td>
-<td valign="top"><img src="docs/states/wurttemberg.jpg" alt="Map: Württemberg"><br><b>Württemberg</b><br><i>King Philipp Albrecht</i><br>Two crowns in one state, the best engineers in the south, and a Baden that is still not convinced.</td>
+<td valign="top"><img src="docs/states/hanover.jpg" alt="Poster: Hanover"><br><b>Hanover</b><br><i>King Ernst August</i><br>It voted to leave Prussia in 1924. Old friends in London, old scores in Berlin, and Prussian soldiers on both sides.</td>
+<td valign="top"><img src="docs/states/rhineland.jpg" alt="Poster: Rhineland"><br><b>Rhineland</b><br><i>Josef Matthes</i><br>Coal, steel and a French shield. Matthes wants independence. Konrad Adenauer wants Germany.</td>
+<td valign="top"><img src="docs/states/wurttemberg.jpg" alt="Poster: Württemberg"><br><b>Württemberg</b><br><i>King Philipp Albrecht</i><br>Two crowns in one state, the best engineers in the south, and a Baden that is still not convinced.</td>
 </tr>
 <tr>
-<td valign="top"><img src="docs/states/hesse.jpg" alt="Map: Hesse"><br><b>Hesse</b><br><i>King Philipp</i><br>Small, young and in everyone's way. But it holds Frankfurt, where Germans have always met to decide their future.</td>
-<td valign="top"><img src="docs/states/thuringia.jpg" alt="Map: Thuringia"><br><b>Thuringia</b><br><i>Erwin Baum</i><br>Seven former duchies around Weimar, where the republic was born in 1919. Village and factory both claim it.</td>
-<td valign="top"><img src="docs/states/mecklenburg.jpg" alt="Map: Mecklenburg"><br><b>Mecklenburg</b><br><i>Grand Duke Christian Ludwig</i><br>Lakes, great estates and officers. Hardly a factory, but a very old name.</td>
+<td valign="top"><img src="docs/states/hesse.jpg" alt="Poster: Hesse"><br><b>Hesse</b><br><i>King Philipp</i><br>Small, young and in everyone's way. But it holds Frankfurt, where Germans have always met to decide their future.</td>
+<td valign="top"><img src="docs/states/thuringia.jpg" alt="Poster: Thuringia"><br><b>Thuringia</b><br><i>Erwin Baum</i><br>Seven former duchies around Weimar, where the republic was born in 1919. Village and factory both claim it.</td>
+<td valign="top"><img src="docs/states/mecklenburg.jpg" alt="Poster: Mecklenburg"><br><b>Mecklenburg</b><br><i>Grand Duke Christian Ludwig</i><br>Lakes, great estates and officers. Hardly a factory, but a very old name.</td>
 </tr>
 <tr>
-<td valign="top"><img src="docs/states/silesia.jpg" alt="Map: Silesia"><br><b>Silesia</b><br><i>Józef Kożdoń</i><br>Neither German nor Polish, and rich enough for three neighbours to want it. <b>The hardest start.</b></td>
-<td valign="top"><img src="docs/states/schleswig-holstein.jpg" alt="Map: Schleswig-Holstein"><br><b>Schleswig-Holstein</b><br><i>Hermann Lüdemann</i><br>The sailors of Kiel and the merchants of Hamburg share one republic and the best German fleet, but not one opinion.</td>
-<td valign="top"><img src="docs/states/united-germany.jpg" alt="Map: all of Germany in gold"><br><b>United Germany</b><br><i>Whoever gets there</i><br>Unite them all and play on, as a federation, an empire, a council republic or a Reich, with a new focus tree.</td>
+<td valign="top"><img src="docs/states/silesia.jpg" alt="Poster: Silesia"><br><b>Silesia</b><br><i>Józef Kożdoń</i><br>Neither German nor Polish, and rich enough for three neighbours to want it. <b>The hardest start.</b></td>
+<td valign="top"><img src="docs/states/schleswig-holstein.jpg" alt="Poster: Schleswig-Holstein"><br><b>Schleswig-Holstein</b><br><i>Hermann Lüdemann</i><br>The sailors of Kiel and the merchants of Hamburg share one republic and the best German fleet, but not one opinion.</td>
+<td valign="top"><img src="docs/states/united-germany.jpg" alt="Poster: United Germany, but whose?"><br><b>United Germany</b><br><i>Whoever gets there</i><br>Unite them all and play on, as a federation, an empire, a council republic or a Reich, with a new focus tree.</td>
 </tr>
 </table>
 
@@ -60,12 +62,16 @@ Your politics decide your road. Each ideology leads straight down the focus tree
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/roads/zollverein.jpg" alt="Map with railways between the German states and a ring of eleven links"><br><b>The New Zollverein</b> · <i>democracy</i><br>A customs union, as in 1834, that grows into a constitution. Win members by treaty, pressure and referendum, then call an Assembly to Frankfurt.</td>
-<td width="50%" valign="top"><img src="docs/roads/crown.jpg" alt="Map with the monarchies in gold and an imperial crown"><br><b>The Crown</b> · <i>monarchy</i><br>Marriages and alliances among the old houses, and a Congress of Princes that chooses a Kaiser. It does not have to be a Hohenzollern.</td>
+<td width="25%" valign="top"><img src="docs/roads/zollverein.jpg" alt="Poster: a ring of eleven links around a red Germany. Treaties, not trenches!"></td>
+<td width="25%" valign="top"><img src="docs/roads/crown.jpg" alt="Poster: a golden crown on blue. Seven crowns, one Kaiser."></td>
+<td width="25%" valign="top"><img src="docs/roads/revolution.jpg" alt="Poster: sailors and workers under a red flag. Kiel has shown the way!"></td>
+<td width="25%" valign="top"><img src="docs/roads/blood-and-iron.jpg" alt="Poster: soldiers under an Iron Cross. Not by speeches. 1864, 1866, 1870, now."></td>
 </tr>
 <tr>
-<td valign="top"><img src="docs/roads/revolution.jpg" alt="Map glowing red with a star"><br><b>Revolution</b> · <i>communism</i><br>Fund cells, arm the workers, call strikes and risings, and gather the council republics in a Red Front.</td>
-<td valign="top"><img src="docs/roads/blood-and-iron.jpg" alt="Map with arrows from Prussia and an Iron Cross"><br><b>Blood and Iron</b> · <i>fascism and military rule</i><br>Secret pacts, ultimatums and short wars, the way Bismarck did it in 1866.</td>
+<td valign="top"><b>The New Zollverein</b><br><i>democracy</i><br>A customs union, as in 1834, that grows into a constitution. Win members by treaty, pressure and referendum, then call an Assembly to Frankfurt.</td>
+<td valign="top"><b>The Crown</b><br><i>monarchy</i><br>Marriages and alliances among the old houses, and a Congress of Princes that chooses a Kaiser. It does not have to be a Hohenzollern.</td>
+<td valign="top"><b>Revolution</b><br><i>communism</i><br>Fund cells, arm the workers, call strikes and risings, and gather the council republics in a Red Front.</td>
+<td valign="top"><b>Blood and Iron</b><br><i>fascism and military rule</i><br>Secret pacts, ultimatums and short wars, the way Bismarck did it in 1866.</td>
 </tr>
 </table>
 
@@ -188,7 +194,7 @@ Yes. The page <a href="docs/FOR_MODDERS.md">For modders</a> says which files to 
 <a name="status"></a>
 <h2><img src="docs/headers/status.png" width="100%" alt="State of the Mod"></h2>
 
-You can play all eleven states and the united Germany from start to finish. Still to come before the first release: more balancing, a last look at all texts, and music.
+You can play all eleven states and the united Germany from start to finish. Still to come before the first release: more balancing and music.
 
 **Known issues**
 
