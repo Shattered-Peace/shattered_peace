@@ -169,7 +169,12 @@ on_actions = {
 			if = {
 				limit = {
 					has_country_flag = sp_succession_war
-					FROM = { has_completed_focus = SP_dq_war_of_succession }
+					FROM = {
+						OR = {
+							has_completed_focus = SP_dq_war_of_succession
+							has_country_flag = sp_kaiser_state		# 30.5 The last holdouts
+						}
+					}
 				}
 				clr_country_flag = sp_succession_war
 				set_country_flag = sp_autonomous_kingdom

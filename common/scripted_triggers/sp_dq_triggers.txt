@@ -5,7 +5,18 @@
 
 # State scope: owned by a member of the New Zollverein.
 sp_state_in_zollverein_union = {
-	owner = { has_country_flag = sp_zollverein_member }
+	owner = { sp_stands_in_the_zollverein = yes }
+}
+# Country scope (30.4): a member, or the subject of a member. A subject can neither be invited nor be forced, so a union
+# would wait for its land for ever.
+sp_stands_in_the_zollverein = {
+	OR = {
+		has_country_flag = sp_zollverein_member
+		AND = {
+			is_subject = yes
+			overlord = { has_country_flag = sp_zollverein_member }
+		}
+	}
 }
 
 # State scope: owned by us or by a kingdom under our crown.
@@ -80,6 +91,8 @@ sp_zv_candidate = {
 	exists = yes
 	sp_is_german_fragment = yes
 	NOT = { has_country_flag = sp_zollverein_member }
+	NOT = { has_country_flag = sp_kaiser_state }
+	NOT = { has_country_flag = sp_council_founder }
 	is_subject = no
 	NOT = { has_war_with = ROOT }
 }
@@ -317,6 +330,7 @@ sp_db_refused_root = {
 # Country scope: may lead the New Zollverein.
 sp_zv_can_lead = {
 	exists = yes
+	NOT = { has_country_flag = sp_gave_up_own_road }
 	sp_is_german_fragment = yes
 	is_subject = no
 	sp_may_take_zollverein_road = yes
@@ -342,9 +356,43 @@ sp_zv_successor = {
 	NOT = { has_completed_focus = SP_dq_blood_and_iron }
 }
 
+# ROOT (30.4): is a member of a New Zollverein that is at least as large as the union of FROM. In simulated games the Zollverein
+# held all 24 lands in 1942, and lost them one by one to small crowns while the Assembly was sitting.
+sp_follows_a_larger_union_than_from = {
+	has_country_flag = sp_zollverein_member
+	any_country = {
+		has_country_flag = sp_zollverein_founder
+		NOT = { check_variable = { sp_union_lands < FROM.sp_union_lands } }
+	}
+}
+
+# Any scope (30.4): two thirds of Germany follow another state than ROOT. Then no new Congress of Princes can be called.
+sp_dominant_union_exists = {
+	any_country = {
+		sp_is_german_fragment = yes
+		sp_leads_a_road = yes
+		is_subject = no
+		NOT = { tag = ROOT }
+		check_variable = { sp_union_lands > 15 }
+	}
+}
+
+# Country scope (30.1): leads the New Zollverein, may not call the Assembly, and a member that could lead is recognised far more.
+sp_zv_chair_is_weak = {
+	has_country_flag = sp_zollverein_founder
+	NOT = { has_country_flag = sp_assembly_done }
+	NOT = { sp_has_legitimacy_for_assembly = yes }
+	any_other_country = {
+		sp_zv_successor = yes
+		has_country_flag = sp_zollverein_member
+		check_variable = { sp_legitimacy > PREV.sp_reach }
+	}
+}
+
 # Country scope: may lead a Central Council.
 sp_rv_can_lead = {
 	exists = yes
+	NOT = { has_country_flag = sp_gave_up_own_road }
 	sp_is_german_fragment = yes
 	is_subject = no
 	sp_may_take_revolution_road = yes
@@ -372,6 +420,7 @@ sp_rv_leader = {
 # Country scope: may be Kaiser.
 sp_crown_can_lead = {
 	exists = yes
+	NOT = { has_country_flag = sp_gave_up_own_road }
 	sp_is_german_fragment = yes
 	is_subject = no
 	sp_may_take_crown_road = yes

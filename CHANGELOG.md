@@ -4,6 +4,19 @@ All notable changes to Shattered Peace. The newest come first.
 
 ## Unreleased (0.1.0)
 
+### 30 December 2026: Germany no longer freezes
+
+In the second long AI game nothing changed in Germany after 1942: three leaders held the balance, and nobody had a move left. In 44 simulated AI games Germany is united in 37 now, before it was 26, and all four roads win.
+
+- **The chair of the New Zollverein moves.** Once a year, a leader with too little legitimacy for the Assembly in Frankfurt gives the chair to a member who has at least 25 more. A player is asked first.
+- **States choose again.** Whoever joined a leader may join another one after two years, or as soon as the leader falls. The AI moves only to a larger union.
+- **Nobody serves two masters.** A kingdom under the Kaiser is no member of the Zollverein any more. Its land used to count for both, and the Crown never won.
+- **A leader can give up.** From 1941 on, the smaller unions join the larger ones, and the princes follow their Kaiser.
+- **New decision "The Last Holdouts".** A union of 16 German lands or more may go to war to bring in the states that still stand aside.
+- **The subjects of a member count and come along.** Before, a union could wait for ever for two lands that it could neither invite nor force.
+- **The AI looks at who is asking.** A state that is recognised far more than the one that invites it usually says no, and an absolute king waits for a Congress of Princes.
+- **A marriage has its limits.** A bound house gives its vote only to a prince at most 25 legitimacy below its own. Prussia (98) once made Mecklenburg (29) the Kaiser.
+
 ### 30 December 2026: a second long AI game, to 1945
 
 - **The war in the Rhineland comes to an end.** With armies on both sides it stood still for 16 months, because the front is too narrow. After half a year the weaker side of two AI armies goes home. Without French volunteers the councils win, with them the republic does. A war that a player fights is left to the player.

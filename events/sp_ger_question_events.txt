@@ -128,6 +128,18 @@ country_event = {
 					has_government = fascism
 				}
 			}
+			modifier = {							# 30.2: a king by the grace of God waits for a Congress of Princes
+				factor = 0.4
+				has_government = neutrality
+				NOT = { FROM = { has_government = neutrality } }
+				FROM = { check_variable = { sp_union_lands < 16 } }
+			}
+			modifier = {							# 30.2: a state recognised far more than the one that invites it
+				factor = 0.3
+				check_variable = { sp_legitimacy > FROM.sp_reach }
+				FROM = { check_variable = { sp_union_lands < 16 } }		# unless most of Germany follows it already
+				NOT = { has_country_flag = sp_zv_pressured }
+			}
 		}
 		sp_join_zollverein = yes
 	}
@@ -1063,6 +1075,10 @@ country_event = {
 		name = sp_ger.48.a
 		ai_chance = {
 			factor = 40
+			modifier = {					# 30.4: a member leaves the Zollverein only for a larger union
+				factor = 0
+				sp_follows_a_larger_union_than_from = yes
+			}
 			modifier = {
 				add = 30
 				sp_crown_backs_from = yes
@@ -1112,6 +1128,10 @@ country_event = {
 		name = sp_ger.49.a
 		ai_chance = {
 			factor = 30
+			modifier = {					# 30.4: a member leaves the Zollverein only for a larger union
+				factor = 0
+				sp_follows_a_larger_union_than_from = yes
+			}
 			modifier = {
 				add = 30
 				neutrality > 0.39
@@ -1609,5 +1629,32 @@ country_event = {
 
 	option = {
 		name = sp_ger.65.a
+	}
+}
+
+##### sp_ger.113  The Chair of the Zollverein (30.1; only for a player who leads it with little legitimacy) #####
+country_event = {
+	id = sp_ger.113
+	title = sp_ger.113.t
+	desc = sp_ger.113.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	trigger = { sp_zv_chair_is_weak = yes }
+
+	option = {
+		name = sp_ger.113.a
+		custom_effect_tooltip = sp_ger.113.a_tt
+		add_political_power = -50
+		set_temp_variable = { sp_legit_change = -5 }
+		sp_add_legitimacy = yes
+	}
+	option = {
+		name = sp_ger.113.b
+		custom_effect_tooltip = sp_ger.113.b_tt
+		add_stability = 0.05
+		hidden_effect = {
+			clr_country_flag = sp_zollverein_founder
+			sp_check_zollverein_leader = yes
+		}
 	}
 }

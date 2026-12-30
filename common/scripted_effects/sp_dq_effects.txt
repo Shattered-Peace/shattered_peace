@@ -8,6 +8,8 @@
 sp_found_zollverein = {
 	set_global_flag = sp_zollverein_exists
 	set_country_flag = sp_zollverein_founder
+	set_global_flag = { flag = sp_zv_chair_settled days = 365 value = 1 }		# 30.1: the first look at the chair is a year away
+	sp_measure_reach = yes
 	sp_join_zollverein = yes
 	hidden_effect = {
 		every_country = {
@@ -48,6 +50,18 @@ sp_set_zollverein_bonus = {
 	else = {
 		set_variable = { sp_zv_trade = 0.1 }
 		set_variable = { sp_zv_cg = 0 }
+	}
+}
+
+# 30.4: nobody serves two masters. Whoever stands under a crown or leads another road is no member of the Zollverein any more;
+# before, the kingdoms of the Kaiser still counted for the Zollverein, and the Crown never won a single simulated game.
+sp_leave_zollverein_for_another_road = {
+	if = {
+		limit = {
+			has_country_flag = sp_zollverein_member
+			NOT = { has_country_flag = sp_zollverein_founder }
+		}
+		sp_leave_zollverein = yes
 	}
 }
 
@@ -137,6 +151,8 @@ sp_call_congress_of_princes = {
 				NOT = { has_completed_focus = SP_dq_customs_union_proposal }
 				NOT = { has_completed_focus = SP_dq_central_council }
 				NOT = { has_completed_focus = SP_dq_blood_and_iron }
+				NOT = { has_country_flag = sp_gave_up_own_road }		# 30.4: has bound himself to another leader
+				NOT = { has_country_flag = sp_joined_a_leader }
 			}
 			country_event = { id = sp_ger.14 days = 1 }
 		}
@@ -157,9 +173,11 @@ sp_crown_the_kaiser = {
 		}
 		sp_crown_compute_weight = yes
 		set_variable = { sp_vote = sp_crown_weight }
+		sp_measure_reach = yes
 	}
 	# H6, H9: a prince bound by marriage or by Olmuetz to another prince at the Congress gives that prince
-	# its vote. Only to a prince who is not bound to someone else, so that votes are never counted twice.
+	# its vote. Only to a prince who is not bound to someone else, so that votes are never counted twice, and not to a
+	# prince who is recognised far less (30.3): Prussia (98) once made Mecklenburg (29) the Kaiser.
 	every_country = {
 		limit = {
 			OR = {
@@ -174,6 +192,7 @@ sp_crown_the_kaiser = {
 					has_country_flag = sp_congress_attends
 				}
 				NOT = { has_variable = sp_crown_backs }
+				NOT = { check_variable = { sp_reach < PREV.sp_legitimacy } }
 			}
 		}
 		var:sp_crown_backs = { add_to_variable = { sp_vote = PREV.sp_vote } }
@@ -202,6 +221,7 @@ sp_crown_the_kaiser = {
 			}
 		}
 		set_country_flag = sp_kaiser_state
+		sp_leave_zollverein_for_another_road = yes
 		save_global_event_target_as = sp_kaiser
 		unlock_national_focus = SP_dq_princes_league
 		unlock_national_focus = SP_dq_dynastic_claims
@@ -218,6 +238,7 @@ sp_crown_the_kaiser = {
 			NOT = { has_country_flag = sp_kaiser_state }
 		}
 		set_country_flag = sp_autonomous_kingdom
+		sp_leave_zollverein_for_another_road = yes
 		random_country = {
 			limit = { has_country_flag = sp_kaiser_state }
 			PREV = { sp_remember_government = yes }
@@ -313,6 +334,29 @@ sp_simultaneous_uprising = {
 # the Kaiser, a council republic in the Red Front, or a protected state of the Reich.
 sp_join_unification_leader = {
 	if = {
+		limit = { sp_leads_a_road = yes }
+		sp_give_up_own_road = yes
+	}
+	if = {										# 30.4: nobody serves two masters
+		limit = {
+			has_country_flag = sp_zollverein_member
+			NOT = { FROM = { has_country_flag = sp_zollverein_founder } }
+		}
+		sp_leave_zollverein = yes
+	}
+	if = {
+		limit = {
+			is_in_faction = yes
+			is_faction_leader = no
+			any_other_country = {
+				sp_rv_leader = yes
+				is_in_faction_with = ROOT
+				NOT = { tag = FROM }
+			}
+		}
+		leave_faction = yes
+	}
+	if = {
 		limit = { FROM = { has_country_flag = sp_zollverein_founder } }
 		sp_join_zollverein = yes
 	}
@@ -335,7 +379,7 @@ sp_join_unification_leader = {
 			ROOT = { sp_restore_government = yes }
 		}
 	}
-	set_country_flag = sp_joined_a_leader
+	set_country_flag = { flag = sp_joined_a_leader days = 730 value = 1 }		# 30.4: for two years
 	add_stability = 0.05
 	FROM = {
 		set_temp_variable = { sp_legit_change = 5 }
@@ -404,6 +448,14 @@ sp_proclaim_united_germany = {
 		load_focus_tree = { tree = sp_united_germany_focus keep_completed = yes }
 	}
 	hidden_effect = {
+		every_other_country = {				# the subjects of the members come along (30.4)
+			limit = {
+				ROOT = { has_country_flag = sp_unified_by_zollverein }
+				sp_is_german_fragment = yes
+				sp_stands_in_the_zollverein = yes
+			}
+			set_country_flag = sp_zollverein_member
+		}
 		every_other_country = {
 			limit = {
 				sp_is_german_fragment = yes
@@ -605,6 +657,7 @@ sp_crown_compute_weight = {
 
 # ROOT becomes an autonomous kingdom under the crown of FROM (H7, H8), and a member of the League of Princes.
 sp_crown_take_under_protection = {
+	sp_leave_zollverein_for_another_road = yes
 	set_country_flag = sp_autonomous_kingdom
 	set_country_flag = sp_princes_league_member
 	FROM = {

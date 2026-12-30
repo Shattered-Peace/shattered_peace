@@ -13,10 +13,123 @@ sp_check_road_leaders = {
 	if = {
 		limit = { sp_germany_still_divided = yes }
 		hidden_effect = {
+			sp_move_zollverein_chair = yes
 			sp_check_zollverein_leader = yes
 			sp_check_council_leader = yes
 			sp_check_kaiser = yes
 		}
+	}
+}
+
+# 30.1: a customs union led by a state that nobody recognises gets nowhere. In the second long AI game the Rhineland led it
+# for seven years with a legitimacy below 45, while Thuringia, a member, had 100. Once a year the members look at the
+# chair: if its holder may not call the Assembly and a member that can lead is recognised far more, the chair moves. A
+# player is asked first (sp_ger.113). sp_zv_reach is also what the AI compares an invitation with (sp_ger.8, 30.2).
+sp_move_zollverein_chair = {
+	every_country = {
+		limit = {
+			sp_is_german_fragment = yes
+			sp_leads_a_road = yes
+		}
+		sp_measure_reach = yes
+		sp_count_union_lands = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = sp_zv_chair_settled }
+			NOT = { has_global_flag = sp_assembly_sitting }
+			any_country = { sp_zv_chair_is_weak = yes }
+		}
+		set_global_flag = { flag = sp_zv_chair_settled days = 365 value = 1 }
+		every_country = {
+			limit = { sp_zv_chair_is_weak = yes }
+			if = {
+				limit = { is_ai = no }
+				country_event = { id = sp_ger.113 days = 1 }
+			}
+			else = {
+				clr_country_flag = sp_zollverein_founder		# sp_check_zollverein_leader finds the new one
+			}
+		}
+	}
+}
+
+# Country scope: how far above us another state is before it follows us no longer (30.1 to 30.3).
+sp_measure_reach = {
+	set_variable = { sp_reach = sp_legitimacy }
+	add_to_variable = { sp_reach = 24 }
+}
+
+# Country scope, the leader of a road: how many lands follow it, its own included (30.4). The members of the New Zollverein,
+# the kingdoms under the crown, the council republics of the Red Front.
+sp_count_union_lands = {
+	set_variable = { sp_union_lands = 0 }
+	every_owned_state = {
+		limit = { sp_is_german_land = yes }
+		PREV = { add_to_variable = { sp_union_lands = 1 } }
+	}
+	every_other_country = {
+		limit = {
+			sp_is_german_fragment = yes
+			OR = {
+				is_subject_of = PREV
+				AND = {
+					sp_stands_in_the_zollverein = yes
+					PREV = { has_country_flag = sp_zollverein_founder }
+				}
+				AND = {
+					has_government = communism
+					is_in_faction_with = PREV
+					PREV = { has_country_flag = sp_council_founder }
+				}
+			}
+		}
+		set_variable = { sp_own_lands = 0 }
+		every_owned_state = {
+			limit = { sp_is_german_land = yes }
+			PREV = { add_to_variable = { sp_own_lands = 1 } }
+		}
+		PREV = { add_to_variable = { sp_union_lands = PREV.sp_own_lands } }
+	}
+}
+
+# ROOT gives up its own road before it joins the stronger leader FROM (30.4). Others may take the road over.
+sp_give_up_own_road = {
+	custom_effect_tooltip = sp_give_up_own_road_tt
+	set_country_flag = sp_gave_up_own_road		# for good: Bavaria gave up its crown in May 1942 and was Kaiser again in July
+	if = {
+		limit = { has_country_flag = sp_kaiser_state }
+		every_other_country = {				# the princes follow their Kaiser into the Zollverein
+			limit = {
+				has_country_flag = sp_autonomous_kingdom
+				is_subject_of = ROOT
+				FROM = { has_country_flag = sp_zollverein_founder }
+			}
+			set_country_flag = sp_follows_the_kaiser
+		}
+		sp_vacate_throne = yes
+		every_other_country = {
+			limit = { has_country_flag = sp_follows_the_kaiser }
+			clr_country_flag = sp_follows_the_kaiser
+			sp_join_zollverein = yes
+		}
+	}
+	if = {
+		limit = { has_country_flag = sp_council_founder }
+		clr_country_flag = sp_council_founder
+		if = {
+			limit = { is_in_faction = yes }
+			leave_faction = yes
+		}
+	}
+	clr_country_flag = sp_zollverein_founder
+}
+
+# 30.4: a leader has fallen or changed, so whoever joined one may look for another.
+sp_members_look_around = {
+	every_country = {
+		limit = { has_country_flag = sp_joined_a_leader }
+		clr_country_flag = sp_joined_a_leader
 	}
 }
 
@@ -47,10 +160,16 @@ sp_check_zollverein_leader = {
 					limit = { NOT = { has_country_flag = sp_zollverein_member } }
 					sp_join_zollverein = yes
 				}
+				if = {					# the union exists, so nobody has to propose it again (30.1)
+					limit = { NOT = { has_completed_focus = SP_dq_customs_union_proposal } }
+					unlock_national_focus = SP_dq_customs_union_proposal
+				}
 				save_global_event_target_as = sp_new_road_leader
 			}
 			set_global_flag = sp_zollverein_exists
 			clr_global_flag = sp_assembly_sitting	# an assembly called by the old leader has dissolved
+			set_global_flag = { flag = sp_zv_chair_settled days = 365 value = 1 }
+			sp_members_look_around = yes
 			every_country = {
 				limit = { is_ai = no }
 				news_event = { id = sp_ger.62 days = 1 }
@@ -112,6 +231,7 @@ sp_check_council_leader = {
 				save_global_event_target_as = sp_new_road_leader
 			}
 			set_global_flag = sp_council_exists
+			sp_members_look_around = yes
 			every_country = {
 				limit = { is_ai = no }
 				news_event = { id = sp_ger.63 days = 1 }
@@ -160,6 +280,7 @@ sp_vacate_throne = {
 			is_subject_of = PREV
 		}
 		clr_country_flag = sp_autonomous_kingdom
+		clr_country_flag = sp_joined_a_leader		# 30.4: free to look for another leader
 		PREV = {
 			set_autonomy = {
 				target = PREV
@@ -187,6 +308,7 @@ sp_reopen_the_crown = {
 # THIS: leads a Central Council, at the head of a faction of its own.
 sp_lead_red_front = {
 	set_country_flag = sp_council_founder
+	sp_leave_zollverein_for_another_road = yes
 	sp_leave_old_faction = yes
 	if = {
 		limit = { is_in_faction = no }

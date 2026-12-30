@@ -682,6 +682,11 @@ shared_focus = {
 		sp_germany_still_divided = yes
 		NOT = { has_global_flag = sp_congress_in_session }
 		NOT = { has_global_flag = sp_crown_decided }
+		hidden_trigger = { NOT = { has_country_flag = sp_gave_up_own_road } }
+		custom_trigger_tooltip = {
+			tooltip = sp_no_dominant_union_tt
+			NOT = { sp_dominant_union_exists = yes }
+		}
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
 	ai_will_do = {

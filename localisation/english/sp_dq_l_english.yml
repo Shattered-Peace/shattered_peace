@@ -266,7 +266,7 @@
  sp_ger.46.a: "The union acts together."
 
  # The Crown, the expanded road (13.4 "Perluasan empat jalan", H6-H12)
- sp_dq_marriage_policy_tt: "Unlocks the decision §YA Dynastic Alliance§! with other German monarchies. A house bound to us by marriage is more likely to come to the §YCongress of Princes§!, and gives us its vote there."
+ sp_dq_marriage_policy_tt: "Unlocks the decision §YA Dynastic Alliance§! with other German monarchies. A house bound to us by marriage is more likely to come to the §YCongress of Princes§!, and gives us its vote there, unless its legitimacy is more than §Y25§! above ours."
  sp_dq_august_alliance_tt: "Every German monarchy that borders us or our subjects and is smaller than us (legitimacy plus 5 for every state) is offered our protection: it would become an §Yautonomous kingdom§! under our crown and keep its king. States that lead a road or sit at a Congress of Princes are not asked. If no neighbour is smaller than us, nobody is asked."
  sp_dq_monarchists_call_tt: "Unlocks the decision §YFund the Monarchists§! in German republics. Where monarchist support reaches §Y30%§!, the republic may offer us its crown and become a constitutional kingdom under us."
  sp_dq_olmutz_tt: "The strongest other German monarchy (legitimacy plus 5 for every state) is asked to accept our lead: it would back us at the §YCongress of Princes§! and keep a place of honour. A refusal opens §YA War of Succession§!."
@@ -415,7 +415,7 @@
  sp_call_for_red_unity_desc: "Two councils that both speak for the German revolution weaken it. [From.GetNameDefCap] should stand in one front with us."
  sp_call_for_red_unity_tt: "[From.GetNameDefCap] is invited to join our §YRed Front§!. It is more likely to accept if our legitimacy is higher."
  sp_ger.62.t: "A New Leader for the Zollverein"
- sp_ger.62.desc: "The state that led the §YNew Zollverein§! can lead it no longer, but the customs union has not fallen apart. The members have turned to [sp_new_road_leader.GetNameDef], and the talks about a common Germany go on under its chairmanship."
+ sp_ger.62.desc: "The state that led the §YNew Zollverein§! leads it no longer, but the customs union has not fallen apart. The members have turned to [sp_new_road_leader.GetNameDef], and the talks about a common Germany go on under its chairmanship."
  sp_ger.62.a: "Trade outlives governments."
  sp_ger.63.t: "The Red Front Finds a New Leader"
  sp_ger.63.desc: "The council that called itself the head of the German revolution is gone. Its comrades have not laid down their banners: from now on the §YCentral Council§! meets in [sp_new_road_leader.GetNameDef]."
@@ -446,3 +446,15 @@
  sp_gate_tt: "Comes about by itself when a coup, a revolution or a civil war changes our government"
  sp_gate_effect_tt: "This road to unity is open to us now."
  sp_no_zone_left_tt: "We own no demilitarised land any more"
+ # 30 The chair of the Zollverein, and a second choice of a leader
+ sp_ger.113.t: "The Chair of the Zollverein"
+ sp_ger.113.desc: "The delegates meet in our capital, but they talk in the corridors. We chair a customs union whose members are recognised in Germany far more than we are, and without the trust of the others we cannot call the Assembly in Frankfurt. The old Zollverein never had this trouble: from 1834 on, everybody knew that Berlin led it. Some members propose, very politely, that another state should have it."
+ sp_ger.113.a: "The chair stays where it is."
+ sp_ger.113.a_tt: "We lead the §YNew Zollverein§! for another year. Then the members will ask again, if our legitimacy is still too low for the Assembly."
+ sp_ger.113.b: "Germany matters more than our chair."
+ sp_ger.113.b_tt: "The member with the highest legitimacy leads the §YNew Zollverein§! from now on. We stay a member."
+ sp_last_holdouts: "The Last Holdouts: [From.GetNameDef]"
+ sp_last_holdouts_desc: "In June 1866 Hanover turned down the Prussian ultimatum. Two weeks later its army laid down its arms at Langensalza. Germany is nearly whole again, and [From.GetNameDef] still stands aside. Patience has a price, and so has impatience."
+ sp_last_holdouts_tt: "At least §Y16§! of the 24 German lands follow us. We may go to war to bring in this state. It joins our union or its government falls; its land is not annexed."
+ sp_no_dominant_union_tt: "No other state has §Y16§! of the 24 German lands behind it"
+ sp_give_up_own_road_tt: "If we lead a road to unity ourselves, we give it up §Rfor good§!."

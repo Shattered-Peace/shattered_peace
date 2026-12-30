@@ -307,7 +307,12 @@ sp_german_question = {
 			NOT = { has_global_flag = sp_crown_decided }
 		}
 		available = {
+			custom_trigger_tooltip = {
+				tooltip = sp_no_dominant_union_tt
+				NOT = { sp_dominant_union_exists = yes }
+			}
 			NOT = { has_country_flag = sp_congress_cooldown }
+			hidden_trigger = { NOT = { has_country_flag = sp_gave_up_own_road } }
 			NOT = { has_global_flag = sp_congress_in_session }
 			sp_may_take_crown_road = yes
 			sp_germany_still_divided = yes
@@ -863,6 +868,82 @@ sp_german_question = {
 
 	##### Joining a leader (13.4 V1) #####
 
+	# 30.5 The last holdouts: a union of 16 lands or more, two thirds of Germany, may force the states that still stand aside.
+	sp_last_holdouts = {
+		icon = generic_military
+		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
+		targets_dynamic = yes
+		target_trigger = {
+			FROM = {
+				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
+				exists = yes
+				NOT = { tag = ROOT }
+				is_subject = no
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = ROOT }
+				NOT = {
+					AND = {
+						has_country_flag = sp_zollverein_member
+						ROOT = { has_country_flag = sp_zollverein_founder }
+					}
+				}
+			}
+		}
+		visible = {
+			OR = {
+				has_country_flag = sp_zollverein_founder
+				has_country_flag = sp_kaiser_state
+				has_country_flag = sp_council_founder
+			}
+			check_variable = { sp_union_lands > 15 }
+			sp_germany_still_divided = yes
+			is_subject = no
+		}
+		available = { has_war = no }
+		cost = 75
+		days_re_enable = 180
+		complete_effect = {
+			custom_effect_tooltip = sp_last_holdouts_tt
+			set_rule = { can_declare_war_on_same_ideology = yes }
+			set_rule = { can_puppet = yes }
+			if = {
+				limit = { has_country_flag = sp_council_founder }
+				create_wargoal = {
+					type = topple_government
+					target = FROM
+				}
+				hidden_effect = { FROM = { set_country_flag = { flag = sp_revolutionary_war_target days = 730 } } }
+			}
+			else = {
+				create_wargoal = {
+					type = puppet_wargoal_focus
+					target = FROM
+				}
+				hidden_effect = {
+					if = {
+						limit = { has_country_flag = sp_zollverein_founder }
+						FROM = { set_country_flag = { flag = sp_federal_execution_target days = 730 } }
+					}
+					else = {
+						set_country_flag = { flag = sp_succession_war_claimant days = 730 }
+						FROM = { set_country_flag = { flag = sp_succession_war_target days = 730 } }
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					add_ai_strategy = {
+						type = declare_war
+						id = FROM
+						value = 200
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
 	sp_join_unification_leader = {
 		icon = generic_form_nation
 		targets = { PRE BAY SAX HAN RHI WUR HES THU MEK SIL SHL }
@@ -874,12 +955,35 @@ sp_german_question = {
 				NOT = { tag = ROOT }
 				sp_leads_a_road = yes
 				is_subject = no
+				NOT = {						# not the leader we already follow (30.4)
+					AND = {
+						has_country_flag = sp_zollverein_founder
+						ROOT = { has_country_flag = sp_zollverein_member }
+					}
+				}
+				NOT = {						# a comrade of the Red Front already; other factions are no union
+					AND = {
+						is_in_faction_with = ROOT
+						has_country_flag = sp_council_founder
+					}
+				}
+				OR = {						# a leader follows only a union that is larger than its own
+					ROOT = { NOT = { sp_leads_a_road = yes } }
+					AND = {
+						check_variable = { sp_union_lands > ROOT.sp_union_lands }
+						ROOT = { check_variable = { sp_union_lands < 12 } }
+					}
+				}
 			}
 		}
+		cost = 50
 		visible = {
-			has_completed_focus = SP_dq_join_voluntarily
+			OR = {
+				has_completed_focus = SP_dq_join_voluntarily
+				sp_leads_a_road = yes				# 30.4: a leader may give up his own road
+				date > 1941.1.1					# and after five years everybody has to think about it
+			}
 			NOT = { has_country_flag = sp_joined_a_leader }
-			NOT = { sp_leads_a_road = yes }
 			sp_germany_still_divided = yes
 		}
 		available = {
@@ -891,6 +995,52 @@ sp_german_question = {
 		}
 		ai_will_do = {
 			factor = 1
+			modifier = {					# 30.4: the stream runs to the largest union
+				factor = 3
+				FROM = { check_variable = { sp_union_lands > 11 } }
+			}
+			modifier = {					# no council republic under a crown, and no other state in the Red Front
+				factor = 0
+				OR = {
+					AND = {
+						has_government = communism
+						FROM = {
+							NOT = { has_government = communism }
+							NOT = { has_country_flag = sp_zollverein_founder }
+						}
+					}
+					AND = {
+						NOT = { has_government = communism }
+						FROM = { has_government = communism }
+					}
+				}
+			}
+			modifier = {
+				factor = 0.1
+				has_government = communism
+				FROM = { NOT = { has_government = communism } }
+			}
+			modifier = {					# who leads a road himself gives it five years first
+				factor = 0
+				sp_leads_a_road = yes
+				date < 1941.1.1
+			}
+			modifier = {					# a member leaves the Zollverein only for a larger union
+				factor = 0
+				has_country_flag = sp_zollverein_member
+				any_country = {
+					has_country_flag = sp_zollverein_founder
+					NOT = { check_variable = { sp_union_lands < FROM.sp_union_lands } }
+				}
+			}
+			modifier = {					# nobody follows a leader far below him; after five years only size counts
+				factor = 0
+				date < 1941.1.1
+				FROM = {
+					has_variable = sp_reach
+					check_variable = { sp_reach < ROOT.sp_legitimacy }
+				}
+			}
 			modifier = {
 				factor = 3
 				FROM = { has_government = ROOT }
