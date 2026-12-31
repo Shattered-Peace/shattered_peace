@@ -4,6 +4,16 @@ All notable changes to Shattered Peace. The newest come first.
 
 ## Unreleased (0.1.0)
 
+### 31 December 2026: a fourth long AI game, this time without history
+
+Played by the AI alone from January 1936 to January 1945 with *Historical AI Focuses* off. Rupprecht of Bavaria was elected Kaiser and held 17 of the 24 lands, but Poland attacked in August 1939, eight German states went to war together, and the world war rolled over all of them. The Allies restored them in 1944. Germany was not united.
+
+- **Whoever wins a civil war keeps the name of the state.** The new side of a civil war begins 10 legitimacy below the old one. It used to begin with 15, so the government of Prussia put down a revolution and fell from 68 to 15.
+- **No king goes over to the rebels.** Rupprecht is a field marshal too, and when the councils rose in Bavaria the game counted him among their officers. Bavaria went on with an unknown on the throne.
+- **One state, one union.** A kingdom under the Kaiser can no longer propose a customs union of its own. Hanover and Saxony stood in both.
+- **Risings are rarer.** No state rises twice within two years, and none under a foreign occupation. The councils rose three times in Bavaria within four months.
+- **Real people lead the risings.** Ernst Toller in Munich, Józef Wieczorek in Silesia, Fritz Rück in Stuttgart, instead of unknowns.
+
 ### 31 December 2026: music
 
 - **Eight recordings,** all in the public domain or under CC0: Beethoven's Yorckscher Marsch for Prussia, a torch dance by Meyerbeer for the kingdoms, *Die Internationale* on a record of 2 May 1919 for the council republics, *Unsere Marine* for Schleswig-Holstein, Brahms for the democracies and for peace, Beethoven's Egmont for war.

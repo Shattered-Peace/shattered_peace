@@ -111,6 +111,7 @@ shared_focus = {
 		sp_may_take_zollverein_road = yes
 		sp_germany_still_divided = yes
 		has_civil_war = no
+		is_subject = no
 		custom_trigger_tooltip = {
 			tooltip = sp_not_strongly_particularist_tt
 			NOT = { sp_strongly_particularist = yes }
@@ -623,6 +624,7 @@ shared_focus = {
 		sp_may_take_crown_road = yes
 		sp_germany_still_divided = yes
 		has_civil_war = no
+		is_subject = no
 		custom_trigger_tooltip = {
 			tooltip = sp_not_strongly_particularist_tt
 			NOT = { sp_strongly_particularist = yes }
@@ -1052,6 +1054,7 @@ shared_focus = {
 		sp_may_take_revolution_road = yes
 		sp_germany_still_divided = yes
 		has_civil_war = no
+		is_subject = no
 		custom_trigger_tooltip = {
 			tooltip = sp_not_strongly_particularist_tt
 			NOT = { sp_strongly_particularist = yes }
@@ -1278,7 +1281,7 @@ shared_focus = {
 	}
 	bypass = {
 		NOT = {
-			any_other_country = { sp_rv_candidate = yes }
+			any_other_country = { sp_rv_ripe_for_rising = yes }
 		}
 	}
 	search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1289,15 +1292,15 @@ shared_focus = {
 		custom_effect_tooltip = sp_dq_first_council_republic_tt
 		hidden_effect = {
 			every_other_country = {
-				limit = { sp_rv_candidate = yes }
+				limit = { sp_rv_ripe_for_rising = yes }
 				set_variable = { var = sp_red_share value = party_popularity@communism }
 			}
 			random_other_country = {
 				limit = {
-					sp_rv_candidate = yes
+					sp_rv_ripe_for_rising = yes
 					NOT = {
 						any_other_country = {
-							sp_rv_candidate = yes
+							sp_rv_ripe_for_rising = yes
 							check_variable = { sp_red_share > PREV.sp_red_share }
 						}
 					}
@@ -1410,6 +1413,7 @@ shared_focus = {
 		sp_may_take_blood_and_iron_road = yes
 		sp_germany_still_divided = yes
 		has_civil_war = no
+		is_subject = no
 		custom_trigger_tooltip = {
 			tooltip = sp_not_strongly_particularist_tt
 			NOT = { sp_strongly_particularist = yes }

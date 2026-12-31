@@ -299,6 +299,14 @@ sp_rv_candidate = {
 	NOT = { has_war_with = ROOT }
 }
 
+# The councils can rise there (32.4). Not under a foreign occupation, and not within two years of the last rising: in the
+# fourth long AI game they rose three times in Bavaria between December 1940 and April 1941.
+sp_rv_ripe_for_rising = {
+	sp_rv_candidate = yes
+	has_capitulated = no
+	NOT = { has_country_flag = sp_rose_lately }
+}
+
 ##### Blood and Iron, the expanded road (13.4 "Perluasan empat jalan", DB6-DB12) #####
 
 # Country scope: a free German state that we (ROOT) may still have to fight.

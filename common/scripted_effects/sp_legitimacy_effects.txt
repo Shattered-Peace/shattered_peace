@@ -92,9 +92,26 @@ sp_update_legitimacy_standings = {
 }
 
 # A German state that did not exist on 1 January 1936, such as the new side of a civil war: legitimacy 15,
-# last in ties, in the middle of the Particularism and Unity balance.
+# last in ties, in the middle of the Particularism and Unity balance. The new side of a civil war is the same state
+# with another government, so it begins 10 below the old side (32.1). In the fourth long AI game the King's side won
+# in Prussia and fell from 68 to 15, because the game gives the old tag to whoever holds the government.
 sp_init_new_german_state = {
 	set_variable = { sp_legitimacy = 15 }
+	random_other_country = {
+		limit = {
+			original_tag = PREV
+			has_variable = sp_legitimacy
+		}
+		PREV = {
+			set_variable = { sp_legitimacy = PREV.sp_legitimacy }
+			add_to_variable = { sp_legitimacy = -10 }
+			clamp_variable = {
+				var = sp_legitimacy
+				min = 15
+				max = 100
+			}
+		}
+	}
 	set_variable = { sp_state_order = 12 }
 	set_variable = { sp_legitimacy_rank = 12 }
 	set_variable = { sp_unity = 0 }			# no bar of its own: the game has one per id, and that one belongs to the old side

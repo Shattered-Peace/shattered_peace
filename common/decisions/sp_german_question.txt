@@ -533,7 +533,7 @@ sp_german_question = {
 			FROM = {
 				sp_is_german_fragment = yes	# targets_dynamic lets every country in, not only the list above
 				NOT = { tag = ROOT }
-				sp_rv_candidate = yes
+				sp_rv_ripe_for_rising = yes
 				communism > 0.29
 			}
 		}

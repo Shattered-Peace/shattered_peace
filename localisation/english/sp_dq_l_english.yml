@@ -426,7 +426,7 @@
  # 24.3: the Revolution
  sp_council_call_rising: "Call the Rising in [From.GetNameDef]"
  sp_council_call_rising_desc: "In November 1918 no order from above told the sailors of Kiel to march. But someone has to be the first to say the word in [From.GetNameDef]."
- sp_council_call_rising_tt: "The councils rise in [From.GetNameDef]: a civil war, or in a one-region state a change of government. If communist support there is at least §Y60%§!, the old government falls without a civil war. In Hesse and Mecklenburg a rising in a single region is put down, and in Hanover, Hesse and Mecklenburg no government falls without a fight."
+ sp_council_call_rising_tt: "The councils rise in [From.GetNameDef]: a civil war, or in a one-region state a change of government. If communist support there is at least §Y60%§!, the old government falls without a civil war. In Hesse and Mecklenburg a rising in a single region is put down, and in Hanover, Hesse and Mecklenburg no government falls without a fight.\n\nNo state rises twice within two years, and none rises under a foreign occupation."
  sp_dq_congress_of_councils_tt: "Communist support grows by §G5%§! in every German state that is not a council republic."
  sp_central_council_spark_tt: "From now on, every new council republic lifts communist support by §G5%§! in the other German states."
  sp_ger.65.t: "The Government Falls"

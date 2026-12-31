@@ -320,7 +320,7 @@ sp_simultaneous_uprising = {
 	hidden_effect = {
 		every_other_country = {
 			limit = {
-				sp_rv_candidate = yes			# not a subject, not at war with us, not in civil war
+				sp_rv_ripe_for_rising = yes		# not a subject, not at war with us, not in civil war, not occupied
 				communism > 0.29
 			}
 			sp_council_uprising = yes		# also handles states that hold a single region
@@ -700,6 +700,7 @@ sp_crown_take_under_protection = {
 # share of the army in a civil war. Where at least 60% support the councils, the old government falls without a
 # civil war (RANCANGAN.md 24.3 RB4), as the German thrones did in November 1918.
 sp_council_uprising = {
+	set_country_flag = { flag = sp_rose_lately days = 730 value = 1 }		# 32.4
 	if = {
 		limit = { sp_rv_rising_cannot_govern = yes }
 		# Hesse and Mecklenburg: no communist of their own could have led a council government, so the
@@ -766,14 +767,18 @@ sp_council_uprising = {
 		start_civil_war = {
 			ideology = communism
 			size = 0.65
+			keep_unit_leaders_trigger = { is_country_leader = yes }	# 32.2: King Rupprecht is a field marshal too, and went over to the rebels
 			sp_init_new_german_state = yes	# runs on the new side
+			sp_install_council_leader = yes	# 32.5: Ernst Toller in Munich, not an unknown
 		}
 	}
 	else = {
 		start_civil_war = {
 			ideology = communism
 			size = 0.5
+			keep_unit_leaders_trigger = { is_country_leader = yes }
 			sp_init_new_german_state = yes	# runs on the new side
+			sp_install_council_leader = yes
 		}
 	}
 }
