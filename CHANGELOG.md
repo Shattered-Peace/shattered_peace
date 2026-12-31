@@ -2,6 +2,17 @@
 
 All notable changes to Shattered Peace. The newest come first.
 
+## The world of 1936 (branch `world-1936`, in progress)
+
+Germany was the first country to break. On this branch every great power of Europe has broken before the game begins, and each piece is a country to play. The game itself is not changed yet: the map follows in the next step.
+
+### Step 1: eight new countries
+
+- **New country codes:** the Popular Front in Paris (`FPO`), the League of the West in Nantes (`LGO`), the Italian Social State in Milan (`SOI`), Sardinia (`SRD`), Red Vienna (`VIE`), South Russia (`SRU`), the Caucasian Federation (`CAU`) and Turkestan (`TRK`). The other pieces, such as Scotland, Wales, Rome, Croatia and Ukraine, use codes the game already has.
+- **Names and flags** for each of them under all four ideologies. The signs are the ones these movements carried: the Phrygian cap of the Popular Front, the three arrows of the Austrian Social Democrats, the tricolour chevron of the Volunteer Army. The flag of Turkestan is invented.
+- **Names that fit the time:** the French Republic, the Federal State of Austria and the Ukrainian People's Republic.
+- **England, Soviet Russia and Serbia** carry a smaller name until their nation is one again.
+
 ## Unreleased (0.1.0)
 
 ### 31 December 2026: unity in the middle of a war

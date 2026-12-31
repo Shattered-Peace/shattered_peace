@@ -293,3 +293,8 @@ Eroica Funeral March *
   Performance: Musopen, https://musopen.org/music/piece/1562
   Source: https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-02-MarciaFunebreAdagioAssai.ogg
   Licence: CC0
+
+Flags of the world of 1936
+--------------------------
+Drawn for this mod by tools/build_world_flags.py: FPO (three of four), LGO (three of four), SRD, VIE (two), SRU (one), TRK.
+The other flags of the new countries are Hearts of Iron IV's own, copied under a new name.

@@ -1,0 +1,9 @@
+# Shattered Peace: the world of 1936 (RANCANGAN.md 37). Written by tools/build_world.py, edit tools/world36.py instead.
+FPO = "countries/Popular Front.txt" # Paris: Leon Blum and the parties of the left
+LGO = "countries/League of the West.txt" # Nantes: Colonel de La Rocque and the leagues
+SOI = "countries/Italian Social State.txt" # Milan: Mussolini, driven out of Rome in 1925
+SRD = "countries/Sardinia.txt" # Cagliari: Emilio Lussu
+VIE = "countries/Red Vienna.txt" # Vienna: Karl Seitz, held since February 1934
+SRU = "countries/South Russia.txt" # Novocherkassk: Anton Denikin
+CAU = "countries/Caucasian Federation.txt" # Tbilisi: Noe Zhordania
+TRK = "countries/Turkestan.txt" # Tashkent: Mustafa Shokay

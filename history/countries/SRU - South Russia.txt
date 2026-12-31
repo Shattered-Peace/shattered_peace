@@ -1,0 +1,28 @@
+# Shattered Peace: the world of 1936 (RANCANGAN.md 37). Written by tools/build_world.py, edit tools/world36.py instead.
+# Step A1: only what a country needs to exist. Land, armies, leaders and spirits follow in steps A2 to A5.
+capital = 218
+
+set_research_slots = 3
+set_stability = 0.5
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	gw_artillery = 1
+}
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 65
+	democratic = 15
+	fascism = 10
+	communism = 10
+}

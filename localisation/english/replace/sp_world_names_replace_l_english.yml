@@ -1,0 +1,14 @@
+﻿l_english:
+ # Vanilla names that do not fit the world of 1936. Written by tools/build_world.py
+ FRA_democratic: "French Republic"
+ FRA_democratic_DEF: "the French Republic"
+ FRA_democratic_ADJ: "French"
+ AUS_neutrality: "Federal State of Austria"
+ AUS_neutrality_DEF: "the Federal State of Austria"
+ AUS_neutrality_ADJ: "Austrian"
+ UKR_democratic: "Ukrainian People's Republic"
+ UKR_democratic_DEF: "the Ukrainian People's Republic"
+ UKR_democratic_ADJ: "Ukrainian"
+ FER_neutrality: "Zemsky Siberia"
+ FER_neutrality_DEF: "Zemsky Siberia"
+ FER_neutrality_ADJ: "Siberian"
