@@ -1,4 +1,4 @@
-# Shattered Peace: a copy of the base game's file with small changes (RANCANGAN.md 37). Written by tools/build_world_map.py
+# Shattered Peace: a copy of the base game's file with small changes (RANCANGAN.md 37). Written by tools/build_world_countries.py
 capital = 126
 set_cosmetic_tag = ENG_england # until the nation is one again
 
@@ -87,20 +87,6 @@ if = {
 			early_transport_plane = 1
 		}
 	}
-}
-
-IF = {
-	limit = {
-		has_dlc = "Gotterdammerung"
-	}
-	give_guarantee = BEL
-}
-
-IF = {
-	limit = {
-		has_dlc = "Graveyard of Empires"
-	}
-	give_guarantee = IRQ
 }
 
 IRQ = {
@@ -267,26 +253,6 @@ if = {
 		target = OMA
 		autonomous_state = autonomy_colony
 		freedom_level = 0.35
-	}
-	set_autonomy = {
-		target = CAN
-		autonomous_state = autonomy_dominion
-		freedom_level = 0.4
-	}
-	set_autonomy = {
-		target = SAF
-		autonomous_state = autonomy_dominion
-		freedom_level = 0.4
-	}
-	set_autonomy = {
-		target = AST
-		autonomous_state = autonomy_dominion
-		freedom_level = 0.2
-	}
-	set_autonomy = {
-		target = NZL
-		autonomous_state = autonomy_dominion
-		freedom_level = 0.2
 	}
 	set_autonomy = {
 		target = BRM
@@ -604,26 +570,9 @@ set_popularities = {
 }
 
 
-create_faction_from_template = faction_template_allies
-IF= {
-	limit = {
-		has_dlc = "No Compromise, No Surrender"
-	}
-	add_faction_goal_slot = {
-		category  = long_term
-		value = 1 
-	}
-}
-add_to_faction = ENG
 #add_to_faction = FRA
-add_to_faction = CAN
-add_to_faction = AST
-add_to_faction = NZL
-add_to_faction = SAF
 
 give_military_access = RAJ
-add_to_faction = RAJ		# Must be after puppet
-add_to_faction = MAL
 
 #give_guarantee = CZE
 

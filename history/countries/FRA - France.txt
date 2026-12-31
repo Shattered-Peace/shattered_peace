@@ -1,5 +1,5 @@
 ﻿
-# Shattered Peace: a copy of the base game's file with small changes (RANCANGAN.md 37). Written by tools/build_world_map.py
+# Shattered Peace: a copy of the base game's file with small changes (RANCANGAN.md 37). Written by tools/build_world_countries.py
 capital = 20 # Lyon
 
 if = {
@@ -229,12 +229,6 @@ if = {
 		armored_car1 = 1
 	}
 }
-if = {
-	limit = {
-		has_dlc = "Gotterdammerung"
-	}
-	give_guarantee = BEL
-}
 1939.1.1 = {
 
 	add_political_power = 899
@@ -445,9 +439,6 @@ add_ideas = {
 	FRA_inefficient_economy_2
 }
 
-give_guarantee = CZE
-give_guarantee = YUG
-give_guarantee = ROM
 
 recruit_character = FRA_philippe_petain
 recruit_character = FRA_maurice_thorez

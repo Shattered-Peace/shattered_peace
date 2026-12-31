@@ -1,5 +1,5 @@
 ﻿
-# Shattered Peace: a copy of the base game's file with small changes (RANCANGAN.md 37). Written by tools/build_world_map.py
+# Shattered Peace: a copy of the base game's file with small changes (RANCANGAN.md 37). Written by tools/build_world_countries.py
 
 ####
 #### NO STEP BACK
@@ -1331,8 +1331,6 @@ set_popularities = {
 
 create_faction_from_template = faction_template_comintern
 add_to_faction = SOV
-add_to_faction = MON
-add_to_faction = TAN
 
 if = {
 	limit = {

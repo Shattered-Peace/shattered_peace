@@ -1,0 +1,6 @@
+# Shattered Peace: the world of 1936 (RANCANGAN.md 37.6). Written by tools/build_world_countries.py, edit tools/world36.py instead.
+opinion_modifiers = {
+	sp_claims_the_nation = {
+		value = -50
+	}
+}

@@ -1,5 +1,5 @@
 ﻿
-# Shattered Peace: a copy of the base game's file with small changes (RANCANGAN.md 37). Written by tools/build_world_map.py
+# Shattered Peace: a copy of the base game's file with small changes (RANCANGAN.md 37). Written by tools/build_world_countries.py
 capital = 107
 set_cosmetic_tag = SP_serbia # until the nation is one again
 

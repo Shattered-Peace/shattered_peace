@@ -1,0 +1,9 @@
+# Shattered Peace: the world of 1936 (RANCANGAN.md 37.6). Written by tools/build_world_countries.py, edit tools/world36.py instead.
+on_actions = {
+	on_startup = {
+		effect = {
+			sp_world_armistices = yes
+			sp_world_grudges = yes
+		}
+	}
+}

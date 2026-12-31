@@ -14,6 +14,15 @@ Germany was the first country to break. On this branch every great power of Euro
 - **England, Soviet Russia and the Kingdom of Serbia** now carry their smaller names on the map.
 - **The Anschluss** is no longer written into Austria's lands that moved.
 
+### Step 3, part one: how the pieces stand to each other
+
+- **There are no Allies.** England and the French Republic no longer protect Belgium, Czechoslovakia, Yugoslavia, Romania or Iraq.
+- **Canada, Australia, New Zealand and South Africa** are independent from the first day. India, Burma, Malaya and the mandates are still subjects.
+- **Italy never attacked Ethiopia.** It broke apart ten years before that war began.
+- **Moscow has lost Mongolia and Tannu Tuva** as allies: Siberia lies between them.
+- **Five armistices** hold the pieces apart, and each has a last day: the Loire (1 May 1936), the Sava (20 June 1936), Rome (1 November 1936), Vienna (12 February 1937) and Riga (18 March 1937).
+- **Britain parted without a war,** so England, Scotland, Wales and Northern Ireland begin with non-aggression pacts.
+
 ### Step 1: eight new countries
 
 - **New country codes:** the Popular Front in Paris (`FPO`), the League of the West in Nantes (`LGO`), the Italian Social State in Milan (`SOI`), Sardinia (`SRD`), Red Vienna (`VIE`), South Russia (`SRU`), the Caucasian Federation (`CAU`) and Turkestan (`TRK`). The other pieces, such as Scotland, Wales, Rome, Croatia and Ukraine, use codes the game already has.

@@ -1,0 +1,65 @@
+# Shattered Peace: the world of 1936 (RANCANGAN.md 37.6). Written by tools/build_world_countries.py, edit tools/world36.py instead.
+# Country pairs only; run once on the first day.
+sp_world_armistices = {
+	# The Armistice of the Loire, until 1 May 1936
+	FRA = { set_truce = { target = FPO days = 121 } }
+	FRA = { set_truce = { target = LGO days = 121 } }
+	FPO = { set_truce = { target = LGO days = 121 } }
+	# The Truce of the Sava, until 20 June 1936
+	YUG = { set_truce = { target = CRO days = 171 } }
+	YUG = { set_truce = { target = SLV days = 171 } }
+	CRO = { set_truce = { target = SLV days = 171 } }
+	# The Truce of Rome, until 1 November 1936
+	ITA = { set_truce = { target = SOI days = 305 } }
+	ITA = { set_truce = { target = PAP days = 305 } }
+	ITA = { set_truce = { target = SRD days = 305 } }
+	SOI = { set_truce = { target = PAP days = 305 } }
+	SOI = { set_truce = { target = SRD days = 305 } }
+	PAP = { set_truce = { target = SRD days = 305 } }
+	# The Ceasefire of Vienna, until 12 February 1937
+	AUS = { set_truce = { target = VIE days = 408 } }
+	# The Peace of Riga, until 18 March 1937
+	SOV = { set_truce = { target = UKR days = 442 } }
+	SOV = { set_truce = { target = SRU days = 442 } }
+	SOV = { set_truce = { target = CAU days = 442 } }
+	SOV = { set_truce = { target = TRK days = 442 } }
+	SOV = { set_truce = { target = FER days = 442 } }
+	# Britain parted without a war
+	ENG = { diplomatic_relation = { country = SCO relation = non_aggression_pact active = yes } }
+	ENG = { diplomatic_relation = { country = WLS relation = non_aggression_pact active = yes } }
+	ENG = { diplomatic_relation = { country = NIR relation = non_aggression_pact active = yes } }
+	SCO = { diplomatic_relation = { country = WLS relation = non_aggression_pact active = yes } }
+	SCO = { diplomatic_relation = { country = NIR relation = non_aggression_pact active = yes } }
+}
+
+# Each of them says it is the nation.
+sp_world_grudges = {
+	FRA = { add_opinion_modifier = { target = FPO modifier = sp_claims_the_nation } }
+	FPO = { add_opinion_modifier = { target = FRA modifier = sp_claims_the_nation } }
+	FRA = { add_opinion_modifier = { target = LGO modifier = sp_claims_the_nation } }
+	LGO = { add_opinion_modifier = { target = FRA modifier = sp_claims_the_nation } }
+	FPO = { add_opinion_modifier = { target = LGO modifier = sp_claims_the_nation } }
+	LGO = { add_opinion_modifier = { target = FPO modifier = sp_claims_the_nation } }
+	ITA = { add_opinion_modifier = { target = SOI modifier = sp_claims_the_nation } }
+	SOI = { add_opinion_modifier = { target = ITA modifier = sp_claims_the_nation } }
+	ITA = { add_opinion_modifier = { target = SRD modifier = sp_claims_the_nation } }
+	SRD = { add_opinion_modifier = { target = ITA modifier = sp_claims_the_nation } }
+	SOI = { add_opinion_modifier = { target = SRD modifier = sp_claims_the_nation } }
+	SRD = { add_opinion_modifier = { target = SOI modifier = sp_claims_the_nation } }
+	AUS = { add_opinion_modifier = { target = VIE modifier = sp_claims_the_nation } }
+	VIE = { add_opinion_modifier = { target = AUS modifier = sp_claims_the_nation } }
+	YUG = { add_opinion_modifier = { target = CRO modifier = sp_claims_the_nation } }
+	CRO = { add_opinion_modifier = { target = YUG modifier = sp_claims_the_nation } }
+	SOV = { add_opinion_modifier = { target = UKR modifier = sp_claims_the_nation } }
+	UKR = { add_opinion_modifier = { target = SOV modifier = sp_claims_the_nation } }
+	SOV = { add_opinion_modifier = { target = SRU modifier = sp_claims_the_nation } }
+	SRU = { add_opinion_modifier = { target = SOV modifier = sp_claims_the_nation } }
+	SOV = { add_opinion_modifier = { target = FER modifier = sp_claims_the_nation } }
+	FER = { add_opinion_modifier = { target = SOV modifier = sp_claims_the_nation } }
+	SOV = { add_opinion_modifier = { target = CAU modifier = sp_claims_the_nation } }
+	CAU = { add_opinion_modifier = { target = SOV modifier = sp_claims_the_nation } }
+	SOV = { add_opinion_modifier = { target = TRK modifier = sp_claims_the_nation } }
+	TRK = { add_opinion_modifier = { target = SOV modifier = sp_claims_the_nation } }
+	SRU = { add_opinion_modifier = { target = UKR modifier = sp_claims_the_nation } }
+	UKR = { add_opinion_modifier = { target = SRU modifier = sp_claims_the_nation } }
+}
