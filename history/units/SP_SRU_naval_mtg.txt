@@ -1,0 +1,16 @@
+# Shattered Peace: written by tools/build_world_armies.py (RANCANGAN.md 39)
+units = {
+	fleet = {
+		name = "Chernomorskiy Flot"
+		naval_base = 3686
+		task_force = {
+			name = "Chernomorskiy Flot"
+			location = 3686
+			ship = { name = "General Alekseyev" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = SOV version_name = "Marat Class" } } }
+			ship = { name = "Krasni Kavkaz" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = SOV version_name = "Chervona Ukraina Class" } } }
+			ship = { name = "Bug" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "Bug Class" } } }
+			ship = { name = "Shch-121" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Series V Shchuka" } } }
+			ship = { name = "Shch-122" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "Series V Shchuka" } } }
+		}
+	}
+}

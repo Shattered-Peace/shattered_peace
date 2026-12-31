@@ -16,9 +16,9 @@ state = {
 			773 3
 		}
 		buildings = {
-			infrastructure = 4 #was: 8
-			arms_factory = 7
 			industrial_complex = 3
+			arms_factory = 6
+			infrastructure = 4 #was: 8
 			air_base = 10
 
 		}

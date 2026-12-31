@@ -12,6 +12,7 @@ state=
 		owner = SLV
 		add_core_of = SLV
 		buildings = {
+			industrial_complex = 1
 			infrastructure = 3
 		}
 		victory_points = {

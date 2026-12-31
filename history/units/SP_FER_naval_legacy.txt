@@ -1,0 +1,17 @@
+# Shattered Peace: written by tools/build_world_armies.py (RANCANGAN.md 39)
+units = {
+	fleet = {
+		name = "Sibirskaya Flotiliya"
+		naval_base = 957
+		task_force = {
+			name = "Sibirskaya Flotiliya"
+			location = 957
+			ship = { name = "Uritskiy" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = SOV } } }
+			ship = { name = "Stalin" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = SOV } } }
+			ship = { name = "Shch-101" definition = submarine equipment = { submarine_1 = { amount = 1 owner = SOV } } }
+			ship = { name = "Shch-102" definition = submarine equipment = { submarine_1 = { amount = 1 owner = SOV } } }
+			ship = { name = "Shch-103" definition = submarine equipment = { submarine_1 = { amount = 1 owner = SOV } } }
+			ship = { name = "Shch-104" definition = submarine equipment = { submarine_1 = { amount = 1 owner = SOV } } }
+		}
+	}
+}

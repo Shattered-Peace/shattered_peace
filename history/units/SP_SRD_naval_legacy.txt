@@ -1,0 +1,14 @@
+# Shattered Peace: written by tools/build_world_armies.py (RANCANGAN.md 39)
+units = {
+	fleet = {
+		name = "Flottiglia Sarda"
+		naval_base = 6891
+		task_force = {
+			name = "Flottiglia Sarda"
+			location = 6891
+			ship = { name = "RCT Generale Achille Papa" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "RCT Generale Carlo Montanari" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+			ship = { name = "RCT Generale Antonino Cascino" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+		}
+	}
+}

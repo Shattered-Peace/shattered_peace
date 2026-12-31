@@ -31,6 +31,16 @@ Germany was the first country to break. On this branch every great power of Euro
 - **London keeps the keys to the sea:** Suez, Singapore, Hong Kong, Aden, Malta and Gibraltar. Penang goes to Malaya.
 - **Flags and names** for five federations that never existed; both are invented. Ceylon and the Beylik of Tunis get the names of their time.
 
+### Step 4: armies, fleets, air forces and factories
+
+- **A soldier belongs to whoever holds the ground he stands on.** The armies of France, Britain, Italy, Austria, Yugoslavia and Russia are split by that rule: the French Republic has 38 divisions, the Popular Front 22, the League of the West 18.
+- **Militias** fill the gaps: the *Schutzbund* in Vienna, the Croatian Peasant Defence, workers' militias in Paris, the Sassari Brigade in Sardinia and others.
+- **The fleet of Invergordon.** The crews of *Valiant* and *Rodney* refused to sail from Scotland in 1931. Here the two battleships never came home, and Scotland has them.
+- **The rusting fleet.** England still has the largest navy in the world, but its five *Revenge*-class battleships lie in dock without crews. A focus will bring them back.
+- **The *General Alekseyev*,** battleship of the White fleet, still flies its flag in Sevastopol. The *Parizhskaya Kommuna* never left the Baltic.
+- **Factories** move a little, to places where the industry was real, so that every country can arm itself. The Kingdom of Italy gets the arms works of Terni, Pozzuoli and Taranto; Slovenia the steel of Jesenice.
+- **New countries know what the old one knew:** technology and designs of 1936.
+
 ### Step 1: eight new countries
 
 - **New country codes:** the Popular Front in Paris (`FPO`), the League of the West in Nantes (`LGO`), the Italian Social State in Milan (`SOI`), Sardinia (`SRD`), Red Vienna (`VIE`), South Russia (`SRU`), the Caucasian Federation (`CAU`) and Turkestan (`TRK`). The other pieces, such as Scotland, Wales, Rome, Croatia and Ukraine, use codes the game already has.

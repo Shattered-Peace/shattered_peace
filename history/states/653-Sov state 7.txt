@@ -1,0 +1,35 @@
+# Shattered Peace: other factories than in the base game (RANCANGAN.md 39.5). Written by tools/build_world_map.py
+
+state={
+	id=653
+	name="STATE_653" # Sverdlovsk
+	manpower = 2161650
+	
+	state_category = city
+
+	history={
+		owner = SOV
+		victory_points = {
+			1821 5
+		}
+		buildings = {
+			industrial_complex = 1
+			arms_factory = 1
+			infrastructure = 3 #was: 6
+			air_base = 1
+
+		}
+		add_core_of = SOV
+		1939.1.1 = {
+			buildings = {
+				arms_factory = 3
+			}
+		}
+	}
+
+	provinces={
+		307 1543 1704 1750 1771 1808 1821 1841 4813 7228 7778 9553 10133 10189 10648 10716 10720 12102 12567 12696 
+	}
+
+	local_supplies=0.0 
+}

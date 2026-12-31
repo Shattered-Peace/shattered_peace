@@ -1,0 +1,19 @@
+# Shattered Peace: written by tools/build_world_armies.py (RANCANGAN.md 39)
+
+units= {
+
+	##### NAVAL UNITS #####
+	###### Kraljevska Jugoslovenska Ratna Mornarica (KJRM) ######
+		fleet = {
+		name = "Kraljevska Mornarica"
+		naval_base = 9821
+		task_force = {
+			name = "Kraljevska Mornarica"
+			location = 9821
+			ship = { name = "KB Hrabri" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = YUG version_name = "Hrabri Class" } } }
+			ship = { name = "KB Nebojsa" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = YUG version_name = "Hrabri Class" } } }
+		}
+	}
+
+} 
+

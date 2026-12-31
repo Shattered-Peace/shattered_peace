@@ -1,0 +1,15 @@
+# Shattered Peace: written by tools/build_world_armies.py (RANCANGAN.md 39)
+units = {
+	fleet = {
+		name = "Hrvatska mornarica"
+		naval_base = 3924
+		task_force = {
+			name = "Hrvatska mornarica"
+			location = 3924
+			ship = { name = "KB Dalmacija" definition = light_cruiser equipment = { ship_hull_cruiser_coastal_defense_ship = { amount = 1 owner = YUG version_name = "Dalmacija Class" } } }
+			ship = { name = "KB Dubrovnik" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = YUG version_name = "Dubrovnik Class" } } }
+			ship = { name = "KB Smeli" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = YUG version_name = "Hrabri Class" } } }
+			ship = { name = "KB Osvetnik" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = YUG version_name = "Hrabri Class" } } }
+		}
+	}
+}

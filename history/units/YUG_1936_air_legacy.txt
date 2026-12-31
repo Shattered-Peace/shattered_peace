@@ -1,0 +1,11 @@
+# Shattered Peace: written by tools/build_world_armies.py (RANCANGAN.md 39)
+
+###### Vazduhoplovstvo Vojske Kraljevine Jugoslavije (VVKJ) ######
+air_wings = {
+	107 = {
+		fighter_equipment_0 = { owner = "YUG" amount = 48 }
+	}
+	104 = {
+		fighter_equipment_0 = { owner = "YUG" amount = 48 }
+	}
+}

@@ -1,0 +1,4 @@
+# Shattered Peace: written by tools/build_world_armies.py (RANCANGAN.md 39)
+# The base game names this file but does not have it; Ukraine's army is in SP_UKR_land.
+units = {
+}

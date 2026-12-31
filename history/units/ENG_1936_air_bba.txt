@@ -1,0 +1,79 @@
+# Shattered Peace: written by tools/build_world_armies.py (RANCANGAN.md 39)
+
+
+
+air_wings = {
+	129 = {
+		small_plane_airframe_0 = { owner = "ENG" amount = 72 version_name = "Hawker Fury" }
+		small_plane_airframe_0 = { owner = "ENG" amount = 72 version_name = "Hawker Fury" }
+		small_plane_airframe_0 = { owner = "ENG" amount = 72 version_name = "Hawker Fury" }
+	}
+	130 = {
+		small_plane_airframe_0 = { owner = "ENG" amount = 77 version_name = "Hawker Fury" }
+		small_plane_airframe_0 = { owner = "ENG" amount = 77 version_name = "Hawker Fury" }
+		medium_plane_airframe_0 = { owner = "ENG" amount = 80 version_name = "Handley Page Heyford" }
+	}
+	127 = {
+		small_plane_airframe_0 = { owner = "ENG" amount = 96 version_name = "Hawker Fury" }
+	}
+	131 = {
+		small_plane_airframe_0 = { owner = "ENG" amount = 72 version_name = "Hawker Fury" }
+	}
+	125 = {
+		small_plane_cas_airframe_0 = { owner = "ENG" amount = 64 version_name = "Fairey Gordon" }
+		medium_plane_airframe_0 = { owner = "ENG" amount = 48 version_name = "Handley Page Heyford" }
+	}
+	126 = {
+		medium_plane_airframe_0 = { owner = "ENG" amount = 64 version_name = "Handley Page Heyford" }
+	}
+	128 = {
+		small_plane_cas_airframe_0 = { owner = "ENG" amount = 64 version_name = "Fairey Gordon" }
+	}
+	447 = {
+		small_plane_airframe_0 = { owner = "ENG" amount = 72 version_name = "Hawker Fury" }
+		medium_plane_airframe_0 = { owner = "ENG" amount = 48 version_name = "Handley Page Heyford" }
+		small_plane_cas_airframe_0 = { owner = "ENG" amount = 64 version_name = "Fairey Gordon" }
+	}
+	454 = {
+		small_plane_cas_airframe_0 = { owner = "ENG" amount = 32 version_name = "Fairey Gordon" }
+	}
+	659 = {
+		small_plane_airframe_0 = { owner = "ENG" amount = 24 version_name = "Hawker Fury" }
+	}
+	336 = {
+		small_plane_naval_bomber_airframe_0 = { owner = "ENG" amount = 24 version_name = "Vickers Vildebeest" }
+		small_plane_cas_airframe_0 = { owner = "ENG" amount = 64 version_name = "Fairey Gordon" }
+	}
+}
+
+
+	#########################
+	## STARTING PRODUCTION ##
+	#########################
+instant_effect = {
+
+	add_equipment_production = {
+		equipment = {
+			type = small_plane_airframe_0
+			creator = "ENG" 
+			version_name = "Gloster Gladiator"
+		}
+		requested_factories = 1
+		progress = 0.15
+		efficiency = 50
+		industrial_manufacturer = mio:ENG_supermarine_organization
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = medium_plane_airframe_1
+			creator = "ENG" 
+			version_name = "Bristol Blenheim"
+		}
+		requested_factories = 1
+		progress = 0.1
+		efficiency = 50
+		industrial_manufacturer = mio:ENG_de_havilland_organization
+	}
+}
+	#####################

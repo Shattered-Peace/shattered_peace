@@ -1,0 +1,409 @@
+# Shattered Peace: who the soldiers of 1936 obey (RANCANGAN.md 39). Written by tools/build_world_armies.py
+# Run once on the first day, when every design of the old countries exists.
+sp_world_armies = {
+	ALG = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_ALG_land_nsb"
+			else = {
+				load_oob = "SP_ALG_land"
+			}
+		}
+	}
+	BAS = {
+		load_oob = "SP_BAS_militia"
+	}
+	CAM = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_CAM_land_nsb"
+			else = {
+				load_oob = "SP_CAM_land"
+			}
+		}
+	}
+	CAU = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_CAU_land_nsb"
+			else = {
+				load_oob = "SP_CAU_land"
+			}
+		}
+	}
+	CRO = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_CRO_land_nsb"
+			else = {
+				load_oob = "SP_CRO_land"
+			}
+		}
+		load_oob = "SP_CRO_militia"
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			load_oob = "SP_CRO_naval_mtg"
+			else = {
+				load_oob = "SP_CRO_naval_legacy"
+			}
+		}
+	}
+	EGY = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_EGY_land_nsb"
+			else = {
+				load_oob = "SP_EGY_land"
+			}
+		}
+	}
+	FER = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_FER_land_nsb"
+			else = {
+				load_oob = "SP_FER_land"
+			}
+		}
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			load_oob = "SP_FER_naval_mtg"
+			else = {
+				load_oob = "SP_FER_naval_legacy"
+			}
+		}
+		if = {
+			limit = { has_dlc = "By Blood Alone" }
+			load_oob = "SP_FER_air_bba"
+			else = {
+				load_oob = "SP_FER_air_legacy"
+			}
+		}
+	}
+	FPO = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_FPO_land_nsb"
+			else = {
+				load_oob = "SP_FPO_land"
+			}
+		}
+		load_oob = "SP_FPO_militia"
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			load_oob = "SP_FPO_naval_mtg"
+			else = {
+				load_oob = "SP_FPO_naval_legacy"
+			}
+		}
+		if = {
+			limit = { has_dlc = "By Blood Alone" }
+			load_oob = "SP_FPO_air_bba"
+			else = {
+				load_oob = "SP_FPO_air_legacy"
+			}
+		}
+	}
+	KEN = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_KEN_land_nsb"
+			else = {
+				load_oob = "SP_KEN_land"
+			}
+		}
+	}
+	LAO = {
+		load_oob = "SP_LAO_militia"
+	}
+	LGO = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_LGO_land_nsb"
+			else = {
+				load_oob = "SP_LGO_land"
+			}
+		}
+		load_oob = "SP_LGO_militia"
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			load_oob = "SP_LGO_naval_mtg"
+			else = {
+				load_oob = "SP_LGO_naval_legacy"
+			}
+		}
+		if = {
+			limit = { has_dlc = "By Blood Alone" }
+			load_oob = "SP_LGO_air_bba"
+			else = {
+				load_oob = "SP_LGO_air_legacy"
+			}
+		}
+	}
+	MAD = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_MAD_land_nsb"
+			else = {
+				load_oob = "SP_MAD_land"
+			}
+		}
+	}
+	MAL = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_MAL_land_nsb"
+			else = {
+				load_oob = "SP_MAL_land"
+			}
+		}
+	}
+	MOR = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_MOR_land_nsb"
+			else = {
+				load_oob = "SP_MOR_land"
+			}
+		}
+	}
+	NGA = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_NGA_land_nsb"
+			else = {
+				load_oob = "SP_NGA_land"
+			}
+		}
+	}
+	NIR = {
+		load_oob = "SP_NIR_militia"
+	}
+	PAL = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_PAL_land_nsb"
+			else = {
+				load_oob = "SP_PAL_land"
+			}
+		}
+	}
+	PAP = {
+		load_oob = "SP_PAP_militia"
+	}
+	RCG = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_RCG_land_nsb"
+			else = {
+				load_oob = "SP_RCG_land"
+			}
+		}
+	}
+	SCO = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_SCO_land_nsb"
+			else = {
+				load_oob = "SP_SCO_land"
+			}
+		}
+		load_oob = "SP_SCO_militia"
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			load_oob = "SP_SCO_naval_mtg"
+			else = {
+				load_oob = "SP_SCO_naval_legacy"
+			}
+		}
+		if = {
+			limit = { has_dlc = "By Blood Alone" }
+			load_oob = "SP_SCO_air_bba"
+			else = {
+				load_oob = "SP_SCO_air_legacy"
+			}
+		}
+	}
+	SEN = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_SEN_land_nsb"
+			else = {
+				load_oob = "SP_SEN_land"
+			}
+		}
+	}
+	SLV = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_SLV_land_nsb"
+			else = {
+				load_oob = "SP_SLV_land"
+			}
+		}
+	}
+	SOI = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_SOI_land_nsb"
+			else = {
+				load_oob = "SP_SOI_land"
+			}
+		}
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			load_oob = "SP_SOI_naval_mtg"
+			else = {
+				load_oob = "SP_SOI_naval_legacy"
+			}
+		}
+		if = {
+			limit = { has_dlc = "By Blood Alone" }
+			load_oob = "SP_SOI_air_bba"
+			else = {
+				load_oob = "SP_SOI_air_legacy"
+			}
+		}
+	}
+	SRD = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_SRD_land_nsb"
+			else = {
+				load_oob = "SP_SRD_land"
+			}
+		}
+		load_oob = "SP_SRD_militia"
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			load_oob = "SP_SRD_naval_mtg"
+			else = {
+				load_oob = "SP_SRD_naval_legacy"
+			}
+		}
+		if = {
+			limit = { has_dlc = "By Blood Alone" }
+			load_oob = "SP_SRD_air_bba"
+			else = {
+				load_oob = "SP_SRD_air_legacy"
+			}
+		}
+	}
+	SRL = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_SRL_land_nsb"
+			else = {
+				load_oob = "SP_SRL_land"
+			}
+		}
+	}
+	SRU = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_SRU_land_nsb"
+			else = {
+				load_oob = "SP_SRU_land"
+			}
+		}
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			load_oob = "SP_SRU_naval_mtg"
+			else = {
+				load_oob = "SP_SRU_naval_legacy"
+			}
+		}
+		if = {
+			limit = { has_dlc = "By Blood Alone" }
+			load_oob = "SP_SRU_air_bba"
+			else = {
+				load_oob = "SP_SRU_air_legacy"
+			}
+		}
+	}
+	SUD = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_SUD_land_nsb"
+			else = {
+				load_oob = "SP_SUD_land"
+			}
+		}
+	}
+	TRK = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_TRK_land_nsb"
+			else = {
+				load_oob = "SP_TRK_land"
+			}
+		}
+	}
+	TUN = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_TUN_land_nsb"
+			else = {
+				load_oob = "SP_TUN_land"
+			}
+		}
+	}
+	UKR = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_UKR_land_nsb"
+			else = {
+				load_oob = "SP_UKR_land"
+			}
+		}
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			load_oob = "SP_UKR_naval_mtg"
+			else = {
+				load_oob = "SP_UKR_naval_legacy"
+			}
+		}
+		if = {
+			limit = { has_dlc = "By Blood Alone" }
+			load_oob = "SP_UKR_air_bba"
+			else = {
+				load_oob = "SP_UKR_air_legacy"
+			}
+		}
+	}
+	VIE = {
+		if = {
+			limit = { has_dlc = "Gotterdammerung" }
+			load_oob = "SP_VIE_land_ww"
+			else = {
+				load_oob = "SP_VIE_land"
+			}
+		}
+		load_oob = "SP_VIE_militia"
+		if = {
+			limit = { has_dlc = "By Blood Alone" }
+			load_oob = "SP_VIE_air_bba"
+			else = {
+				load_oob = "SP_VIE_air_legacy"
+			}
+		}
+	}
+	VIN = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_VIN_land_nsb"
+			else = {
+				load_oob = "SP_VIN_land"
+			}
+		}
+	}
+	WLS = {
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			load_oob = "SP_WLS_land_nsb"
+			else = {
+				load_oob = "SP_WLS_land"
+			}
+		}
+	}
+}

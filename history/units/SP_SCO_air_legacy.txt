@@ -1,0 +1,6 @@
+# Shattered Peace: written by tools/build_world_armies.py (RANCANGAN.md 39)
+air_wings = {
+	121 = {
+		nav_bomber_equipment_1 = { owner = "ENG" amount = 24 }
+	}
+}

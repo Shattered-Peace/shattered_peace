@@ -1,0 +1,8 @@
+# Shattered Peace: written by tools/build_world_armies.py (RANCANGAN.md 39)
+air_wings = {
+	408 = {
+		small_plane_airframe_0 = { owner = "SOV" amount = 94 version_name = "I-15" }
+		small_plane_airframe_0 = { owner = "SOV" amount = 94 version_name = "I-15" }
+		large_plane_airframe_0 = { owner = "SOV" amount = 24 version_name = "TB-3" }
+	}
+}
