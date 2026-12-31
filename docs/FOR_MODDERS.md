@@ -14,6 +14,7 @@ What is where in this mod, and how to take parts of it out. Players do not need 
 | `events/` | `sp_ger_*` for all of Germany, `sp_<tag>_*` for single states, `sp_jb_*` for United Germany, `sp_fp_*` for foreign pressure |
 | `history/` | The map, governments and armies of 1 January 1936 |
 | `localisation/english/` | All texts |
+| `music/`, `interface/sp_radio.*` | The songs, and the mod's own station in the music player |
 | `gfx/`, `interface/` | Portraits, flags, icons and event pictures; `gfx/interface/` also holds the restyled panels |
 | `docs/` | Pictures for the page of the repository |
 
@@ -39,7 +40,7 @@ All of them share 111 more focuses. United Germany keeps the tag of the state th
 
 ## The original look of the interface
 
-Delete every file in `gfx/interface/` except the folders `bop`, `sp_lore`, `goals/SP_*` and `ideas/SP`. The mod plays the same.
+Delete every file in `gfx/interface/` except the folders `bop`, `sp_lore`, `sp_radio`, `goals/SP_*` and `ideas/SP`. The mod plays the same.
 
 ## Three things we learned the hard way
 

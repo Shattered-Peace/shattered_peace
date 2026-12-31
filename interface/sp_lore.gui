@@ -2,7 +2,7 @@
 guiTypes = {
 	containerWindowType = {
 		name = "sp_lore_button_window"
-		position = { x = -372 y = 40 }
+		position = { x = -80 y = 93 }
 		size = { width = 40 height = 40 }
 		orientation = upper_right
 		buttonType = {

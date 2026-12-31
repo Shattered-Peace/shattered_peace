@@ -4,6 +4,12 @@ All notable changes to Shattered Peace. The newest come first.
 
 ## Unreleased (0.1.0)
 
+### 31 December 2026: music
+
+- **Eight recordings,** all in the public domain or under CC0: Beethoven's Yorckscher Marsch for Prussia, a torch dance by Meyerbeer for the kingdoms, *Die Internationale* on a record of 2 May 1919 for the council republics, *Unsere Marine* for Schleswig-Holstein, Brahms for the democracies and for peace, Beethoven's Egmont for war.
+- **They are part of the default soundtrack,** and the music player has a station "Shattered Peace" for those who want only these.
+- The emblem that opens the introduction moved below the globe. It used to cover the buttons of the music player.
+
 ### 30 December 2026: all texts read again
 
 Every English text of the mod, 4,452 entries, was read line by line, and 214 were corrected.

@@ -103,6 +103,7 @@ The other states play the same game. If a road loses its leader, another state c
 
 - **Real people.** Leaders, advisers and commanders lived, and stand in the state they came from. Many portraits were made from historical photos.
 - **A look of its own.** The whole interface in Prussian blue and brass, with a new main menu.
+- **Eight pieces of music.** Marches, Brahms and Beethoven, and a German recording of the Internationale from May 1919. What you hear depends on who you are: a kingdom gets a torch dance, a council republic does not.
 - **A world that fits.** The focus trees of nine other countries, among them France, the United Kingdom and Czechoslovakia, were adapted to a world without a German Reich.
 - **Your rules.** Choose how aggressive the German states are, how fast unification goes, and whether foreign powers interfere.
 
@@ -194,7 +195,7 @@ Yes. The page <a href="docs/FOR_MODDERS.md">For modders</a> says which files to 
 <a name="status"></a>
 <h2><img src="docs/headers/status.png" width="100%" alt="State of the Mod"></h2>
 
-You can play all eleven states and the united Germany from start to finish. Still to come before the first release: more balancing and music.
+You can play all eleven states and the united Germany from start to finish. Still to come before the first release: more balancing.
 
 **Known issues**
 
@@ -209,6 +210,7 @@ What changed and when is in the [changelog](CHANGELOG.md). How the files are org
 <h2><img src="docs/headers/credits.png" width="100%" alt="Credits"></h2>
 
 - Historical photos and paintings: sources, authors and licences are listed in [CREDITS.txt](CREDITS.txt). Pictures made from sources under CC BY-SA are shared under the same licence.
+- Music: the United States Marine Band, Musopen, and a record of 1919, all in the public domain or under CC0. Details are in [CREDITS.txt](CREDITS.txt).
 - The interface textures are restyled from those of the game.
 - The logo is set in Cinzel by Natanael Gama, under the SIL Open Font License.
 

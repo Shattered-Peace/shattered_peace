@@ -1,4 +1,4 @@
-Shattered Peace: picture credits
+Shattered Peace: credits for pictures and music
 
 The leader portraits, adviser icons and event pictures listed here were made from historical photos
 and paintings. Each was cropped, cleaned up, toned and resized for the game. A picture made from a
@@ -240,3 +240,56 @@ LOGO
 
 The logo is set in Cinzel. Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel),
 SIL Open Font License 1.1. The font file itself is not part of the mod.
+
+MUSIC
+
+All recordings come from Wikimedia Commons. Those marked * were only converted to the sound format of the game
+(Ogg Vorbis, 44100 Hz); the others are untouched.
+
+Yorckscher Marsch
+  Composer: Ludwig van Beethoven, Military March No. 1 in F
+  Performance: U.S. Marine Band, conducted by Capt. Michelle A. Rakers, 2007
+  Source: https://commons.wikimedia.org/wiki/File:Yorckscher_Marsch_-_U.S._Marine_Band.ogg
+  Licence: Public domain (work of the United States government)
+
+Fackeltanz No. 1
+  Composer: Giacomo Meyerbeer, scored by Wilhelm Friedrich Wieprecht
+  Performance: U.S. Marine Band, album "Courtly Dances", 1994
+  Source: https://commons.wikimedia.org/wiki/File:Fackeltanz_No._1_in_B_flat_-_U.S._Marine_Band.ogg
+  Licence: Public domain (work of the United States government)
+
+Die Internationale
+  Composer: Pierre De Geyter, German words by Franz Diederich
+  Performance: Paul Groening, Beka record 30232, recorded 2 May 1919
+  Source: https://commons.wikimedia.org/wiki/File:Die_Internationale_(Franz_Diederich_fassung).ogg
+  Licence: Public domain
+
+Unsere Marine *
+  Composer: Richard Thiele
+  Performance: U.S. Marine Band, conducted by Col. John R. Bourgeois, album "Sound Off", 1992
+  Source: https://commons.wikimedia.org/wiki/File:Thiele%27s_%22Unsere_Marine%22_performed_by_%22The_President%27s_Own%22_U.S._Marine_Band.oga
+  Licence: Public domain (work of the United States government)
+
+Academic Festival Overture *
+  Composer: Johannes Brahms, op. 80
+  Performance: Musopen
+  Source: https://commons.wikimedia.org/wiki/File:Johannes_Brahms_-_academic_festival_overture,_op._80.ogg
+  Licence: Public domain
+
+Egmont Overture *
+  Composer: Ludwig van Beethoven, op. 84
+  Performance: Musopen, https://musopen.org/music/13441
+  Source: https://commons.wikimedia.org/wiki/File:Beethoven_EgmontOvertureOp.84_LudwigVanBeethoven-EgmontOvertureOp.84.ogg
+  Licence: CC0
+
+Symphony No. 3, third movement
+  Composer: Johannes Brahms, op. 90
+  Performance: Musopen Symphony Orchestra
+  Source: https://commons.wikimedia.org/wiki/File:Brahms,_Symphony_No._3_in_F_Major,_Op._90_-_III._Poco_allegretto.ogg
+  Licence: CC0
+
+Eroica Funeral March *
+  Composer: Ludwig van Beethoven, Symphony No. 3, op. 55, second movement
+  Performance: Musopen, https://musopen.org/music/piece/1562
+  Source: https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-02-MarciaFunebreAdagioAssai.ogg
+  Licence: CC0

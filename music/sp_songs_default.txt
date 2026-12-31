@@ -1,0 +1,131 @@
+# Shattered Peace: the mod's own radio station. Written by tools/build_music.py, do not edit by hand.
+# Sources and licences of the recordings: CREDITS.txt
+
+# A new station is off until the player ticks it, so the songs are part of the default soundtrack too.
+
+music_station = "base_music"
+
+music = {
+	song = "sp_yorckscher"
+	chance = {
+		factor = 6
+		modifier = {
+			factor = 0
+			NOT = {
+				AND = {
+					OR = { tag = PRE has_government = fascism }
+					sp_is_german_fragment = yes
+				}
+			}
+		}
+	}
+}
+
+music = {
+	song = "sp_fackeltanz"
+	chance = {
+		factor = 6
+		modifier = {
+			factor = 0
+			NOT = {
+				AND = {
+					sp_is_german_fragment = yes
+					sp_crown_monarchy = yes
+				}
+			}
+		}
+	}
+}
+
+music = {
+	song = "sp_internationale"
+	chance = {
+		factor = 6
+		modifier = {
+			factor = 0
+			NOT = {
+				AND = {
+					sp_is_german_fragment = yes
+					has_government = communism
+				}
+			}
+		}
+	}
+}
+
+music = {
+	song = "sp_marine"
+	chance = {
+		factor = 4
+		modifier = {
+			factor = 0
+			NOT = {
+				AND = {
+					sp_is_german_fragment = yes
+					OR = { tag = SHL has_country_flag = sp_united_germany }
+				}
+			}
+		}
+	}
+}
+
+music = {
+	song = "sp_academic"
+	chance = {
+		factor = 6
+		modifier = {
+			factor = 0
+			NOT = {
+				AND = {
+					sp_is_german_fragment = yes
+					has_government = democratic
+				}
+			}
+		}
+	}
+}
+
+music = {
+	song = "sp_egmont"
+	chance = {
+		factor = 4
+		modifier = {
+			factor = 0
+			NOT = {
+				AND = {
+					has_war = yes
+				}
+			}
+		}
+	}
+}
+
+music = {
+	song = "sp_brahms3"
+	chance = {
+		factor = 4
+		modifier = {
+			factor = 0
+			NOT = {
+				AND = {
+					has_war = no
+				}
+			}
+		}
+	}
+}
+
+music = {
+	song = "sp_eroica"
+	chance = {
+		factor = 2
+		modifier = {
+			factor = 0
+			NOT = {
+				AND = {
+					OR = { has_war = no surrender_progress > 0.3 }
+				}
+			}
+		}
+	}
+}

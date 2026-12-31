@@ -1,0 +1,50 @@
+# Shattered Peace: the mod's own radio station. Written by tools/build_music.py, do not edit by hand.
+# Sources and licences of the recordings: CREDITS.txt
+
+music = {
+	name = "sp_yorckscher"
+	file = "sp_yorckscher.ogg"
+	volume = 0.85
+}
+
+music = {
+	name = "sp_fackeltanz"
+	file = "sp_fackeltanz.ogg"
+	volume = 1.00
+}
+
+music = {
+	name = "sp_internationale"
+	file = "sp_internationale.ogg"
+	volume = 0.60
+}
+
+music = {
+	name = "sp_marine"
+	file = "sp_marine.ogg"
+	volume = 1.00
+}
+
+music = {
+	name = "sp_academic"
+	file = "sp_academic.ogg"
+	volume = 0.95
+}
+
+music = {
+	name = "sp_egmont"
+	file = "sp_egmont.ogg"
+	volume = 0.80
+}
+
+music = {
+	name = "sp_brahms3"
+	file = "sp_brahms3.ogg"
+	volume = 1.00
+}
+
+music = {
+	name = "sp_eroica"
+	file = "sp_eroica.ogg"
+	volume = 1.00
+}

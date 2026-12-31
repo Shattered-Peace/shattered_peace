@@ -1,0 +1,10 @@
+# Shattered Peace: the mod's own radio station. Written by tools/build_music.py, do not edit by hand.
+# Sources and licences of the recordings: CREDITS.txt
+
+spriteTypes = {
+	spriteType = {
+		name = "GFX_sp_radio_album_art"
+		texturefile = "gfx/interface/sp_radio/album_art.dds"
+		noOfFrames = 2
+	}
+}
