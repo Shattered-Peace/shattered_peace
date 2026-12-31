@@ -4,6 +4,14 @@ All notable changes to Shattered Peace. The newest come first.
 
 ## Unreleased (0.1.0)
 
+### 31 December 2026: unity in the middle of a war
+
+In November 1870 the southern states joined the new Germany while their soldiers stood before Paris, and the Empire was proclaimed at Versailles before the war was over. Here every great war froze the German Question.
+
+- **New decision "The November Treaties".** Whoever leads a road to unity can offer a treaty to a German state that has fought the same enemy for four months. A comrade in arms rarely says no.
+- **States can choose a leader during a war,** if they fight the same enemy as that leader and have not capitulated.
+- **An AI that leads a road turns towards Unity.** A Kaiser who leaned to Particularism could not proclaim his Empire, and the AI needed years to mend that.
+
 ### 31 December 2026: a fourth long AI game, this time without history
 
 Played by the AI alone from January 1936 to January 1945 with *Historical AI Focuses* off. Rupprecht of Bavaria was elected Kaiser and held 17 of the 24 lands, but Poland attacked in August 1939, eight German states went to war together, and the world war rolled over all of them. The Allies restored them in 1944. Germany was not united.

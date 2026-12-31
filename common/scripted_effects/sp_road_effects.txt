@@ -17,6 +17,21 @@ sp_check_road_leaders = {
 			sp_check_zollverein_leader = yes
 			sp_check_council_leader = yes
 			sp_check_kaiser = yes
+			# 33.3: an AI that leads a road turns away from Particularism. The Kaiser of the fourth long AI game leaned
+			# to it for four years, which forbids the proclamation, and his Bavarian pride halved every speech for Unity.
+			every_country = {
+				limit = {
+					is_ai = yes
+					sp_is_german_fragment = yes
+					sp_leads_a_road = yes
+					sp_leans_particularism = yes
+				}
+				sp_lean_unity = yes
+				if = {						# as far as everybody else, whatever Bavaria's pride says
+					limit = { has_idea = sp_bavarian_pride }
+					sp_lean_unity = yes
+				}
+			}
 		}
 	}
 }
