@@ -135,6 +135,8 @@ sp_german_question = {
 				is_subject = no
 				has_civil_war = no		# both sides of the Rhineland's civil war once became members
 				NOT = { has_country_flag = sp_zollverein_member }
+				NOT = { has_country_flag = sp_kaiser_state }		# 32.6: Hesse invited the Kaiser himself, and he came
+				NOT = { has_country_flag = sp_council_founder }
 			}
 		}
 		visible = {

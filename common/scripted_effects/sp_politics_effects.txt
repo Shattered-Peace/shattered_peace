@@ -46,6 +46,22 @@ sp_take_power_communism = {
 	}
 }
 
+# THIS: the government has changed (on_government_change). A constitutional monarchy has a democratic government; under any
+# other one it is over (32.8). The flag was never taken back: in the fifth long AI game a communist Bavaria was still the
+# "Kingdom of Bavaria", took the democratic road to its end and proclaimed the German Federation. The effect puppet = X
+# changes the government for a moment, and sp_remember_government marks that.
+sp_end_constitutional_monarchy = {
+	if = {
+		limit = {
+			has_country_flag = sp_constitutional_monarchy
+			NOT = { has_government = democratic }
+			NOT = { has_country_flag = sp_own_government_democratic }
+		}
+		hidden_effect = { clr_country_flag = sp_constitutional_monarchy }
+		sp_drop_crown_name = yes
+	}
+}
+
 # Before the government changes: which side the loyalists of the old regime will fight for.
 sp_remember_old_regime = {
 	if = {

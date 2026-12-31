@@ -115,6 +115,7 @@ on_actions = {
 					sp_is_german_fragment = yes
 					NOT = { has_country_flag = sp_united_germany }
 				}
+				sp_end_constitutional_monarchy = yes
 				sp_open_road_after_upheaval = yes
 			}
 		}

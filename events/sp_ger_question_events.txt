@@ -75,7 +75,12 @@ country_event = {
 	desc = sp_ger.8.desc
 	picture = GFX_report_event_generic_sign_treaty1
 	is_triggered_only = yes
-	trigger = { NOT = { has_country_flag = sp_zollverein_member } }
+	trigger = {									# checked again when it arrives: a Congress of Princes may have met since (32.6)
+		NOT = { has_country_flag = sp_zollverein_member }
+		NOT = { has_country_flag = sp_kaiser_state }
+		NOT = { has_country_flag = sp_council_founder }
+		is_subject = no
+	}
 
 	option = {
 		name = sp_ger.8.a

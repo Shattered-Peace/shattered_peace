@@ -50,13 +50,21 @@ sp_state_in_reich_union = {
 sp_may_take_zollverein_road = {
 	OR = {
 		has_government = democratic
-		has_country_flag = sp_constitutional_monarchy	# set by the monarchy paths of the state trees
+		AND = {									# set by the monarchy paths of the state trees
+			has_country_flag = sp_constitutional_monarchy
+			NOT = { has_government = communism }		# 32.8: a mark from before the king fell
+			NOT = { has_government = fascism }
+		}
 	}
 }
 sp_may_take_crown_road = {
 	OR = {
 		has_government = neutrality
-		has_country_flag = sp_constitutional_monarchy	# 13.2 M3b and the other states' trees
+		AND = {									# 13.2 M3b and the other states' trees
+			has_country_flag = sp_constitutional_monarchy
+			NOT = { has_government = communism }		# 32.8: a mark from before the king fell
+			NOT = { has_government = fascism }
+		}
 	}
 }
 sp_may_take_revolution_road = {

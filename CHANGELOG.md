@@ -18,6 +18,9 @@ Played by the AI alone from January 1936 to January 1945 with *Historical AI Foc
 - **Whoever wins a civil war keeps the name of the state.** The new side of a civil war begins 10 legitimacy below the old one. It used to begin with 15, so the government of Prussia put down a revolution and fell from 68 to 15.
 - **No king goes over to the rebels.** Rupprecht is a field marshal too, and when the councils rose in Bavaria the game counted him among their officers. Bavaria went on with an unknown on the throne.
 - **One state, one union.** A kingdom under the Kaiser can no longer propose a customs union of its own. Hanover and Saxony stood in both.
+- **The Kaiser is not invited to a customs union,** and an invitation that arrives after a Congress of Princes is void.
+- **No new states on German land.** Poland may not take Pomerania from a divided Germany, so it made a Kashubian Commune of it. The AI does not do that any more.
+- **A constitutional monarchy ends with its government.** The mark was never taken back. A communist Bavaria was still the "Kingdom of Bavaria", and proclaimed the democratic German Federation.
 - **Risings are rarer.** No state rises twice within two years, and none under a foreign occupation. The councils rose three times in Bavaria within four months.
 - **Real people lead the risings.** Ernst Toller in Munich, Józef Wieczorek in Silesia, Fritz Rück in Stuttgart, instead of unknowns.
 
