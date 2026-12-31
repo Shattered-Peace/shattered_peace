@@ -612,3 +612,12 @@ set_popularities = {
 	fascism = 10
 	communism = 10
 }
+
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_SRU_anton_denikin
+recruit_character = SP36_SRU_pyotr_krasnov
+recruit_character = SP36_SRU_andrey_shkuro
+recruit_character = SP36_SRU_boris_shteifon
+recruit_character = SP36_SRU_vasily_flug
+promote_character = SP36_SRU_anton_denikin
+# <<< people of 1936

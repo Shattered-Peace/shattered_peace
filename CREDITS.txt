@@ -298,3 +298,159 @@ Flags of the world of 1936
 --------------------------
 Drawn for this mod by tools/build_world_flags.py: FPO (three of four), LGO (three of four), SRD, VIE (two), SRU (one), TRK, SEN, RCG, NGA, KEN, BAS.
 The other flags of the new countries are Hearts of Iron IV's own, copied under a new name.
+
+Portraits of the world of 1936
+------------------------------
+Made from photos and paintings on Wikimedia Commons by tools/build_portraits.py: cropped, cleaned, toned and resized. A portrait made
+from a source under a Creative Commons ShareAlike licence is shared under the same licence.
+
+Édouard Herriot
+  Source: https://commons.wikimedia.org/wiki/File:%C3%89douard_Herriot_-_Pr%C3%A9sident_du_Conseil_-_1924.jpeg
+  Author: Agence de presse Meurisse
+  Date: 1924
+  Licence: Public domain 
+
+François de La Rocque
+  Source: https://commons.wikimedia.org/wiki/File:La_Rocque_-_photographie_de_Boissonnas.jpg
+  Author: Frédéric Boissonnas / André Taponier
+  Date: circa 1930
+  Licence: Public domain 
+
+The Duke of Montrose
+  Source: https://commons.wikimedia.org/wiki/File:The_6th_Duke_%26_Duchess_of_Montrose_in_the_1940s.jpg
+  Author: KooksfromNyabira
+  Date: 1945-01-01
+  Licence: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+
+Saunders Lewis
+  Source: https://commons.wikimedia.org/wiki/File:Saunders-lewis-y-drych-1916_(cropped_2).jpg
+  Author: Y Drych
+  Date: 1916-02-03
+  Licence: Public domain 
+
+Lord Craigavon
+  Source: https://commons.wikimedia.org/wiki/File:Sir_John_Lavery_%E2%80%93_Viscount_Craigavon_%E2%80%93_Ulster_Museum.jpg
+  Author: John Lavery
+  Date: 1923
+  Licence: Public domain 
+
+Pope Pius XI
+  Source: https://commons.wikimedia.org/wiki/File:Pius_XI,_by_Nicola_Perscheid,_circa_1922_(retouched).jpg
+  Author: Nicola Perscheid
+  Date: circa 1922
+  Licence: Public domain 
+
+Emilio Lussu
+  Source: https://commons.wikimedia.org/wiki/File:Emilio_Lussu.jpg
+  Author: Unknown author
+  Date: before 1958
+  Licence: CC BY 3.0 it https://creativecommons.org/licenses/by/3.0/it/deed.en
+
+Engelbert Dollfuss
+  Source: https://commons.wikimedia.org/wiki/File:Engelbert_Dollfuss.png
+  Author: © Knozer (F. Knozer)
+  Date: 1933-09-25
+  Licence: Public domain 
+
+Karl Seitz
+  Source: https://commons.wikimedia.org/wiki/File:Ferdinand_Schmutzer_-_Karl_Seitz,_1925.jpg
+  Author: Ferdinand Schmutzer
+  Date: 1925
+  Licence: Public domain 
+
+Alexander I
+  Source: https://commons.wikimedia.org/wiki/File:Propri%C3%A9t%C3%A9_d%27_Albert_Kahn_,_Boulogne_,_France_S_.A_.R_Alexandre_,_Prince_R%C3%A9gent_du_Royaume_des_Serbes_,_Croates_et_Slov%C3%A8nes.jpg
+  Author: Auguste Léon
+  Date: 1919-12-14
+  Licence: CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+Anton Korošec
+  Source: https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-2010-0420-501,_Anton_Korosec.jpg
+  Author: o.Ang.
+  Credit: Bundesarchiv, Bild 183-2010-0420-501
+  Date: 1929
+  Licence: CC BY-SA 3.0 de https://creativecommons.org/licenses/by-sa/3.0/de/deed.en
+
+Andriy Livytskyi
+  Source: https://commons.wikimedia.org/wiki/File:Andrij_Liwycki.jpg
+  Author: unknown-anonymous
+  Date: before 1937
+  Licence: Public domain 
+
+Mustafa Shokay
+  Source: https://commons.wikimedia.org/wiki/File:Mustafa_Choqay_(cropped).png
+  Author: Unknown Author
+  Date: 1930-12-01
+  Licence: Public domain 
+
+Mikhail Diterikhs
+  Source: https://commons.wikimedia.org/wiki/File:Ditrichs_1918_640.jpg
+  Author: Unknown author
+  Date: 1918
+  Licence: Public domain 
+
+Fuad I
+  Source: https://commons.wikimedia.org/wiki/File:Fuad_I_of_Egypt.jpg
+  Author: Brain News Service (publisher)
+  Date: between 1890 and 1936
+  Licence: Public domain 
+
+Farouk I
+  Source: https://commons.wikimedia.org/wiki/File:Farouk-King-.jpg
+  Author: unknown
+  Date: 1946
+  Licence: Public domain 
+
+Abd al-Rahman al-Mahdi
+  Source: https://commons.wikimedia.org/wiki/File:Abd_al-Rahman_al-Mahdi_Seated.png
+  Author: Unknown author
+  Date: Unknown date. Pre-1959.
+  Licence: Public domain 
+
+Mohammed V
+  Source: https://commons.wikimedia.org/wiki/File:Mohammed_v_of_morocco_1927.jpg
+  Author: Agence Rol
+  Date: 1927
+  Licence: Public domain 
+
+Messali Hadj
+  Source: https://commons.wikimedia.org/wiki/File:Messali_Hadj_Messali_Clean.jpg
+  Author: Maccc
+  Date: between 1945 and 1954
+  Licence: Public domain 
+
+Ahmad II Bey
+  Source: https://commons.wikimedia.org/wiki/File:Ahmed_Ben_Gallini.JPG
+  Author: Unknown author
+  Date: 2016-05-04 10:34:55
+  Licence: Public domain 
+
+Félix Éboué
+  Source: https://commons.wikimedia.org/wiki/File:F%C3%A9lix_%C3%89bou%C3%A9.jpg
+  Author: AnonymousUnknown author (Keystone-France)
+  Date: before 1944
+  Licence: Public domain 
+
+Herbert Macaulay
+  Source: https://commons.wikimedia.org/wiki/File:Herbert_Macaulay_portrait.jpg
+  Author: unknown
+  Date: circa 1900
+  Licence: Public domain 
+
+Godfrey Huggins
+  Source: https://commons.wikimedia.org/wiki/File:Huggins.jpg
+  Author: Unknown author
+  Date: 1950s
+  Licence: Public domain 
+
+Sisowath Monivong
+  Source: https://commons.wikimedia.org/wiki/File:Sisowath_Monivong_sitting_(crop).jpg
+  Author: CIRAD
+  Date: 1929
+  Licence: Public domain 
+
+D. B. Jayatilaka
+  Source: https://commons.wikimedia.org/wiki/File:Don_Baron_Jayatilaka_(1868-1944).jpg
+  Author: This image is a work of an employee of the Government of Ceylon (Sri Lanka)
+  Date: circa 1930
+  Licence: Public domain 

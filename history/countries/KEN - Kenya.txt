@@ -96,3 +96,7 @@ create_country_leader = {
 	}
 }
 
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_KEN_godfrey_huggins
+promote_character = SP36_KEN_godfrey_huggins
+# <<< people of 1936

@@ -126,8 +126,10 @@ set_popularities = {
 #	}
 #}
 
-recruit_character = CAM_norodom_sihanouk
 recruit_character = CAM_son_ngoc_thanh
 recruit_character = CAM_tou_samouth
 
-
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_CAM_sisowath_monivong
+promote_character = SP36_CAM_sisowath_monivong
+# <<< people of 1936

@@ -697,3 +697,9 @@ set_popularities = {
 	communism = 15
 	fascism = 5
 }
+
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_SRD_emilio_lussu
+recruit_character = SP36_SRD_randolfo_pacciardi
+promote_character = SP36_SRD_emilio_lussu
+# <<< people of 1936

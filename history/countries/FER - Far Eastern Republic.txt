@@ -86,18 +86,22 @@ if = {
 	}
 }
 set_politics = {
-	ruling_party = democratic
+	ruling_party = neutrality
 	last_election = "1936.1.1"
 	election_frequency = 48
-	elections_allowed = yes
+	elections_allowed = no
 }
 
 set_popularities = {
-	democratic = 60
-	fascism = 0
-	communism = 40
+	democratic = 10
+	communism = 10
+	neutrality = 70
+	fascism = 10
 }
 
-
-
-
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_FER_mikhail_diterikhs
+recruit_character = SP36_FER_grigory_semyonov
+recruit_character = SP36_FER_anatoly_pepelyayev
+promote_character = SP36_FER_mikhail_diterikhs
+# <<< people of 1936

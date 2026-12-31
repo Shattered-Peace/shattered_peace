@@ -728,3 +728,11 @@ set_popularities = {
 	fascism = 10
 	neutrality = 5
 }
+
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_FPO_leon_blum
+recruit_character = SP36_FPO_maurice_thorez
+recruit_character = SP36_FPO_antoinemariebenoit_besson
+recruit_character = SP36_FPO_rene_olry
+promote_character = SP36_FPO_leon_blum
+# <<< people of 1936

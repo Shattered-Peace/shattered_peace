@@ -66,3 +66,10 @@ set_popularities = {
 	neutrality = 5
 	fascism = 5
 }
+
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_VIE_karl_seitz
+recruit_character = SP36_VIE_theodor_korner
+recruit_character = SP36_VIE_julius_deutsch
+promote_character = SP36_VIE_karl_seitz
+# <<< people of 1936

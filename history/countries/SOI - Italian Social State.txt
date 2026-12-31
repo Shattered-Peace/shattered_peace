@@ -697,3 +697,12 @@ set_popularities = {
 	neutrality = 15
 	democratic = 5
 }
+
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_SOI_benito_mussolini
+recruit_character = SP36_SOI_italo_balbo
+recruit_character = SP36_SOI_rodolfo_graziani
+recruit_character = SP36_SOI_emilio_de_bono
+recruit_character = SP36_SOI_carlo_bergamini
+promote_character = SP36_SOI_benito_mussolini
+# <<< people of 1936

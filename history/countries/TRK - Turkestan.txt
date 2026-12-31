@@ -24,3 +24,8 @@ set_popularities = {
 	communism = 15
 	fascism = 0
 }
+
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_TRK_mustafa_shokay
+promote_character = SP36_TRK_mustafa_shokay
+# <<< people of 1936

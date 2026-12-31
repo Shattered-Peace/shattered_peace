@@ -1,0 +1,1005 @@
+# Shattered Peace: people of the world of 1936 (RANCANGAN.md 40). Written by tools/build_world_people.py, edit tools/people36.py instead.
+characters = {
+	# ---------- FRA
+	SP36_FRA_edouard_herriot = {
+		name = SP36_FRA_edouard_herriot
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_FRA_edouard_herriot.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- FPO
+	SP36_FPO_leon_blum = {
+		name = SP36_FPO_leon_blum
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_fra_leon_blum"
+				small = "GFX_idea_leon_blum"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	SP36_FPO_maurice_thorez = {
+		name = SP36_FPO_maurice_thorez
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_fra_maurice_thorez"
+				small = "GFX_idea_maurice_thorez"
+			}
+		}
+		country_leader = {
+			ideology = stalinism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	SP36_FPO_antoinemariebenoit_besson = {
+		name = FRA_antoinemariebenoit_besson
+		portraits={
+			army={
+				large=GFX_portrait_FRA_antoinemariebenoit_besson
+				small=GFX_portrait_FRA_antoinemariebenoit_besson_small
+			}
+		}
+		field_marshal = {
+			traits={ old_guard defensive_doctrine }
+			skill=2
+			attack_skill=1
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+		}
+	}
+
+	SP36_FPO_rene_olry = {
+		name = FRA_rene_olry
+		portraits={
+			army={
+				large=GFX_portrait_FRA_rene_olry
+				small=GFX_portrait_FRA_rene_olry_small
+			}
+		}
+		corps_commander = {
+			traits={ old_guard infantry_officer trait_mountaineer }
+			skill=3
+			attack_skill=2
+			defense_skill=4
+			planning_skill=2
+			logistics_skill=2
+		}
+	}
+
+	# ---------- LGO
+	SP36_LGO_francois_de_la_rocque = {
+		name = SP36_LGO_francois_de_la_rocque
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_LGO_francois_de_la_rocque.dds"
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	SP36_LGO_henri_giraud = {
+		name = FRA_henri_giraud
+		portraits={
+			army={
+				small="GFX_idea_henri_giraud"
+			}
+			army={
+				large=GFX_portrait_FRA_henri_giraud
+			}
+		}
+		corps_commander = {
+			traits={ career_officer trait_cautious infantry_officer trickster }
+			skill=3
+			attack_skill=2
+			defense_skill=2
+			planning_skill=4
+			logistics_skill=2
+		}
+	}
+
+	SP36_LGO_jean_de_laborde = {
+		name = FRA_jean_de_laborde
+		portraits={
+			navy={
+				small="GFX_idea_jean_de_laborde"
+			}
+			army={
+				large=GFX_portrait_FRA_jean_de_laborde
+			}
+		}
+		navy_leader = {
+			traits={ aviation_enthusiast naval_lineage }
+			skill=1
+			attack_skill=1
+			defense_skill=1
+			maneuvering_skill=1
+			coordination_skill=1
+		}
+	}
+
+	# ---------- SCO
+	SP36_SCO_duke_of_montrose = {
+		name = SP36_SCO_duke_of_montrose
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_SCO_duke_of_montrose.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	SP36_SCO_neil_ritchie = {
+		name = ENG_neil_ritchie
+		portraits={
+			army={
+				large=GFX_portrait_ENG_neil_ritchie
+				small=GFX_portrait_ENG_neil_ritchie_small
+			}
+		}
+		corps_commander = {
+			traits={ inflexible_strategist armor_officer politically_connected }
+			skill=4
+			attack_skill=3
+			defense_skill=4
+			planning_skill=3
+			logistics_skill=3
+		}
+	}
+
+	SP36_SCO_andrew_cunningham = {
+		name = ENG_andrew_cunningham
+		portraits={
+			navy={
+				small="GFX_idea_andrew_cunningham"
+			}
+			army={
+				large=GFX_portrait_ENG_andrew_cunningham
+			}
+		}
+		navy_leader = {
+			traits={ gunnery_expert bold navy_career_officer blockade_runner superior_tactician }
+			skill=5
+			attack_skill=5
+			defense_skill=4
+			maneuvering_skill=3
+			coordination_skill=4
+		}
+	}
+
+	# ---------- WLS
+	SP36_WLS_saunders_lewis = {
+		name = SP36_WLS_saunders_lewis
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_WLS_saunders_lewis.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	SP36_WLS_richard_oconnor = {
+		name = ENG_richard_oconnor
+		portraits={
+			army={
+				large=GFX_portrait_ENG_richard_oconnor
+				small=GFX_portrait_ENG_richard_oconnor_small
+			}
+		}
+		corps_commander = {
+			skill=4
+			attack_skill=2
+			defense_skill=4
+			planning_skill=4
+			logistics_skill=3
+		}
+	}
+
+	# ---------- NIR
+	SP36_NIR_lord_craigavon = {
+		name = SP36_NIR_lord_craigavon
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_NIR_lord_craigavon.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	SP36_NIR_harold_alexander = {
+		name = ENG_harold_alexander
+		portraits={
+			army={
+				small="GFX_idea_harold_alexander"
+			}
+			army={
+				large=GFX_portrait_ENG_harold_alexander
+			}
+		}
+		corps_commander = {
+			traits={ politically_connected }
+			skill=5
+			attack_skill=4
+			defense_skill=4
+			planning_skill=3
+			logistics_skill=5
+		}
+	}
+
+	SP36_NIR_claude_auchinleck = {
+		name = ENG_claude_auchinleck
+		portraits={
+			army={
+				small="GFX_idea_claude_auchinleck"
+			}
+			army={
+				large=GFX_portrait_ENG_claude_auchinleck
+			}
+		}
+		corps_commander = {
+			traits={ inflexible_strategist career_officer }
+			skill=5
+			attack_skill=3
+			defense_skill=5
+			planning_skill=3
+			logistics_skill=5
+		}
+	}
+
+	# ---------- ITA
+	SP36_ITA_victor_emmanuel = {
+		name = SP36_ITA_victor_emmanuel
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ITA_vittorio_emanuele_III
+				small = GFX_portrait_ITA_vittorio_emanuele_III_small
+			}
+		}
+		country_leader = {
+			ideology = sp_monarchism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- SOI
+	SP36_SOI_benito_mussolini = {
+		name = SP36_SOI_benito_mussolini
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ITA_benito_mussolini
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	SP36_SOI_italo_balbo = {
+		name = ITA_italo_balbo
+		portraits = {
+			army = {
+				small = GFX_portrait_ITA_italo_balbo_small
+				large = GFX_portrait_ITA_italo_balbo
+			}
+			civilian = {
+				large = GFX_portrait_ITA_italo_balbo_civilian
+			}
+		}
+		field_marshal = {
+			traits = { career_officer politically_connected trait_reckless media_personality }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+
+	SP36_SOI_rodolfo_graziani = {
+		name = ITA_rodolfo_graziani
+		portraits = {
+			army = {
+				small = GFX_idea_rodolfo_graziani
+				large = GFX_portrait_ITA_rodolfo_graziani
+			}
+		}
+		field_marshal = {
+			traits = { trait_cautious politically_connected offensive_doctrine desert_fox }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+		}
+	}
+
+	SP36_SOI_emilio_de_bono = {
+		name = ITA_emilio_de_bono
+		portraits = {
+			army = {
+				small = GFX_idea_emilio_de_bono
+				large = GFX_portrait_ITA_emilio_de_bono
+			}
+		}
+		field_marshal = {
+			traits = { old_guard trait_cautious politically_connected defensive_doctrine }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+
+	SP36_SOI_carlo_bergamini = {
+		name = ITA_carlo_bergamini
+		portraits = {
+			navy = {
+				small = GFX_idea_carlo_bergamini
+				large = GFX_portrait_ITA_carlo_bergamini
+			}
+		}
+		navy_leader = {
+			traits = { gunnery_expert battleship_adherent ironside }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 1
+			maneuvering_skill = 2
+			coordination_skill = 1
+		}
+	}
+
+	# ---------- PAP
+	SP36_PAP_pius_xi = {
+		name = SP36_PAP_pius_xi
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_PAP_pius_xi.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- SRD
+	SP36_SRD_emilio_lussu = {
+		name = SP36_SRD_emilio_lussu
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_SRD_emilio_lussu.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	SP36_SRD_randolfo_pacciardi = {
+		name = ITA_randolfo_pacciardi
+		portraits = {
+			army = {
+				small = GFX_portrait_ITA_randolfo_pacciardi_small
+				large = GFX_portrait_ITA_randolfo_pacciardi
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected skilled_staffer infantry_officer } 
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+
+	# ---------- HUN
+	SP36_HUN_otto_ii = {
+		name = SP36_HUN_otto_ii
+		portraits = {
+			civilian = {
+				large = "GFX_Portrait_hungary_otto_von_hapsburg"
+			}
+		}
+		country_leader = {
+			ideology = sp_monarchism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- AUS
+	SP36_AUS_engelbert_dollfuss = {
+		name = SP36_AUS_engelbert_dollfuss
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_AUS_engelbert_dollfuss.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- VIE
+	SP36_VIE_karl_seitz = {
+		name = SP36_VIE_karl_seitz
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_VIE_karl_seitz.dds"
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	SP36_VIE_theodor_korner = {
+		name = AUS_theodor_korner
+		portraits = {
+			army = {
+				small = "GFX_portrait_AUS_theodor_korner_small"
+				large = "GFX_portrait_AUS_theodor_korner"
+			}
+		}
+		corps_commander = {
+			traits = { militias_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+
+	SP36_VIE_julius_deutsch = {
+		name = AUS_julius_deutsch
+		portraits = {
+			army = {
+				large = "GFX_portrait_AUS_julius_deutsch"
+				small = "GFX_portrait_AUS_julius_deutsch_small"
+			}
+		}
+		corps_commander = {
+			traits = { militias_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+
+	# ---------- YUG
+	SP36_YUG_alexander_i = {
+		name = SP36_YUG_alexander_i
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_YUG_alexander_i.dds"
+			}
+		}
+		country_leader = {
+			ideology = sp_monarchism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- CRO
+	SP36_CRO_vladko_macek = {
+		name = SP36_CRO_vladko_macek
+		portraits = {
+			civilian = {
+				large = GFX_portrait_Vladko_Macek
+				small = GFX_idea_CRO_vladko_macek
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	SP36_CRO_marijan_polic = {
+		name = YUG_marijan_polic
+		portraits={
+			army={
+				large="GFX_Portrait_yugoslavia_marijan_polic"
+				small=GFX_portrait_YUG_marijan_polic_small
+			}
+		}
+		navy_leader = {
+			traits={ old_guard_navy navy_career_officer }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			maneuvering_skill=1
+			coordination_skill=2
+		}
+	}
+
+	# ---------- SLV
+	SP36_SLV_anton_korosec = {
+		name = SP36_SLV_anton_korosec
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_SLV_anton_korosec.dds"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- UKR
+	SP36_UKR_andriy_livytskyi = {
+		name = SP36_UKR_andriy_livytskyi
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_UKR_andriy_livytskyi.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- SRU
+	SP36_SRU_anton_denikin = {
+		name = SP36_SRU_anton_denikin
+		portraits = {
+			army = {
+				large = "GFX_portrait_SOV_anton_denikin"
+				small = "GFX_idea_SOV_anton_denikin"
+			}
+			civilian = {
+				large = "GFX_portrait_SOV_anton_denikin"
+				small = "GFX_idea_SOV_anton_denikin"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		field_marshal = {
+			traits = { old_guard inflexible_strategist }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+
+	SP36_SRU_pyotr_krasnov = {
+		name = SOV_pyotr_krasnov
+		portraits = {
+			army = {
+				large = "GFX_portrait_SOV_pyotr_krasnov"
+				small = "GFX_idea_SOV_pyotr_krasnov"
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_leader }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 2
+		}
+	}
+
+	SP36_SRU_andrey_shkuro = {
+		name = SOV_andrey_shkuro
+		portraits = {
+			army = {
+				large = "GFX_portrait_SOV_andrey_shkuro"
+				small = "GFX_idea_SOV_andrey_shkuro"
+			}
+		}
+		corps_commander = {
+			traits = { trait_reckless cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 4
+			logistics_skill = 2
+		}
+	}
+
+	SP36_SRU_boris_shteifon = {
+		name = SOV_boris_shteifon
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_boris_shteifon
+				small = GFX_portrait_SOV_boris_shteifon_small
+			}
+		}
+		corps_commander = {
+			traits = { inflexible_strategist guerilla_fighter }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+
+	SP36_SRU_vasily_flug = {
+		name = SOV_vasily_flug
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_vasily_flug
+				small = GFX_portrait_SOV_vasily_flug_small
+			}
+		}
+		corps_commander = {
+			traits = { old_guard infantry_leader }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+		}
+	}
+
+	# ---------- CAU
+	SP36_CAU_noe_zhordania = {
+		name = SP36_CAU_noe_zhordania
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GEO_noe_zhordania
+				small = GFX_portrait_GEO_noe_zhordania_small
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	SP36_CAU_giorgi_kvinitadze = {
+		name = GEO_giorgi_kvinitadze
+		portraits = {
+			army = {
+				large = GFX_portrait_GEO_giorgi_kvinitadze
+				small = GFX_portrait_GEO_giorgi_kvinitadze_small
+			}
+		}
+		field_marshal = {
+			traits = { inflexible_strategist infantry_leader }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 1
+		}
+	}
+
+	SP36_CAU_shalva_maglakelidze = {
+		name = GEO_shalva_maglakelidze
+		portraits = {
+			army = {
+				large = GFX_portrait_GEO_shalva_maglakelidze
+				small = GFX_portrait_GEO_shalva_maglakelidze_small
+			}
+		}
+		corps_commander = {
+			traits = { trait_mountaineer infantry_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+
+	# ---------- TRK
+	SP36_TRK_mustafa_shokay = {
+		name = SP36_TRK_mustafa_shokay
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_TRK_mustafa_shokay.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- FER
+	SP36_FER_mikhail_diterikhs = {
+		name = SP36_FER_mikhail_diterikhs
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_FER_mikhail_diterikhs.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	SP36_FER_grigory_semyonov = {
+		name = SOV_grigory_semyonov
+		portraits = {
+			army = {
+				small = "GFX_idea_SOV_grigory_semyonov"
+				large = "GFX_portrait_SOV_grigory_semyonov"
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer cavalry_leader }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 3
+		}
+	}
+
+	SP36_FER_anatoly_pepelyayev = {
+		name = SP36_FER_anatoly_pepelyayev
+		portraits = {
+			army = {
+				large = GFX_portrait_Anatoly_Pepelyayev
+			}
+		}
+		corps_commander = {
+			traits = { winter_specialist }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+
+	# ---------- EGY
+	SP36_EGY_fuad_i = {
+		name = SP36_EGY_fuad_i
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_EGY_fuad_i.dds"
+			}
+		}
+		country_leader = {
+			ideology = sp_monarchism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- SUD
+	SP36_SUD_abd_al_rahman_al_mahdi = {
+		name = SP36_SUD_abd_al_rahman_al_mahdi
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_SUD_abd_al_rahman_al_mahdi.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- MOR
+	SP36_MOR_mohammed_v = {
+		name = SP36_MOR_mohammed_v
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_MOR_mohammed_v.dds"
+			}
+		}
+		country_leader = {
+			ideology = sp_monarchism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- ALG
+	SP36_ALG_messali_hadj = {
+		name = SP36_ALG_messali_hadj
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_ALG_messali_hadj.dds"
+			}
+		}
+		country_leader = {
+			ideology = centrism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- TUN
+	SP36_TUN_ahmad_ii = {
+		name = SP36_TUN_ahmad_ii
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_TUN_ahmad_ii.dds"
+			}
+		}
+		country_leader = {
+			ideology = sp_monarchism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- SEN
+	SP36_SEN_lamine_gueye = {
+		name = SP36_SEN_lamine_gueye
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_01
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- RCG
+	SP36_RCG_felix_eboue = {
+		name = SP36_RCG_felix_eboue
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_RCG_felix_eboue.dds"
+			}
+		}
+		country_leader = {
+			ideology = centrism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- NGA
+	SP36_NGA_herbert_macaulay = {
+		name = SP36_NGA_herbert_macaulay
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_NGA_herbert_macaulay.dds"
+			}
+		}
+		country_leader = {
+			ideology = centrism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- KEN
+	SP36_KEN_godfrey_huggins = {
+		name = SP36_KEN_godfrey_huggins
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_KEN_godfrey_huggins.dds"
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- MAD
+	SP36_MAD_jean_ralaimongo = {
+		name = SP36_MAD_jean_ralaimongo
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_africa_male_05
+			}
+		}
+		country_leader = {
+			ideology = centrism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- CAM
+	SP36_CAM_sisowath_monivong = {
+		name = SP36_CAM_sisowath_monivong
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_CAM_sisowath_monivong.dds"
+			}
+		}
+		country_leader = {
+			ideology = sp_monarchism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- SRL
+	SP36_SRL_d_b_jayatilaka = {
+		name = SP36_SRL_d_b_jayatilaka
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SP/SP36_SRL_d_b_jayatilaka.dds"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ---------- BAS
+	SP36_BAS_arthur_cipriani = {
+		name = SP36_BAS_arthur_cipriani
+		portraits = {
+			civilian = {
+				large = GFX_portrait_generic_europe_male_09
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

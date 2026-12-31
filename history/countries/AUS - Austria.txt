@@ -155,10 +155,8 @@ IF = {
 	recruit_character = AUS_mauritz_von_wiktorin
 	recruit_character = AUS_curt_von_jesser
 	recruit_character = AUS_anton_kienbauer
-	recruit_character = AUS_julius_deutsch
 	recruit_character = AUS_alfred_jansa
 	recruit_character = AUS_wilhelm_gebauer
-	recruit_character = AUS_theodor_korner
 	recruit_character = AUS_arthur_von_pongracz
 	recruit_character = AUS_gottfried_freiherr_von_banfeld
 	recruit_character = AUS_josef_brunner
@@ -290,10 +288,10 @@ set_politics = {
 }
 
 set_popularities = {
-	neutrality = 48
-	fascism = 50
-	democratic = 1
-	communism = 1
+	democratic = 25
+	communism = 5
+	neutrality = 60
+	fascism = 10
 }
 
 set_stability = 0.50
@@ -305,3 +303,7 @@ if = {
 	add_ideas = AUS_austrofascism_fake_ns
 }
 
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_AUS_engelbert_dollfuss
+promote_character = SP36_AUS_engelbert_dollfuss
+# <<< people of 1936

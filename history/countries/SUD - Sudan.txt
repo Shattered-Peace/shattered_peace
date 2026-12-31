@@ -90,3 +90,8 @@ set_popularities = {
 	neutrality = 70
 	fascism = 5
 }
+
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_SUD_abd_al_rahman_al_mahdi
+promote_character = SP36_SUD_abd_al_rahman_al_mahdi
+# <<< people of 1936

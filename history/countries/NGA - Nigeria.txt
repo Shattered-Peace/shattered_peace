@@ -90,3 +90,8 @@ set_popularities = {
 	neutrality = 60
 	fascism = 5
 }
+
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_NGA_herbert_macaulay
+promote_character = SP36_NGA_herbert_macaulay
+# <<< people of 1936

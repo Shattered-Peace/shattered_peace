@@ -567,10 +567,6 @@ add_ideas = {
 
 	# Effects from The New Emperor of Ethiopia
 
-	ITA_vittorio_emanuele_iii = { 
-		add_country_leader_trait = emperor_of_ethiopia
-	}
-
 	add_popularity = {
 		ideology = neutrality
 		popularity = 0.05
@@ -608,8 +604,6 @@ add_ideas = {
 	# Effects from Albanian Occupation
 	add_named_threat = { threat = 2 name = ITA_albania_war_goal }
 	add_ideas = vittorio_emanuele_albania_ethiopia
-	ITA_vittorio_emanuele_iii = { add_country_leader_trait = king_of_albania }
-
 	oob = "ITA_1939"
 
 	set_technology = {
@@ -737,31 +731,26 @@ add_mastery = {
 set_convoys = 200
 
 set_politics = {
-	ruling_party = fascism
+	ruling_party = neutrality
 	last_election = "1934.3.26"
 	election_frequency = 60
 	elections_allowed = no
 }
 set_popularities = {
-	democratic = 20
-	fascism = 73
-	communism = 2
-	neutrality = 5
+	democratic = 15
+	communism = 10
+	neutrality = 55
+	fascism = 20
 }
 
-recruit_character = ITA_benito_mussolini
 recruit_character = ITA_grand_council
-recruit_character = ITA_vittorio_emanuele_iii
 recruit_character = ITA_ferruccio_parri
 recruit_character = ITA_palmiro_togliatti
-recruit_character = ITA_rodolfo_graziani
 recruit_character = ITA_pietro_badoglio
-recruit_character = ITA_emilio_de_bono
 recruit_character = ITA_ugo_cavallero
 recruit_character = ITA_giovanni_messe
 recruit_character = ITA_sebastiano_visconti_prasca
 recruit_character = ITA_ubaldo_soddu
-recruit_character = ITA_italo_balbo
 
 recruit_character = ITA_ettore_bastico
 recruit_character = ITA_italo_gariboldi
@@ -787,7 +776,6 @@ recruit_character = ITA_mario_ricci
 recruit_character = ITA_norma_barbolini
 recruit_character = ITA_luigi_longo
 recruit_character = ITA_ada_gobetti
-recruit_character = ITA_randolfo_pacciardi
 recruit_character = ITA_giuseppe_pieche
 recruit_character = ITA_giovanni_duca
 recruit_character = ITA_giuseppe_de_stefanis
@@ -796,7 +784,6 @@ recruit_character = ITA_prince_aimone
 recruit_character = ITA_inigo_campioni
 recruit_character = ITA_alberto_da_zara
 recruit_character = ITA_giuseppe_fioravanzo
-recruit_character = ITA_carlo_bergamini
 recruit_character = ITA_angelo_iachino
 recruit_character = ITA_giuseppe_di_bartolo
 recruit_character = ITA_junio_valerio_borghese
@@ -882,19 +869,18 @@ if = {
 	limit = {
 		NOT = { has_dlc = "By Blood Alone" }
 	}
-	ITA_benito_mussolini = { unit_leader_event = { id = BBA_italo_ethiopian_war_events.01 days = 14 } }  # JAN 36 - Conquer Ethiopia  - APR/JUNE 36 - (120-170 days)
+# JAN 36 - Conquer Ethiopia  - APR/JUNE 36 - (120-170 days)
 }
 
-ITA_benito_mussolini = { unit_leader_event = { id = BBA_italy_missiolinis.11 days = 185 random_days = 5 } } # JUN 36 - Conquer Ethiopia  - DEC 36 - (170 days)
+# JUN 36 - Conquer Ethiopia  - DEC 36 - (170 days)
 #ITA_benito_mussolini = { unit_leader_event = { id = BBA_italy_missiolinis.21 days = 370 random_days = 5 } } # JAN 37 - Pacify Ethiopia - DEC 39 - (720 days) #MM: This is now triggered after war with MTTH
-ITA_benito_mussolini = { unit_leader_event = { id = BBA_italy_missiolinis.31 days = 370 random_days = 5 } } # JAN 37 - Industrialization - DEC 37 - (350 days)
-ITA_benito_mussolini = { unit_leader_event = { id = BBA_italy_missiolinis.41 days = 735 random_days = 5 } } # JAN 38 - Increase Army - DEC 38 (350 days)
-ITA_benito_mussolini = { unit_leader_event = { id = BBA_italy_missiolinis.00 days = 1105 random_days = 5 } } # JAN 39 - Random mission dispatcher (350 days) - This event auto-triggers itself every 6 months
+# JAN 37 - Industrialization - DEC 37 - (350 days)
+# JAN 38 - Increase Army - DEC 38 (350 days)
+# JAN 39 - Random mission dispatcher (350 days) - This event auto-triggers itself every 6 months
 # Next Missiolini is random and comes in JUN 39, next one in JUN 40.
 
 
 #CIVIL WAR SPLIT FLAGS
-ITA_set_up_character_cw_flags_effect = yes
 
 
 #PURGE FLAGS
@@ -907,7 +893,6 @@ ITA_carlo_favagrossa = { set_character_flag = ITA_character_can_be_purged }
 ITA_giacomo_acerbo = { set_character_flag = ITA_character_can_be_purged }
 ITA_guido_jung = { set_character_flag = ITA_character_can_be_purged }
 ITA_serafino_mazzolini = { set_character_flag = ITA_character_can_be_purged }
-ITA_rodolfo_graziani = { set_character_flag = ITA_character_can_be_purged }
 ITA_ubaldo_soddu = { set_character_flag = ITA_character_can_be_purged }
 ITA_ugo_cavallero = { set_character_flag = ITA_character_can_be_purged }
 ITA_francesco_zingales = { set_character_flag = ITA_character_can_be_purged }
@@ -915,10 +900,6 @@ ITA_alessandro_pirzio_biroli = { set_character_flag = ITA_character_can_be_purge
 ITA_ettore_baldassarre = { set_character_flag = ITA_character_can_be_purged }
 ITA_annibale_bergonzoli = { set_character_flag = ITA_character_can_be_purged }
 ITA_pietro_badoglio = { set_character_flag = ITA_character_can_be_purged } 
-ITA_emilio_de_bono = { set_character_flag = ITA_character_can_be_purged }
-
-
-
 if = {
 	limit = {
 		has_dlc = "La Resistance"
@@ -1746,3 +1727,8 @@ if = {
 		}
 	}
 }
+
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_ITA_victor_emmanuel
+promote_character = SP36_ITA_victor_emmanuel
+# <<< people of 1936

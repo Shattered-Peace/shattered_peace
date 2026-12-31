@@ -41,6 +41,14 @@ Germany was the first country to break. On this branch every great power of Euro
 - **Factories** move a little, to places where the industry was real, so that every country can arm itself. The Kingdom of Italy gets the arms works of Terni, Pozzuoli and Taranto; Slovenia the steel of Jesenice.
 - **New countries know what the old one knew:** technology and designs of 1936.
 
+### Step 5: leaders, parties and officers
+
+- **Thirty-six countries have a leader who really lived,** most of them with a portrait from a historical photo: Édouard Herriot in Lyon, Léon Blum in Paris, Colonel de La Rocque in Nantes, the Duke of Montrose in Edinburgh, Pope Pius XI in Rome, Karl Seitz in Vienna, Anton Denikin in Novocherkassk, Mikhail Diterikhs in Vladivostok.
+- **Two men are alive who were murdered in our 1934:** Engelbert Dollfuss and King Alexander.
+- **The colonies have leaders of their time:** Fuad I, Mohammed V, Messali Hadj, Sisowath Monivong and others.
+- **Officers changed sides.** Alexander and Auchinleck serve Ulster, Balbo and Graziani serve Milan, Theodor Körner and Julius Deutsch defend Vienna, Krasnov and Shkuro ride for South Russia. Between the three Frances the division is mostly invented.
+- **Parties** have the names they used, such as SFIO, *Croix-de-Feu*, *Partito Sardo d'Azione* and *Hrvatska seljačka stranka*.
+
 ### Step 1: eight new countries
 
 - **New country codes:** the Popular Front in Paris (`FPO`), the League of the West in Nantes (`LGO`), the Italian Social State in Milan (`SOI`), Sardinia (`SRD`), Red Vienna (`VIE`), South Russia (`SRU`), the Caucasian Federation (`CAU`) and Turkestan (`TRK`). The other pieces, such as Scotland, Wales, Rome, Croatia and Ukraine, use codes the game already has.

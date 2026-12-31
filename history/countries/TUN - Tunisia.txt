@@ -99,3 +99,8 @@ create_country_leader = {
 		#
 	}
 }
+
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_TUN_ahmad_ii
+promote_character = SP36_TUN_ahmad_ii
+# <<< people of 1936

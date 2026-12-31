@@ -70,3 +70,8 @@ set_popularities = {
 	neutrality = 65
 	fascism = 5
 }
+
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_RCG_felix_eboue
+promote_character = SP36_RCG_felix_eboue
+# <<< people of 1936

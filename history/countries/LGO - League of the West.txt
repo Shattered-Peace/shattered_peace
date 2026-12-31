@@ -728,3 +728,10 @@ set_popularities = {
 	democratic = 10
 	communism = 10
 }
+
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_LGO_francois_de_la_rocque
+recruit_character = SP36_LGO_henri_giraud
+recruit_character = SP36_LGO_jean_de_laborde
+promote_character = SP36_LGO_francois_de_la_rocque
+# <<< people of 1936

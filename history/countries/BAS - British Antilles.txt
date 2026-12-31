@@ -84,3 +84,8 @@ set_popularities = {
 		neutrality = 23
 	}
 }
+
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_BAS_arthur_cipriani
+promote_character = SP36_BAS_arthur_cipriani
+# <<< people of 1936

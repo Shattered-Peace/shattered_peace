@@ -506,7 +506,6 @@ add_ideas = {
 
 
 recruit_character = FRA_philippe_petain
-recruit_character = FRA_maurice_thorez
 recruit_character = FRA_pierre_laval
 recruit_character = FRA_edouard_daladier
 recruit_character = FRA_jean_de_lattre_de_tassigny
@@ -514,18 +513,14 @@ recruit_character = FRA_alphonse_juin
 recruit_character = FRA_maurice_gamelin
 recruit_character = FRA_maxime_weygand
 recruit_character = FRA_alphonse_georges
-recruit_character = FRA_antoinemariebenoit_besson
 recruit_character = FRA_charles_de_gaulle
 recruit_character = FRA_philippe_leclerc
-recruit_character = FRA_henri_giraud
 recruit_character = FRA_charles_huntziger
 recruit_character = FRA_gastonhenri_billotte
 recruit_character = FRA_henry_freydenberg
-recruit_character = FRA_rene_olry
 recruit_character = FRA_francois_darlan
 recruit_character = FRA_jeanmarie_charles_abrial
 recruit_character = FRA_jeanpierre_esteva
-recruit_character = FRA_jean_de_laborde
 recruit_character = FRA_jean_romatet
 recruit_character = FRA_emile_laure
 recruit_character = FRA_joseph_doumenc
@@ -558,7 +553,6 @@ recruit_character = FRA_rene_massigli
 recruit_character = FRA_charles_maurras
 recruit_character = FRA_zivony_peshkov
 recruit_character = FRA_roger_salengro
-recruit_character = FRA_leon_blum
 recruit_character = FRA_felix_gouin
 recruit_character = FRA_paul_baudouin
 recruit_character = FRA_maurice_gauche
@@ -1460,3 +1454,8 @@ if = {
 		}
 	}
 }
+
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_FRA_edouard_herriot
+promote_character = SP36_FRA_edouard_herriot
+# <<< people of 1936

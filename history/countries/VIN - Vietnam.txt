@@ -125,7 +125,6 @@ recruit_character = VIN_bao_dai
 recruit_character = VIN_ngo_dinh_diem
 recruit_character = VIN_ho_chi_minh
 
-
-
-
-
+# >>> people of 1936 (tools/build_world_people.py)
+promote_character = { character = VIN_bao_dai ideology = despotism }
+# <<< people of 1936

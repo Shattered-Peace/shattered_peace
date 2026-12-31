@@ -100,3 +100,10 @@ set_popularities = {
 	communism = 20
 	fascism = 0
 }
+
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_CAU_noe_zhordania
+recruit_character = SP36_CAU_giorgi_kvinitadze
+recruit_character = SP36_CAU_shalva_maglakelidze
+promote_character = SP36_CAU_noe_zhordania
+# <<< people of 1936

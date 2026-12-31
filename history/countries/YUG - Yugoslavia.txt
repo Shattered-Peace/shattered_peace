@@ -53,7 +53,6 @@ recruit_character = YUG_danilo_kalafatovic
 recruit_character = YUG_milutin_nedic
 recruit_character = YUG_petar_kosic
 recruit_character = YUG_josef_depre
-recruit_character = YUG_marijan_polic
 recruit_character = YUG_borivoje_mirkovic
 recruit_character = YUG_dusan_simovic
 recruit_character = YUG_draza_mihailovic
@@ -69,8 +68,6 @@ recruit_character = YUG_ivan_ribar
 recruit_character = YUG_dimitrije_ljotic
 recruit_character = YUG_ivo_lola_ribar
 recruit_character = YUG_peter_ii
-recruit_character = SOV_vasily_flug
-recruit_character = SOV_boris_shteifon
 
 
 if = {
@@ -488,3 +485,8 @@ if = {
 		}
 	}
 }
+
+# >>> people of 1936 (tools/build_world_people.py)
+recruit_character = SP36_YUG_alexander_i
+promote_character = SP36_YUG_alexander_i
+# <<< people of 1936
