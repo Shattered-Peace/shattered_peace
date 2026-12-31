@@ -444,7 +444,6 @@ set_variable = { SOV_paranoia_inspection_re_enable_days = 180 } #Inpsection deci
 set_variable = { SOV_paranoia_inspection_remove_days = 7 } #Inspection decisions time to complete
 set_variable = { SOV_paranoia_inspection_decision_cost = 50 } #Inspection decisions cost
 
-country_event = { id = NSB_soviet_paranoia_system_events.01 days = 90 random_days = 10 } # EVENT ACTIVATING THE PARANOIA SYSTEM
 
 # Civil war preparation 
 set_variable = { SOV_army_framejob_decision_cost = 25 } #Frame general decisions cost
@@ -518,9 +517,6 @@ set_variable = { SOV_fyp_fuel_gain_factor_from_states = 0 } #-> Oil Production
 set_variable = { SOV_fyp_production_oil_factor = 0 } #-> Oil Production
 set_variable = { SOV_fyp_industry_repair_factor = 0.1 } #-> Fourth Five Year Plan
 
-add_dynamic_modifier = { modifier = SOV_second_five_year_plan_dynamic_modifier }
-
-
 #SOVIET AIRFORCE NATIONAL SPIRIT VARS
 set_variable = { SOV_soviet_airforce_air_accidents_factor = 0.75 }
 set_variable = { SOV_soviet_airforce_air_ace_generation_chance_factor = -0.5 }
@@ -539,9 +535,6 @@ set_variable = { SOV_soviet_airforce_air_cas_present_factor = 0 } #-> Ground Sup
 set_variable = { SOV_soviet_airforce_strategic_bomb_visibility = 0 } #-> Long Range Aircraft
 set_variable = { SOV_soviet_airforce_air_mission_efficiency = 0 } #-> The Modern War in the Skies
 set_variable = { SOV_soviet_airforce_air_nav_efficiency = 0 } #-> Expand the Morskaya Aviatsiya
-
-add_dynamic_modifier = { modifier = SOV_soviet_airforce_dynamic_modifier }
-
 
 #THE RED FLEET NATIONAL SPIRIT VARS
 set_variable = { SOV_red_fleet_navy_refit_ic_cost = -0.05 }
@@ -600,8 +593,6 @@ set_variable = { SOV_the_red_army_max_dig_in = 0 } # -> Experts in Camouflage
 set_variable = { SOV_the_red_army_dig_in_speed_factor = 0 } # -> Experts in Camouflage
 set_variable = { SOV_the_red_army_operative_slot  = 0 } # -> Organization of the Partisans
 set_variable = { SOV_the_red_army_max_command_power_mult = 0 } # -> Depoliticize the Military
-
-add_dynamic_modifier = { modifier = SOV_the_red_army_dynamic_modifier }
 
 #THE POLITBURO SPIRIT VARS
 set_variable = { SOV_the_politburo_communism_drift = 0.05 }
@@ -862,13 +853,10 @@ set_country_flag = SOV_TEST_REMOVE_VANILLA_ADVISORS_flag
 
 add_ideas = {	
 	home_of_revolution
-	trotskyite_plot_nsb
-	SOV_politicized_military
 
 	SOV_genrikh_yagoda #NKVD Chief (political advisor)
 }
 
-add_ideas = SOV_second_five_year_plan_fake_1936_ns
 
 1939.1.1 = {
 

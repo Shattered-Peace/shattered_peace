@@ -206,9 +206,6 @@ set_variable = { ITA_iri_production_speed_infrastructure_factor = 0 }
 set_variable = { ITA_re_supply_node_range = 0 }
 set_variable = { ITA_iri_production_speed_dockyard_factor = 0 }
 
-add_dynamic_modifier = { modifier = ITA_ricostruzione_industriale_dynamic_modifier }
-
-
 #MILITARY INDUSTRY
 set_variable = { ITA_military_industry_dm_production_factory_start_efficiency_factor = -0.05 }
 set_variable = { ITA_military_industry_dm_factory_max_efficiency_factor = -0.1 }
@@ -220,10 +217,6 @@ set_variable = { ITA_military_industry_dm_production_lack_of_resource_penalty_fa
 set_variable = { ITA_military_industry_dm_equipment_upgrade_xp_cost = 0 }
 set_variable = { ITA_military_industry_dm_industrial_capacity_dockyard = 0 }
 set_variable = { ITA_military_industry_air_equipment_upgrade_xp_cost = 0 }
-
-add_dynamic_modifier = { modifier = ITA_military_industry_dynamic_modifier }
-add_ideas = ITA_hidden_research_penalties_ns # Hidden NS to apply research penalties as part of the Military Industry Dynamic Modifier.
-
 
 #REGIO ESERCITO
 #set_variable = { ITA_re_army_experience_loss_factor = -0.1 }
@@ -268,9 +261,6 @@ set_variable = { ITA_re_acclimatization_hot_climate_gain_factor = 0 }
 set_variable = { ITA_re_heat_attrition_factor = 0 }
 set_variable = { ITA_re_sp_land_land_cruiser_speed_factor = 0 }
 
-add_dynamic_modifier = { modifier = ITA_regio_esercito_dynamic_modifier }
-
-
 #REGIA AERONAUTICA
 set_variable = { ITA_ra_air_ace_generation_chance_factor = 0.1 }
 set_variable = { ITA_ra_air_superiority_bonus_in_combat = 0.05 }
@@ -289,9 +279,6 @@ set_variable = { ITA_ra_air_superiority_efficiency = 0 }
 set_variable = { ITA_ra_air_intercept_efficiency = 0 }
 set_variable = { ITA_ra_sp_air_intercontinental_bomber_speed_factor = 0 }
 set_variable = { ITA_ra_sp_air_mothership_aircraft_speed_factor = 0 }
-
-add_dynamic_modifier = { modifier = ITA_regia_aeronautica_dynamic_modifier }
-
 
 #REGIA MARINA
 set_variable = { ITA_rm_naval_has_potf_in_combat_attack = 0.1 }
@@ -318,9 +305,6 @@ set_variable = { ITA_rm_decryption_factor = 0 }
 set_variable = { ITA_rm_navy_intel_factor = 0 }
 set_variable = { ITA_rm_naval_invasion_prep_speed = 0 }
 set_variable = { ITA_rm_sp_naval_ice_carrier_speed_factor = 0 }
-
-add_dynamic_modifier = { modifier = ITA_regia_marina_dynamic_modifier }
-
 
 #INTERNATIONAL AID (Commie)
 set_variable = { ITA_infantry_equipment_from_leftist_aid = 0 }
@@ -477,13 +461,10 @@ if = {
 	limit = {
 		has_dlc = "Man the Guns"
 	}
-	add_ideas = MTG_naval_treaty_cheating
 }
 
 # DIPLOMACY / WAR 36
 add_ideas = {
-	ITA_iri_fake_ns
-	ITA_re_fake_ns
 }
 
 1939.1.1 = {
@@ -844,8 +825,6 @@ recruit_character = ITA_ugo_luca
 recruit_character = ITA_pompeo_colajanni
 recruit_character = ITA_alcide_de_gasperi
 recruit_character = ITA_comitato_di_liberazione_nazionale
-recruit_character = ITA_papa_pio_xi
-recruit_character = ITA_papa_pio_xii
 recruit_character = ITA_antonio_gramsci
 
 recruit_character = ITA_haile_selassie_gugsa_doppleganger

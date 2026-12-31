@@ -1,0 +1,39 @@
+# Shattered Peace: the world of 1936 (RANCANGAN.md 41). Written by tools/build_world_tame.py
+SP_world_licking_its_wounds = {
+	allowed = {
+		OR = {
+			original_tag = AUS
+			original_tag = CAU
+			original_tag = CRO
+			original_tag = CZE
+			original_tag = ENG
+			original_tag = FER
+			original_tag = FPO
+			original_tag = FRA
+			original_tag = HUN
+			original_tag = ITA
+			original_tag = LGO
+			original_tag = NIR
+			original_tag = PAP
+			original_tag = SCO
+			original_tag = SLV
+			original_tag = SOI
+			original_tag = SOV
+			original_tag = SRD
+			original_tag = SRU
+			original_tag = TRK
+			original_tag = UKR
+			original_tag = VIE
+			original_tag = WLS
+			original_tag = YUG
+		}
+	}
+	enable = {
+		NOT = { has_country_flag = sp_world_may_attack }		# set by the focus or event that gives them a war of their own
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = avoid_starting_wars
+		value = -400
+	}
+}

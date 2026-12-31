@@ -1,0 +1,9 @@
+# Shattered Peace: the world of 1936 (RANCANGAN.md 41). Written by tools/build_world_tame.py
+on_actions = {
+	on_startup = {
+		effect = {
+			USA = { remove_ideas = MTG_naval_treaty_adherent }
+			JAP = { remove_ideas = MTG_naval_treaty_adherent }
+		}
+	}
+}

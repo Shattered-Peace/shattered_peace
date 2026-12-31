@@ -49,6 +49,16 @@ Germany was the first country to break. On this branch every great power of Euro
 - **Officers changed sides.** Alexander and Auchinleck serve Ulster, Balbo and Graziani serve Milan, Theodor Körner and Julius Deutsch defend Vienna, Krasnov and Shkuro ride for South Russia. Between the three Frances the division is mostly invented.
 - **Parties** have the names they used, such as SFIO, *Croix-de-Feu*, *Partito Sardo d'Azione* and *Hrvatska seljačka stranka*.
 
+### Step 6: the old stories fall silent
+
+The base game tells the 1936 we know, and much of it cannot happen here. Everything that could still start by itself was searched: 416 events, 87 decision menus and the spirits of the first day.
+
+- **Switched off:** the abdication crisis of Edward VIII (this world gets its own), the naval treaties of 1922 and 1930, the Vichy and decolonization menus of France, the Imperial Conference, the missions around Mussolini, Stalin's paranoia, the Sudeten crisis, and the war branches of the Ethiopian tree.
+- **33 old spirits are gone,** among them *Victors of the Great War*, *Croatian Opposition* and the Soviet five-year plan. Those that still fit stay: the Maginot Line, *Vittoria Mutilata*, Trianon, Saint-Germain.
+- **Ethiopia can be played in peace.** Its tree works without the Italian invasion.
+- **The broken countries do not attack at random.** They wait until their own story gives them a reason.
+- **Untouched countries keep their own stories:** America, Japan, Poland, Spain and the others play as before.
+
 ### Step 1: eight new countries
 
 - **New country codes:** the Popular Front in Paris (`FPO`), the League of the West in Nantes (`LGO`), the Italian Social State in Milan (`SOI`), Sardinia (`SRD`), Red Vienna (`VIE`), South Russia (`SRU`), the Caucasian Federation (`CAU`) and Turkestan (`TRK`). The other pieces, such as Scotland, Wales, Rome, Croatia and Ukraine, use codes the game already has.

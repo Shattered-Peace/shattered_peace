@@ -58,17 +58,6 @@ IF = {
 
 ### SETUP THE CORRECT POLITICAL PARTIES ###
 
-IF = {
-	limit = {
-		has_dlc = "Gotterdammerung"
-	}
-	set_party_name = {
-	    ideology = fascism
-	    long_name = HUN_national_socialist_party_long
-	    name = HUN_national_socialist_party
-	}
-}
-
 set_research_slots = 3
 
 ### SETUP STABILITY AND WAR SUPPORT ###
@@ -153,7 +142,6 @@ IF = {
 
 	add_ideas = {
 		disarmed_nation
-		HUN_gombos_trade_treaty
 		HUN_hungarian_national_defense_association
 		HUN_levente_associations
 	}

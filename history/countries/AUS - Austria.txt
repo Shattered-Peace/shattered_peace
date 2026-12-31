@@ -72,7 +72,6 @@ IF = {
 
 	add_ideas = {
 		AUS_widespread_unemployment
-		AUS_phonix_insurance
 		AUS_recovering_from_the_depression
 	}
 
