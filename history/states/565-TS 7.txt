@@ -1,0 +1,32 @@
+# Shattered Peace: held by FER on 1 January 1936, SOV in the base game (RANCANGAN.md 37). Written by tools/build_world_map.py
+state = {
+	id = 565
+	name = "STATE_565" # Bodaybo
+
+	manpower = 195325
+
+	state_category = rural
+
+	resources = {
+		steel = 10 # was: 32
+		chromium = 5 # was: 12
+	}
+
+	history = {
+
+		owner = FER
+		add_core_of = FER
+		add_core_of = EVE
+
+		buildings = {
+			infrastructure = 1
+		}
+		
+	}
+
+	provinces = {
+		1666 1761 4762 4795 4868 7759 7854 10583 10654 12538  
+	}
+
+	local_supplies = 5.0 
+}

@@ -1,0 +1,26 @@
+# Shattered Peace: held by FER on 1 January 1936, SOV in the base game (RANCANGAN.md 37). Written by tools/build_world_map.py
+
+state = {
+	id = 874
+	name = "STATE_874" # Magadan
+	manpower = 63481
+	state_category = pastoral
+	
+	history = {
+		victory_points = { 
+			12683 1 
+		}
+
+		owner = FER
+		add_core_of = FER
+		buildings = {
+			infrastructure = 1
+		}
+	}
+
+	provinces = {
+		1865 10540 12683
+	}
+
+	local_supplies = 0.0 
+}

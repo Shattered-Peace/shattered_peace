@@ -1,0 +1,29 @@
+# Shattered Peace: held by LGO on 1 January 1936, FRA in the base game (RANCANGAN.md 37). Written by tools/build_world_map.py
+
+state={
+	id=806
+	name="STATE_806"
+
+	history={
+		owner = LGO
+		add_core_of = LGO
+		victory_points = {
+			9710 3 
+		}
+		add_core_of = NAV
+		buildings = {
+			infrastructure = 3 #was: 6
+
+		}
+
+	}
+
+	provinces={
+		743 9710 11697 
+	}
+	manpower=280723
+	buildings_max_level_factor=1.000
+	state_category=town
+
+	local_supplies=0.0 
+}

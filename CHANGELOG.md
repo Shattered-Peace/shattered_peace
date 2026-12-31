@@ -4,7 +4,15 @@ All notable changes to Shattered Peace. The newest come first.
 
 ## The world of 1936 (branch `world-1936`, in progress)
 
-Germany was the first country to break. On this branch every great power of Europe has broken before the game begins, and each piece is a country to play. The game itself is not changed yet: the map follows in the next step.
+Germany was the first country to break. On this branch every great power of Europe has broken before the game begins, and each piece is a country to play. The map is broken from the first day; armies, leaders and focus trees follow, so this branch is not ready to play.
+
+### Step 2: the map
+
+- **108 states change hands.** There are three Frances, four countries in Britain and Ulster, four Italies, four states on the Danube, three in Yugoslavia and six Russias on 1 January 1936.
+- **New capitals** where the old one is in other hands: Lyon for the French Republic, Naples for the Kingdom of Italy, Salzburg for Austria, Vladivostok for Siberia.
+- **Every piece has cores on its own land only,** like the German states.
+- **England, Soviet Russia and the Kingdom of Serbia** now carry their smaller names on the map.
+- **The Anschluss** is no longer written into Austria's lands that moved.
 
 ### Step 1: eight new countries
 
