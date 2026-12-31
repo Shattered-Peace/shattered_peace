@@ -1,0 +1,27 @@
+# Shattered Peace: held by BAS on 1 January 1936, ENG in the base game (RANCANGAN.md 37). Written by tools/build_world_map.py
+state=
+{
+	id=311
+	name="STATE_311"
+	manpower = 51000
+	
+	state_category = pastoral
+	history=
+	{
+		add_core_of = BLZ
+		owner = BAS
+		add_core_of = BAS
+		victory_points = {
+			2077 1 
+		}
+		buildings = {
+			infrastructure = 2
+			2077 = {
+				naval_base = 1
+			}
+		}
+	}
+	provinces= { 2077 }
+
+	local_supplies=0.0 
+}

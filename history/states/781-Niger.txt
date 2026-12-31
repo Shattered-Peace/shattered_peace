@@ -1,0 +1,31 @@
+# Shattered Peace: held by SEN on 1 January 1936, FRA in the base game (RANCANGAN.md 37). Written by tools/build_world_map.py
+state = {
+	id = 781
+	name = "STATE_781" # Niger
+	manpower = 543817
+	
+	state_category = rural
+
+	history = { 
+
+		owner = SEN
+		add_core_of = SEN
+		add_core_of = NGR
+		add_core_of = SOK
+
+		victory_points = {
+			2056 1 # Niamey
+		}
+
+		buildings = {
+			infrastructure = 2
+		}
+
+	}
+
+	provinces = {
+		1975 2056 12707
+	}
+
+	local_supplies = 1.0 
+}

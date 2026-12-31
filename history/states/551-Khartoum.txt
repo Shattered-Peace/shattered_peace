@@ -1,0 +1,31 @@
+# Shattered Peace: held by SUD on 1 January 1936, ENG in the base game (RANCANGAN.md 37). Written by tools/build_world_map.py
+
+state={
+	id=551
+	name = "STATE_551"
+	manpower = 821003
+
+	history={
+		owner = SUD
+		add_core_of = SUD
+		buildings = {
+			industrial_complex = 2
+			infrastructure = 1
+			air_base = 2
+		}
+		victory_points = {
+			12806 3 
+		}
+		
+		
+
+	}
+
+	provinces={
+		2046 4138 4961 4963 7925 7989 8105 10745 12796 12806 12826 12836 12881 
+	}
+	
+	buildings_max_level_factor=1.000
+	state_category=town
+	local_supplies=0.000
+}

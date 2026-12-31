@@ -1,0 +1,39 @@
+# Shattered Peace: held by MAL on 1 January 1936, ENG in the base game (RANCANGAN.md 37). Written by tools/build_world_map.py
+state = {
+	id = 1065
+	name = "STATE_1065"
+	manpower = 201100
+	
+	state_category = town
+	
+	resources = {
+	}
+
+	history = {
+
+		owner = MAL
+		add_core_of = MAL
+
+		victory_points = {
+			13408 1 # Seberang Perai 
+		}
+
+		buildings = {
+
+			infrastructure = 2
+
+			13408 = {
+				naval_base = 1
+				bunker = 2
+			}
+
+		}
+		
+	}
+
+	provinces = {
+		13408 
+	}
+
+	local_supplies = 0.0 
+}

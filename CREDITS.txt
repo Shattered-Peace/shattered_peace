@@ -296,5 +296,5 @@ Eroica Funeral March *
 
 Flags of the world of 1936
 --------------------------
-Drawn for this mod by tools/build_world_flags.py: FPO (three of four), LGO (three of four), SRD, VIE (two), SRU (one), TRK.
+Drawn for this mod by tools/build_world_flags.py: FPO (three of four), LGO (three of four), SRD, VIE (two), SRU (one), TRK, SEN, RCG, NGA, KEN, BAS.
 The other flags of the new countries are Hearts of Iron IV's own, copied under a new name.

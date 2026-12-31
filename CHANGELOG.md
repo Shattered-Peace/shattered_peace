@@ -23,6 +23,14 @@ Germany was the first country to break. On this branch every great power of Euro
 - **Five armistices** hold the pieces apart, and each has a last day: the Loire (1 May 1936), the Sava (20 June 1936), Rome (1 November 1936), Vienna (12 February 1937) and Riga (18 March 1937).
 - **Britain parted without a war,** so England, Scotland, Wales and Northern Ireland begin with non-aggression pacts.
 
+### Step 3, part two: the colonies
+
+- **Fifteen new countries on the map:** Egypt, Sudan, Morocco, Algeria, Tunisia, French West Africa, French Equatorial Africa, British West Africa, British East Africa, Madagascar, Annam (Vietnam), Cambodia, Laos, Ceylon and the British West Indies. Each can be played.
+- **They are subjects on paper** of the French Republic or England, and fly the old flag. Their first focus, still to come, will ask whose flag they want.
+- **Two factories each** to begin with.
+- **London keeps the keys to the sea:** Suez, Singapore, Hong Kong, Aden, Malta and Gibraltar. Penang goes to Malaya.
+- **Flags and names** for five federations that never existed; both are invented. Ceylon and the Beylik of Tunis get the names of their time.
+
 ### Step 1: eight new countries
 
 - **New country codes:** the Popular Front in Paris (`FPO`), the League of the West in Nantes (`LGO`), the Italian Social State in Milan (`SOI`), Sardinia (`SRD`), Red Vienna (`VIE`), South Russia (`SRU`), the Caucasian Federation (`CAU`) and Turkestan (`TRK`). The other pieces, such as Scotland, Wales, Rome, Croatia and Ukraine, use codes the game already has.

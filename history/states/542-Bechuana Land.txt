@@ -1,0 +1,32 @@
+# Shattered Peace: held by KEN on 1 January 1936, ENG in the base game (RANCANGAN.md 37). Written by tools/build_world_map.py
+
+state={
+	id=542
+	name="STATE_542"
+	manpower = 234000
+	
+	state_category = wasteland
+	
+	resources={
+		chromium=90 # was: 168
+	}
+
+	history={
+		owner = KEN
+		add_core_of = KEN
+		buildings = {
+			infrastructure = 1
+		}
+		add_core_of = BOT
+		victory_points = {
+			8214 1
+		}
+
+	}
+
+	provinces={
+		1580 8214 10525 12940 12963 
+	}
+
+	local_supplies=2.0 
+}

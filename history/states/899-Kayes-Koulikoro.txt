@@ -1,0 +1,26 @@
+# Shattered Peace: held by SEN on 1 January 1936, FRA in the base game (RANCANGAN.md 37). Written by tools/build_world_map.py
+state={
+	id=899
+	name="STATE_899"
+	manpower = 1163674
+	state_category = pastoral
+
+	history={
+		owner = SEN
+		add_core_of = SEN
+		add_core_of = MLI
+		
+		buildings = {
+			infrastructure = 2
+
+		}
+
+	}
+
+	provinces={
+		2012 10812 10829 10915 12751 12838 
+	}
+	
+	buildings_max_level_factor=1.000
+	local_supplies=0.000
+}

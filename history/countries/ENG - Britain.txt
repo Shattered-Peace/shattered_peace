@@ -233,6 +233,53 @@ add_ideas = {
 set_convoys = 1000
 
 # DIPLOMACY
+# The Winter of Flags (RANCANGAN.md 38): countries on the map, subjects on paper
+if = {
+	limit = {
+		OR = {
+			has_dlc = "Together for Victory"
+			has_dlc = "Man the Guns"
+		}
+	}
+	set_autonomy = {
+		target = EGY
+		autonomous_state = autonomy_colony
+		freedom_level = 0.7
+	}
+	set_autonomy = {
+		target = SUD
+		autonomous_state = autonomy_colony
+		freedom_level = 0.4
+	}
+	set_autonomy = {
+		target = NGA
+		autonomous_state = autonomy_colony
+		freedom_level = 0.4
+	}
+	set_autonomy = {
+		target = KEN
+		autonomous_state = autonomy_colony
+		freedom_level = 0.4
+	}
+	set_autonomy = {
+		target = SRL
+		autonomous_state = autonomy_colony
+		freedom_level = 0.6
+	}
+	set_autonomy = {
+		target = BAS
+		autonomous_state = autonomy_colony
+		freedom_level = 0.5
+	}
+	else = {
+		puppet = EGY
+		puppet = SUD
+		puppet = NGA
+		puppet = KEN
+		puppet = SRL
+		puppet = BAS
+	}
+}
 if = {
 	limit = {
 		OR = {

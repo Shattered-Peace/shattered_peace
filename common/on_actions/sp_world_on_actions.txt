@@ -2,8 +2,10 @@
 on_actions = {
 	on_startup = {
 		effect = {
-			sp_world_armistices = yes
-			sp_world_grudges = yes
+			PRE = {			# on_startup has no country of its own, and without one the game refuses these effects
+				sp_world_armistices = yes
+				sp_world_grudges = yes
+			}
 		}
 	}
 }

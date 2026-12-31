@@ -60,6 +60,71 @@ if = {
 	}
 }
 
+# The Winter of Flags (RANCANGAN.md 38): countries on the map, subjects on paper
+if = {
+	limit = {
+		OR = {
+			has_dlc = "Together for Victory"
+			has_dlc = "Man the Guns"
+		}
+	}
+	set_autonomy = {
+		target = MOR
+		autonomous_state = autonomy_colony
+		freedom_level = 0.6
+	}
+	set_autonomy = {
+		target = ALG
+		autonomous_state = autonomy_colony
+		freedom_level = 0.4
+	}
+	set_autonomy = {
+		target = TUN
+		autonomous_state = autonomy_colony
+		freedom_level = 0.6
+	}
+	set_autonomy = {
+		target = SEN
+		autonomous_state = autonomy_colony
+		freedom_level = 0.4
+	}
+	set_autonomy = {
+		target = RCG
+		autonomous_state = autonomy_colony
+		freedom_level = 0.3
+	}
+	set_autonomy = {
+		target = MAD
+		autonomous_state = autonomy_colony
+		freedom_level = 0.4
+	}
+	set_autonomy = {
+		target = VIN
+		autonomous_state = autonomy_colony
+		freedom_level = 0.5
+	}
+	set_autonomy = {
+		target = CAM
+		autonomous_state = autonomy_colony
+		freedom_level = 0.5
+	}
+	set_autonomy = {
+		target = LAO
+		autonomous_state = autonomy_colony
+		freedom_level = 0.5
+	}
+	else = {
+		puppet = MOR
+		puppet = ALG
+		puppet = TUN
+		puppet = SEN
+		puppet = RCG
+		puppet = MAD
+		puppet = VIN
+		puppet = CAM
+		puppet = LAO
+	}
+}
 if = {
 	limit = {
 		OR = {

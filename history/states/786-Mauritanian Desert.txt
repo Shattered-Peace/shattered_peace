@@ -1,0 +1,28 @@
+# Shattered Peace: held by SEN on 1 January 1936, FRA in the base game (RANCANGAN.md 37). Written by tools/build_world_map.py
+state = {
+	id = 786
+	name = "STATE_786" # Mauritanian Desert
+	manpower = 124200
+	
+	state_category = wasteland
+	impassable = yes
+	force_link_ownership_to = 557 # Mauritania
+
+	history = {
+
+		owner = SEN
+		add_core_of = SEN
+		add_core_of = MRT
+
+		buildings = {
+			infrastructure = 0
+		}
+
+	}
+
+	provinces = {
+		1897 1962 7943 8035 10771 10779 10838
+	}
+
+	local_supplies = 0.0 
+}

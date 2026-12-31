@@ -1,0 +1,29 @@
+# Shattered Peace: held by LAO on 1 January 1936, FRA in the base game (RANCANGAN.md 37). Written by tools/build_world_map.py
+state = {
+	id = 1069
+	name = "STATE_1069"
+	manpower = 214000
+	
+	state_category = pastoral
+
+	history = {
+
+		owner = LAO
+		add_core_of = LAO
+
+		victory_points = {
+			10330 1 # Xayabuli  
+		}
+
+		buildings = {
+			infrastructure = 1
+		}
+
+	}
+
+	provinces = {
+		10330 10456 10356 
+	}
+
+	local_supplies = 0.0 
+}
